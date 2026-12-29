@@ -1,0 +1,1400 @@
+{
+  "eventos": [
+    {
+      "id": "grande-jornada",
+      "era": 0, "data": "1105–1161",
+      "titulo": "Grande Jornada dos Eldar",
+      "descricao": "Os Elfos despertam no leste distante, e os Valar os convidam a viver em Aman.",
+      "foco": { "x": -130, "y": 190, "distancia": 250 },
+      "duracao": 91,
+      "lugares": ["mar-rhun", "nan-elmoth", "tol-eressea", "tirion", "alqualonde", "ezellohar"],
+      "etapas": [
+        {
+          "tipo": "exercito", "figura": "orome", "nome": "Oromë", "tamanho": 2, "inicio": 2, "fim": 14, "ate": 23,
+          "data": "1105",
+          "texto": "De Cuiviénen, além da borda leste deste mapa, Oromë guia três povos para o oeste, montado em Nahar. São os Vanyar, os Noldor e os Teleri.",
+          "foco": { "distancia": 95 },
+          "pontos": [[1370, 126], [1290, 138], [1195, 132], [1085, 165], [955, 205], [850, 240], [760, 264], [660, 270], [600, 250], [515, 214]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Eldar", "tamanho": 3, "inicio": 2.5, "fim": 14.5, "ate": 23,
+          "pontos": [[1395, 122], [1290, 138], [1195, 132], [1085, 165], [955, 205], [850, 240], [760, 264], [660, 270], [600, 250], [546, 228]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "teleri", "nome": "Nandor", "tamanho": 1, "inicio": 15.5, "fim": 22, "ate": 38,
+          "data": "1115",
+          "texto": "Diante do Anduin e das Montanhas Nevoentas, parte dos Teleri desiste da marcha. Esses Elfos ficam no vale e passam a se chamar Nandor.",
+          "foco": { "x": 520, "y": 235, "distancia": 58 },
+          "pontos": [[552, 240], [562, 290], [588, 345], [600, 400]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Vanyar e Noldor", "tamanho": 3, "inicio": 23.5, "fim": 37, "ate": 49,
+          "data": "1125",
+          "texto": "Vanyar e Noldor atravessam as montanhas, Eriador e Beleriand. Quando chegam ao Grande Mar, sentem medo dele e param.",
+          "foco": { "distancia": 88 },
+          "pontos": [[530, 222], [478, 203], [445, 172], [418, 150], [385, 128], [320, 108], [230, 85], [120, 50], [0, 18], [-110, 12], [-180, -25], [-225, -65], [-270, -84], [-338, -78], [-420, -68], [-505, -88], [-590, -92], [-644, -40], [-648, 30], [-655, 52]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "teleri", "nome": "Teleri", "tamanho": 2, "inicio": 38.5, "fim": 47, "ate": 66,
+          "data": "1128–1130",
+          "texto": "Os Teleri chegam por último. Elwë, o rei deles, encontra Melian em Nan Elmoth e desaparece, e muitos ficam para procurá-lo.",
+          "foco": { "x": -370, "y": -110, "distancia": 52 },
+          "pontos": [[-110, 12], [-180, -25], [-225, -65], [-270, -84], [-312, -80]],
+          "aproximado": true
+        },
+        {
+          "tipo": "navios", "figura": "ilha", "povo": "elfos", "nome": "A ilha de Ulmo", "inicio": 49, "fim": 61, "ate": 62,
+          "data": "1132",
+          "texto": "Ulmo usa uma ilha como barco e leva Vanyar e Noldor pelo mar. Um pedaço dela se solta na costa e vira a Ilha de Balar.",
+          "foco": { "distancia": 85 },
+          "pontos": [[-690, 88], [-760, 92], [-850, 55], [-1000, 75], [-1180, 60], [-1360, 60], [-1480, 90], [-1540, 150], [-1580, 232]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Vanyar e Noldor", "tamanho": 2, "inicio": 62.5, "fim": 67, "ate": 91,
+          "data": "1133–1140",
+          "texto": "Os Valar abrem a passagem de Calacirya, e a luz das Árvores chega à costa. Ali os Elfos constroem Tirion, sobre a colina de Túna.",
+          "foco": { "x": -1700, "y": 232, "distancia": 46, "giro": 1.1 },
+          "pontos": [[-1626, 278], [-1640, 264], [-1656, 254]],
+          "aproximado": true
+        },
+        {
+          "tipo": "navios", "figura": "ilha", "povo": "teleri", "nome": "A ilha de Ulmo", "inicio": 69, "fim": 79, "ate": 80.5,
+          "data": "1150–1151",
+          "texto": "Ulmo volta com a ilha para buscar os Teleri. A pedido deles, ela para à vista de Aman e se prende ao fundo do mar. É Tol Eressëa, a Ilha Solitária.",
+          "foco": { "distancia": 75 },
+          "pontos": [[-690, 88], [-760, 92], [-850, 60], [-1000, 110], [-1180, 175], [-1330, 222], [-1446, 236]],
+          "aproximado": true
+        },
+        {
+          "tipo": "afundar", "camada": "tol-eressea", "ergue": true, "inicio": 78, "fim": 81.5
+        },
+        {
+          "tipo": "navios", "figura": "cisne", "povo": "teleri", "nome": "Teleri", "tamanho": 2, "inicio": 82.5, "fim": 89.5,
+          "data": "1161",
+          "texto": "Mais tarde, Ossë ensina os Teleri a construir navios. Puxados por cisnes, eles chegam enfim a Aman e fundam Alqualondë, o Porto dos Cisnes.",
+          "foco": { "x": -1545, "y": 150, "distancia": 48 },
+          "pontos": [[-1492, 190], [-1525, 165], [-1552, 125], [-1588, 93]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "escurecimento-de-valinor",
+      "era": 0, "data": "1495",
+      "titulo": "Escurecimento de Valinor",
+      "descricao": "Melkor e a aranha Ungoliant atacam as Duas Árvores, e a luz de Valinor se apaga.",
+      "foco": { "x": -1780, "y": 270, "distancia": 150 },
+      "duracao": 82,
+      "lugares": ["ezellohar", "formenos", "hyarmentir", "taniquetil", "avathar", "valmar", "helcaraxe", "lammoth"],
+      "etapas": [
+        {
+          "tipo": "exercito", "figura": "ungoliant", "nome": "Ungoliant", "inicio": 2, "fim": 12, "ate": 14,
+          "texto": "Em Avathar, Melkor encontra Ungoliant, uma aranha monstruosa que devora a luz. Escondidos na escuridão que ela tece, os dois escalam o Hyarmentir.",
+          "foco": { "x": -1640, "y": 855, "distancia": 46, "giro": 0.7 },
+          "pontos": [[-1606, 915], [-1632, 872], [-1660, 832], [-1684, 800]],
+          "aproximado": true
+        },
+        {
+          "tipo": "sombra", "raio": 26, "inicio": 2, "fim": 12, "ate": 14,
+          "pontos": [[-1606, 915], [-1632, 872], [-1660, 832], [-1684, 800]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "melkor", "nome": "Melkor", "inicio": 2, "fim": 12, "ate": 14,
+          "pontos": [[-1592, 890], [-1616, 850], [-1644, 812], [-1668, 784]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "ungoliant", "nome": "Ungoliant", "inicio": 14.5, "fim": 24, "ate": 25,
+          "texto": "É dia de festa, e quase todos estão em Taniquetil. Os dois descem para os campos de Valinor sem que ninguém os veja.",
+          "foco": { "x": -1790, "y": 520, "distancia": 88 },
+          "pontos": [[-1690, 790], [-1722, 700], [-1738, 600], [-1772, 480], [-1830, 360], [-1876, 268]],
+          "aproximado": true
+        },
+        {
+          "tipo": "sombra", "raio": 28, "inicio": 14.5, "fim": 24, "ate": 25,
+          "pontos": [[-1690, 790], [-1722, 700], [-1738, 600], [-1772, 480], [-1830, 360], [-1876, 268]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "melkor", "nome": "Melkor", "inicio": 14.5, "fim": 24, "ate": 25,
+          "pontos": [[-1712, 810], [-1746, 705], [-1762, 600], [-1796, 485], [-1852, 368], [-1906, 268]],
+          "aproximado": true
+        },
+        {
+          "tipo": "sombra", "x": -1893, "y": 234, "raio": 46, "inicio": 25.5, "fim": 35, "ate": 37, "escuridao": 0.7, "arruina": "ezellohar",
+          "texto": "Melkor fere as Duas Árvores com a lança, e Ungoliant bebe a seiva até matá-las. Ela seca também os Poços de Varda, e a luz de Valinor se apaga.",
+          "foco": { "x": -1893, "y": 238, "distancia": 34, "inclinacao": 0.95 },
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "ungoliant", "nome": "Ungoliant", "inicio": 25.5, "fim": 35, "ate": 37.5, "tamanho": 2,
+          "pontos": [[-1870, 262], [-1874, 254]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "melkor", "nome": "Melkor", "inicio": 25.5, "fim": 35, "ate": 37.5,
+          "pontos": [[-1918, 264], [-1912, 254]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "ungoliant", "nome": "Ungoliant", "tamanho": 3, "inicio": 38, "fim": 47, "ate": 54,
+          "texto": "Saciada, Ungoliant cresce tanto que assusta até Melkor. Os dois fogem para o norte.",
+          "foco": { "distancia": 68 },
+          "pontos": [[-1874, 254], [-1862, 190], [-1890, 80], [-1925, -60], [-1932, -190], [-1914, -290]],
+          "aproximado": true
+        },
+        {
+          "tipo": "sombra", "raio": 40, "inicio": 38, "fim": 47, "ate": 54,
+          "pontos": [[-1874, 254], [-1862, 190], [-1890, 80], [-1925, -60], [-1932, -190], [-1914, -290]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "melkor", "nome": "Melkor", "inicio": 38, "fim": 47, "ate": 54,
+          "pontos": [[-1912, 254], [-1905, 190], [-1930, 80], [-1962, -60], [-1968, -190], [-1950, -292]],
+          "aproximado": true
+        },
+        {
+          "tipo": "sombra", "x": -1935, "y": -322, "raio": 34, "inicio": 48, "fim": 53, "ate": 54, "arruina": "formenos",
+          "texto": "Em Formenos, Melkor mata Finwë, rei dos Noldor, e rouba as Silmarils. São as três joias em que Fëanor guardou a luz das Árvores.",
+          "foco": { "x": -1932, "y": -312, "distancia": 38 },
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "orome", "nome": "Oromë", "tamanho": 2, "inicio": 54.5, "fim": 64, "ate": 66,
+          "texto": "Oromë parte em perseguição, mas a escuridão o cega. Os fugitivos cruzam o gelo do Helcaraxë e chegam à Terra-média.",
+          "foco": { "x": -1400, "y": -330, "distancia": 140 },
+          "pontos": [[-1850, 205], [-1865, 80], [-1880, -60], [-1870, -180], [-1815, -290]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "ungoliant", "nome": "Ungoliant", "tamanho": 3, "inicio": 54.5, "fim": 65, "ate": 71,
+          "pontos": [[-1905, -300], [-1810, -420], [-1700, -490], [-1560, -545], [-1400, -575], [-1250, -590], [-1100, -590], [-965, -568], [-908, -510], [-895, -430]],
+          "aproximado": true
+        },
+        {
+          "tipo": "sombra", "raio": 42, "inicio": 54.5, "fim": 65, "ate": 71,
+          "pontos": [[-1905, -300], [-1810, -420], [-1700, -490], [-1560, -545], [-1400, -575], [-1250, -590], [-1100, -590], [-965, -568], [-908, -510], [-895, -430]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "melkor", "nome": "Melkor", "inicio": 54.5, "fim": 65, "ate": 75,
+          "pontos": [[-1945, -290], [-1830, -395], [-1710, -460], [-1560, -515], [-1400, -545], [-1250, -560], [-1100, -560], [-950, -540], [-880, -500], [-862, -438]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Balrogs", "tamanho": 1, "inicio": 66.5, "fim": 71, "ate": 75,
+          "texto": "Em Lammoth, Ungoliant exige as Silmarils e prende Melkor em suas teias. O grito dele atrai os Balrogs, que a expulsam com chicotes de fogo.",
+          "foco": { "x": -830, "y": -430, "distancia": 50 },
+          "pontos": [[-660, -490], [-740, -475], [-810, -455], [-838, -442]],
+          "aproximado": true
+        },
+        {
+          "tipo": "fogo", "x": -874, "y": -440, "raio": 16, "inicio": 70, "fim": 72, "ate": 75,
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "ungoliant", "nome": "Ungoliant", "tamanho": 3, "inicio": 71.2, "fim": 81,
+          "pontos": [[-895, -430], [-850, -360], [-760, -335], [-690, -330], [-640, -310], [-585, -262], [-530, -236]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "melkor", "nome": "Morgoth", "inicio": 75.5, "fim": 81,
+          "texto": "Melkor volta a Angband com as Silmarils, e Ungoliant se esconde nos vales das Ered Gorgoroth. Em Aman, Fëanor dá ao assassino do pai o nome de Morgoth.",
+          "foco": { "x": -690, "y": -385, "distancia": 68 },
+          "pontos": [[-850, -440], [-760, -472], [-690, -482], [-640, -478]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "fuga-dos-noldor",
+      "era": 0, "data": "1495–1497",
+      "titulo": "Fuga dos Noldor",
+      "descricao": "Sob a noite que cobre Aman, Fëanor leva os Noldor à guerra contra Morgoth.",
+      "foco": { "x": -1330, "y": -120, "distancia": 165 },
+      "escuridao": 0.62, "ruinas": ["ezellohar", "formenos"],
+      "duracao": 74,
+      "lugares": ["tirion", "alqualonde", "araman", "losgar", "drengist", "helcaraxe"],
+      "etapas": [
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Fëanor", "tamanho": 2, "inicio": 2, "fim": 12, "ate": 25,
+          "data": "1495",
+          "texto": "Fëanor convence a maioria dos Noldor a deixar Aman. Ele e os sete filhos juram perseguir quem ficar com as Silmarils, seja quem for.",
+          "foco": { "x": -1640, "y": 175, "distancia": 44, "giro": 0.9 },
+          "pontos": [[-1662, 248], [-1654, 222], [-1650, 205], [-1632, 172], [-1606, 146], [-1596, 122]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "teleri", "nome": "Teleri", "tamanho": 2, "inicio": 8, "fim": 9, "ate": 24,
+          "pontos": [[-1588, 74]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Fingolfin", "tamanho": 3, "inicio": 14, "fim": 22, "ate": 26.5,
+          "texto": "Em Alqualondë, os Teleri se recusam a ceder os navios, e os Noldor os tomam à força. Pela primeira vez, Elfos matam Elfos.",
+          "foco": { "x": -1595, "y": 108, "distancia": 36, "giro": 0.6 },
+          "pontos": [[-1656, 226], [-1650, 205], [-1632, 172], [-1608, 150]],
+          "aproximado": true
+        },
+        {
+          "tipo": "navios", "figura": "cisne", "povo": "elfos", "nome": "Fëanor", "tamanho": 2, "inicio": 18, "fim": 26, "ate": 27,
+          "pontos": [[-1590, 92], [-1565, 88], [-1525, 62]],
+          "aproximado": true
+        },
+        {
+          "tipo": "navios", "figura": "cisne", "povo": "elfos", "nome": "Fëanor", "tamanho": 2, "inicio": 27, "fim": 41, "ate": 43.5,
+          "data": "1496",
+          "texto": "Os Noldor seguem para o norte, uns pelo mar, outros a pé. Em Araman, Mandos anuncia a condenação deles, e Finarfin se arrepende e volta.",
+          "foco": { "x": -1440, "y": -215, "distancia": 86 },
+          "pontos": [[-1525, 62], [-1500, -30], [-1465, -130], [-1420, -210], [-1360, -310], [-1290, -400], [-1238, -448]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Fingolfin", "tamanho": 3, "inicio": 27.2, "fim": 41, "ate": 74,
+          "pontos": [[-1588, 64], [-1566, 24], [-1562, -25], [-1535, -75], [-1525, -140], [-1494, -200], [-1474, -262], [-1430, -312], [-1402, -372], [-1340, -458], [-1282, -492]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Finarfin", "tamanho": 1, "inicio": 37, "fim": 43, "ate": 45,
+          "pontos": [[-1445, -300], [-1500, -205], [-1535, -135], [-1545, -75]],
+          "aproximado": true
+        },
+        {
+          "tipo": "navios", "figura": "cisne", "povo": "elfos", "nome": "Fëanor", "tamanho": 2, "inicio": 44, "fim": 54, "ate": 61,
+          "data": "1497",
+          "texto": "Não há navios para todos. Fëanor parte às escondidas com os seus e deixa Fingolfin e a maior parte do povo na costa.",
+          "foco": { "x": -1090, "y": -400, "distancia": 72 },
+          "pontos": [[-1238, -448], [-1150, -425], [-1030, -375], [-945, -318], [-916, -296]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Fëanor", "tamanho": 2, "inicio": 55, "fim": 59,
+          "pontos": [[-903, -318], [-890, -330], [-880, -350]],
+          "aproximado": true
+        },
+        {
+          "tipo": "fogo", "raio": 8, "inicio": 56, "fim": 61,
+          "texto": "Em Losgar, na entrada do Estreito de Drengist, Fëanor manda queimar os navios. Ninguém voltará para buscar os outros.",
+          "foco": { "x": -902, "y": -312, "distancia": 34 },
+          "pontos": [[-925, -308], [-912, -297], [-899, -289]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Finrod e Galadriel", "tamanho": 2, "inicio": 65, "fim": 72,
+          "texto": "Do outro lado do mar, Fingolfin vê o clarão e entende a traição. Só lhe resta atravessar o gelo a pé.",
+          "foco": { "x": -1130, "y": -440, "distancia": 76 },
+          "pontos": [[-1402, -372], [-1375, -410], [-1348, -446]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "travessia-do-helcaraxe",
+      "era": 0, "data": "1497–1500",
+      "titulo": "Travessia do Helcaraxë",
+      "descricao": "Traídos por Fëanor, os outros Noldor seguem a pé pelo Gelo Moedor.",
+      "foco": { "x": -1060, "y": -460, "distancia": 105 },
+      "escuridao": 0.62, "ruinas": ["ezellohar", "formenos"],
+      "duracao": 62,
+      "lugares": ["helcaraxe", "araman", "losgar", "lammoth", "mithrim", "angband-abandonada"],
+      "etapas": [
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Fingolfin", "tamanho": 3, "inicio": 2, "fim": 11, "ate": 12,
+          "data": "1497",
+          "texto": "Fingolfin não aceita voltar. Com ele vão os filhos, Fingon e Turgon, e os sobrinhos, Finrod e Galadriel.",
+          "foco": { "x": -1255, "y": -525, "distancia": 48 },
+          "pontos": [[-1330, -462], [-1290, -505], [-1272, -545], [-1252, -575]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Finrod e Galadriel", "tamanho": 2, "inicio": 3, "fim": 12, "ate": 13,
+          "pontos": [[-1400, -376], [-1362, -430], [-1318, -478], [-1292, -512]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Fingolfin", "tamanho": 3, "inicio": 12, "fim": 31, "ate": 32,
+          "texto": "O gelo se quebra e se move sob os pés deles. Muitos morrem de frio ou caem na água, entre eles Elenwë, esposa de Turgon.",
+          "foco": { "distancia": 54 },
+          "pontos": [[-1252, -575], [-1215, -580], [-1172, -577], [-1122, -585], [-1080, -580], [-1035, -576], [-985, -583], [-944, -580], [-912, -562]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Finrod e Galadriel", "tamanho": 2, "inicio": 13, "fim": 33, "ate": 34,
+          "pontos": [[-1292, -512], [-1262, -560], [-1215, -580], [-1172, -577], [-1122, -585], [-1080, -580], [-1035, -576], [-985, -583]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Fingolfin", "tamanho": 3, "inicio": 32, "fim": 43, "escuridao": 0.35, "ate": 44,
+          "data": "1500",
+          "texto": "Quando eles pisam na Terra-média, a Lua nasce pela primeira vez. Fingolfin manda soar as trombetas e abre as bandeiras azuis e prateadas.",
+          "foco": { "distancia": 52 },
+          "pontos": [[-912, -562], [-898, -520], [-870, -490], [-815, -478], [-750, -480]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Finrod e Galadriel", "tamanho": 2, "inicio": 34, "fim": 46,
+          "pontos": [[-985, -583], [-944, -580], [-912, -562], [-898, -520], [-870, -490], [-800, -455], [-765, -420]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Fingolfin", "tamanho": 3, "inicio": 44, "fim": 60, "escuridao": 0,
+          "texto": "Pouco depois nasce o Sol, e as criaturas de Morgoth se escondem. Fingolfin bate às portas de Angband, mas ninguém sai, e ele segue para o Lago Mithrim.",
+          "foco": { "x": -700, "y": -400, "distancia": 54 },
+          "pontos": [[-750, -480], [-690, -482], [-640, -476], [-690, -478], [-735, -455], [-742, -400], [-728, -350], [-712, -325]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "dagor-bragollach",
+      "era": 1, "data": "455",
+      "titulo": "Dagor Bragollach",
+      "descricao": "A Batalha das Chamas Repentinas rompe o cerco de quase quatrocentos anos a Angband.",
+      "foco": { "x": -560, "y": -340, "distancia": 95 },
+      "duracao": 58,
+      "lugares": ["angband", "barad-eithel", "himring", "gondolin", "minas-tirith-sirion"],
+      "etapas": [
+        {
+          "tipo": "fogo", "raio": 18, "inicio": 2, "fim": 12, "ate": 44,
+          "texto": "Numa noite de inverno, rios de fogo descem das Thangorodrim e queimam a planície de Ard-galen. O cerco dos Noldor acaba em poucas horas.",
+          "foco": { "x": -560, "y": -385, "distancia": 72 },
+          "pontos": [[-612, -488], [-590, -440], [-562, -390], [-545, -340], [-530, -305]],
+          "aproximado": true
+        },
+        {
+          "tipo": "fogo", "raio": 14, "inicio": 3, "fim": 12, "ate": 44,
+          "pontos": [[-620, -488], [-640, -440], [-648, -395], [-640, -355]],
+          "aproximado": true
+        },
+        {
+          "tipo": "fogo", "raio": 18, "inicio": 4, "fim": 13, "ate": 44,
+          "pontos": [[-598, -488], [-530, -440], [-460, -390], [-415, -330], [-405, -290]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Glaurung e os Orques", "tamanho": 3, "inicio": 13, "fim": 23, "ate": 44,
+          "texto": "Atrás do fogo vêm Glaurung, os Balrogs e os Orques. Dorthonion é perdida, e Angrod e Aegnor morrem com os seus guerreiros.",
+          "foco": { "distancia": 62 },
+          "pontos": [[-605, -480], [-572, -410], [-547, -340], [-528, -282]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Orques", "inicio": 14, "fim": 23, "ate": 44,
+          "pontos": [[-598, -480], [-510, -420], [-440, -335], [-414, -278]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Maedhros", "inicio": 14, "fim": 15, "ate": 44,
+          "pontos": [[-400, -240]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "homens", "nome": "Barahir", "tamanho": 1, "inicio": 25, "fim": 32, "ate": 44,
+          "texto": "No Pântano de Serech, Barahir e seus homens salvam Finrod Felagund. Em troca, o rei élfico lhe dá um anel e um juramento de amizade.",
+          "foco": { "x": -612, "y": -298, "distancia": 40 },
+          "pontos": [[-572, -288], [-592, -292], [-612, -300]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Finrod", "tamanho": 1, "inicio": 25, "fim": 31, "ate": 44,
+          "pontos": [[-644, -282], [-636, -292], [-624, -303]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 34, "fim": 42,
+          "texto": "Fingolfin, Alto Rei dos Noldor, cavalga sozinho até Angband e desafia Morgoth. Fere o inimigo sete vezes antes de morrer.",
+          "foco": { "distancia": 52 },
+          "pontos": [[-650, -322], [-640, -370], [-626, -430], [-613, -484]],
+          "aproximado": true
+        },
+        {
+          "tipo": "voo", "figura": "aguia", "nome": "Thorondor", "altitude": 6, "inicio": 45, "fim": 54,
+          "texto": "Thorondor, senhor das águias, tira o corpo do rei das mãos de Morgoth e o leva às montanhas que cercam Gondolin.",
+          "foco": { "distancia": 58 },
+          "pontos": [[-605, -238], [-588, -350], [-606, -470], [-636, -400], [-622, -285]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "nirnaeth-arnoediad",
+      "era": 1, "data": "472",
+      "titulo": "Nirnaeth Arnoediad",
+      "descricao": "Na Batalha das Lágrimas Inumeráveis, Elfos, Homens e Anãos tentam derrubar Morgoth de uma vez.",
+      "foco": { "x": -560, "y": -340, "distancia": 95 },
+      "duracao": 62,
+      "lugares": ["angband", "barad-eithel", "himring", "gondolin"],
+      "etapas": [
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Fingon", "tamanho": 3, "inicio": 2, "fim": 9, "ate": 19,
+          "texto": "Maedhros reúne os povos livres contra Morgoth. Fingon espera em Barad Eithel, e a hoste de Maedhros deve atacar pelo leste.",
+          "foco": { "x": -560, "y": -315, "distancia": 72 },
+          "pontos": [[-690, -338], [-668, -330], [-642, -337]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Maedhros", "inicio": 3, "fim": 9, "ate": 38,
+          "pontos": [[-407, -253], [-425, -285], [-445, -305]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Turgon", "inicio": 10, "fim": 17, "ate": 30,
+          "texto": "Sem que ninguém o esperasse, Turgon sai de Gondolin com dez mil guerreiros.",
+          "foco": { "x": -630, "y": -280, "distancia": 44 },
+          "pontos": [[-617, -259], [-630, -236], [-650, -258], [-640, -300]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Gwindor", "tamanho": 1, "inicio": 19, "fim": 26, "ate": 28,
+          "texto": "Ao ver o irmão ser morto, Gwindor ataca e arrasta consigo o exército do oeste. Chega aos portões de Angband, mas é cercado.",
+          "foco": { "distancia": 55 },
+          "pontos": [[-642, -337], [-630, -390], [-618, -445], [-612, -482]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Fingon", "tamanho": 3, "inicio": 19, "fim": 26, "ate": 29,
+          "pontos": [[-642, -337], [-634, -370], [-620, -420]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Hoste de Angband", "tamanho": 3, "inicio": 28, "fim": 37, "ate": 48,
+          "texto": "A hoste de Angband sai inteira e empurra Fingon de volta pela planície. Turgon rompe o cerco e chega até ele.",
+          "foco": { "distancia": 55 },
+          "pontos": [[-612, -486], [-612, -430], [-616, -385], [-622, -362]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Fingon", "inicio": 29, "fim": 36, "ate": 50,
+          "pontos": [[-620, -420], [-628, -375], [-634, -345]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Turgon", "inicio": 30, "fim": 37, "ate": 49,
+          "pontos": [[-640, -300], [-634, -318], [-618, -335]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Maedhros", "inicio": 38, "fim": 46, "ate": 52,
+          "texto": "Maedhros chega tarde, e os homens de Uldor o traem no meio da batalha. Os Anãos de Belegost enfrentam Glaurung e cobrem a retirada.",
+          "foco": { "x": -500, "y": -340, "distancia": 52 },
+          "pontos": [[-445, -305], [-482, -325], [-515, -340]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "anoes", "nome": "Anãos de Belegost", "tamanho": 1, "inicio": 39, "fim": 46,
+          "pontos": [[-440, -285], [-490, -300], [-528, -318]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Uldor", "tamanho": 1, "inicio": 40, "fim": 46, "ate": 54,
+          "pontos": [[-425, -330], [-460, -352], [-490, -352]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Glaurung", "tamanho": 1, "inicio": 40, "fim": 46, "ate": 54,
+          "pontos": [[-595, -460], [-570, -400], [-548, -352]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "homens", "nome": "Húrin", "tamanho": 1, "inicio": 48, "fim": 57,
+          "texto": "Fingon morre diante de Gothmog, senhor dos Balrogs. Húrin e os homens de Dor-lómin resistem até o fim, e Turgon volta em segredo para Gondolin.",
+          "foco": { "x": -630, "y": -300, "distancia": 42 },
+          "pontos": [[-630, -306]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Hoste de Angband", "tamanho": 3, "inicio": 48, "fim": 55,
+          "pontos": [[-622, -362], [-625, -340], [-628, -324]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Turgon", "inicio": 49, "fim": 57,
+          "pontos": [[-618, -335], [-640, -300], [-649, -262], [-631, -237], [-617, -259]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "queda-de-gondolin",
+      "era": 1, "data": "510",
+      "titulo": "Queda de Gondolin",
+      "descricao": "A última grande cidade dos Noldor é descoberta e destruída.",
+      "foco": { "x": -620, "y": -240, "distancia": 85 },
+      "duracao": 51,
+      "lugares": ["gondolin", "angband", "fozes-sirion"],
+      "etapas": [
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Balrogs, dragões e Orques", "tamanho": 3, "inicio": 2, "fim": 11,
+          "texto": "Maeglin, sobrinho do rei, revelou a Morgoth onde ficava a cidade oculta. Durante uma festa de verão, o inimigo cruza as montanhas do norte.",
+          "foco": { "distancia": 62 },
+          "pontos": [[-612, -486], [-600, -420], [-596, -340], [-604, -290], [-612, -270]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Turgon", "inicio": 3, "fim": 4, "ate": 19,
+          "pontos": [[-622, -252]],
+          "aproximado": true
+        },
+        {
+          "tipo": "fogo", "x": -617, "y": -259, "raio": 9, "inicio": 13, "fim": 20,
+          "texto": "Gondolin arde. Ecthelion e Gothmog matam um ao outro na praça do rei, e Turgon morre na queda da sua torre.",
+          "foco": { "distancia": 34 },
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 23, "fim": 31,
+          "texto": "Tuor e Idril fogem com os sobreviventes por um túnel secreto. No passo de Cirith Thoronath, Glorfindel enfrenta um Balrog, e os dois despencam.",
+          "foco": { "distancia": 32 },
+          "pontos": [[-617, -259], [-610, -272], [-600, -280], [-589, -272]],
+          "aproximado": true
+        },
+        {
+          "tipo": "voo", "figura": "aguia", "nome": "Águias de Thorondor", "quantos": 3, "altitude": 4, "inicio": 27, "fim": 33, "ate": 40,
+          "pontos": [[-548, -240], [-572, -258], [-590, -276]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 34, "fim": 46,
+          "texto": "Os fugitivos descem o Sirion até o mar. Com eles vai Eärendil, filho de Tuor e Idril, com sete anos de idade.",
+          "foco": { "distancia": 72 },
+          "pontos": [[-589, -272], [-580, -252], [-590, -222], [-598, -178], [-592, -148], [-600, -118], [-602, -92], [-630, -66], [-636, -20], [-634, 20], [-636, 55]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "guerra-da-ira",
+      "era": 1, "data": "545–587",
+      "titulo": "Guerra da Ira",
+      "descricao": "Os Valar enfim atendem ao pedido de socorro, e a guerra que derrota Morgoth destrói a própria terra.",
+      "foco": { "x": -1000, "y": -140, "distancia": 190 },
+      "duracao": 84,
+      "lugares": ["tirion", "alqualonde", "angband", "brithombar", "gondolin", "barad-eithel"],
+      "etapas": [
+        {
+          "tipo": "navios", "figura": "cisne", "quantos": 1, "povo": "elfos", "nome": "Eärendil", "inicio": 2, "fim": 14, "ate": 16,
+          "texto": "Eärendil navega em busca dos Valar com uma Silmaril na testa. Ele passa pelas Ilhas Encantadas, chega a Aman e pede socorro para Elfos e Homens.",
+          "foco": { "distancia": 92 },
+          "pontos": [[-645, 68], [-700, 84], [-770, 90], [-850, 50], [-1000, 30], [-1180, 25], [-1308, 25], [-1420, 90], [-1520, 150], [-1580, 215], [-1622, 240]],
+          "aproximado": true
+        },
+        {
+          "tipo": "navios", "povo": "valinor", "nome": "Hoste de Valinor", "tamanho": 3, "inicio": 16.5, "fim": 28, "ate": 31,
+          "texto": "Os Valar aceitam o pedido. Marinheiros dos Teleri levam a hoste de Valinor pelo mar, e ela desembarca em Beleriand.",
+          "foco": { "distancia": 100 },
+          "pontos": [[-1585, 95], [-1500, 85], [-1400, 55], [-1308, 25], [-1180, 5], [-1020, -20], [-950, -50], [-900, -72]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "valinor", "nome": "Eönwë", "tamanho": 3, "inicio": 30, "fim": 42, "ate": 47,
+          "texto": "Por mais de quarenta anos, a hoste comandada por Eönwë luta rumo ao norte, com os Edain ao seu lado. Quase todos os Balrogs são destruídos.",
+          "foco": { "x": -690, "y": -270, "distancia": 92 },
+          "pontos": [[-866, -90], [-815, -115], [-760, -135], [-692, -195], [-656, -285], [-640, -345], [-622, -415]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Hoste de Angband", "tamanho": 3, "inicio": 32, "fim": 41, "ate": 65,
+          "pontos": [[-612, -490], [-608, -465], [-606, -440]],
+          "aproximado": true
+        },
+        {
+          "tipo": "voo", "figura": "dragao", "nome": "Ancalagon, o Negro", "quantos": 4, "altitude": 6, "inicio": 44, "fim": 53, "ate": 55,
+          "texto": "Morgoth solta a sua última arma: os dragões alados, com Ancalagon à frente. A hoste dos Valar recua.",
+          "foco": { "distancia": 58 },
+          "pontos": [[-612, -500], [-598, -450], [-622, -395], [-640, -365]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "valinor", "nome": "Eönwë", "tamanho": 3, "inicio": 47, "fim": 53, "ate": 66,
+          "pontos": [[-622, -415], [-634, -375], [-645, -335]],
+          "aproximado": true
+        },
+        {
+          "tipo": "voo", "figura": "barco", "nome": "Eärendil", "altitude": 9, "inicio": 55, "fim": 64, "ate": 73,
+          "texto": "Eärendil chega em Vingilot, o navio que voa, junto com as grandes águias. Ancalagon cai sobre as torres das Thangorodrim e as quebra.",
+          "foco": { "x": -650, "y": -440, "distancia": 62 },
+          "pontos": [[-840, -370], [-740, -400], [-670, -430], [-622, -452]],
+          "aproximado": true
+        },
+        {
+          "tipo": "voo", "figura": "dragao", "nome": "Ancalagon", "altitude": 9, "queda": true, "inicio": 55, "fim": 64, "ate": 65,
+          "pontos": [[-640, -365], [-600, -400], [-590, -450], [-611, -500]],
+          "aproximado": true
+        },
+        {
+          "tipo": "voo", "figura": "aguia", "nome": "Águias", "quantos": 5, "altitude": 6, "inicio": 56, "fim": 63, "ate": 69,
+          "pontos": [[-600, -245], [-575, -340], [-585, -420]],
+          "aproximado": true
+        },
+        {
+          "tipo": "erupcao", "x": -612, "y": -508, "forca": 1.2, "inicio": 63, "fim": 67, "ate": 74,
+          "aproximado": true
+        },
+        {
+          "tipo": "afundar", "camada": "beleriand", "inicio": 67, "fim": 80,
+          "texto": "Morgoth é vencido e lançado para fora do mundo, mas a terra não resiste a tanta violência. Quase toda Beleriand afunda no mar.",
+          "foco": { "x": -500, "y": -160, "distancia": 135 }
+        }
+      ]
+    },
+    {
+      "id": "forja-do-um-anel",
+      "era": 2, "data": "c. 1600",
+      "titulo": "Forja do Um Anel",
+      "descricao": "Sauron engana os ferreiros élficos e cria um anel para dominar todos os outros.",
+      "foco": { "x": 600, "y": 370, "distancia": 125 },
+      "duracao": 57,
+      "lugares": ["ost-in-edhil", "orodruin", "barad-dur", "portao-negro", "moria"],
+      "etapas": [
+        {
+          "tipo": "fogo", "x": 347, "y": 187, "raio": 5, "inicio": 2, "fim": 11, "ate": 46,
+          "data": "A partir de c. 1500",
+          "texto": "Disfarçado de Annatar, o Senhor das Dádivas, Sauron ensina os ferreiros de Eregion. Com ele, os Elfos fazem os Anéis de Poder.",
+          "foco": { "distancia": 40 },
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Celebrimbor", "tamanho": 1, "inicio": 3, "fim": 4, "ate": 45,
+          "pontos": [[338, 204]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 13, "fim": 23,
+          "texto": "Quando aprende o bastante, Sauron volta para Mordor, a terra cercada de montanhas que escolheu para si.",
+          "foco": { "distancia": 95 },
+          "pontos": [[347, 187], [331, 220], [312, 280], [304, 350], [322, 418], [365, 440], [440, 462], [540, 488], [650, 525], [715, 528], [748, 500], [762, 490], [795, 520], [822, 555], [839, 568]],
+          "aproximado": true
+        },
+        {
+          "tipo": "erupcao", "x": 839, "y": 568, "inicio": 25, "fim": 34,
+          "data": "c. 1600",
+          "texto": "No fogo de Orodruin, ele forja em segredo o Um Anel. Põe nele boa parte do seu poder, para mandar em quem usar os outros.",
+          "foco": { "distancia": 38 },
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "marca": "anel", "inicio": 36, "fim": 43,
+          "data": "c. 1600",
+          "texto": "Com a força do Um, Sauron termina de erguer Barad-dûr, a Torre Sombria.",
+          "foco": { "distancia": 42 },
+          "pontos": [[839, 568], [858, 574], [885, 570], [911, 560]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Celebrimbor", "tamanho": 1, "inicio": 45, "fim": 53,
+          "texto": "Assim que ele põe o Anel, os Elfos percebem a traição e tiram os seus. Os Três, que Celebrimbor fez sozinho, nunca foram tocados por Sauron.",
+          "foco": { "x": 347, "y": 187, "distancia": 42 },
+          "pontos": [[338, 204]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "saque-de-eregion",
+      "era": 2, "data": "1693–1701",
+      "titulo": "Saque de Eregion",
+      "descricao": "A guerra pelos Anéis de Poder devasta Eriador, até que Númenor intervém.",
+      "foco": { "x": 200, "y": 250, "distancia": 150 },
+      "duracao": 69,
+      "lugares": ["ost-in-edhil", "valfenda", "portos-cinzentos", "moria", "tharbad", "lond-daer"],
+      "etapas": [
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Sauron", "tamanho": 3, "inicio": 2, "fim": 12, "ate": 33,
+          "data": "1695",
+          "texto": "Sauron exige os Anéis e invade Eriador. Os Três já estão a salvo: Celebrimbor os confiou a Galadriel e a Gil-galad.",
+          "foco": { "distancia": 95 },
+          "pontos": [[752, 474], [722, 512], [650, 524], [560, 484], [450, 466], [370, 438], [322, 416], [302, 350], [314, 270], [332, 209]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Elrond", "inicio": 5, "fim": 14, "ate": 24,
+          "pontos": [[-160, -20], [0, -4], [120, 2], [196, 4], [290, -8], [326, 60], [340, 130]],
+          "aproximado": true
+        },
+        {
+          "tipo": "fogo", "x": 347, "y": 187, "raio": 9, "inicio": 14, "fim": 22, "ate": 50,
+          "data": "1697",
+          "texto": "Ost-in-Edhil é saqueada e queimada. Celebrimbor morre sem dizer onde estão os Três, e os Anãos fecham as portas de Khazad-dûm.",
+          "foco": { "distancia": 42 },
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Elrond", "inicio": 24, "fim": 31,
+          "data": "1697",
+          "texto": "Elrond recua para o norte com os sobreviventes e funda um refúgio em um vale escondido: Valfenda.",
+          "foco": { "distancia": 46 },
+          "pontos": [[340, 130], [360, 70], [384, 22], [417, -10]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Sauron", "tamanho": 3, "inicio": 33, "fim": 42, "ate": 55,
+          "data": "1699",
+          "texto": "Sauron domina quase toda Eriador e ameaça Lindon, onde Gil-galad ainda resiste.",
+          "foco": { "distancia": 85 },
+          "pontos": [[332, 209], [250, 190], [185, 176], [110, 90], [30, 20], [-50, 0], [-105, -6]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Gil-galad", "inicio": 34, "fim": 35, "ate": 56,
+          "pontos": [[-158, -20]],
+          "aproximado": true
+        },
+        {
+          "tipo": "navios", "povo": "numenor", "nome": "Frota de Númenor", "tamanho": 3, "inicio": 44, "fim": 53, "ate": 58,
+          "data": "1700",
+          "texto": "O rei Tar-Minastir manda uma grande frota de Númenor. Parte dela desembarca em Lindon, e parte sobe até Lond Daer.",
+          "foco": { "x": -180, "y": 370, "distancia": 135 },
+          "pontos": [[-480, 797], [-420, 810], [-320, 760], [-300, 600], [-400, 300], [-460, 120], [-425, 50], [-340, 46], [-265, 42], [-205, 16]],
+          "aproximado": true
+        },
+        {
+          "tipo": "navios", "povo": "numenor", "nome": "Segunda frota", "inicio": 45, "fim": 53, "ate": 66,
+          "pontos": [[-480, 797], [-420, 820], [-250, 640], [-90, 500], [5, 440], [27, 395]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "numenor", "nome": "Númenor e Gil-galad", "tamanho": 3, "inicio": 55, "fim": 64,
+          "data": "1701",
+          "texto": "Atacado por dois lados, Sauron é esmagado e foge para Mordor com poucos guardas. Eriador está livre, mas arruinada.",
+          "foco": { "distancia": 95 },
+          "pontos": [[-160, -20], [-50, 2], [50, 60], [180, 182], [245, 290], [305, 380]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Sauron", "tamanho": 1, "inicio": 55, "fim": 64,
+          "pontos": [[-105, -6], [30, 30], [182, 176], [290, 330], [330, 425], [440, 466], [560, 486]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "queda-de-numenor",
+      "era": 2, "data": "3319",
+      "titulo": "Queda de Númenor",
+      "descricao": "O reino mais poderoso dos Homens desafia os Valar e desaparece em um dia.",
+      "foco": { "x": -1130, "y": 600, "distancia": 170 },
+      "duracao": 83,
+      "lugares": ["tirion", "avallone", "armenelos", "meneltarma", "andunie", "romenna", "portos-cinzentos", "pelargir"],
+      "etapas": [
+        {
+          "tipo": "navios", "povo": "numenor", "nome": "Ar-Pharazôn", "tamanho": 3, "inicio": 2, "fim": 14, "ate": 27,
+          "texto": "Enganado por Sauron, o rei Ar-Pharazôn parte para o oeste com uma frota imensa. Quer tomar dos Valar a vida sem fim.",
+          "foco": { "distancia": 90 },
+          "pontos": [[-884, 636], [-930, 612], [-1060, 575], [-1200, 545], [-1310, 540], [-1420, 450], [-1520, 355], [-1572, 292], [-1612, 258]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "numenor", "nome": "Ar-Pharazôn", "tamanho": 3, "inicio": 15, "fim": 22, "ate": 29,
+          "texto": "O rei desembarca em Aman e acampa em volta da colina de Túna. Os Valar, proibidos de ferir os Homens, pedem a ajuda de Ilúvatar.",
+          "foco": { "x": -1672, "y": 238, "distancia": 42, "giro": 0.8 },
+          "pontos": [[-1632, 264], [-1652, 266], [-1678, 268], [-1702, 262]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "numenor", "nome": "Númenóreanos", "tamanho": 2, "inicio": 16, "fim": 23, "ate": 29,
+          "pontos": [[-1638, 232], [-1652, 205], [-1674, 192], [-1702, 196]],
+          "aproximado": true
+        },
+        {
+          "tipo": "erupcao", "x": -1696, "y": 268, "brasas": false, "forca": 0.8, "inicio": 25, "fim": 28, "ate": 33,
+          "texto": "O mundo muda de forma. Montes caem sobre o rei e o seu exército, e Aman e Tol Eressëa saem do mundo para sempre.",
+          "foco": { "x": -1625, "y": 270, "distancia": 74, "giro": 0.8 },
+          "aproximado": true
+        },
+        {
+          "tipo": "erupcao", "x": -1696, "y": 194, "brasas": false, "forca": 0.8, "inicio": 25.4, "fim": 28.4, "ate": 33,
+          "aproximado": true
+        },
+        {
+          "tipo": "afundar", "camada": "aman", "inicio": 28, "fim": 36
+        },
+        {
+          "tipo": "navios", "povo": "homens", "nome": "Elendil", "inicio": 37, "fim": 45, "ate": 67,
+          "texto": "Elendil e os filhos, fiéis aos Valar, esperam em nove navios diante de Rómenna, prontos para fugir.",
+          "foco": { "x": -505, "y": 795, "distancia": 46 },
+          "pontos": [[-512, 797], [-480, 798], [-440, 804]],
+          "aproximado": true
+        },
+        {
+          "tipo": "onda", "largura": 520, "altura": 6.5, "inicio": 47, "fim": 58,
+          "texto": "O mar se abre entre Aman e Númenor e engole a frota. Uma onda enorme avança sobre Númenor.",
+          "foco": { "x": -680, "y": 770, "distancia": 115, "inclinacao": 0.95 },
+          "pontos": [[-1085, 740], [-900, 750], [-640, 775], [-420, 790]],
+          "aproximado": true
+        },
+        {
+          "tipo": "erupcao", "x": -640, "y": 770, "inicio": 49, "fim": 53, "ate": 60,
+          "aproximado": true
+        },
+        {
+          "tipo": "afundar", "camada": "numenor", "inicio": 54, "fim": 65,
+          "texto": "A ilha desce para o fundo do mar com seus jardins, suas cidades e sua gente. Nada resta acima da água.",
+          "foco": { "x": -630, "y": 790, "distancia": 105 }
+        },
+        {
+          "tipo": "navios", "povo": "homens", "nome": "Elendil", "tamanho": 1, "inicio": 67, "fim": 78,
+          "data": "3320",
+          "texto": "A tempestade leva Elendil a Lindon e os filhos dele, Isildur e Anárion, à foz do Anduin. Eles fundam os reinos de Arnor e Gondor.",
+          "foco": { "x": -10, "y": 480, "distancia": 165 },
+          "pontos": [[-440, 804], [-385, 798], [-325, 750], [-310, 560], [-400, 300], [-460, 120], [-425, 50], [-340, 46], [-265, 42], [-205, 16]],
+          "aproximado": true
+        },
+        {
+          "tipo": "navios", "povo": "homens", "nome": "Isildur e Anárion", "tamanho": 2, "inicio": 67, "fim": 78,
+          "pontos": [[-440, 804], [-300, 860], [-100, 880], [150, 870], [370, 835], [440, 872], [508, 866], [523, 836], [529, 808]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "ultima-alianca",
+      "era": 2, "data": "3434–3441",
+      "titulo": "Última Aliança",
+      "descricao": "Elfos e Homens marcham juntos contra Sauron pela última vez.",
+      "foco": { "x": 480, "y": 250, "distancia": 165 },
+      "duracao": 73,
+      "lugares": ["portos-cinzentos", "annuminas", "topo-vento", "valfenda", "dagorlad", "portao-negro", "barad-dur", "orodruin", "osgiliath"],
+      "etapas": [
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Gil-galad", "tamanho": 3, "inicio": 2, "fim": 12, "ate": 14,
+          "data": "3431",
+          "texto": "Sauron atacou Gondor, e Elfos e Homens respondem juntos. Gil-galad e Elendil reúnem os seus exércitos e marcham até Valfenda.",
+          "foco": { "distancia": 82 },
+          "pontos": [[-160, -20], [0, -2], [120, 2], [196, 6], [300, -4], [408, -2]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "homens", "nome": "Elendil", "tamanho": 3, "inicio": 2, "fim": 12, "ate": 14,
+          "pontos": [[-4, -70], [60, -74], [130, -40], [196, -2], [290, -18], [385, -14]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Última Aliança", "tamanho": 3, "inicio": 14, "fim": 26, "ate": 39,
+          "data": "3434",
+          "texto": "A hoste cruza as Montanhas Nevoentas e desce ao lado do Anduin. É o maior exército reunido desde a derrota de Morgoth.",
+          "foco": { "distancia": 95 },
+          "pontos": [[417, -10], [442, -18], [469, -29], [520, -28], [562, 20], [584, 90], [580, 190], [600, 290], [640, 362], [700, 396], [746, 430]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "homens", "tamanho": 3, "inicio": 15, "fim": 27, "ate": 39,
+          "pontos": [[417, -10], [442, -18], [469, -29], [525, -20], [570, 30], [594, 95], [592, 190], [612, 285], [650, 350], [708, 384], [752, 416]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Sauron", "tamanho": 3, "inicio": 29, "fim": 37, "ate": 39,
+          "data": "3434",
+          "texto": "Na planície de Dagorlad, a aliança vence depois de muitos dias de batalha e força o Portão Negro.",
+          "foco": { "x": 750, "y": 455, "distancia": 44 },
+          "pontos": [[757, 488], [758, 472], [757, 458]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "homens", "nome": "Gondor", "inicio": 29, "fim": 36, "ate": 39,
+          "pontos": [[721, 588], [736, 540], [738, 500], [742, 462]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Gil-galad e Elendil", "tamanho": 3, "inicio": 39, "fim": 49, "ate": 51,
+          "data": "3434–3441",
+          "texto": "O cerco de Barad-dûr dura sete anos. Anárion, filho mais novo de Elendil, é morto por uma pedra lançada da torre.",
+          "foco": { "distancia": 55 },
+          "pontos": [[750, 446], [757, 482], [785, 512], [825, 540], [870, 572], [895, 568]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Sauron", "inicio": 39, "fim": 40, "ate": 51,
+          "pontos": [[913, 556]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Sauron", "tamanho": 1, "inicio": 51, "fim": 60, "ate": 61,
+          "data": "3441",
+          "texto": "Sauron sai para lutar. Gil-galad e Elendil o derrubam, mas morrem os dois. Isildur corta o Um Anel da mão do inimigo.",
+          "foco": { "x": 868, "y": 566, "distancia": 34 },
+          "pontos": [[911, 560], [885, 568], [862, 572]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Gil-galad e Elendil", "tamanho": 1, "inicio": 51, "fim": 60, "ate": 61,
+          "pontos": [[895, 582], [870, 586], [854, 578]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "marca": "anel", "inicio": 62, "fim": 69,
+          "data": "3441",
+          "texto": "Isildur se recusa a jogar o Anel no fogo da montanha e o leva consigo.",
+          "foco": { "distancia": 52 },
+          "pontos": [[858, 574], [828, 550], [790, 515], [760, 488], [742, 500], [738, 545], [722, 588]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "campos-de-lis",
+      "era": 3, "data": "2",
+      "titulo": "Campos de Lis",
+      "descricao": "Isildur volta para casa com o Um Anel e nunca chega.",
+      "foco": { "x": 610, "y": 270, "distancia": 130 },
+      "duracao": 47,
+      "lugares": ["osgiliath", "campos-lis", "valfenda"],
+      "etapas": [
+        {
+          "tipo": "exercito", "povo": "homens", "nome": "Isildur", "inicio": 2, "fim": 14, "ate": 34,
+          "texto": "Isildur parte para o norte com três dos seus filhos e cerca de duzentos guerreiros. Leva o Um Anel consigo.",
+          "foco": { "distancia": 88 },
+          "pontos": [[721, 588], [728, 540], [722, 480], [700, 420], [650, 356], [624, 290], [600, 220], [594, 150], [576, 92]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Orques", "tamanho": 3, "inicio": 16, "fim": 24, "ate": 40,
+          "data": "5 de outubro",
+          "texto": "Perto dos Campos de Lis, Orques atacam a companhia, que está em número muito menor. Os três príncipes morrem.",
+          "foco": { "distancia": 34 },
+          "pontos": [[640, 44], [612, 60], [588, 82]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "marca": "anel", "inicio": 26, "fim": 32, "ate": 33.5,
+          "data": "5 de outubro",
+          "texto": "Isildur põe o Anel no dedo e se joga no Anduin. O Anel escorrega, ele volta a ser visto, e as flechas o alcançam.",
+          "foco": { "distancia": 28 },
+          "pontos": [[576, 92], [570, 88], [562, 84]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "homens", "nome": "Ohtar", "tamanho": 1, "inicio": 34, "fim": 43,
+          "texto": "Só três homens escapam. Ohtar leva a Valfenda os pedaços da espada Narsil. O Anel fica perdido no rio por mais de dois mil anos.",
+          "foco": { "distancia": 46 },
+          "pontos": [[576, 92], [545, 50], [530, 0], [505, -26], [469, -29], [440, -18], [417, -10]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "queda-de-arthedain",
+      "era": 3, "data": "1974–1975",
+      "titulo": "Queda de Arthedain",
+      "descricao": "O Rei-bruxo destrói o último reino do norte, e a vingança de Gondor chega tarde.",
+      "foco": { "x": 60, "y": -150, "distancia": 120 },
+      "duracao": 59,
+      "lugares": ["fornost", "carn-dum", "portos-cinzentos", "valfenda"],
+      "etapas": [
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Rei-bruxo de Angmar", "tamanho": 3, "inicio": 2, "fim": 10, "ate": 48,
+          "data": "Fim do inverno de 1974",
+          "texto": "O Rei-bruxo de Angmar desce do norte e toma Fornost, a capital de Arthedain.",
+          "foco": { "distancia": 58 },
+          "pontos": [[274, -262], [232, -205], [175, -150], [128, -104]],
+          "aproximado": true
+        },
+        {
+          "tipo": "fogo", "x": 116, "y": -92, "raio": 7, "inicio": 9, "fim": 13, "ate": 40,
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 12, "fim": 21,
+          "texto": "O rei Arvedui foge para o norte. Esconde-se em velhas minas dos Anãos e depois pede abrigo aos Lossoth, o povo das neves de Forochel.",
+          "foco": { "distancia": 62 },
+          "pontos": [[116, -92], [50, -140], [-50, -190], [-160, -240], [-205, -290], [-150, -318], [-92, -300]],
+          "aproximado": true
+        },
+        {
+          "tipo": "navios", "povo": "elfos", "nome": "Navio de Círdan", "tamanho": 1, "inicio": 23, "fim": 32, "ate": 33,
+          "data": "Março de 1975",
+          "texto": "Círdan manda um navio buscar o rei, mas o gelo da baía o esmaga. Arvedui se afoga, e duas palantíri se perdem com ele.",
+          "foco": { "x": -230, "y": -190, "distancia": 92 },
+          "pontos": [[-205, 16], [-265, 42], [-340, 46], [-425, 30], [-450, -90], [-455, -240], [-420, -330], [-320, -385], [-200, -402], [-120, -398], [-72, -345]],
+          "aproximado": true
+        },
+        {
+          "tipo": "navios", "povo": "homens", "nome": "Frota de Gondor", "tamanho": 3, "inicio": 34, "fim": 43, "ate": 52,
+          "data": "1975",
+          "texto": "O socorro de Gondor chega tarde demais para o rei. Eärnur desembarca nos Portos Cinzentos com um grande exército.",
+          "foco": { "x": 60, "y": 350, "distancia": 150 },
+          "pontos": [[529, 808], [523, 836], [508, 866], [440, 872], [300, 850], [60, 830], [-100, 790], [-160, 600], [-230, 400], [-340, 270], [-430, 130], [-425, 50], [-340, 46], [-265, 42], [-205, 16]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "homens", "nome": "Eärnur e Círdan", "tamanho": 3, "inicio": 45, "fim": 54,
+          "data": "1975",
+          "texto": "Na Batalha de Fornost, o exército de Angmar é destruído. O Rei-bruxo foge, e Glorfindel prevê que nenhum homem o matará.",
+          "foco": { "x": 120, "y": -90, "distancia": 66 },
+          "pontos": [[-155, -20], [-70, -22], [30, -50], [96, -78]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Glorfindel", "inicio": 45, "fim": 54,
+          "pontos": [[417, -10], [300, -14], [210, -50], [165, -104]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Rei-bruxo", "tamanho": 1, "inicio": 48, "fim": 56,
+          "pontos": [[128, -104], [150, -150], [196, -214]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "retomada-de-erebor",
+      "era": 3, "data": "2941",
+      "titulo": "Retomada de Erebor",
+      "descricao": "Treze Anãos e um hobbit partem para tomar de volta uma montanha guardada por um dragão.",
+      "foco": { "x": 420, "y": -40, "distancia": 150 },
+      "duracao": 69,
+      "lugares": ["vila-hobbits", "bri", "valfenda", "carrocha", "thranduil", "esgaroth", "erebor"],
+      "etapas": [
+        {
+          "tipo": "rota", "inicio": 2, "fim": 11,
+          "data": "Abril a junho",
+          "texto": "Thorin Escudo-de-Carvalho e doze Anãos saem do Condado com Gandalf e Bilbo Bolseiro, o hobbit contratado como ladrão.",
+          "foco": { "distancia": 82 },
+          "pontos": [[0, 0], [60, 4], [121, 0], [196, 4], [304, -12], [356, -22], [398, 0], [417, -10]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 13, "fim": 21,
+          "data": "Julho",
+          "texto": "Nas Montanhas Nevoentas, os Gobelins capturam os Anãos. Perdido no escuro, Bilbo acha um anel e escapa de Gollum.",
+          "foco": { "distancia": 34 },
+          "pontos": [[417, -10], [440, -18], [469, -29], [490, -38]],
+          "aproximado": true
+        },
+        {
+          "tipo": "voo", "figura": "aguia", "nome": "Águias", "quantos": 5, "altitude": 4, "inicio": 21, "fim": 27, "ate": 28,
+          "pontos": [[492, -40], [515, -48], [538, -51]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 23, "fim": 33,
+          "data": "Julho a setembro",
+          "texto": "Salvos pelas águias, eles descansam na casa de Beorn e entram em Trevamata. O rei élfico prende os Anãos, e Bilbo os liberta escondidos em barris.",
+          "foco": { "distancia": 55 },
+          "pontos": [[490, -38], [514, -47], [538, -51], [572, -68], [615, -90], [665, -108], [729, -121]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 35, "fim": 42,
+          "data": "Outono",
+          "texto": "Da Cidade-do-Lago, a companhia sobe até Erebor. No Dia de Durin, a porta secreta da montanha se abre.",
+          "foco": { "distancia": 32 },
+          "pontos": [[729, -121], [750, -104], [770, -90], [770, -108], [765, -130]],
+          "aproximado": true
+        },
+        {
+          "tipo": "voo", "figura": "dragao", "nome": "Smaug", "altitude": 3, "queda": true, "inicio": 44, "fim": 52, "ate": 55,
+          "data": "Outono",
+          "texto": "Smaug desperta furioso e queima a Cidade-do-Lago. Bard acerta uma flecha no único ponto desprotegido, e o dragão cai no lago.",
+          "foco": { "distancia": 32 },
+          "pontos": [[764, -135], [790, -128], [798, -104], [781, -88]],
+          "aproximado": true
+        },
+        {
+          "tipo": "fogo", "x": 772, "y": -89, "raio": 5, "inicio": 47, "fim": 51, "ate": 58,
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "anoes", "nome": "Dáin", "inicio": 54, "fim": 64,
+          "data": "Novembro",
+          "texto": "Anãos, Elfos e Homens disputam o tesouro, até que Gobelins e wargs atacam. Os três povos se unem e vencem, mas Thorin morre.",
+          "foco": { "x": 768, "y": -128, "distancia": 40 },
+          "pontos": [[960, -128], [900, -122], [830, -124], [782, -126]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Thranduil", "inicio": 55, "fim": 63,
+          "pontos": [[729, -121], [742, -112], [753, -113]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "homens", "nome": "Bard", "tamanho": 1, "inicio": 55, "fim": 63,
+          "pontos": [[765, -94], [766, -104], [768, -113]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Gobelins e wargs", "tamanho": 3, "inicio": 56, "fim": 64,
+          "pontos": [[610, -190], [680, -172], [728, -155], [744, -138]],
+          "aproximado": true
+        },
+        {
+          "tipo": "voo", "figura": "aguia", "nome": "Águias", "quantos": 5, "altitude": 5, "inicio": 60, "fim": 66,
+          "pontos": [[600, -90], [690, -140], [742, -142]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "jornada-do-anel",
+      "era": 3, "data": "3018–3019",
+      "titulo": "Jornada do Anel",
+      "descricao": "Seis meses de viagem levam o Um Anel de um jardim no Condado até o fogo em que foi forjado.",
+      "foco": { "x": 430, "y": 280, "distancia": 165, "inclinacao": 0.6 },
+      "duracao": 92,
+      "lugares": ["vila-hobbits", "bri", "topo-vento", "valfenda", "moria", "caras-galadhon", "rauros", "portao-negro", "cirith-ungol", "orodruin"],
+      "etapas": [
+        {
+          "tipo": "rota", "marca": "anel", "inicio": 3, "fim": 11,
+          "data": "23 de setembro de 3018",
+          "texto": "Frodo deixa a Vila-dos-Hobbits com Sam e Pippin. Merry se junta a eles na Terra-dos-Buques, e os quatro cortam caminho pela Floresta Velha até Bri.",
+          "foco": { "distancia": 48, "inclinacao": 0.75 },
+          "pontos": [[0, 0], [18, 6], [36, 6], [48, 16], [62, 15], [80, 12], [98, 8], [121, 0]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "marca": "anel", "inicio": 12, "fim": 18,
+          "data": "30 de setembro",
+          "texto": "Guiados por Passolargo, os hobbits saem da estrada. No Topo-do-Vento, na noite de 6 de outubro, os Nazgûl atacam e Frodo é ferido.",
+          "foco": { "distancia": 48, "inclinacao": 0.8 },
+          "pontos": [[121, 0], [140, -11], [164, -14], [184, -9], [196, -6]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "marca": "anel", "inicio": 19, "fim": 27,
+          "data": "20 de outubro",
+          "texto": "Depois de duas semanas de fuga, Frodo atravessa o Vau do Bruinen. A enchente leva os cavaleiros, e Elrond cuida do ferido em Valfenda.",
+          "foco": { "distancia": 58, "inclinacao": 0.8, "giro": 0.12 },
+          "pontos": [[196, -6], [224, 9], [262, 6], [288, -6], [304, -12], [330, -22], [356, -24], [382, -8], [400, 0], [417, -10]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "marca": "anel", "inicio": 30, "fim": 38,
+          "data": "25 de dezembro",
+          "texto": "O Conselho decide destruir o Anel. Nove companheiros seguem para o sul, mas a neve os expulsa do Caradhras.",
+          "foco": { "distancia": 58, "inclinacao": 0.9, "giro": -0.25 },
+          "pontos": [[417, -10], [398, 18], [386, 58], [372, 98], [364, 136], [380, 150], [396, 153], [382, 160], [386, 170]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "marca": "anel", "inicio": 39, "fim": 46,
+          "data": "13 a 17 de janeiro de 3019",
+          "texto": "A Comitiva cruza Moria no escuro. Gandalf cai com o Balrog na ponte de Khazad-dûm, e os outros buscam abrigo em Lothlórien.",
+          "foco": { "distancia": 44, "inclinacao": 0.8, "giro": 0.25 },
+          "pontos": [[386, 170], [403, 166], [420, 176], [440, 190], [466, 206], [490, 217]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "marca": "anel", "inicio": 49, "fim": 57,
+          "data": "16 a 26 de fevereiro",
+          "texto": "Três barcos élficos descem o Anduin até a cachoeira de Rauros. Ali a Comitiva se desfaz: Boromir morre, e Frodo parte só com Sam.",
+          "foco": { "distancia": 72, "inclinacao": 0.8, "giro": 0.1 },
+          "pontos": [[490, 217], [508, 217], [525, 230], [534, 254], [552, 272], [575, 285], [581, 320], [607, 325], [605, 363], [618, 403], [610, 443], [617, 470], [614, 490]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "marca": "anel", "inicio": 58, "fim": 66,
+          "data": "26 de fevereiro a 5 de março",
+          "texto": "Perdidos nas Emyn Muil, os dois capturam Gollum e o fazem de guia. Ele os leva pelos Pântanos Mortos até o Portão Negro, que está fechado.",
+          "foco": { "distancia": 46, "inclinacao": 0.8 },
+          "pontos": [[614, 490], [632, 484], [642, 468], [652, 450], [664, 440], [676, 446], [690, 462], [707, 474], [728, 477], [748, 477]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "marca": "anel", "inicio": 67, "fim": 76,
+          "data": "7 a 13 de março",
+          "texto": "Em Ithilien, Faramir os encontra e os deixa seguir. Gollum os conduz à toca de Laracna, em Cirith Ungol, e Sam precisa carregar o Anel.",
+          "foco": { "distancia": 50, "inclinacao": 0.75, "giro": -0.2 },
+          "pontos": [[748, 477], [740, 492], [737, 522], [734, 556], [738, 584], [742, 605], [752, 609], [759, 604], [766, 599]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "marca": "anel", "inicio": 78, "fim": 88,
+          "data": "15 a 25 de março",
+          "texto": "Sam resgata Frodo da torre, e os dois se arrastam pela planície de Gorgoroth. Na Montanha da Perdição, Gollum toma o Anel e cai com ele no fogo.",
+          "foco": { "distancia": 40, "inclinacao": 0.8, "giro": 0.15 },
+          "pontos": [[766, 599], [778, 594], [788, 589], [788, 572], [784, 553], [797, 548], [814, 553], [828, 562], [839, 568]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "abismo-de-helm",
+      "era": 3, "data": "3019",
+      "titulo": "Abismo de Helm",
+      "descricao": "O exército de Saruman tenta destruir Rohan em uma única noite.",
+      "foco": { "x": 385, "y": 440, "distancia": 55, "giro": 2.5 },
+      "duracao": 53,
+      "lugares": ["isengard", "helm", "edoras", "vaus-isen", "fangorn"],
+      "etapas": [
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Isengard", "inicio": 2, "fim": 10, "ate": 22,
+          "data": "25 de fevereiro a 2 de março",
+          "texto": "Saruman ataca Rohan. Nos Vaus do Isen, Théodred, filho do rei, é morto, e a defesa se rompe.",
+          "foco": { "distancia": 32, "giro": 2.5 },
+          "pontos": [[326, 386], [322, 405], [325, 424]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "homens", "nome": "Théodred", "tamanho": 1, "inicio": 2, "fim": 3, "ate": 10,
+          "pontos": [[332, 437]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "homens", "nome": "Théoden", "inicio": 12, "fim": 20, "ate": 38,
+          "data": "2 e 3 de março",
+          "texto": "Curado por Gandalf, Théoden cavalga para o oeste. Com o inimigo perto demais, ele se abriga na fortaleza do Abismo de Helm.",
+          "foco": { "distancia": 34, "giro": 2.5 },
+          "pontos": [[435, 494], [415, 474], [394, 464], [376, 459]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Hoste de Saruman", "tamanho": 3, "inicio": 22, "fim": 30, "ate": 38,
+          "data": "Noite de 3 de março",
+          "texto": "Dez mil guerreiros de Isengard cercam a fortaleza. Com o fogo de Orthanc, eles abrem uma brecha na muralha.",
+          "foco": { "distancia": 29, "giro": 2.5 },
+          "pontos": [[326, 386], [326, 425], [344, 440], [366, 449]],
+          "aproximado": true
+        },
+        {
+          "tipo": "fogo", "x": 372, "y": 455, "raio": 4, "inicio": 27, "fim": 29, "ate": 37,
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "ents", "nome": "Huorns", "tamanho": 3, "inicio": 31, "fim": 38,
+          "pontos": [[395, 345], [380, 390], [372, 425], [364, 437]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "homens", "nome": "Gandalf e Erkenbrand", "inicio": 32, "fim": 39,
+          "data": "Manhã de 4 de março",
+          "texto": "Théoden ataca ao nascer do sol, e Gandalf chega com reforços. Os Orques fogem para uma floresta que não estava ali na véspera.",
+          "foco": { "x": 366, "y": 448, "distancia": 28, "giro": 2.5 },
+          "pontos": [[338, 462], [350, 456], [360, 450]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "tamanho": 2, "inicio": 38, "fim": 40, "ate": 40.5,
+          "pontos": [[366, 449], [366, 443], [364, 438]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "ents", "nome": "Ents", "tamanho": 2, "inicio": 42, "fim": 49,
+          "data": "2 e 3 de março",
+          "texto": "Longe dali, os Ents de Fangorn já tinham destruído as defesas de Isengard. Saruman está preso na própria torre.",
+          "foco": { "distancia": 32, "giro": 2.5 },
+          "pontos": [[405, 325], [370, 345], [345, 366], [334, 376]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "campos-do-pelennor",
+      "era": 3, "data": "3019",
+      "titulo": "Campos do Pelennor",
+      "descricao": "Diante de Minas Tirith se trava a maior batalha da Guerra do Anel.",
+      "foco": { "x": 660, "y": 600, "distancia": 80, "giro": 0.5 },
+      "duracao": 48,
+      "lugares": ["minas-tirith", "osgiliath", "minas-morgul", "edoras", "pelargir"],
+      "etapas": [
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Rei-bruxo", "tamanho": 3, "inicio": 2, "fim": 11, "ate": 41,
+          "data": "10 a 13 de março",
+          "texto": "O exército do Rei-bruxo sai de Minas Morgul, toma Osgiliath e cerca Minas Tirith.",
+          "foco": { "x": 730, "y": 598, "distancia": 24, "giro": 0.75 },
+          "pontos": [[757, 606], [742, 603], [724, 594], [712, 598]],
+          "aproximado": true
+        },
+        {
+          "tipo": "voo", "figura": "nazgul", "nome": "Nazgûl", "quantos": 5, "altitude": 3.5, "inicio": 3, "fim": 12, "ate": 33,
+          "pontos": [[757, 606], [740, 586], [716, 586]],
+          "aproximado": true
+        },
+        {
+          "tipo": "fogo", "x": 705, "y": 597, "raio": 4, "inicio": 13, "fim": 20, "ate": 36,
+          "data": "14 e 15 de março",
+          "texto": "O fogo toma o primeiro círculo da cidade. Ao amanhecer, o aríete Grond derruba o portão, e o Rei-bruxo entra.",
+          "foco": { "x": 708, "y": 598, "distancia": 15, "giro": 0.95 },
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "homens", "nome": "Rohirrim", "tamanho": 3, "inicio": 22, "fim": 30,
+          "data": "Manhã de 15 de março",
+          "texto": "Seis mil cavaleiros de Rohan chegam com a aurora. O rei Théoden tomba, e Éowyn, com a ajuda de Merry, mata o Rei-bruxo.",
+          "foco": { "distancia": 40, "giro": 0.6 },
+          "pontos": [[435, 494], [520, 512], [600, 542], [655, 564], [694, 585], [704, 590]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Haradrim", "inicio": 23, "fim": 31, "ate": 42,
+          "pontos": [[745, 665], [734, 635], [722, 612]],
+          "aproximado": true
+        },
+        {
+          "tipo": "navios", "povo": "homens", "nome": "Aragorn", "inicio": 33, "fim": 42,
+          "data": "15 de março",
+          "texto": "Navios de velas negras sobem o Anduin. Quem desembarca, porém, é Aragorn, com homens do sul de Gondor. A batalha está ganha.",
+          "foco": { "distancia": 38, "giro": 0.5 },
+          "pontos": [[677, 737], [696, 715], [713, 681], [723, 634], [718, 605]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "destruicao-do-anel",
+      "era": 3, "data": "3019",
+      "titulo": "Destruição do Anel",
+      "descricao": "Enquanto um exército distrai Sauron, dois hobbits chegam ao fogo.",
+      "foco": { "x": 800, "y": 530, "distancia": 66 },
+      "duracao": 64,
+      "lugares": ["minas-tirith", "portao-negro", "orodruin", "barad-dur", "cirith-ungol"],
+      "etapas": [
+        {
+          "tipo": "exercito", "povo": "homens", "nome": "Hoste do Oeste", "inicio": 2, "fim": 11, "ate": 52,
+          "data": "18 a 25 de março",
+          "texto": "Aragorn leva menos de sete mil homens ao Portão Negro. Não espera vencer: quer atrair o olhar de Sauron para longe de Frodo.",
+          "foco": { "distancia": 42 },
+          "pontos": [[705, 597], [728, 598], [738, 560], [736, 510], [744, 470]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Exércitos de Mordor", "tamanho": 3, "inicio": 13, "fim": 21, "ate": 46,
+          "data": "25 de março",
+          "texto": "O portão se abre, e os exércitos de Mordor cercam a pequena hoste.",
+          "foco": { "distancia": 32 },
+          "pontos": [[765, 496], [757, 482], [752, 468]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "marca": "anel", "inicio": 23, "fim": 31, "ate": 34,
+          "data": "25 de março",
+          "texto": "Dentro da Montanha da Perdição, Frodo não consegue jogar o Anel no fogo e o toma para si. Só então Sauron percebe o perigo.",
+          "foco": { "distancia": 30 },
+          "pontos": [[812, 550], [826, 560], [839, 568]],
+          "aproximado": true
+        },
+        {
+          "tipo": "voo", "figura": "nazgul", "nome": "Nazgûl", "quantos": 8, "altitude": 4, "inicio": 28, "fim": 34, "ate": 37,
+          "pontos": [[752, 470], [785, 505], [832, 556]],
+          "aproximado": true
+        },
+        {
+          "tipo": "erupcao", "x": 839, "y": 568, "forca": 1.6, "inicio": 34, "fim": 42,
+          "data": "25 de março",
+          "texto": "Gollum arranca o Anel de Frodo, perde o equilíbrio e cai com ele. O Um se desfaz, e a montanha explode.",
+          "foco": { "distancia": 34 },
+          "aproximado": true
+        },
+        {
+          "tipo": "fogo", "x": 911, "y": 560, "raio": 11, "derruba": "barad-dur", "inicio": 44, "fim": 51,
+          "data": "25 de março",
+          "texto": "Barad-dûr desmorona, e o poder de Sauron acaba para sempre. Os seus exércitos fogem ou se rendem.",
+          "foco": { "x": 890, "y": 562, "distancia": 42 },
+          "aproximado": true
+        },
+        {
+          "tipo": "voo", "figura": "aguia", "nome": "Gwaihir", "quantos": 3, "altitude": 5, "inicio": 53, "fim": 60,
+          "data": "25 de março",
+          "texto": "Gandalf voa com as águias e tira Frodo e Sam das encostas em chamas.",
+          "foco": { "distancia": 36 },
+          "pontos": [[746, 470], [790, 515], [832, 560]],
+          "aproximado": true
+        }
+      ]
+    }
+  ]
+}

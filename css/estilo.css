@@ -1,0 +1,837 @@
+/* Mapa 3D das Eras: o mapa ocupa a tela toda e a interface fica nas margens. */
+
+:root {
+  color-scheme: light dark;
+  --fundo: #cbd6cf;
+  --papel: #f1e7c9;
+  --tinta: #2a2c3a;
+  --tinta-suave: #565768;
+  --destaque: #8e2433;
+  --sombra: 0 1px 0 rgb(42 44 58 / 35%), 0 6px 18px rgb(42 44 58 / 18%);
+  --letra: 'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', serif;
+  --margem: clamp(12px, 2.4vw, 28px);
+  /* Afasta a interface do recorte da câmera, com o celular deitado. */
+  --margem-esquerda: max(var(--margem), env(safe-area-inset-left));
+  --margem-direita: max(var(--margem), env(safe-area-inset-right));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #131d24;
+    --papel: #26313a;
+    --tinta: #e9dcb8;
+    --tinta-suave: #b3ab93;
+    --destaque: #e58a90;
+    --sombra: 0 1px 0 rgb(0 0 0 / 50%), 0 6px 18px rgb(0 0 0 / 40%);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overscroll-behavior: none; /* no celular, arrastar o mapa não recarrega a página */
+}
+
+button,
+summary,
+label,
+input {
+  touch-action: manipulation; /* sem zoom da página em toques seguidos */
+}
+
+body {
+  overflow: hidden;
+  background: var(--fundo);
+  color: var(--tinta);
+  font: 1rem/1.5 var(--letra);
+}
+
+.mapa {
+  position: fixed;
+  inset: 0;
+}
+
+.mapa canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.mapa canvas:active {
+  cursor: grabbing;
+}
+
+.mapa canvas:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: -3px;
+}
+
+.mapa .nomes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cabecalho {
+  position: fixed;
+  top: max(var(--margem), env(safe-area-inset-top));
+  left: var(--margem-esquerda);
+  max-width: calc(100vw - var(--margem-esquerda) - var(--margem-direita));
+  z-index: 1; /* a lista de eventos abre por cima do rodapé */
+  display: grid;
+  gap: 0.8rem;
+  justify-items: start;
+  pointer-events: none;
+}
+
+.titulo {
+  margin: 0;
+  font-size: clamp(1.35rem, 1rem + 1.6vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.1;
+  /* Halo na cor do fundo: mantém o título legível sobre o mapa. */
+  text-shadow: 0 0 3px var(--fundo), 0 0 8px var(--fundo), 0 0 16px var(--fundo), 0 0 16px var(--fundo);
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- seletor de era ---------- */
+
+.eras {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--papel);
+  border: 1px solid var(--tinta);
+  border-radius: 3px;
+  box-shadow: var(--sombra);
+  pointer-events: auto;
+}
+
+.eras label {
+  position: relative;
+  cursor: pointer;
+}
+
+.eras label + label {
+  border-left: 1px solid var(--tinta);
+}
+
+.eras input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.eras span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  justify-content: center;
+  padding: 0 0.9rem;
+  text-align: center;
+}
+
+.eras label:hover span {
+  color: var(--destaque);
+}
+
+.eras input:checked + span {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.eras input:focus-visible + span {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* ---------- lista de eventos ---------- */
+
+.escolhas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.eventos {
+  position: relative;
+  background: var(--papel);
+  border: 1px solid var(--tinta);
+  border-radius: 3px;
+  box-shadow: var(--sombra);
+  pointer-events: auto;
+}
+
+.eventos summary {
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+}
+
+.eventos summary:hover {
+  color: var(--destaque);
+}
+
+.eventos-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: -1px;
+  width: max-content;
+  min-width: 100%;
+  max-width: calc(100vw - 2 * var(--margem));
+  max-height: calc(100dvh - var(--alto-cabecalho, 11rem));
+  overflow-y: auto;
+  background: var(--papel);
+  border: 1px solid var(--tinta);
+  border-radius: 3px;
+  box-shadow: var(--sombra);
+}
+
+.eventos-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eventos-menu p {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+}
+
+.eventos-menu li + li {
+  border-top: 1px solid var(--tinta-suave);
+}
+
+.eventos-menu button {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.6rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.eventos-menu button:hover {
+  color: var(--destaque);
+}
+
+.eventos-menu button[aria-current] {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.eventos-menu button span {
+  white-space: nowrap;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* ---------- caixa que liga e desliga as criaturas ---------- */
+
+.criaturas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0 0.9rem;
+  background: var(--papel);
+  border: 1px solid var(--tinta);
+  border-radius: 3px;
+  box-shadow: var(--sombra);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.criaturas[hidden] {
+  display: none;
+}
+
+.criaturas:hover {
+  color: var(--destaque);
+}
+
+.criaturas input {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  accent-color: var(--destaque);
+  cursor: pointer;
+}
+
+.criaturas:has(input:focus-visible) {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+.criaturas input:focus-visible {
+  outline: none;
+}
+
+/* ---------- rodapé: ajuda, reprodutor e câmera ---------- */
+
+.rodape {
+  position: fixed;
+  right: var(--margem-direita);
+  bottom: max(var(--margem), env(safe-area-inset-bottom));
+  left: var(--margem-esquerda);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.rodape > * {
+  pointer-events: auto;
+}
+
+.rodape > .reprodutor {
+  order: 1;
+}
+
+/* Tela larga: o reprodutor fica no centro, entre a ajuda e os botões. */
+@media (min-width: 52rem) {
+  .rodape:has(.reprodutor:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, 38rem) minmax(max-content, 1fr);
+    gap: 12px;
+  }
+
+  .rodape > .reprodutor {
+    order: 0;
+  }
+}
+
+/* ---------- reprodutor ---------- */
+
+.reprodutor {
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: 0.55rem 0.9rem 0.45rem;
+  background: var(--papel);
+  border: 1px solid var(--tinta);
+  border-radius: 3px;
+  box-shadow: var(--sombra);
+}
+
+.reprodutor header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+}
+
+.reprodutor h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.reprodutor header span {
+  color: var(--tinta-suave);
+  font-size: 0.94rem;
+}
+
+.reprodutor button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.reprodutor button:hover {
+  color: var(--destaque);
+}
+
+#evento-fechar {
+  align-self: start;
+  margin: -0.5rem -0.8rem -0.6rem auto;
+}
+
+#evento-texto {
+  /* Altura fixa: o painel não muda de tamanho entre uma etapa e outra. */
+  min-height: 4.2em;
+  margin: 0.15rem 0 0;
+  font-size: 0.97rem;
+  line-height: 1.4;
+}
+
+.linha-do-tempo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#evento-tocar {
+  margin-left: -0.7rem;
+}
+
+.icone-tocar {
+  fill: currentcolor;
+  stroke-linejoin: round;
+}
+
+.icone-pausar,
+.tocando .icone-tocar {
+  display: none;
+}
+
+.tocando .icone-pausar {
+  display: inline;
+  stroke-width: 3.4;
+  stroke-linecap: butt;
+}
+
+.barra {
+  --puxador: 18px;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.barra input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+
+.barra input::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    var(--destaque) calc(var(--puxador) / 2 + var(--em, 0) * (100% - var(--puxador))),
+    var(--tinta-suave) 0
+  );
+  border-radius: 2px;
+}
+
+.barra input::-moz-range-track {
+  height: 4px;
+  background: var(--tinta-suave);
+  border-radius: 2px;
+}
+
+.barra input::-moz-range-progress {
+  height: 4px;
+  background: var(--destaque);
+  border-radius: 2px;
+}
+
+.barra input::-webkit-slider-thumb {
+  width: var(--puxador);
+  height: var(--puxador);
+  margin-top: -7px;
+  appearance: none;
+  background: var(--papel);
+  border: 4px solid var(--destaque);
+  border-radius: 50%;
+}
+
+.barra input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--puxador);
+  height: var(--puxador);
+  background: var(--papel);
+  border: 4px solid var(--destaque);
+  border-radius: 50%;
+}
+
+.barra input:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: -6px;
+}
+
+/* Riscos no começo de cada etapa. */
+.marcos {
+  position: absolute;
+  inset: calc(50% + 7px) calc(var(--puxador) / 2) auto;
+  height: 5px;
+  pointer-events: none;
+}
+
+.marcos i {
+  position: absolute;
+  left: calc(var(--em) * 100%);
+  width: 1px;
+  height: 100%;
+  background: var(--tinta-suave);
+}
+
+.tempo {
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.reprodutor #evento-seguir {
+  margin-right: -0.4rem;
+  padding: 0 0.4rem;
+}
+
+#evento-seguir[aria-pressed='true'] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* ---------- controles da câmera ---------- */
+
+.controles {
+  margin-left: auto;
+  display: flex;
+  align-items: stretch;
+  background: var(--papel);
+  border: 1px solid var(--tinta);
+  border-radius: 3px;
+  box-shadow: var(--sombra);
+}
+
+.controles button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.controles button + button {
+  border-left: 1px solid var(--tinta);
+}
+
+.controles button:hover {
+  color: var(--destaque);
+}
+
+.controles svg,
+.passos svg,
+.reprodutor svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: auto;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.passos svg {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+/* ---------- ajuda ---------- */
+
+.ajuda {
+  justify-self: start;
+  max-width: min(23rem, calc(100vw - 2 * var(--margem)));
+  background: var(--papel);
+  border: 1px solid var(--tinta);
+  border-radius: 3px;
+  box-shadow: var(--sombra);
+}
+
+.ajuda summary {
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+}
+
+.ajuda summary:hover {
+  color: var(--destaque);
+}
+
+.ajuda-texto {
+  max-height: calc(100dvh - var(--alto-cabecalho, 11rem) - 8.5rem);
+  overflow-y: auto;
+}
+
+/* Mostra só as instruções que servem para o aparelho. */
+@media (hover: hover) {
+  .com-toque {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .com-mouse {
+    display: none;
+  }
+}
+
+.passos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 0.6rem;
+  border-block: 1px solid var(--tinta-suave);
+}
+
+.passos button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.passos button:hover {
+  color: var(--destaque);
+}
+
+.ajuda dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 0.9rem;
+  margin: 0;
+  padding: 0.2rem 0.9rem 0.9rem;
+  font-size: 0.94rem;
+}
+
+.ajuda dt {
+  color: var(--tinta-suave);
+}
+
+.ajuda dd {
+  margin: 0;
+}
+
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* Dentro de áreas com rolagem, o contorno de fora seria cortado. */
+.eventos-menu button:focus-visible,
+.passos button:focus-visible {
+  outline-offset: -4px;
+}
+
+.eventos-menu button[aria-current]:focus-visible {
+  outline-color: var(--papel);
+}
+
+/* ---------- avisos ---------- */
+
+.aviso {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: min(32rem, calc(100vw - 2 * var(--margem)));
+  margin: 0;
+  padding: 0.8rem 1.1rem;
+  transform: translate(-50%, -50%);
+  background: var(--papel);
+  border: 1px solid var(--tinta);
+  border-radius: 3px;
+  box-shadow: var(--sombra);
+}
+
+/* ---------- telas pequenas ---------- */
+
+@media (max-width: 34rem) {
+  .eras span,
+  .controles button,
+  .ajuda summary {
+    padding-inline: 0.6rem;
+  }
+
+  .eras span {
+    font-size: 0.94rem;
+  }
+
+  #evento-texto {
+    min-height: 7em;
+  }
+
+  /* A barra ganha a largura toda; "Acompanhar" aparece quando a câmera se solta do evento. */
+  #evento-seguir[aria-pressed='true']:not(:focus) {
+    display: none;
+  }
+}
+
+@media (max-width: 22rem) {
+  .eras span {
+    padding-inline: 0.35rem;
+  }
+}
+
+/* Celular deitado: título e botões em uma linha, evento à esquerda e mapa à direita.
+   A mesma condição está em PAINEL_LATERAL, em js/main.js. */
+@media (max-height: 30rem) and (min-width: 36rem) {
+  :root {
+    --margem: 12px;
+    --alto-cabecalho: 5rem;
+  }
+
+  .cabecalho {
+    display: flex;
+    align-items: center;
+  }
+
+  .titulo {
+    font-size: 1.2rem;
+  }
+
+  .escolhas {
+    flex-wrap: nowrap;
+  }
+
+  .eras span,
+  .eventos summary,
+  .criaturas {
+    padding-inline: 0.6rem;
+    font-size: 0.94rem;
+  }
+
+  .eventos-menu {
+    right: -1px;
+    left: auto;
+  }
+
+  .rodape,
+  .rodape:has(.reprodutor:not([hidden])) {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .rodape > .reprodutor {
+    order: -1;
+    flex: 0 1 20rem;
+    margin: 0;
+  }
+
+  .rodape > .ajuda {
+    margin-left: auto;
+  }
+
+  .rodape > .controles {
+    margin-left: 0;
+  }
+
+  .ajuda-texto {
+    max-height: calc(100dvh - var(--alto-cabecalho) - 4rem);
+  }
+
+  #evento-texto {
+    min-height: 7em;
+    max-height: calc(100dvh - 12.5rem);
+    overflow-y: auto;
+  }
+
+  #evento-seguir[aria-pressed='true']:not(:focus) {
+    display: none;
+  }
+}
+
+/* Deitado e estreito: sem espaço para o título na mesma linha. */
+@media (max-height: 30rem) and (min-width: 36rem) and (max-width: 47rem) {
+  .titulo {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+/* Tela muito pequena, ou página muito ampliada: o rodapé rola em vez de cobrir o topo. */
+@media (max-height: 30rem) and (max-width: 35.99rem) {
+  :root {
+    --alto-cabecalho: 8.5rem;
+  }
+
+  .titulo {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .rodape {
+    max-height: calc(100dvh - var(--alto-cabecalho));
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+
+  .rodape > .reprodutor {
+    order: -1;
+  }
+
+  .ajuda-texto {
+    max-height: none;
+  }
+
+  #evento-texto {
+    min-height: 0;
+  }
+}
+
+/* Cores forçadas pelo sistema (alto contraste): fundos somem, então o estado vira contorno. */
+@media (forced-colors: active) {
+  .eras input:checked + span,
+  .eventos-menu button[aria-current] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .barra input::-webkit-slider-runnable-track {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .barra input::-webkit-slider-thumb {
+    forced-color-adjust: none;
+    background: Canvas;
+    border-color: Highlight;
+  }
+
+  .marcos i {
+    background: CanvasText;
+  }
+}

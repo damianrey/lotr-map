@@ -1,0 +1,109 @@
+{
+  "criaturas": [
+    {
+      "id": "ungoliant", "nome": "Ungoliant", "modelo": "ungoliant", "eras": [0], "paradas": true,
+      "pontos": [[-1622, 905], [-1604, 925], [-1600, 965], [-1616, 985], [-1632, 955]],
+      "velocidade": 3, "tamanho": 1.5, "aproximado": true,
+      "someEm": ["escurecimento-de-valinor", "fuga-dos-noldor", "travessia-do-helcaraxe"]
+    },
+    {
+      "id": "orome", "nome": "Oromë em Nahar", "modelo": "orome", "eras": [0, 1, 2],
+      "pontos": [[-1900, 660], [-1830, 612], [-1772, 625], [-1795, 720], [-1800, 830], [-1850, 905], [-1912, 850], [-1925, 740]],
+      "velocidade": 13, "tamanho": 1.6, "clareira": 6, "aproximado": true,
+      "someEm": ["grande-jornada", "escurecimento-de-valinor", "queda-de-numenor"]
+    },
+    {
+      "id": "thorondor", "nome": "Águias de Thorondor", "modelo": "aguia", "eras": [1], "quantos": 3, "espalhados": true,
+      "x": -617, "y": -262, "raio": 36, "velocidade": 11, "altitude": 4, "aproximado": true,
+      "someEm": ["dagor-bragollach", "queda-de-gondolin", "guerra-da-ira"]
+    },
+    {
+      "id": "glaurung", "nome": "Glaurung", "modelo": "glaurung", "eras": [1],
+      "pontos": [[-572, -436], [-530, -424], [-480, -400], [-500, -355], [-570, -365], [-620, -410]],
+      "velocidade": 6, "tamanho": 1.5, "aproximado": true, "someEm": "todos"
+    },
+    {
+      "id": "aranhas", "nome": "Aranhas de Ungoliant", "modelo": "aranha", "eras": [1], "quantos": 5, "espalhados": true, "paradas": true,
+      "pontos": [[-575, -236], [-530, -233], [-480, -234], [-478, -222], [-530, -221], [-575, -224]],
+      "velocidade": 4, "tamanho": 0.7, "aproximado": true
+    },
+    {
+      "id": "aguias-manwe", "nome": "Águias de Manwë", "modelo": "aguia", "eras": [2], "quantos": 3, "espalhados": true,
+      "x": -640, "y": 770, "raio": 24, "velocidade": 8, "altitude": 7, "aproximado": true,
+      "someEm": ["queda-de-numenor", "ultima-alianca"]
+    },
+    {
+      "id": "ents", "nome": "Ents", "modelo": "ent", "eras": [2, 3], "quantos": 5, "espalhados": true, "paradas": true,
+      "pontos": [[385, 292], [425, 290], [458, 310], [450, 350], [410, 360], [375, 330]],
+      "velocidade": 3.5, "tamanho": 1.9, "aproximado": true, "someEm": ["abismo-de-helm"]
+    },
+    {
+      "id": "aguias-nevoentas", "nome": "Grandes Águias", "modelo": "aguia", "eras": [3], "quantos": 4, "espalhados": true,
+      "x": 471, "y": -85, "raio": 42, "velocidade": 11, "altitude": 4, "aproximado": true,
+      "someEm": ["retomada-de-erebor", "destruicao-do-anel"]
+    },
+    {
+      "id": "smaug", "nome": "Smaug", "modelo": "dragao", "eras": [3],
+      "x": 764, "y": -135, "raio": 32, "velocidade": 12, "tamanho": 1.4, "altitude": 6, "someEm": "todos"
+    },
+    {
+      "id": "nazgul", "nome": "Nazgûl", "modelo": "nazgul", "eras": [3], "quantos": 4,
+      "pontos": [[758, 600], [800, 570], [850, 585], [905, 575], [915, 625], [840, 640], [785, 630]],
+      "velocidade": 13, "altitude": 4, "aproximado": true,
+      "someEm": ["campos-de-lis", "queda-de-arthedain", "retomada-de-erebor", "campos-do-pelennor", "destruicao-do-anel"]
+    },
+    {
+      "id": "mumakil", "nome": "Mûmakil", "modelo": "mumak", "eras": [3], "quantos": 5,
+      "pontos": [[900, 950], [990, 935], [1060, 990], [1000, 1050], [910, 1030]],
+      "velocidade": 3, "aproximado": true
+    },
+    {
+      "id": "mearas", "nome": "Mearas", "modelo": "cavalo", "eras": [3], "quantos": 7,
+      "pontos": [[540, 440], [575, 430], [592, 452], [580, 482], [550, 478]],
+      "velocidade": 14, "tamanho": 1.2, "aproximado": true
+    },
+    {
+      "id": "carcharoth", "nome": "Carcharoth", "modelo": "carcharoth", "eras": [1],
+      "x": -606, "y": -464, "giro": 55, "tamanho": 1.3, "aproximado": true, "someEm": "todos"
+    },
+    {
+      "id": "lobisomens", "nome": "Lobisomens de Sauron", "modelo": "lobisomem", "eras": [1], "quantos": 4, "espalhados": true, "paradas": true,
+      "x": -645, "y": -268, "raio": 12, "velocidade": 4, "tamanho": 0.75, "aproximado": true, "someEm": "todos"
+    },
+    {
+      "id": "balrog", "nome": "Balrog", "modelo": "balrog", "eras": [3],
+      "x": 419, "y": 176, "giro": -30, "tamanho": 1.2, "aproximado": true,
+      "someEm": ["campos-de-lis", "queda-de-arthedain", "jornada-do-anel", "abismo-de-helm", "campos-do-pelennor", "destruicao-do-anel"]
+    },
+    {
+      "id": "vigia", "nome": "Vigia na Água", "modelo": "vigia", "eras": [3],
+      "x": 383.4, "y": 175.5, "giro": 50, "aproximado": true, "someEm": ["campos-de-lis", "queda-de-arthedain"]
+    },
+    {
+      "id": "laracna", "nome": "Laracna", "modelo": "aranha", "eras": [3], "paradas": true,
+      "pontos": [[764, 576], [774, 574], [777, 566], [767, 565]],
+      "velocidade": 2.5, "tamanho": 1.1, "aproximado": true, "someEm": ["destruicao-do-anel"]
+    },
+    {
+      "id": "aranhas-trevamata", "nome": "Aranhas de Trevamata", "modelo": "aranha", "eras": [3], "quantos": 6, "espalhados": true, "paradas": true,
+      "pontos": [[640, -90], [675, -72], [705, -84], [712, -52], [680, -32], [645, -48]],
+      "velocidade": 4, "tamanho": 0.8, "clareira": 6, "aproximado": true, "someEm": ["campos-de-lis"]
+    },
+    {
+      "id": "wargs", "nome": "Wargs", "modelo": "lobo", "eras": [3], "quantos": 6,
+      "pontos": [[506, 0], [526, -8], [532, 18], [534, 44], [518, 52], [506, 30]],
+      "velocidade": 8, "aproximado": true
+    },
+    {
+      "id": "beorn", "nome": "Beorn", "modelo": "urso", "eras": [3], "paradas": true,
+      "pontos": [[558, -52], [570, -46], [574, -28], [560, -24]],
+      "velocidade": 3, "tamanho": 1.2, "aproximado": true,
+      "someEm": ["campos-de-lis", "queda-de-arthedain", "jornada-do-anel", "abismo-de-helm", "campos-do-pelennor", "destruicao-do-anel"]
+    },
+    {
+      "id": "trols", "nome": "Trols", "modelo": "trol", "eras": [3], "quantos": 3, "espalhados": true, "paradas": true,
+      "pontos": [[352, -140], [378, -133], [398, -138], [392, -158], [362, -160]],
+      "velocidade": 2.5, "tamanho": 1.1, "aproximado": true
+    }
+  ]
+}

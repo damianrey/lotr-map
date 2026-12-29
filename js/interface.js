@@ -1,0 +1,650 @@
+// Interface: avisos, seletor de era, eventos, nomes dos lugares, botões da câmera e cores de cada tema.
+
+import * as THREE from 'three';
+
+const TEMAS = {
+  claro: {
+    fundo: '#cbd6cf',
+    marRaso: '#b4d0c2',
+    marFundo: '#7faaa3',
+    tintaMar: '#27434f',
+    papelMoldura: '#efe3c0',
+    bordaMoldura: '#8a7550',
+    tinta: '#2a2c3a',
+    destaque: '#8e2433',
+    haloRota: '#f6ecd0',
+    rosaCheia: '#2a2c3a',
+    rosaClara: '#efe3c0',
+    sol: { cor: '#fff1d6', forca: 2.5 },
+    ceu: { alto: '#eef4f2', baixo: '#a58f68', forca: 1.5 },
+    nomes: {
+      texto: '#1f202b',
+      serra: '#4a2e1c',
+      mata: '#1d3a25',
+      agua: '#123a47',
+      halo: 'rgb(246 236 208 / 88%)',
+      haloAgua: 'rgb(196 220 208 / 85%)',
+    },
+  },
+  escuro: {
+    fundo: '#131d24',
+    marRaso: '#47727a',
+    marFundo: '#27485a',
+    tintaMar: '#c3ddd2',
+    papelMoldura: '#6f6a58',
+    bordaMoldura: '#3a3226',
+    tinta: '#14181f',
+    destaque: '#e8747e',
+    haloRota: '#1b1611',
+    rosaCheia: '#d6e6da',
+    rosaClara: '#1d3a49',
+    sol: { cor: '#ffd6a4', forca: 1.95 },
+    ceu: { alto: '#8fb0cf', baixo: '#54452f', forca: 1.15 },
+    nomes: {
+      texto: '#f7edd2',
+      serra: '#f3d6b2',
+      mata: '#d3e8b9',
+      agua: '#d2ebe4',
+      halo: 'rgb(27 22 17 / 86%)',
+      haloAgua: 'rgb(16 38 48 / 86%)',
+    },
+  },
+};
+
+const aviso = document.getElementById('aviso');
+
+export function mostrarAviso(texto) {
+  aviso.textContent = texto;
+  aviso.hidden = false;
+}
+
+export function esconderAviso() {
+  aviso.hidden = true;
+}
+
+/** Chama fn com as cores do tema agora e a cada mudança de preferência do sistema. */
+export function acompanharTema(fn) {
+  const escuro = matchMedia('(prefers-color-scheme: dark)');
+  const aplicar = () => fn(escuro.matches ? TEMAS.escuro : TEMAS.claro);
+  escuro.addEventListener('change', aplicar);
+  aplicar();
+}
+
+export function ligarControles(camera) {
+  const acoes = {
+    aproximar: () => camera.zoom(0.62),
+    afastar: () => camera.zoom(1 / 0.62),
+    'mapa-todo': () => camera.mapaTodo(),
+  };
+  const controles = document.getElementById('controles');
+  controles.addEventListener('click', (evento) => {
+    acoes[evento.target.closest('button')?.dataset.acao]?.();
+  });
+  controles.hidden = false;
+
+  // Botões de movimento, para quem não pode arrastar nem usar o teclado.
+  const ajuda = document.getElementById('ajuda');
+  document.getElementById('passos').addEventListener('click', (evento) => {
+    const passo = evento.target.closest('button')?.dataset.passo;
+    if (!passo) return;
+    const [eixo, sentido] = passo.split(' ');
+    camera.passo({ [eixo]: Number(sentido) });
+  });
+  fecharComEsc(ajuda);
+  ajuda.hidden = false;
+}
+
+/** Liga a caixa "Criaturas", que lembra a escolha na próxima visita. */
+export function ligarCriaturas(ligar) {
+  const CHAVE = 'mapa-das-eras-criaturas';
+  const caixa = document.getElementById('criaturas');
+  try {
+    caixa.checked = localStorage.getItem(CHAVE) !== 'nao';
+  } catch {
+    caixa.checked = true; // navegador com armazenamento bloqueado
+  }
+  ligar(caixa.checked);
+  caixa.addEventListener('change', () => {
+    ligar(caixa.checked);
+    try {
+      localStorage.setItem(CHAVE, caixa.checked ? 'sim' : 'nao');
+    } catch {
+      // Sem armazenamento, a escolha vale só para esta visita.
+    }
+  });
+  caixa.parentElement.hidden = false;
+}
+
+function fecharComEsc(detalhes) {
+  detalhes.addEventListener('keydown', (evento) => {
+    if (evento.key !== 'Escape' || !detalhes.open) return;
+    detalhes.open = false;
+    detalhes.querySelector('summary').focus();
+  });
+}
+
+/* ---------- lista de lugares para leitores de tela ---------- */
+
+const GRUPOS = [
+  ['Regiões', ['regiao', 'ilha']],
+  ['Cidades e fortalezas', ['cidade', 'fortaleza']],
+  ['Montanhas', ['serra', 'pico']],
+  ['Florestas', ['mata']],
+  ['Mares, lagos e rios', ['mar', 'agua']],
+  ['Outros pontos', ['marco']],
+];
+
+/** Os nomes do mapa são desenhados; esta lista diz a mesma coisa a quem não os vê. */
+export function listarLugares(lugares, era, criaturas = []) {
+  const daEra = lugares.filter((lugar) => lugar.eras.includes(era));
+  const lista = document.getElementById('lugares-lista');
+  lista.replaceChildren();
+  const grupos = GRUPOS.map(([titulo, tipos]) => [
+    titulo,
+    daEra
+      .filter((lugar) => tipos.includes(lugar.tipo))
+      .map((lugar) => (lugar.nomes?.[era] ?? lugar.nome) + (lugar.ruinas?.includes(era) ? ' (em ruínas)' : ''))
+      .sort((a, b) => a.localeCompare(b, 'pt-BR')),
+  ]);
+  grupos.push(['Criaturas', criaturas]);
+  for (const [titulo, nomes] of grupos) {
+    if (!nomes.length) continue;
+    const termo = document.createElement('dt');
+    const definicao = document.createElement('dd');
+    termo.textContent = titulo;
+    definicao.textContent = nomes.join(', ');
+    lista.append(termo, definicao);
+  }
+}
+
+/* ---------- seletor de era ---------- */
+
+export function ligarEras(eraInicial, aoMudar) {
+  const eras = document.getElementById('eras');
+  eras.querySelector(`input[value="${eraInicial}"]`).checked = true;
+  eras.addEventListener('change', (evento) => aoMudar(Number(evento.target.value)));
+  eras.hidden = false;
+}
+
+/* ---------- eventos: lista e reprodutor ---------- */
+
+const PASSO_TECLADO = 2; // segundos por toque nas setas da barra
+
+const relogio = (segundos) => {
+  const s = Math.floor(segundos);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+};
+
+/**
+ * Liga a lista de eventos e o painel de reprodução ao motor. Devolve { mostrarEra }.
+ * `aoTrocar` recebe o evento que vai abrir, ou null quando ele é fechado.
+ */
+export function ligarEventos(eventos, reprodutor, aoTrocar) {
+  const id = (nome) => document.getElementById(nome);
+  const menu = id('eventos');
+  const lista = id('eventos-lista');
+  const painel = id('reprodutor');
+  const texto = id('evento-texto');
+  const tocar = id('evento-tocar');
+  const barra = id('evento-barra');
+  const tempo = id('evento-tempo');
+  const seguir = id('evento-seguir');
+  const marcos = id('evento-marcos');
+  let aberto = null;
+  let legenda = null;
+
+  function abrir(evento) {
+    menu.open = false;
+    reprodutor.fechar();
+    aoTrocar(evento);
+    reprodutor.abrir(evento);
+    tocar.focus({ preventScroll: true });
+  }
+
+  function montarPainel(evento) {
+    id('evento-titulo').textContent = evento.titulo;
+    id('evento-data').textContent = evento.data;
+    barra.max = evento.duracao;
+    marcos.replaceChildren(
+      ...evento.etapas.filter((etapa) => etapa.texto).map(({ inicio }) => {
+        const marco = document.createElement('i');
+        marco.style.setProperty('--em', inicio / evento.duracao);
+        return marco;
+      }),
+    );
+    legenda = null;
+  }
+
+  function escreverLegenda(evento, etapa) {
+    const nova = etapa ?? evento;
+    if (legenda === nova) return; // reescrever faria o leitor de tela repetir o texto
+    legenda = nova;
+    texto.replaceChildren();
+    if (etapa?.data) {
+      const data = document.createElement('strong');
+      data.textContent = etapa.data;
+      texto.append(data, ' ');
+    }
+    texto.append(etapa ? etapa.texto : evento.descricao);
+  }
+
+  reprodutor.aoMudar = (estado) => {
+    const evento = estado?.evento ?? null;
+    if (evento !== aberto) {
+      aberto = evento;
+      painel.hidden = !evento;
+      if (evento) montarPainel(evento);
+      for (const botao of lista.querySelectorAll('button')) {
+        if (botao.dataset.id === evento?.id) botao.setAttribute('aria-current', 'true');
+        else botao.removeAttribute('aria-current');
+      }
+    }
+    if (!evento) {
+      aoTrocar(null);
+      return;
+    }
+    escreverLegenda(evento, estado.etapa);
+    const rotulo = estado.tocando ? 'Pausar' : 'Reproduzir';
+    if (tocar.getAttribute('aria-label') !== rotulo) tocar.setAttribute('aria-label', rotulo);
+    tocar.classList.toggle('tocando', estado.tocando);
+    barra.value = estado.tempo;
+    barra.style.setProperty('--em', estado.tempo / evento.duracao);
+    const agora = `${relogio(estado.tempo)} / ${relogio(evento.duracao)}`;
+    if (tempo.textContent !== agora) {
+      tempo.textContent = agora;
+      barra.setAttribute('aria-valuetext', `${relogio(estado.tempo)} de ${relogio(evento.duracao)}`);
+    }
+    seguir.setAttribute('aria-pressed', estado.seguindo);
+  };
+
+  tocar.addEventListener('click', () => reprodutor.alternar());
+  barra.addEventListener('input', () => reprodutor.irPara(Number(barra.value)));
+  barra.addEventListener('keydown', (evento) => {
+    const sentido = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[evento.key];
+    if (!sentido) return;
+    evento.preventDefault();
+    reprodutor.irPara(Number(barra.value) + sentido * PASSO_TECLADO);
+  });
+  seguir.addEventListener('click', () => reprodutor.acompanhar(seguir.getAttribute('aria-pressed') !== 'true'));
+  id('evento-fechar').addEventListener('click', () => {
+    reprodutor.fechar();
+    menu.querySelector('summary').focus({ preventScroll: true });
+  });
+
+  // Espaço reproduz e pausa, exceto onde a tecla já tem outra função.
+  document.addEventListener('keydown', (evento) => {
+    if (evento.code !== 'Space' || !aberto || evento.target.closest('button, summary, input[type="radio"], input[type="checkbox"]')) return;
+    evento.preventDefault();
+    if (!evento.repeat) reprodutor.alternar();
+  });
+
+  fecharComEsc(menu);
+  document.addEventListener('pointerdown', (evento) => {
+    if (!menu.contains(evento.target)) menu.open = false;
+  });
+
+  menu.hidden = false;
+  return {
+    mostrarEra(era) {
+      const daEra = eventos.filter((evento) => evento.era === era);
+      lista.replaceChildren(
+        ...daEra.map((evento) => {
+          const item = document.createElement('li');
+          const botao = document.createElement('button');
+          const data = document.createElement('span');
+          botao.type = 'button';
+          botao.dataset.id = evento.id;
+          data.textContent = evento.data;
+          botao.append(evento.titulo, data);
+          botao.addEventListener('click', () => abrir(evento));
+          item.append(botao);
+          return item;
+        }),
+      );
+      id('eventos-vazio').hidden = daEra.length > 0;
+    },
+  };
+}
+
+/* ---------- nomes dos lugares ---------- */
+
+const LETRA = '"Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", serif';
+
+// corpo: tamanho em pixels para importância 1, 2 e 3.
+// marca: desenho no ponto exato; sem marca, o nome fica centrado sobre a área.
+const TIPOS = {
+  regiao: { corpo: [18, 14, 12.5], caixaAlta: true, espaco: 0.2, cor: 'texto', halo: 'halo' },
+  mar: { corpo: [22, 17, 14], estilo: 'italic', espaco: 0.08, cor: 'agua', halo: 'haloAgua' },
+  agua: { corpo: [15, 13.5, 13], estilo: 'italic', cor: 'agua', halo: 'haloAgua' },
+  serra: { corpo: [15, 13.5, 13], estilo: 'italic', espaco: 0.06, cor: 'serra', halo: 'halo' },
+  mata: { corpo: [15.5, 14, 13], estilo: 'italic', cor: 'mata', halo: 'halo' },
+  ilha: { corpo: [15, 14, 13], estilo: 'italic', cor: 'texto', halo: 'halo', marca: 'nenhuma' },
+  cidade: { corpo: [16, 14.5, 13.5], cor: 'texto', halo: 'halo', marca: 'circulo' },
+  fortaleza: { corpo: [16, 14.5, 13.5], cor: 'texto', halo: 'halo', marca: 'quadrado' },
+  pico: { corpo: [16, 14.5, 13.5], cor: 'serra', halo: 'halo', marca: 'triangulo' },
+  marco: { corpo: [15, 14, 13], cor: 'texto', halo: 'halo', marca: 'losango' },
+};
+
+// Distância da câmera (unidades da cena) até a qual cada importância aparece.
+const ALCANCE = { 1: Infinity, 2: 215, 3: 105 };
+const DESLIZE = 9; // quanto o nome de uma área pode sair do lugar (unidades da cena)
+const RAIO_MARCA = 3.6;
+const SURGIR = 0.2; // segundos
+
+const cruza = (a, b, folga) =>
+  a.x0 - folga < b.x1 && a.x1 + folga > b.x0 && a.y0 - folga < b.y1 && a.y1 + folga > b.y0;
+
+/**
+ * Escreve os nomes em um canvas 2D sobre o mapa.
+ * A cada quadro, os lugares são visitados do mais ao menos importante, e um nome
+ * só é escrito se couber sem tocar nos que já estão na tela nem na interface.
+ */
+export function criarNomes(tela, lugares, terreno, construcoes, camera, movimentoReduzido) {
+  const ctx = tela.getContext('2d');
+  const vetor = new THREE.Vector3();
+  const topo = new THREE.Vector3();
+  const { x: cx, y: cy } = terreno.centro;
+  let largura = 0;
+  let altura = 0;
+  let densidade = 1;
+  let cores = null;
+  let obstaculos = [];
+  let etiquetas = [];
+  let destacados = new Set(); // lugares do evento aberto
+  const ladosMarcas = new Map(); // lado em que cada marca de evento teve o nome escrito
+  let ultimo = 0;
+
+  const fonte = (tipo, corpo) => `${tipo.estilo ?? 'normal'} ${corpo}px ${LETRA}`;
+
+  function medir(etiqueta) {
+    const { tipo, lugar } = etiqueta;
+    const corpo = tipo.corpo[lugar.importancia - 1] * (largura < 600 ? 0.88 : 1);
+    etiqueta.fonte = fonte(tipo, corpo);
+    etiqueta.espaco = `${(tipo.espaco ?? 0) * corpo}px`;
+    ctx.font = etiqueta.fonte;
+    ctx.letterSpacing = etiqueta.espaco;
+    etiqueta.largura = ctx.measureText(etiqueta.texto).width;
+    etiqueta.altura = corpo * 1.12;
+  }
+
+  // Posições possíveis do nome em relação ao ponto (x, y) da tela, em ordem de preferência.
+  function caixa(etiqueta, lado, x, y) {
+    const { largura: l, altura: a } = etiqueta;
+    const { maquete } = etiqueta;
+    const vao = maquete ? maquete.meia + 3 : RAIO_MARCA + 4;
+    const acima = maquete ? maquete.topo + 4 : vao;
+    const abaixo = maquete ? maquete.pe + 3 : vao;
+    const cantos = {
+      centro: [x - l / 2, y - a / 2],
+      direita: [x + vao, y - a / 2],
+      esquerda: [x - vao - l, y - a / 2],
+      acima: [x - l / 2, y - acima - a],
+      abaixo: [x - l / 2, y + abaixo],
+      // Áreas podem deslizar um pouco para dar lugar a uma cidade.
+      'pouco acima': [x - l / 2, y - a * 1.9],
+      'pouco abaixo': [x - l / 2, y + a * 0.9],
+    };
+    const [x0, y0] = cantos[lado];
+    return { x0, y0, x1: x0 + l, y1: y0 + a };
+  }
+
+  // O relevo esconde o ponto quando passa acima da linha entre ele e a câmera.
+  function encoberto(ponto) {
+    const olho = camera.position;
+    const { limites } = terreno;
+    const passos = 18;
+    for (let i = 1; i < passos; i++) {
+      const t = (i / passos) ** 2; // mais amostras perto do ponto
+      const y = ponto.y + (olho.y - ponto.y) * t;
+      if (y > 15) return false; // acima do pico mais alto
+      const mx = (ponto.x + (olho.x - ponto.x) * t) * 10 + cx;
+      const my = (ponto.z + (olho.z - ponto.z) * t) * 10 + cy;
+      if (mx < limites.oeste || mx > limites.leste || my < limites.norte || my > limites.sul) return false;
+      if (terreno.alturaEm(mx, my) > y + 0.6) return true;
+    }
+    return false;
+  }
+
+  function projetar(etiqueta) {
+    const { lugar } = etiqueta;
+    const medida = construcoes.medidaDe(lugar.id);
+    const ponto = medida ? medida.ponto : etiqueta.ponto;
+    const solo = terreno.alturaEm(lugar.x, lugar.y);
+    // O nome de uma terra submersa espera que ela se erga.
+    if ((terreno.emTransicao() || terreno.alagado()) && solo <= 0 && lugar.tipo !== 'mar' && lugar.tipo !== 'agua') return false;
+    if (terreno.perdido(lugar.x, lugar.y) || terreno.veuEm(lugar.x, lugar.y) > 0.4) return false;
+    if (!medida) ponto.y = solo + 0.15;
+    const distancia = camera.position.distanceTo(ponto);
+    if (distancia > ALCANCE[lugar.importancia] && !destacados.has(lugar.id)) return false;
+    vetor.copy(ponto).project(camera);
+    if (vetor.z > 1 || Math.abs(vetor.x) > 1.1 || Math.abs(vetor.y) > 1.1) return false;
+    etiqueta.x = ((vetor.x + 1) / 2) * largura;
+    etiqueta.y = ((1 - vetor.y) / 2) * altura;
+    // Pixels por unidade da cena, naquela distância.
+    etiqueta.escala = altura / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * distancia);
+    etiqueta.maquete = null;
+    if (medida) {
+      // Quanto a maquete ocupa acima e abaixo do seu centro, conforme a inclinação da câmera.
+      const alto = (camera.position.y - ponto.y) / distancia;
+      const { meia } = medida;
+      etiqueta.maquete = { meia, topo: medida.altura * Math.sqrt(1 - alto * alto) + meia * alto * 0.4, pe: meia * alto };
+    }
+    if (!medida) return !encoberto(ponto);
+    // Basta o alto da construção estar à vista.
+    topo.copy(ponto).y += medida.alto * 0.7;
+    return !encoberto(topo);
+  }
+
+  function acomodar(etiqueta, ocupadas) {
+    const { tipo, x, y, maquete } = etiqueta;
+    let lados = ['centro'];
+    if (maquete) lados = ['abaixo', 'direita', 'esquerda', 'acima'];
+    else if (tipo.marca) lados = ['direita', 'esquerda', 'acima', 'abaixo'];
+    // Com o mapa pequeno, deslizar levaria o nome para cima de outra terra; no mar aberto não há esse risco.
+    if (!tipo.marca && (tipo === TIPOS.mar || etiqueta.altura * 1.4 <= DESLIZE * etiqueta.escala)) {
+      lados.push('pouco acima', 'pouco abaixo');
+    }
+    // Quem já está na tela mantém o lugar e precisa de menos folga: evita que os nomes pisquem.
+    const preferido = etiqueta.lado ?? (maquete ? null : etiqueta.lugar.lado);
+    if (lados.includes(preferido)) lados.unshift(...lados.splice(lados.indexOf(preferido), 1));
+    const marca = tipo.marca && {
+      x0: x - RAIO_MARCA, x1: x + RAIO_MARCA, y0: y - RAIO_MARCA, y1: y + RAIO_MARCA,
+    };
+    if (marca && ocupadas.some((o) => cruza(marca, o, 0))) return false;
+    for (const lado of lados) {
+      const c = caixa(etiqueta, lado, x, y);
+      if (c.x0 < 4 || c.y0 < 4 || c.x1 > largura - 4 || c.y1 > altura - 4) continue;
+      if (ocupadas.some((o) => cruza(c, o, etiqueta.lado === lado ? 2 : 6))) continue;
+      etiqueta.lado = lado;
+      etiqueta.caixa = c;
+      ocupadas.push(c);
+      if (maquete) ocupadas.push({ x0: x - maquete.meia * 0.85, x1: x + maquete.meia * 0.85, y0: y - maquete.topo, y1: y + maquete.pe * 0.8 });
+      else if (marca) ocupadas.push(marca);
+      return true;
+    }
+    return false;
+  }
+
+  function desenharMarca({ tipo, x, y, ruina }) {
+    const r = RAIO_MARCA;
+    ctx.beginPath();
+    if (tipo.marca === 'circulo') ctx.arc(x, y, r, 0, Math.PI * 2);
+    else if (tipo.marca === 'quadrado') ctx.rect(x - r * 0.9, y - r * 0.9, r * 1.8, r * 1.8);
+    else if (tipo.marca === 'triangulo') {
+      ctx.moveTo(x, y - r * 1.2);
+      ctx.lineTo(x + r * 1.1, y + r * 0.8);
+      ctx.lineTo(x - r * 1.1, y + r * 0.8);
+      ctx.closePath();
+    } else if (tipo.marca === 'losango') {
+      ctx.moveTo(x, y - r * 1.15);
+      ctx.lineTo(x + r * 1.15, y);
+      ctx.lineTo(x, y + r * 1.15);
+      ctx.lineTo(x - r * 1.15, y);
+      ctx.closePath();
+    } else return;
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = cores[tipo.halo];
+    ctx.stroke();
+    ctx.fillStyle = ruina ? cores.halo : cores[tipo.cor]; // ruína: marca vazada
+    ctx.fill();
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = cores[tipo.cor];
+    ctx.stroke();
+  }
+
+  function escrever(etiqueta) {
+    const { tipo, caixa: c } = etiqueta;
+    ctx.globalAlpha = etiqueta.opacidade;
+    if (tipo.marca && !etiqueta.maquete) desenharMarca(etiqueta);
+    ctx.font = etiqueta.fonte;
+    ctx.letterSpacing = etiqueta.espaco;
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = cores[tipo.halo];
+    ctx.strokeText(etiqueta.texto, c.x0, (c.y0 + c.y1) / 2);
+    ctx.fillStyle = cores[tipo.cor];
+    ctx.fillText(etiqueta.texto, c.x0, (c.y0 + c.y1) / 2);
+  }
+
+  // Nomes de exércitos, navios e criaturas, junto da bandeira ou da figura.
+  function acomodarMarcas(marcas, ocupadas) {
+    const corpo = largura < 600 ? 12.5 : 14;
+    ctx.font = `bold ${corpo}px ${LETRA}`;
+    ctx.letterSpacing = '0px';
+    const escritas = [];
+    for (const { id, texto, opacidade = 1, ponto, x0, y0, x1, y1 } of marcas) {
+      if (!texto || (ponto && encoberto(ponto))) continue;
+      const l = ctx.measureText(texto).width;
+      const a = corpo * 1.12;
+      const meio = (x0 + x1) / 2;
+      const cantos = {
+        direita: [x1 + 4, (y0 + y1 - a) / 2],
+        esquerda: [x0 - 4 - l, (y0 + y1 - a) / 2],
+        acima: [meio - l / 2, y0 - 3 - a],
+        abaixo: [meio - l / 2, y1 + (ponto ? 3 : 22)], // as bandeiras têm a tropa embaixo
+      };
+      const anterior = ladosMarcas.get(id);
+      const lados = Object.keys(cantos);
+      if (anterior) lados.unshift(...lados.splice(lados.indexOf(anterior), 1));
+      ladosMarcas.delete(id);
+      for (const lado of lados) {
+        const [x, y] = cantos[lado];
+        const c = { x0: x, y0: y, x1: x + l, y1: y + a };
+        if (c.x0 < 4 || c.y0 < 4 || c.x1 > largura - 4 || c.y1 > altura - 4) continue;
+        if (ocupadas.some((o) => cruza(c, o, lado === anterior ? 0 : 3))) continue;
+        ladosMarcas.set(id, lado);
+        ocupadas.push(c);
+        escritas.push({ texto, opacidade, fonte: ctx.font, x, y: y + a / 2 });
+        break;
+      }
+    }
+    return escritas;
+  }
+
+  // Lugares do evento primeiro, depois por importância. Dentro da mesma importância,
+  // pontos exatos vêm antes das áreas, que podem deslizar.
+  function ordenar() {
+    const peso = ({ lugar }) => (destacados.has(lugar.id) ? 0 : lugar.importancia);
+    etiquetas.sort((a, b) => peso(a) - peso(b) || !a.tipo.marca - !b.tipo.marca);
+  }
+
+  return {
+    definirEra(era) {
+      etiquetas = lugares
+        .filter((lugar) => lugar.eras.includes(era))
+        .map((lugar) => {
+          const tipo = TIPOS[lugar.tipo];
+          if (!tipo) throw new Error(`Tipo desconhecido em lugares.json: ${lugar.tipo} (${lugar.id})`);
+          const nome = lugar.nomes?.[era] ?? lugar.nome;
+          return {
+            lugar,
+            tipo,
+            texto: tipo.caixaAlta ? nome.toLocaleUpperCase('pt-BR') : nome,
+            ruina: lugar.ruinas?.includes(era),
+            ponto: terreno.paraCena(lugar.x, lugar.y),
+            opacidade: 0,
+            lado: null,
+          };
+        });
+      ordenar();
+      etiquetas.forEach(medir);
+    },
+
+    /** Dá prioridade aos lugares citados por um evento, em qualquer zoom. */
+    destacar(ids = []) {
+      destacados = new Set(ids);
+      ladosMarcas.clear();
+      ordenar();
+    },
+
+    definirCores(novas) {
+      cores = novas;
+    },
+
+    /** Áreas da interface em que nenhum nome deve ser escrito. */
+    definirObstaculos(elementos) {
+      obstaculos = elementos
+        // Um menu fechado ainda tem medidas, mas não ocupa a tela.
+        .filter((e) => !e.parentElement.closest('details:not([open])'))
+        .map((e) => e.getBoundingClientRect())
+        .filter((r) => r.width)
+        .map((r) => ({ x0: r.left, y0: r.top, x1: r.right, y1: r.bottom }));
+    },
+
+    redimensionar(novaLargura, novaAltura) {
+      largura = novaLargura;
+      altura = novaAltura;
+      densidade = Math.min(devicePixelRatio, 2);
+      tela.width = Math.round(largura * densidade);
+      tela.height = Math.round(altura * densidade);
+      etiquetas.forEach(medir);
+    },
+
+    /**
+     * Redesenha os nomes, desviando das `marcas`. Os nomes das `criaturas` só entram
+     * onde sobrar espaço, para os lugares não saírem da frente delas. true enquanto
+     * algum ainda estiver surgindo.
+     */
+    desenhar(agora, marcas, criaturas = []) {
+      const dt = Math.min((agora - ultimo) / 1000, 0.05);
+      ultimo = agora;
+      ctx.setTransform(densidade, 0, 0, densidade, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.clearRect(0, 0, largura, altura);
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+
+      const ocupadas = [...obstaculos, ...marcas];
+      const visiveis = [];
+      let escritas = null;
+      for (const etiqueta of etiquetas) {
+        // Ordem de prioridade: lugares do evento, quem se move por eles, demais lugares.
+        if (!escritas && !destacados.has(etiqueta.lugar.id)) escritas = acomodarMarcas(marcas, ocupadas);
+        if (projetar(etiqueta) && acomodar(etiqueta, ocupadas)) {
+          visiveis.push(etiqueta);
+        } else {
+          etiqueta.opacidade = 0;
+          etiqueta.lado = null;
+        }
+      }
+      escritas = [...(escritas ?? acomodarMarcas(marcas, ocupadas)), ...acomodarMarcas(criaturas, ocupadas)];
+      let surgindo = false;
+      // Do menos ao mais importante: os halos nunca cobrem um nome principal.
+      for (const etiqueta of visiveis.reverse()) {
+        etiqueta.opacidade = movimentoReduzido.matches ? 1 : Math.min(1, etiqueta.opacidade + dt / SURGIR);
+        if (etiqueta.opacidade < 1) surgindo = true;
+        escrever(etiqueta);
+      }
+      for (const { texto, opacidade, fonte: letra, x, y } of escritas) {
+        ctx.globalAlpha = opacidade;
+        ctx.font = letra;
+        ctx.letterSpacing = '0px';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = cores.halo;
+        ctx.strokeText(texto, x, y);
+        ctx.fillStyle = cores.texto;
+        ctx.fillText(texto, x, y);
+      }
+      return surgindo;
+    },
+  };
+}

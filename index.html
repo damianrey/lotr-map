@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mapa 3D das Eras</title>
+    <meta
+      name="description"
+      content="Mapa 3D interativo da Terra-média e de Aman, dos Anos das Árvores à Terceira Era. Projeto de fã, gratuito."
+    />
+    <meta name="theme-color" content="#cbd6cf" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131d24" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/estilo.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.js",
+          "three/addons/": "./vendor/"
+        }
+      }
+    </script>
+    <!-- Baixa tudo ao mesmo tempo, sem esperar um arquivo pedir o outro. -->
+    <link rel="modulepreload" href="vendor/three.module.js" />
+    <link rel="modulepreload" href="vendor/three.core.js" />
+    <link rel="modulepreload" href="vendor/MapControls.js" />
+    <link rel="modulepreload" href="vendor/OrbitControls.js" />
+    <link rel="modulepreload" href="js/terreno.js" />
+    <link rel="modulepreload" href="js/camera.js" />
+    <link rel="modulepreload" href="js/construcoes.js" />
+    <link rel="modulepreload" href="js/figuras.js" />
+    <link rel="modulepreload" href="js/animacoes.js" />
+    <link rel="modulepreload" href="js/criaturas.js" />
+    <link rel="modulepreload" href="js/interface.js" />
+    <link rel="preload" href="dados/relevo.json" as="fetch" crossorigin />
+    <link rel="preload" href="dados/lugares.json" as="fetch" crossorigin />
+    <link rel="preload" href="dados/eventos.json" as="fetch" crossorigin />
+    <link rel="preload" href="dados/criaturas.json" as="fetch" crossorigin />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <main class="mapa" id="mapa">
+      <canvas class="nomes" id="nomes" aria-hidden="true"></canvas>
+    </main>
+
+    <header class="cabecalho" id="cabecalho">
+      <h1 class="titulo">Mapa 3D das Eras</h1>
+      <div class="escolhas">
+        <fieldset class="eras" id="eras" hidden>
+          <legend class="so-leitor">Era mostrada no mapa</legend>
+          <label><input type="radio" name="era" value="0" /><span>Anos das Árvores</span></label>
+          <label><input type="radio" name="era" value="1" /><span>Primeira Era</span></label>
+          <label><input type="radio" name="era" value="2" /><span>Segunda Era</span></label>
+          <label><input type="radio" name="era" value="3" /><span>Terceira Era</span></label>
+        </fieldset>
+        <details class="eventos" id="eventos" hidden>
+          <summary>Eventos</summary>
+          <div class="eventos-menu" id="eventos-menu">
+            <ul id="eventos-lista"></ul>
+            <p id="eventos-vazio" hidden>Esta era ainda não tem eventos.</p>
+          </div>
+        </details>
+        <label class="criaturas" hidden><input type="checkbox" id="criaturas" checked />Criaturas</label>
+      </div>
+    </header>
+
+    <div class="rodape">
+      <details class="ajuda" id="ajuda" hidden>
+        <summary>Ajuda</summary>
+        <div class="ajuda-texto">
+          <div class="passos" id="passos" role="group" aria-label="Mover o mapa por botões">
+            <button type="button" data-passo="lado -1" aria-label="Mover para a esquerda"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15 9H3M8 4L3 9l5 5" /></svg></button>
+            <button type="button" data-passo="frente 1" aria-label="Mover para a frente"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5" /></svg></button>
+            <button type="button" data-passo="frente -1" aria-label="Mover para trás"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M4 10l5 5 5-5" /></svg></button>
+            <button type="button" data-passo="lado 1" aria-label="Mover para a direita"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" /></svg></button>
+            <button type="button" data-passo="giro -1" aria-label="Girar para a esquerda"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9a5.5 5.5 0 1 1 2 4.2M1.5 6L4 9.2 7.2 7" /></svg></button>
+            <button type="button" data-passo="giro 1" aria-label="Girar para a direita"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14 9a5.5 5.5 0 1 0-2 4.2M16.5 6L14 9.2 10.8 7" /></svg></button>
+            <button type="button" data-passo="inclinacao -1" aria-label="Ver mais de cima"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15h12M9 2v9M5.5 7.5L9 11l3.5-3.5" /></svg></button>
+            <button type="button" data-passo="inclinacao 1" aria-label="Ver mais de lado"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15h12M14 3L5 11M5 6v5h5" /></svg></button>
+          </div>
+          <dl>
+            <dt>Mover</dt>
+            <dd><span class="com-mouse">Arraste ou use as setas</span><span class="com-toque">Arraste com um dedo</span></dd>
+            <dt>Girar e inclinar</dt>
+            <dd>
+              <span class="com-mouse">Arraste com o botão direito ou use Q, E, R e F</span
+              ><span class="com-toque">Arraste com dois dedos</span>
+            </dd>
+            <dt>Zoom</dt>
+            <dd><span class="com-mouse">Role ou use + e −</span><span class="com-toque">Faça pinça</span></dd>
+            <dt class="com-mouse">Mapa todo</dt>
+            <dd class="com-mouse">Tecla 0 ou Home</dd>
+            <dt class="com-mouse">Eventos</dt>
+            <dd class="com-mouse">Espaço reproduz e pausa</dd>
+            <dt>Escala</dt>
+            <dd>Cada trecho da moldura vale 100 milhas</dd>
+            <dt>Aman</dt>
+            <dd>Posição aproximada, com o Grande Mar encurtado: Tolkien não deixou mapa detalhado</dd>
+          </dl>
+        </div>
+      </details>
+
+      <section class="reprodutor" id="reprodutor" aria-labelledby="evento-titulo" hidden>
+        <header>
+          <h2 id="evento-titulo"></h2>
+          <span id="evento-data"></span>
+          <button type="button" id="evento-fechar" aria-label="Fechar evento">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" /></svg>
+          </button>
+        </header>
+        <p id="evento-texto" aria-live="polite" aria-atomic="true"></p>
+        <div class="linha-do-tempo">
+          <button type="button" id="evento-tocar" aria-label="Reproduzir">
+            <svg viewBox="0 0 18 18" aria-hidden="true">
+              <path class="icone-tocar" d="M5 3l10 6-10 6z" />
+              <path class="icone-pausar" d="M6 4v10M12 4v10" />
+            </svg>
+          </button>
+          <div class="barra">
+            <input type="range" id="evento-barra" min="0" max="1" step="0.1" value="0" aria-label="Momento do evento" />
+            <div class="marcos" id="evento-marcos" aria-hidden="true"></div>
+          </div>
+          <span class="tempo" id="evento-tempo"></span>
+          <button type="button" id="evento-seguir" aria-pressed="true">Acompanhar</button>
+        </div>
+      </section>
+
+      <div class="controles" id="controles" role="group" aria-label="Câmera" hidden>
+        <button type="button" data-acao="afastar" aria-label="Afastar">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12" /></svg>
+        </button>
+        <button type="button" data-acao="aproximar" aria-label="Aproximar">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M9 3v12" /></svg>
+        </button>
+        <button type="button" data-acao="mapa-todo">Mapa todo</button>
+      </div>
+    </div>
+
+    <section class="so-leitor" aria-labelledby="lugares-titulo">
+      <h2 id="lugares-titulo">Lugares desta era</h2>
+      <dl id="lugares-lista"></dl>
+    </section>
+
+    <p class="aviso" id="aviso" role="status">Desenhando o mapa…</p>
+
+    <noscript>
+      <style>
+        #aviso {
+          display: none;
+        }
+      </style>
+      <p class="aviso">Este mapa precisa de JavaScript. Ative-o no navegador e recarregue a página.</p>
+    </noscript>
+    <script>
+      // Módulos não carregam em file://, então o aviso precisa vir de um script comum.
+      if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) {
+        document.getElementById('aviso').textContent =
+          'Este navegador é antigo demais para o mapa. Use uma versão recente de Chrome, Edge, Firefox ou Safari.';
+      }
+      if (location.protocol === 'file:') {
+        document.getElementById('aviso').textContent =
+          'Abra o mapa por um servidor local: rode "python -m http.server" nesta pasta e acesse http://localhost:8000.';
+      }
+    </script>
+  </body>
+</html>
