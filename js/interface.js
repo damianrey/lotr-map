@@ -53,12 +53,18 @@ const TEMAS = {
 
 const aviso = document.getElementById('aviso');
 
-export function mostrarAviso(texto) {
+let avisoPassageiro;
+
+/** Com `segundos`, o aviso some sozinho. */
+export function mostrarAviso(texto, segundos) {
+  clearTimeout(avisoPassageiro);
+  if (segundos) avisoPassageiro = setTimeout(esconderAviso, segundos * 1000);
   aviso.textContent = texto;
   aviso.hidden = false;
 }
 
 export function esconderAviso() {
+  clearTimeout(avisoPassageiro);
   aviso.hidden = true;
 }
 
@@ -161,9 +167,13 @@ export function listarLugares(lugares, era, criaturas = []) {
 
 export function ligarEras(eraInicial, aoMudar) {
   const eras = document.getElementById('eras');
-  eras.querySelector(`input[value="${eraInicial}"]`).checked = true;
+  const marcar = (era) => {
+    eras.querySelector(`input[value="${era}"]`).checked = true;
+  };
+  marcar(eraInicial);
   eras.addEventListener('change', (evento) => aoMudar(Number(evento.target.value)));
   eras.hidden = false;
+  return { marcar };
 }
 
 /* ---------- eventos: lista e reprodutor ---------- */
@@ -176,7 +186,7 @@ const relogio = (segundos) => {
 };
 
 /**
- * Liga a lista de eventos e o painel de reprodução ao motor. Devolve { mostrarEra }.
+ * Liga a lista de eventos e o painel de reprodução ao motor. Devolve { mostrarEra, esperar }.
  * `aoTrocar` recebe o evento que vai abrir, ou null quando ele é fechado.
  */
 export function ligarEventos(eventos, reprodutor, aoTrocar) {
@@ -282,9 +292,17 @@ export function ligarEventos(eventos, reprodutor, aoTrocar) {
   document.addEventListener('pointerdown', (evento) => {
     if (!menu.contains(evento.target)) menu.open = false;
   });
+  menu.addEventListener('focusout', ({ relatedTarget }) => {
+    if (relatedTarget && !menu.contains(relatedTarget)) menu.open = false;
+  });
 
   menu.hidden = false;
   return {
+    /** Trava a lista enquanto a era escolhida ainda está sendo baixada. */
+    esperar(sim) {
+      menu.inert = sim;
+    },
+
     mostrarEra(era) {
       const daEra = eventos.filter((evento) => evento.era === era);
       lista.replaceChildren(
@@ -334,12 +352,20 @@ const SURGIR = 0.2; // segundos
 const cruza = (a, b, folga) =>
   a.x0 - folga < b.x1 && a.x1 + folga > b.x0 && a.y0 - folga < b.y1 && a.y1 + folga > b.y0;
 
+// Um tipo desconhecido deixa só aquele lugar sem nome.
+function comTipo(lugar) {
+  if (Object.hasOwn(TIPOS, lugar.tipo)) return true;
+  console.error(`lugares.json, "${lugar.id}": tipo desconhecido: ${lugar.tipo}`);
+  return false;
+}
+
 /**
  * Escreve os nomes em um canvas 2D sobre o mapa.
  * A cada quadro, os lugares são visitados do mais ao menos importante, e um nome
  * só é escrito se couber sem tocar nos que já estão na tela nem na interface.
  */
 export function criarNomes(tela, lugares, terreno, construcoes, camera, movimentoReduzido) {
+  lugares = lugares.filter(comTipo);
   const ctx = tela.getContext('2d');
   const vetor = new THREE.Vector3();
   const topo = new THREE.Vector3();
@@ -553,7 +579,6 @@ export function criarNomes(tela, lugares, terreno, construcoes, camera, moviment
         .filter((lugar) => lugar.eras.includes(era))
         .map((lugar) => {
           const tipo = TIPOS[lugar.tipo];
-          if (!tipo) throw new Error(`Tipo desconhecido em lugares.json: ${lugar.tipo} (${lugar.id})`);
           const nome = lugar.nomes?.[era] ?? lugar.nome;
           return {
             lugar,

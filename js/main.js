@@ -21,6 +21,7 @@ import {
 const ERA_INICIAL = 3;
 const RESPIRO = 10; // pixels entre a moldura do mapa e a interface
 const DURACAO_TROCA = 1.5; // segundos para uma terra afundar ou se erguer
+const FALTOU_MAPA = 'Não foi possível baixar o mapa dessa era. Verifique a conexão e escolha a era de novo.';
 const PAINEL_LATERAL = matchMedia('(max-height: 30rem) and (min-width: 36rem)'); // celular deitado, como no CSS
 
 // O endereço guarda a era (?era=0, 1, 2 ou 3), para que o link possa ser compartilhado.
@@ -35,9 +36,8 @@ async function carregarJson(caminho) {
   return resposta.json();
 }
 
-function criarRenderizador(aparelhoSimples) {
+function criarRenderizador() {
   const renderizador = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderizador.setPixelRatio(Math.min(devicePixelRatio, aparelhoSimples ? 1.75 : 2));
   renderizador.shadowMap.enabled = true;
   renderizador.shadowMap.type = THREE.PCFShadowMap;
   renderizador.shadowMap.autoUpdate = false; // o relevo é estático: a sombra é calculada só quando muda
@@ -128,7 +128,7 @@ async function iniciar() {
 
   let renderizador;
   try {
-    renderizador = criarRenderizador(aparelhoSimples);
+    renderizador = criarRenderizador();
   } catch {
     mostrarAviso(
       'Este mapa precisa de WebGL 2, que não está disponível aqui. Ative a aceleração de hardware ou use uma versão recente de Chrome, Edge, Firefox ou Safari.',
@@ -172,8 +172,9 @@ async function iniciar() {
     simples: aparelhoSimples,
     anisotropia: Math.min(8, renderizador.capabilities.getMaxAnisotropy()),
   });
-  const era = lerEra();
-  await terreno.prepararEra(era);
+  const pedida = lerEra();
+  const inteira = await terreno.prepararEra(pedida);
+  const era = inteira ? pedida : ERA_INICIAL; // a inicial não depende de blocos extras
   await respirar();
   terreno.definirEra(era);
   await respirar();
@@ -274,10 +275,22 @@ async function iniciar() {
   listarLugares(lugares, era, criaturas.nomesDaEra(era));
   if (criaturasValidas.length) ligarCriaturas(criaturas.ligar);
   let ultimoPedido = era;
-  ligarEras(era, async (nova) => {
+  const escolhaDeEra = ligarEras(era, async (nova) => {
     ultimoPedido = nova;
-    await terreno.prepararEra(nova); // só demora na primeira vez, se a era usa um bloco ainda não carregado
-    if (ultimoPedido !== nova || eraAtual === nova) return;
+    listaEventos.esperar(true);
+    const demora = setTimeout(() => ultimoPedido === nova && mostrarAviso('Desenhando o mapa…'), 300);
+    const completa = await terreno.prepararEra(nova); // só demora na primeira vez, se a era usa um bloco ainda não carregado
+    clearTimeout(demora);
+    if (ultimoPedido !== nova) return;
+    listaEventos.esperar(false);
+    esconderAviso();
+    if (!completa) {
+      ultimoPedido = eraAtual;
+      escolhaDeEra.marcar(eraAtual);
+      mostrarAviso(FALTOU_MAPA, 8);
+      return;
+    }
+    if (eraAtual === nova) return;
     reprodutor.fechar();
     eraAtual = nova;
     listaEventos.mostrarEra(nova);
@@ -291,9 +304,15 @@ async function iniciar() {
     history.replaceState(null, '', `?era=${nova}`);
   });
 
+  let densidade = 0;
   const redimensionar = () => {
     const { clientWidth: largura, clientHeight: altura } = recipiente;
     if (!largura || !altura) return;
+    // Muda com o zoom da página ou ao levar a janela para outro monitor.
+    if (densidade !== devicePixelRatio) {
+      densidade = devicePixelRatio;
+      renderizador.setPixelRatio(Math.min(densidade, aparelhoSimples ? 1.75 : 2));
+    }
     renderizador.setSize(largura, altura, false);
     nomes.redimensionar(largura, altura);
     medirInterface();
@@ -302,6 +321,10 @@ async function iniciar() {
   const observadorPaineis = new ResizeObserver(medirInterface);
   for (const painel of [cabecalho, painelEvento, ajuda, menuEventos]) observadorPaineis.observe(painel);
   document.getElementById('eventos').addEventListener('toggle', medirInterface);
+  // Trocar de monitor pode mudar a densidade sem mudar o tamanho da janela.
+  const vigiarDensidade = () =>
+    matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => (redimensionar(), vigiarDensidade()), { once: true });
+  vigiarDensidade();
   redimensionar();
 
   renderizador.shadowMap.needsUpdate = true;
@@ -351,6 +374,8 @@ async function iniciar() {
     if (!cameraMudou && !relevoMudou && !eventoMudou) criaturas.adiantar();
     if (cenaMudou || nomesSurgindo) nomesSurgindo = nomes.desenhar(agora, marcas, marcasCriaturas);
   });
+
+  if (!inteira) setTimeout(() => mostrarAviso(FALTOU_MAPA, 8));
 
   tela.addEventListener('webglcontextrestored', () => {
     renderizador.shadowMap.needsUpdate = true;

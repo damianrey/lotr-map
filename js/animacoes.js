@@ -50,7 +50,8 @@ function criarCaminho(pontosEmMilhas, terreno) {
   const alvo = new THREE.Vector3();
 
   const trecho = (s) => {
-    const i = limitar(s / comprimento, 0, 1) * (total - 1);
+    // Pontos repetidos dão um caminho sem comprimento.
+    const i = comprimento ? limitar(s / comprimento, 0, 1) * (total - 1) : 0;
     const antes = Math.min(Math.floor(i), total - 2);
     return [antes, i - antes];
   };
@@ -962,6 +963,9 @@ const positivos = (...campos) => (etapa) => {
   return errado && `"${errado}" deve ser um número maior que zero`;
 };
 
+const inteiro = (campo) => (etapa) =>
+  etapa[campo] === undefined || (Number.isInteger(etapa[campo]) && etapa[campo] > 0) ? undefined : `"${campo}" deve ser um número inteiro maior que zero`;
+
 const lugarConhecido = (campo) => (etapa, evento, terreno, ids) =>
   etapa[campo] === undefined || ids.has(etapa[campo]) ? undefined : `"${campo}" cita um lugar que não existe: ${etapa[campo]}`;
 const deZeroAUm = (valor) => valor === undefined || (valor >= 0 && valor <= 1);
@@ -982,14 +986,14 @@ const TIPOS = {
       comPontos(1),
       (etapa) => (etapa.figura ? deLista('figura', FIGURAS_MARCHA) : deLista('povo', POVOS))(etapa),
       deTamanho,
-      positivos('quantos'),
+      inteiro('quantos'),
     ],
   },
   navios: {
     criar: criarNavios,
-    regras: [comPontos(1), deLista('povo', POVOS), deLista('figura', FIGURAS_NAVIO, true), deTamanho, positivos('quantos')],
+    regras: [comPontos(1), deLista('povo', POVOS), deLista('figura', FIGURAS_NAVIO, true), deTamanho, inteiro('quantos')],
   },
-  voo: { criar: criarVoo, regras: [comPontos(2), deLista('figura', FIGURAS_VOO), positivos('quantos', 'altitude')] },
+  voo: { criar: criarVoo, regras: [comPontos(2), deLista('figura', FIGURAS_VOO), inteiro('quantos'), positivos('altitude')] },
   fogo: { criar: criarFogo, regras: [pontosOuCentro, positivos('raio'), lugarConhecido('derruba')] },
   sombra: { criar: criarSombra, regras: [pontosOuCentro, positivos('raio')] },
   erupcao: { criar: criarErupcao, regras: [comCentro, positivos('forca')] },
@@ -1014,7 +1018,12 @@ const tipoDe = (etapa) => {
 export function conferirEvento(evento, terreno, ids) {
   const erros = [];
   for (const campo of ['lugares', 'ruinas']) {
-    const estranhos = (evento[campo] ?? []).filter((id) => !ids.has(id));
+    const citados = evento[campo] ?? [];
+    if (!Array.isArray(citados)) {
+      erros.push(`"${campo}" deve ser uma lista de ids`);
+      continue;
+    }
+    const estranhos = citados.filter((id) => !ids.has(id));
     if (estranhos.length) erros.push(`"${campo}" cita o que não existe em lugares.json: ${estranhos.join(', ')}`);
   }
   if (!deZeroAUm(evento.escuridao)) erros.push('"escuridao" deve ir de 0 a 1');
@@ -1029,12 +1038,16 @@ export function conferirEvento(evento, terreno, ids) {
 
   evento.etapas.forEach((etapa, i) => {
     const erro = (texto) => erros.push(`etapa ${i + 1}: ${texto}`);
+    if (!etapa) {
+      erro('está vazia');
+      return;
+    }
     const { inicio, fim, ate } = etapa;
     if (!(inicio >= 0 && fim > inicio && fim <= evento.duracao)) {
       erro('"inicio" e "fim" devem estar em ordem e dentro da duração');
     }
     if (ate !== undefined && !(ate > inicio)) erro('"ate" deve vir depois de "inicio"');
-    if (i && inicio < evento.etapas[i - 1].inicio) erro('as etapas devem estar em ordem de "inicio"');
+    if (i && inicio < evento.etapas[i - 1]?.inicio) erro('as etapas devem estar em ordem de "inicio"');
     const tipo = tipoDe(etapa);
     if (!tipo) {
       erro(`tipo "${etapa.tipo}" não existe; use ${opcoes(TIPOS)}`);

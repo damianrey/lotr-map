@@ -1032,10 +1032,11 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
       bloco.reconstruir();
       blocos.push(bloco);
       grupo.add(bloco.grupo);
+      return true;
     } catch (erro) {
-      // Sem ele, a era aparece só com o bloco principal; na próxima escolha, tenta de novo.
       console.error(erro);
-      ficha.pronto = null;
+      ficha.pronto = null; // na próxima escolha, tenta de novo
+      return false;
     }
   }
 
@@ -1107,10 +1108,10 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
       );
     },
 
-    /** Carrega os blocos que a era usa. Chamar antes de definirEra. */
+    /** Carrega os blocos que a era usa. Chamar antes de definirEra. Devolve false se algum não veio. */
     async prepararEra(era) {
       const pedidos = outros.filter((ficha) => ficha.eras.includes(era)).map((ficha) => (ficha.pronto ??= carregarBloco(ficha)));
-      await Promise.all(pedidos);
+      return (await Promise.all(pedidos)).every(Boolean);
     },
 
     /**

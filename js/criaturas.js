@@ -515,9 +515,10 @@ export function conferirCriatura(dados, meta) {
   if (pontos !== undefined && (!Array.isArray(pontos) || pontos.length < 3)) erros.push('"pontos" precisa de três ou mais pares [x, y]');
   else if (!lista.every((p) => numero(p?.[0]) && numero(p?.[1]))) erros.push('informe "pontos" ou então "x" e "y", com "raio" para andar em círculo');
   else if (Array.isArray(eras) && eras.some((era) => sai(lista, limitesDaEra(meta, era)))) erros.push('o trajeto sai do mapa');
-  for (const campo of ['velocidade', 'quantos', 'tamanho', 'altitude', 'clareira']) {
+  for (const campo of ['velocidade', 'raio', 'quantos', 'tamanho', 'altitude', 'clareira']) {
     if (((campo === 'velocidade' && !fixa) || dados[campo] !== undefined) && !(dados[campo] > 0)) erros.push(`"${campo}" deve ser um número maior que zero`);
   }
+  if (dados.quantos > 0 && !Number.isInteger(dados.quantos)) erros.push('"quantos" deve ser um número inteiro');
   if (fixa && dados.quantos > 1) erros.push('com "quantos", informe também "raio" ou "pontos"');
   if (dados.giro !== undefined && !numero(dados.giro)) erros.push('"giro" deve ser um número, em graus');
   if (someEm !== 'todos' && !Array.isArray(someEm)) erros.push('"someEm" deve ser "todos" ou uma lista de ids de eventos');
@@ -558,6 +559,7 @@ export function criarCriaturas(lista, terreno, camera, movimentoReduzido, prepar
     presenca: 0,
     figuras: null, // feitas em um momento calmo ou, no mais tardar, quando a criatura aparece
     soloMedido: false,
+    desenhada: false, // no último quadro; de longe, some antes de sair de vista
     nomeada: 0, // figura que leva o nome
   }));
 
@@ -726,7 +728,7 @@ export function criarCriaturas(lista, terreno, camera, movimentoReduzido, prepar
           criatura.presenca = alvo ? Math.min(1, criatura.presenca + passo) : Math.max(0, criatura.presenca - passo);
           mudou = true;
         }
-        if (criatura.presenca && !parado && !emCena) emCena = aVista(criatura);
+        if (criatura.presenca && !parado && !emCena) emCena = criatura.desenhada && aVista(criatura);
       }
       // A folga evita perder um quadro por diferença de arredondamento do relógio.
       if (emCena && espera >= QUADRO - 0.003) mudou = true;
@@ -750,6 +752,7 @@ export function criarCriaturas(lista, terreno, camera, movimentoReduzido, prepar
       for (const criatura of criaturas) {
         const { dados, modelo, trajeto, presenca } = criatura;
         if (criatura.objeto) criatura.objeto.visible = false;
+        criatura.desenhada = false;
         if (!presenca || !aVista(criatura)) continue;
         const distancia = camera.position.distanceTo(trajeto.esfera.center);
         const pixel = pixelEm(camera, trajeto.esfera.center, altura);
@@ -758,7 +761,7 @@ export function criarCriaturas(lista, terreno, camera, movimentoReduzido, prepar
         const surgir = (1 - smoothstep(distancia, ...DISTANCIA_SUMIR)) * smoothstep(pixels, ...PIXELS_MINIMOS);
         if (!surgir) continue;
         if (!criatura.figuras) moldar(criatura);
-        criatura.objeto.visible = true;
+        criatura.objeto.visible = criatura.desenhada = true;
         const escala = inteira * surgir * presenca;
         posar(criatura, escala, movimentoReduzido.matches ? 0.5 : 1);
         if (pixels < PIXELS_NOME) continue;

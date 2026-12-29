@@ -357,10 +357,9 @@ export function criarCamera(elemento, terreno, movimentoReduzido) {
       controles.maxDistance = Infinity;
       const pose = poseMapaTodo();
       controles.maxDistance = alcance = pose.distancia * 1.2;
-      if (vistaInteira) {
-        transicao = null;
-        posicionar(pose);
-      }
+      if (!vistaInteira) return;
+      if (transicao) transicao.destino = pose; // a caminho do mapa todo: só corrige a chegada
+      else posicionar(pose);
     },
 
     /** Recua para o mapa todo se a câmera olha para um trecho que vai sair, fora dos limites dados. */

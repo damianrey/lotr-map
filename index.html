@@ -10,7 +10,18 @@
     />
     <meta name="theme-color" content="#cbd6cf" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#131d24" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="data:," />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Mapa 3D das Eras" />
+    <meta property="og:description" content="Mapa 3D interativo da Terra-média e de Aman, com 19 acontecimentos animados. Projeto de fã, gratuito." />
+    <!-- A prévia dos links só aceita endereço completo. -->
+    <meta property="og:url" content="https://damianrey.github.io/lotr-map/" />
+    <meta property="og:image" content="https://damianrey.github.io/lotr-map/texturas/previa.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mapa 3D da Terra-média em estilo de cartografia antiga" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="texturas/icone.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/estilo.css" />
     <script type="importmap">
       {
@@ -110,7 +121,7 @@
         </header>
         <p id="evento-texto" aria-live="polite" aria-atomic="true"></p>
         <div class="linha-do-tempo">
-          <button type="button" id="evento-tocar" aria-label="Reproduzir">
+          <button type="button" id="evento-tocar" aria-label="Reproduzir" aria-describedby="evento-titulo evento-texto">
             <svg viewBox="0 0 18 18" aria-hidden="true">
               <path class="icone-tocar" d="M5 3l10 6-10 6z" />
               <path class="icone-pausar" d="M6 4v10M12 4v10" />

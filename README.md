@@ -2,6 +2,8 @@
 
 Mapa 3D interativo da Terra-média e de Aman, dos Anos das Árvores à Terceira Era. Site estático em HTML, CSS e JavaScript, sem build.
 
+**Abrir o mapa:** <https://damianrey.github.io/lotr-map/>
+
 Troque de era, explore o relevo, encontre criaturas em suas regiões e reproduza 19 acontecimentos, da Grande Jornada dos Eldar à Destruição do Anel. Funciona em computador e celular, com temas claro e escuro.
 
 Precisa de um navegador com WebGL 2 e *import maps*: Chrome ou Edge 108, Firefox 121, Safari 16.4 ou mais recentes.
@@ -24,6 +26,8 @@ O endereço guarda a era escolhida (`?era=0` para os Anos das Árvores, `?era=1`
 4. Em alguns minutos o site fica em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
 
 Não há build. Os caminhos são relativos e funcionam em qualquer subdiretório. O arquivo vazio `.nojekyll` faz o GitHub servir os arquivos como estão. Depois disso, cada envio para a `main` atualiza o site.
+
+Em uma cópia com outro endereço, troque o endereço em `og:url` e `og:image`, no `index.html`: são a prévia mostrada quando o link é compartilhado (`texturas/previa.jpg`).
 
 ## Controles
 

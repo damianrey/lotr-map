@@ -89,7 +89,7 @@
       "titulo": "Escurecimento de Valinor",
       "descricao": "Melkor e a aranha Ungoliant atacam as Duas Árvores, e a luz de Valinor se apaga.",
       "foco": { "x": -1780, "y": 270, "distancia": 150 },
-      "duracao": 82,
+      "duracao": 84,
       "lugares": ["ezellohar", "formenos", "hyarmentir", "taniquetil", "avathar", "valmar", "helcaraxe", "lammoth"],
       "etapas": [
         {
