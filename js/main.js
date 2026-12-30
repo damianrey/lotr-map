@@ -2,6 +2,7 @@
 
 import * as THREE from 'three';
 import { conferirCriatura, criarCriaturas } from './criaturas.js';
+import { prepararIdioma, t, traduzirDados, traduzirLugares } from './idioma.js';
 import { criarTerreno, ERAS, respirar } from './terreno.js';
 import { criarCamera } from './camera.js';
 import { criarConstrucoes, sitiosDe } from './construcoes.js';
@@ -13,21 +14,41 @@ import {
   ligarControles,
   ligarCriaturas,
   ligarEras,
-  ligarEventos,
+  ligarLinks,
+  ligarPainelDoEvento,
+  ligarSom,
   listarLugares,
   mostrarAviso,
 } from './interface.js';
+import { eraMaisProxima, ligarBusca, ligarFicha, NOMES_DAS_ERAS } from './busca.js';
+import { criarSequencia, emOrdem, ligarLinha } from './linha.js';
+import { criarSom } from './som.js';
+import { prepararCalendario } from './viagens.js';
 
 const ERA_INICIAL = 3;
 const RESPIRO = 10; // pixels entre a moldura do mapa e a interface
+const ABERTURA_DA_ERA = 2.6; // segundos com o nome da era na tela, quando a sequência muda de era
 const DURACAO_TROCA = 1.5; // segundos para uma terra afundar ou se erguer
 const FALTOU_MAPA = 'Não foi possível baixar o mapa dessa era. Verifique a conexão e escolha a era de novo.';
 const PAINEL_LATERAL = matchMedia('(max-height: 30rem) and (min-width: 36rem)'); // celular deitado, como no CSS
 
-// O endereço guarda a era (?era=0, 1, 2 ou 3), para que o link possa ser compartilhado.
-function lerEra() {
-  const pedida = new URLSearchParams(location.search).get('era');
-  return ERAS.find((era) => String(era) === pedida) ?? ERA_INICIAL;
+const proximoQuadro = () => new Promise((pronto) => requestAnimationFrame(pronto));
+
+const TOQUE = { distancia: 7, tempo: 500 }; // pixels e milissegundos: até aí, é um toque; depois, é arrastar
+
+// Distância da câmera ao visitar um lugar, conforme a importância. Lugares pequenos pedem uma vista de perto.
+const DISTANCIAS = { regiao: [150, 115, 85], mar: [190, 170, 130], serra: [130, 105, 85], agua: [105, 85, 70], mata: [95, 85, 70] };
+const distanciaDe = ({ tipo, importancia }) => (DISTANCIAS[tipo] ?? [52, 48, 44])[importancia - 1];
+
+// O endereço guarda a era e, se houver, o evento ou o lugar aberto, para o link poder ser compartilhado:
+// ?era=3, ?era=1&lugar=gondolin, ?era=2&evento=queda-de-numenor.
+function lerEndereco(lugares, eventos) {
+  const pedido = new URLSearchParams(location.search);
+  const era = ERAS.find((e) => String(e) === pedido.get('era')) ?? ERA_INICIAL;
+  const evento = eventos.find(({ id }) => id === pedido.get('evento'));
+  if (evento) return { era: ERAS.includes(evento.era) ? evento.era : era, evento };
+  const lugar = lugares.find(({ id }) => id === pedido.get('lugar'));
+  return lugar ? { era: eraMaisProxima(lugar, era), lugar } : { era };
 }
 
 async function carregarJson(caminho) {
@@ -69,6 +90,9 @@ function criarAmbiente(cena, { sol, ceu }) {
     cena.background.set(cores.fundo).lerp(NOITE.fundo, escuridao * 0.85);
   }
   return {
+    get escuridao() {
+      return escuridao;
+    },
     definirCores(novas) {
       cores = novas;
       iluminar();
@@ -124,6 +148,7 @@ function vigiarRitmo(renderizador, aoMudar) {
 }
 
 async function iniciar() {
+  await prepararIdioma(carregarJson); // os dados já vêm vindo, pedidos no index.html
   const aparelhoSimples = matchMedia('(pointer: coarse)').matches;
 
   let renderizador;
@@ -142,7 +167,7 @@ async function iniciar() {
   tela.setAttribute('role', 'application');
   tela.setAttribute(
     'aria-label',
-    'Mapa 3D da Terra-média e de Aman. Setas movem, Q e E giram, R e F inclinam, mais e menos dão zoom, 0 mostra o mapa todo.',
+    t('Mapa 3D da Terra-média e de Aman. Setas movem, Q e E giram, R e F inclinam, mais e menos dão zoom, 0 mostra o mapa todo.'),
   );
 
   const [relevo, { lugares }, { eventos }, { criaturas: bestiario }] = await Promise.all([
@@ -155,6 +180,16 @@ async function iniciar() {
       return { criaturas: [] };
     }),
   ]);
+  traduzirLugares(lugares);
+  traduzirDados(eventos);
+  traduzirDados(bestiario);
+  // As fichas não atrasam a abertura do mapa; sem elas, a ficha mostra só o nome.
+  const fichas = carregarJson('dados/fichas.json')
+    .then((textos) => traduzirDados(textos, true))
+    .catch((erro) => {
+      console.error(erro);
+      return {};
+    });
   const idsEventos = new Set(eventos.map((evento) => evento.id));
   const criaturasValidas = bestiario.filter((criatura) => {
     const erros = conferirCriatura(criatura, relevo.meta);
@@ -172,9 +207,9 @@ async function iniciar() {
     simples: aparelhoSimples,
     anisotropia: Math.min(8, renderizador.capabilities.getMaxAnisotropy()),
   });
-  const pedida = lerEra();
-  const inteira = await terreno.prepararEra(pedida);
-  const era = inteira ? pedida : ERA_INICIAL; // a inicial não depende de blocos extras
+  const pedido = lerEndereco(lugares, eventos);
+  const inteira = await terreno.prepararEra(pedido.era);
+  const era = inteira ? pedido.era : ERA_INICIAL; // a inicial não depende de blocos extras
   await respirar();
   terreno.definirEra(era);
   await respirar();
@@ -205,7 +240,8 @@ async function iniciar() {
 
   // Um evento com erro no JSON fica fora da lista, sem derrubar os outros.
   const ids = new Set(lugares.map((lugar) => lugar.id));
-  const eventosValidos = eventos.filter((evento) => {
+  eventos.forEach(prepararCalendario);
+  const eventosValidos = emOrdem(eventos).filter((evento) => {
     const erros = conferirEvento(evento, terreno, ids);
     if (erros.length) console.error(`eventos.json, "${evento.id}": ${erros.join('; ')}`);
     return !erros.length;
@@ -227,6 +263,13 @@ async function iniciar() {
 
   await respirar();
 
+  // A moldura muda de tamanho com a era.
+  const conferirMapa = () => {
+    if (terreno.limites === mapaMostrado) return;
+    acompanharMapa();
+    camera.ajustarAoMapa();
+  };
+
   let precisaDesenhar = true;
   acompanharTema((cores) => {
     ambiente.definirCores(cores);
@@ -236,72 +279,200 @@ async function iniciar() {
     precisaDesenhar = true;
   });
 
-  const [cabecalho, controles, painelEvento, ajuda, menuEventos] = [
+  const [cabecalho, controles, painelEvento, painelFicha, ajuda, menuEventos, menuBusca] = [
     'cabecalho',
     'controles',
     'reprodutor',
+    'ficha',
     'ajuda',
     'eventos-menu',
+    'busca-menu',
   ].map((id) => document.getElementById(id));
   // Avisa a câmera e os nomes de quanto da tela a interface ocupa.
   const medirInterface = () => {
     const { clientWidth: largura, clientHeight: altura } = recipiente;
     if (!largura || !altura) return;
-    // Com o celular deitado, o evento fica à esquerda e o mapa usa o resto da largura.
-    const aoLado = PAINEL_LATERAL.matches && !painelEvento.hidden;
-    const embaixo = [controles, painelEvento].filter((p) => !p.hidden && !(aoLado && p === painelEvento));
+    // Com o celular deitado, o evento ou a ficha fica à esquerda e o mapa usa o resto da largura.
+    const painel = [painelEvento, painelFicha].find((p) => !p.hidden);
+    const aoLado = PAINEL_LATERAL.matches && painel;
+    const embaixo = aoLado || !painel ? [controles] : [controles, painel];
     const base = Math.min(...embaixo.map((p) => p.getBoundingClientRect().top));
     camera.redimensionar(largura, altura, {
       topo: Math.min(cabecalho.getBoundingClientRect().bottom + RESPIRO, altura * 0.3),
       base: Math.min(altura - base + RESPIRO, altura * 0.42),
-      esquerda: aoLado ? painelEvento.getBoundingClientRect().right : 0,
+      esquerda: aoLado ? painel.getBoundingClientRect().right : 0,
     });
-    nomes.definirObstaculos([cabecalho, controles, painelEvento, ajuda, menuEventos]);
+    nomes.definirObstaculos([cabecalho, controles, painelEvento, painelFicha, ajuda, menuEventos, menuBusca]);
     precisaDesenhar = true;
   };
 
   // A interface aparece antes do primeiro enquadramento, que depende do tamanho dela.
   ligarControles(camera);
   let eraAtual = era;
-  const listaEventos = ligarEventos(eventosValidos, reprodutor, (evento) => {
+  let eventoAberto = null;
+  const guardarEndereco = () => {
+    const partes = {};
+    const idioma = new URLSearchParams(location.search).get('lang');
+    if (idioma) partes.lang = idioma;
+    partes.era = eraAtual;
+    if (eventoAberto) partes.evento = eventoAberto.id;
+    else if (ficha.lugar) partes.lugar = ficha.lugar.id;
+    history.replaceState(null, '', `?${new URLSearchParams(partes)}`);
+  };
+  const ficha = ligarFicha({
+    eventos: eventosValidos,
+    fichas,
+    aoAbrirEvento: abrirEvento,
+    aoFechar() {
+      nomes.destacar();
+      guardarEndereco();
+      precisaDesenhar = true;
+    },
+  });
+  const painelDoEvento = ligarPainelDoEvento(reprodutor, (evento) => {
+    if (evento) ficha.fechar();
     // A rota se apoia no relevo: se ele ainda estiver se movendo, vai direto ao fim.
     if (evento && terreno.emTransicao()) terreno.definirEra(evento.era);
     // Ao fechar, a terra que o evento afundou volta a se erguer.
     if (!evento && terreno.alagado()) terreno.definirEra(eraAtual, movimentoReduzido.matches ? 0 : DURACAO_TROCA);
     nomes.destacar(evento?.lugares);
+    nomes.definirEpoca(evento ?? undefined);
     criaturas.definirEvento(evento?.id ?? null);
+    eventoAberto = evento;
+    linha.marcar(evento);
+    if (evento) sequencia.acompanhar(evento);
+    else if (!passando) sequencia.parar();
+    guardarEndereco();
   });
-  listaEventos.mostrarEra(era);
+  const sequencia = criarSequencia(eventosValidos, reprodutor, abrirEvento);
+  const linha = ligarLinha(eventosValidos, { aoEscolher: abrirEvento, aoAssistir: sequencia.comecar });
+  linha.mostrarEra(era);
   listarLugares(lugares, era, criaturas.nomesDaEra(era));
   if (criaturasValidas.length) ligarCriaturas(criaturas.ligar);
+  const som = criarSom(terreno, () => ({ vista: camera.vista, escuridao: ambiente.escuridao, momento: reprodutor.momento }));
+  ligarSom(som);
   let ultimoPedido = era;
-  const escolhaDeEra = ligarEras(era, async (nova) => {
+  const escolhaDeEra = ligarEras(era, (nova) => {
+    desistir();
+    trocarEra(nova);
+  });
+  const busca = ligarBusca(lugares, eventosValidos, ({ lugar, evento }) => {
+    if (evento) abrirEvento(evento);
+    else visitarLugar(lugar);
+  });
+  busca.mostrarEra(era);
+  ligarLinks();
+
+  // Com `imediata`, o mapa já fica pronto para receber um evento ou uma visita.
+  // Devolve false se a era não veio ou se outra foi escolhida no caminho.
+  async function trocarEra(nova, imediata = false) {
+    if (nova === eraAtual && nova === ultimoPedido) return true;
     ultimoPedido = nova;
-    listaEventos.esperar(true);
+    escolhaDeEra.marcar(nova);
+    linha.esperar(true);
     const demora = setTimeout(() => ultimoPedido === nova && mostrarAviso('Desenhando o mapa…'), 300);
     const completa = await terreno.prepararEra(nova); // só demora na primeira vez, se a era usa um bloco ainda não carregado
     clearTimeout(demora);
-    if (ultimoPedido !== nova) return;
-    listaEventos.esperar(false);
+    if (ultimoPedido !== nova) return false;
+    linha.esperar(false);
     esconderAviso();
     if (!completa) {
       ultimoPedido = eraAtual;
       escolhaDeEra.marcar(eraAtual);
       mostrarAviso(FALTOU_MAPA, 8);
-      return;
+      return false;
     }
-    if (eraAtual === nova) return;
+    if (eraAtual === nova) return true;
     reprodutor.fechar();
+    ficha.fechar();
     eraAtual = nova;
-    listaEventos.mostrarEra(nova);
+    linha.mostrarEra(nova);
+    busca.mostrarEra(nova);
     listarLugares(lugares, nova, criaturas.nomesDaEra(nova));
     camera.deixarTrecho(terreno.limitesDaEra(nova));
-    terreno.definirEra(nova, movimentoReduzido.matches ? 0 : DURACAO_TROCA);
+    terreno.definirEra(nova, imediata || movimentoReduzido.matches ? 0 : DURACAO_TROCA);
+    if (imediata) conferirMapa();
     construcoes.definirEra(nova);
     criaturas.definirEra(nova);
     nomes.definirEra(nova);
     precisaDesenhar = true;
-    history.replaceState(null, '', `?era=${nova}`);
+    guardarEndereco();
+    return true;
+  }
+
+  let passando = 0; // número da passagem para outro evento em andamento, ou 0
+  let passagens = 0;
+
+  // A pessoa fez outra coisa: o evento que ia abrir não abre mais, e a sequência acaba.
+  function desistir() {
+    passando = 0;
+    sequencia.parar();
+  }
+
+  async function abrirEvento(evento) {
+    const esta = ++passagens;
+    passando = esta;
+    const focado = document.activeElement;
+    const noPainel = painelEvento.contains(focado);
+    const outraEra = sequencia.ativa && evento.era !== eraAtual;
+    // Em sequência, a troca de era é mostrada no mapa todo antes do evento.
+    let pronto = await trocarEra(evento.era, !outraEra);
+    if (pronto && outraEra && passando === esta) {
+      camera.mapaTodo();
+      mostrarAviso(NOMES_DAS_ERAS[evento.era], ABERTURA_DA_ERA);
+      const inicio = performance.now();
+      while (terreno.emTransicao() || performance.now() - inicio < ABERTURA_DA_ERA * 1000) await proximoQuadro();
+      pronto = eraAtual === evento.era;
+    }
+    if (passando !== esta) return;
+    if (!pronto) {
+      desistir();
+      return;
+    }
+    painelDoEvento.abrir(evento, sequencia.ativa || undefined);
+    passando = 0;
+    // Quem usava o painel continua no mesmo botão; a sequência não tira o foco de outro lugar.
+    const volta = noPainel && !focado.disabled && focado.checkVisibility() ? focado : document.getElementById('evento-tocar');
+    if (noPainel || !sequencia.ativa || document.activeElement === document.body) volta.focus({ preventScroll: true });
+  }
+
+  function mostrarFicha(lugar, foco) {
+    desistir();
+    ficha.abrir(lugar, eraAtual, foco);
+    nomes.destacar([lugar.id], lugar.id);
+    guardarEndereco();
+    medirInterface(); // a câmera precisa saber onde a ficha ficou
+  }
+
+  async function visitarLugar(lugar) {
+    desistir();
+    if (!(await trocarEra(eraMaisProxima(lugar, eraAtual), true))) return;
+    reprodutor.fechar();
+    mostrarFicha(lugar, document.querySelector('#busca summary'));
+    camera.visitar({ x: lugar.x, y: lugar.y, distancia: distanciaDe(lugar) });
+  }
+
+  /* Tocar em um nome ou em uma construção abre a ficha. Durante um evento, o toque só mexe no mapa. */
+  let toque = null;
+  tela.addEventListener('pointerdown', (evento) => {
+    // Um segundo dedo desfaz o toque: é pinça ou giro.
+    toque = evento.isPrimary && evento.button === 0 ? { x: evento.offsetX, y: evento.offsetY, quando: evento.timeStamp } : null;
+  });
+  tela.addEventListener('pointerup', (evento) => {
+    const inicio = toque;
+    toque = null;
+    if (!inicio || eventoAberto || evento.timeStamp - inicio.quando > TOQUE.tempo) return;
+    if (Math.hypot(evento.offsetX - inicio.x, evento.offsetY - inicio.y) > TOQUE.distancia) return;
+    const lugar = nomes.lugarEm(inicio.x, inicio.y);
+    if (!lugar) return;
+    mostrarFicha(lugar);
+    // Só mexe na câmera se a ficha cobriu o lugar tocado.
+    const { top, left, right } = painelFicha.getBoundingClientRect();
+    if (inicio.y > top - RESPIRO && inicio.x > left - RESPIRO && inicio.x < right + RESPIRO) camera.visitar({ x: lugar.x, y: lugar.y });
+  });
+  tela.addEventListener('pointermove', (evento) => {
+    if (evento.pointerType !== 'mouse' || evento.buttons) return;
+    tela.classList.toggle('sobre-lugar', !eventoAberto && Boolean(nomes.lugarEm(evento.offsetX, evento.offsetY)));
   });
 
   let densidade = 0;
@@ -319,8 +490,8 @@ async function iniciar() {
   };
   new ResizeObserver(redimensionar).observe(recipiente);
   const observadorPaineis = new ResizeObserver(medirInterface);
-  for (const painel of [cabecalho, painelEvento, ajuda, menuEventos]) observadorPaineis.observe(painel);
-  document.getElementById('eventos').addEventListener('toggle', medirInterface);
+  for (const painel of [cabecalho, painelEvento, painelFicha, ajuda, menuEventos, menuBusca]) observadorPaineis.observe(painel);
+  for (const id of ['eventos', 'busca']) document.getElementById(id).addEventListener('toggle', medirInterface);
   // Trocar de monitor pode mudar a densidade sem mudar o tamanho da janela.
   const vigiarDensidade = () =>
     matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => (redimensionar(), vigiarDensidade()), { once: true });
@@ -347,6 +518,7 @@ async function iniciar() {
     const dt = Math.min((agora - ultimo) / 1000, 0.1);
     ultimo = agora;
     const eventoMudou = reprodutor.atualizar(dt); // antes do terreno, que ele pode afundar
+    if (!passando) sequencia.atualizar(dt);
     const relevoMudou = terreno.atualizar(dt);
     if (relevoMudou || sombraVelha) sombraVelha++;
     const refazerSombra = sombraVelha && (!relevoMudou || sombraVelha >= QUADROS_POR_SOMBRA);
@@ -354,13 +526,11 @@ async function iniciar() {
       renderizador.shadowMap.needsUpdate = true;
       sombraVelha = 0;
     }
-    if (terreno.limites !== mapaMostrado) {
-      acompanharMapa();
-      camera.ajustarAoMapa();
-    }
+    conferirMapa();
     const obrasMudaram = construcoes.atualizar(dt);
     const cameraMudou = camera.atualizar(agora, dt);
     const criaturasMudaram = criaturas.atualizar(dt);
+    som.atualizar(dt);
     const cenaMudou =
       cameraMudou || criaturasMudaram || relevoMudou || refazerSombra || eventoMudou || obrasMudaram || precisaDesenhar;
     precisaDesenhar = false;
@@ -376,6 +546,8 @@ async function iniciar() {
   });
 
   if (!inteira) setTimeout(() => mostrarAviso(FALTOU_MAPA, 8));
+  else if (eventosValidos.includes(pedido.evento)) abrirEvento(pedido.evento);
+  else if (pedido.lugar) visitarLugar(pedido.lugar);
 
   tela.addEventListener('webglcontextrestored', () => {
     renderizador.shadowMap.needsUpdate = true;
@@ -385,7 +557,14 @@ async function iniciar() {
   esconderAviso();
 }
 
-iniciar().catch((erro) => {
-  console.error(erro);
-  mostrarAviso('O mapa não carregou. Verifique a conexão e recarregue a página.');
-});
+// Só depois de o mapa abrir, para não disputar a conexão com ele.
+function guardarParaUsoSemInternet() {
+  navigator.serviceWorker?.register('sw.js').catch((erro) => console.warn('O mapa não ficará guardado para uso sem internet.', erro));
+}
+
+iniciar()
+  .catch((erro) => {
+    console.error(erro);
+    mostrarAviso('O mapa não carregou. Verifique a conexão e recarregue a página.');
+  })
+  .then(guardarParaUsoSemInternet);

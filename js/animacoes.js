@@ -5,277 +5,36 @@
 import * as THREE from 'three';
 import { acaso, juntar } from './construcoes.js';
 import { bola, FIGURAS_MARCHA, FIGURAS_VOO, haste } from './figuras.js';
+import { criarCaminho, criarLinha, criarMarca, MARCAS, naTela, pixelEm } from './rotas.js';
 import { ERAS, MILHAS_POR_UNIDADE } from './terreno.js';
+import { conferirViagens, criarViagens } from './viagens.js';
 
 const { clamp: limitar, lerp: misturar } = THREE.MathUtils;
 const suave = (t) => t * t * (3 - 2 * t);
 
 const VISTA_PADRAO = { distancia: 60, inclinacao: 0.8, giro: 0 };
-const SEGUIR_MARCA = 0.7; // 0: câmera no centro da rota; 1: câmera colada na marca
 const APROXIMACAO = 3.5; // segundos, no máximo, para a câmera passar de uma etapa à outra
 
-/* ---------- caminho: curva suave pelos pontos do JSON, apoiada no relevo ---------- */
-
-const ALTURA_CAMINHO = 0.12;
-const PASSO_CAMINHO = 0.35; // unidades entre amostras
-const VIZINHAS = 5; // amostras de cada lado que suavizam a altura
-
-function criarCaminho(pontosEmMilhas, terreno) {
-  const { emMilhas } = terreno;
-  const soloEm = (p) => {
-    const { x, y } = emMilhas(p);
-    return terreno.alturaEm(x, y);
-  };
-  const base = pontosEmMilhas.map(([x, y]) => terreno.paraCena(x, y));
-  let pontos = base;
-  let comprimento = 0;
-  if (base.length > 1) {
-    const curva = new THREE.CatmullRomCurve3(base, false, 'centripetal');
-    curva.arcLengthDivisions = base.length * 40;
-    comprimento = curva.getLength();
-    pontos = curva.getSpacedPoints(Math.max(1, Math.ceil(comprimento / PASSO_CAMINHO)));
-  }
-  const total = pontos.length;
-  // Passa por cima das facetas do relevo em vez de repetir cada quina delas.
-  const solo = pontos.map(soloEm);
-  pontos.forEach((p, i) => {
-    const perto = solo.slice(Math.max(0, i - VIZINHAS), i + VIZINHAS + 1);
-    const media = perto.reduce((soma, h) => soma + h, 0) / perto.length;
-    p.y = Math.max(media, solo[i]) + ALTURA_CAMINHO;
-  });
-
-  const caixa = new THREE.Box3().setFromPoints(pontos);
-  const centro = caixa.getCenter(new THREE.Vector3());
-  const tamanho = caixa.getSize(new THREE.Vector3());
-  const alvo = new THREE.Vector3();
-
-  const trecho = (s) => {
-    // Pontos repetidos dão um caminho sem comprimento.
-    const i = comprimento ? limitar(s / comprimento, 0, 1) * (total - 1) : 0;
-    const antes = Math.min(Math.floor(i), total - 2);
-    return [antes, i - antes];
-  };
-
-  /** Ponto a `s` unidades do começo. */
-  function em(s, destino) {
-    if (total === 1) return destino.copy(pontos[0]);
-    const [antes, resto] = trecho(s);
-    return destino.lerpVectors(pontos[antes], pontos[antes + 1], resto);
-  }
-
-  return {
-    pontos,
-    comprimento,
-    em,
-    soloEm,
-
-    /** Direção horizontal da marcha. Parado, olha para o sul. */
-    direcaoEm(s, destino) {
-      if (total === 1) return destino.set(0, 0, 1);
-      const [antes] = trecho(s);
-      return destino
-        .subVectors(pontos[Math.min(antes + 3, total - 1)], pontos[Math.max(antes - 2, 0)])
-        .setY(0)
-        .normalize();
-    },
-
-    /** Enquadramento sugerido quando a etapa não define o próprio foco. */
-    vista(progresso) {
-      alvo.lerpVectors(centro, em(progresso * comprimento, alvo), SEGUIR_MARCA);
-      const extensao = Math.max(tamanho.x, tamanho.z * 1.4);
-      return { ...emMilhas(alvo), distancia: limitar(extensao * 1.5 + 25, 35, 160) };
-    },
-  };
-}
-
 /* ---------- rota: linha que avança pelo relevo, com uma marca na ponta ---------- */
-
-function criarMaterialRota() {
-  return new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-    forceSinglePass: true, // a face de trás não precisa de uma passagem só dela
-    uniforms: {
-      tela: { value: new THREE.Vector2(1, 1) },
-      cor: { value: new THREE.Color() },
-      halo: { value: new THREE.Color() },
-      ate: { value: 0 },
-      alfa: { value: 1 },
-    },
-    // A largura é fixa em pixels, para a linha ser legível em qualquer zoom.
-    vertexShader: /* glsl */ `
-      #define LARGURA 8.0
-      uniform vec2 tela;
-      attribute vec3 direcao;
-      attribute float lado;
-      attribute float percurso;
-      varying float vPixels;
-      varying float vPercurso;
-      void main() {
-        vec4 aqui = modelViewMatrix * vec4(position, 1.0);
-        vec4 a = projectionMatrix * aqui;
-        vec4 b = projectionMatrix * modelViewMatrix * vec4(position + direcao * 0.05, 1.0);
-        vec2 d = (b.xy / b.w - a.xy / a.w) * tela;
-        d = dot(d, d) > 1e-12 ? normalize(d) : vec2(1.0, 0.0);
-        // Profundidade um pouco mais perto da câmera: as facetas do relevo não cortam a linha.
-        vec4 perto = projectionMatrix * vec4(aqui.xyz * (1.0 - 2.4 / length(aqui.xyz)), 1.0);
-        gl_Position = vec4(a.xy + vec2(-d.y, d.x) * lado * LARGURA / tela * a.w, perto.z / perto.w * a.w, a.w);
-        vPixels = lado * LARGURA * 0.5;
-        vPercurso = percurso;
-      }`,
-    fragmentShader: /* glsl */ `
-      uniform vec3 cor;
-      uniform vec3 halo;
-      uniform float ate;
-      uniform float alfa;
-      varying float vPixels;
-      varying float vPercurso;
-      void main() {
-        if (vPercurso > ate) discard;
-        float d = abs(vPixels);
-        float traco = 1.0 - smoothstep(1.3, 2.3, d);
-        float borda = 1.0 - smoothstep(2.6, 4.0, d);
-        gl_FragColor = vec4(mix(halo, cor, traco), max(traco, borda * 0.8) * alfa);
-        #include <colorspace_fragment>
-      }`,
-  });
-}
 
 function criarRota(etapa, { terreno, marcaDe }) {
   const caminho = criarCaminho(etapa.pontos, terreno);
   const { pontos, comprimento } = caminho;
-  const total = pontos.length;
-
-  const posicoes = [];
-  const direcoes = [];
-  const lados = [];
-  const percursos = [];
-  const indices = [];
-  const direcao = new THREE.Vector3();
-  pontos.forEach((p, i) => {
-    direcao.subVectors(pontos[Math.min(i + 1, total - 1)], pontos[Math.max(i - 1, 0)]).normalize();
-    for (const lado of [-1, 1]) {
-      posicoes.push(p.x, p.y, p.z);
-      direcoes.push(direcao.x, direcao.y, direcao.z);
-      lados.push(lado);
-      percursos.push((i / (total - 1)) * comprimento);
-    }
-    if (i) indices.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2, i * 2 - 1, i * 2 + 1);
-  });
-  const geometria = new THREE.BufferGeometry();
-  geometria.setAttribute('position', new THREE.Float32BufferAttribute(posicoes, 3));
-  geometria.setAttribute('direcao', new THREE.Float32BufferAttribute(direcoes, 3));
-  geometria.setAttribute('lado', new THREE.Float32BufferAttribute(lados, 1));
-  geometria.setAttribute('percurso', new THREE.Float32BufferAttribute(percursos, 1));
-  geometria.setIndex(indices);
-
-  const material = criarMaterialRota();
-  const linha = new THREE.Mesh(geometria, material);
-  linha.renderOrder = 4;
-  linha.frustumCulled = false;
+  const linha = criarLinha(pontos, pontos.map((p, i) => (i / (pontos.length - 1)) * comprimento));
   const marca = marcaDe(etapa.marca ?? 'ponto');
   const ponta = new THREE.Vector3();
 
   return {
-    objeto: linha,
+    objeto: linha.objeto,
     vista: caminho.vista,
 
     definir({ progresso, presenca, atual }) {
-      linha.visible = progresso > 0 && presenca > 0;
-      material.uniforms.ate.value = progresso * comprimento;
-      material.uniforms.alfa.value = presenca;
+      linha.definir(progresso * comprimento, presenca);
       if (atual) marca.colocar(caminho.em(progresso * comprimento, ponta));
     },
 
-    definirCores(cores) {
-      material.uniforms.cor.value.set(etapa.cor ?? cores.destaque);
-      material.uniforms.halo.value.set(cores.haloRota);
-    },
-
-    ajustarTela(camera, largura, altura) {
-      material.uniforms.tela.value.set(largura, altura);
-    },
-  };
-}
-
-/* ---------- marcas: o que se move na ponta de uma rota ---------- */
-
-const ALTURA_HASTE = 11; // pixels
-
-// As marcas são modeladas em pixels e viradas para a câmera a cada quadro.
-const MARCAS = {
-  anel() {
-    const corpo = new THREE.Group();
-    const aro = new THREE.TorusGeometry(9, 2.3, 14, 48);
-    const contorno = new THREE.TorusGeometry(9, 3.6, 14, 48);
-    corpo.add(
-      new THREE.Mesh(contorno, new THREE.MeshBasicMaterial({ color: '#2a1a08', side: THREE.BackSide })),
-      new THREE.Mesh(
-        aro,
-        new THREE.MeshPhongMaterial({ color: '#e0a52a', emissive: '#6b4204', specular: '#fff2c4', shininess: 45 }),
-      ),
-    );
-    corpo.position.y = ALTURA_HASTE + 12;
-    return { corpo, raio: 13, balanco: 0.7 };
-  },
-  ponto() {
-    const corpo = new THREE.Group();
-    corpo.add(
-      new THREE.Mesh(new THREE.SphereGeometry(7.4, 24, 16), new THREE.MeshBasicMaterial({ color: '#2a1a08', side: THREE.BackSide })),
-      new THREE.Mesh(new THREE.SphereGeometry(6, 24, 16), new THREE.MeshPhongMaterial({ color: '#a8323f', emissive: '#4a0f18' })),
-    );
-    corpo.position.y = ALTURA_HASTE + 7;
-    return { corpo, raio: 8, balanco: 0 };
-  },
-};
-
-function criarMarca(nome) {
-  const { corpo, raio, balanco } = MARCAS[nome]();
-  const grupo = new THREE.Group();
-  const haste = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.9, 0.9, ALTURA_HASTE, 8).translate(0, ALTURA_HASTE / 2, 0),
-    new THREE.MeshBasicMaterial({ color: '#2a1a08' }),
-  );
-  grupo.add(haste, corpo);
-  grupo.visible = false;
-  grupo.traverse((o) => {
-    o.renderOrder = 10;
-    o.frustumCulled = false;
-  });
-  // A marca aparece mesmo atrás de uma montanha: limpa a profundidade antes de ser desenhada.
-  // "transparent" a coloca na última fila, depois do mar e das linhas.
-  haste.material.transparent = true;
-  for (const malha of corpo.children) malha.material.transparent = true;
-  haste.onBeforeRender = (renderizador) => renderizador.clearDepth();
-
-  const projetado = new THREE.Vector3();
-  return {
-    grupo,
-    esconder() {
-      grupo.visible = false;
-    },
-    colocar(ponto) {
-      grupo.position.copy(ponto);
-      grupo.visible = true;
-    },
-    balancar(tempo) {
-      corpo.rotation.y = Math.sin(tempo * 1.6) * balanco;
-    },
-    ajustarTela(camera, altura) {
-      const distancia = camera.position.distanceTo(grupo.position);
-      grupo.scale.setScalar((2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * distancia) / altura);
-      grupo.quaternion.copy(camera.quaternion);
-    },
-    /** Área da tela coberta pela marca, para os nomes desviarem dela. */
-    caixa(camera, largura, altura) {
-      if (!grupo.visible) return null;
-      projetado.copy(grupo.position).project(camera);
-      if (projetado.z > 1) return null;
-      const x = ((projetado.x + 1) / 2) * largura;
-      const y = ((1 - projetado.y) / 2) * altura - corpo.position.y;
-      return { x0: x - raio, x1: x + raio, y0: y - raio, y1: y + raio };
-    },
+    definirCores: (cores) => linha.definirCores(etapa.cor ?? cores.destaque, cores.haloRota),
+    ajustarTela: (camera, largura, altura) => linha.ajustarTela(largura, altura),
   };
 }
 
@@ -289,6 +48,7 @@ const POVOS = {
   numenor: { corpo: '#6a4a9e', bandeira: '#6a4a9e' },
   valinor: { corpo: '#e9c65a', bandeira: '#e9c65a' },
   ents: { corpo: '#48702c', bandeira: '#48702c' },
+  hobbits: { corpo: '#8c8420', bandeira: '#8c8420' },
   teleri: { corpo: '#8fc3cf', bandeira: '#3d8fa3' },
   sombra: { corpo: '#2b1f2a', bandeira: '#a3202c' },
 };
@@ -372,17 +132,6 @@ const FORMACOES = {
   exercito: { colunas: 4, passo: 7.5, tamanhos: [8, 20, 40], cadencia: 9, salto: 1.3 },
   navios: { colunas: 3, passo: 21, tamanhos: [3, 6, 12], cadencia: 1.6, salto: 0.7 },
 };
-
-// Unidades da cena que ocupam um pixel da tela, na distância do ponto.
-export const pixelEm = (camera, ponto, altura) =>
-  (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.distanceTo(ponto)) / altura;
-
-const projetado = new THREE.Vector3();
-export function naTela(ponto, camera, largura, altura) {
-  projetado.copy(ponto).project(camera);
-  if (projetado.z > 1) return null;
-  return { x: ((projetado.x + 1) / 2) * largura, y: ((1 - projetado.y) / 2) * altura };
-}
 
 function criarBandeira(cor) {
   const pano = new THREE.Shape([[0, 0], [17, 0], [12.5, 5.5], [17, 11], [0, 11]].map((p) => new THREE.Vector2(...p)));
@@ -519,7 +268,7 @@ const PORTES = [1, 1.35, 1.75]; // "tamanho" 1, 2 e 3
 function criarMarcha(etapa, { terreno, id, movimentoReduzido }) {
   const caminho = criarCaminho(etapa.pontos, terreno);
   const modelo = FIGURAS_MARCHA[etapa.figura];
-  const { corpo, brasas, partes = [] } = modelo.criar();
+  const { corpo, brasas, partes = [], gomos } = modelo.criar();
   const porte = PORTES[(etapa.tamanho ?? 1) - 1];
   const tinta = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
   const tintaContorno = materialDeContorno(0.7 / porte);
@@ -530,11 +279,14 @@ function criarMarcha(etapa, { terreno, id, movimentoReduzido }) {
     figura.add(malha);
     return malha;
   };
-  peca(corpo);
-  if (brasas) figura.add(new THREE.Mesh(brasas, new THREE.MeshBasicMaterial({ vertexColors: true })));
-  const moveis = partes.map(({ geometria, pivo }) => {
+  const acesa = (geometria) => new THREE.Mesh(geometria, new THREE.MeshBasicMaterial({ vertexColors: true }));
+  const anel = gomos?.map(peca); // corpo em gomos, que seguem um ao outro pelo caminho
+  if (corpo) peca(corpo);
+  if (brasas) figura.add(acesa(brasas));
+  const moveis = partes.map(({ geometria, pivo, brasas: olhos }) => {
     const malha = peca(geometria);
     malha.position.set(...pivo);
+    if (olhos) malha.add(acesa(olhos));
     return malha;
   });
   figura.traverse((o) => {
@@ -543,6 +295,25 @@ function criarMarcha(etapa, { terreno, id, movimentoReduzido }) {
 
   const estado = { progresso: 0, presenca: 0, tempo: 0 };
   const direcao = new THREE.Vector3();
+  const cabeca = new THREE.Vector3();
+
+  // Serpenteia ao andar; antes do ponto de partida, o corpo se estende para trás em linha reta.
+  function posarGomos(s, escala, andando, tempo) {
+    anel.forEach((gomo, k) => {
+      const onde = s - k * modelo.vaoGomos * escala;
+      const fase = tempo * modelo.cadencia - k * 0.75;
+      caminho.em(Math.max(onde, 0), gomo.position);
+      caminho.direcaoEm(Math.max(onde, 0), direcao);
+      gomo.position.addScaledVector(direcao, Math.min(onde, 0));
+      const desvio = Math.sin(fase * andando) * 2.4 * escala;
+      gomo.position.x += direcao.z * desvio;
+      gomo.position.z -= direcao.x * desvio;
+      gomo.position.y = caminho.soloEm(gomo.position);
+      gomo.rotation.y = Math.atan2(direcao.x, direcao.z) + Math.cos(fase) * 0.28 * andando;
+      gomo.scale.setScalar(escala);
+    });
+    return anel[0].position;
+  }
 
   return {
     objeto: figura,
@@ -558,18 +329,23 @@ function criarMarcha(etapa, { terreno, id, movimentoReduzido }) {
       const { progresso, presenca, tempo } = estado;
       if (!presenca) return null;
       const s = progresso * caminho.comprimento;
-      caminho.em(s, figura.position);
-      caminho.direcaoEm(s, direcao);
-      const pixel = pixelEm(camera, figura.position, altura) * porte;
+      caminho.em(s, cabeca);
+      const pixel = pixelEm(camera, cabeca, altura) * porte;
       const andando = progresso > 0 && progresso < 1 && !movimentoReduzido.matches ? 1 : 0;
-      const ciclo = tempo * modelo.cadencia;
-      figura.position.y = caminho.soloEm(figura.position) + Math.abs(Math.sin(ciclo)) * (modelo.salto ?? 0) * andando * pixel;
-      figura.rotation.y = Math.atan2(direcao.x, direcao.z);
-      figura.scale.setScalar(pixel * presenca);
+      const ciclo = tempo * (modelo.cadenciaMarcha ?? modelo.cadencia);
+      if (anel) {
+        cabeca.copy(posarGomos(s, pixel * presenca, andando, tempo));
+      } else {
+        caminho.direcaoEm(s, direcao);
+        cabeca.y = caminho.soloEm(cabeca) + Math.abs(Math.sin(ciclo)) * (modelo.salto ?? 0) * andando * pixel;
+        figura.position.copy(cabeca);
+        figura.rotation.y = Math.atan2(direcao.x, direcao.z);
+        figura.scale.setScalar(pixel * presenca);
+      }
       partes.forEach(({ eixo, fase, amplitude }, k) => {
         moveis[k].rotation[eixo] = Math.sin(ciclo + fase) * amplitude * andando;
       });
-      const p = naTela(figura.position, camera, largura, altura);
+      const p = naTela(cabeca, camera, largura, altura);
       const r = modelo.raio * porte * 0.8;
       return p && { id, texto: etapa.nome, opacidade: presenca, x0: p.x - r, x1: p.x + r, y0: p.y - r * (modelo.perfil ?? 1.4), y1: p.y + r * 0.35 };
     },
@@ -941,6 +717,23 @@ function criarAfundamento(etapa, { terreno }) {
   };
 }
 
+/* ---------- fundar: a construção de um ou mais lugares se ergue do chão ---------- */
+
+const emLista = (valor) => (Array.isArray(valor) ? valor : [valor]);
+
+function criarFundacao(etapa, { construcoes }) {
+  const { lugar, de = 0 } = etapa;
+  return {
+    objeto: new THREE.Object3D(),
+    vista: () => null,
+    definirCores() {},
+    ajustarTela() {},
+    definir({ progresso }) {
+      for (const id of emLista(lugar)) construcoes.fundar(id, misturar(de, 1, progresso));
+    },
+  };
+}
+
 /* ---------- tipos de etapa e conferência do JSON ---------- */
 
 const numero = Number.isFinite;
@@ -968,6 +761,10 @@ const inteiro = (campo) => (etapa) =>
 
 const lugarConhecido = (campo) => (etapa, evento, terreno, ids) =>
   etapa[campo] === undefined || ids.has(etapa[campo]) ? undefined : `"${campo}" cita um lugar que não existe: ${etapa[campo]}`;
+const lugaresConhecidos = (campo) => (etapa, evento, terreno, ids) => {
+  const estranhos = emLista(etapa[campo]).filter((id) => !ids.has(id));
+  return estranhos.length ? `"${campo}" cita um lugar que não existe: ${estranhos.join(', ')}` : undefined;
+};
 const deZeroAUm = (valor) => valor === undefined || (valor >= 0 && valor <= 1);
 
 // Valem para qualquer etapa.
@@ -998,6 +795,10 @@ const TIPOS = {
   sombra: { criar: criarSombra, regras: [pontosOuCentro, positivos('raio')] },
   erupcao: { criar: criarErupcao, regras: [comCentro, positivos('forca')] },
   onda: { criar: criarOnda, regras: [comPontos(2), positivos('largura', 'altura')], someNoFim: true },
+  fundar: {
+    criar: criarFundacao,
+    regras: [lugaresConhecidos('lugar'), ({ de }) => (deZeroAUm(de) ? undefined : '"de" deve ir de 0 a 1')],
+  },
   afundar: {
     criar: criarAfundamento,
     regras: [
@@ -1017,7 +818,7 @@ const tipoDe = (etapa) => {
 /** Devolve a lista de problemas do evento; vazia se ele pode ser reproduzido. `ids` são os lugares que existem. */
 export function conferirEvento(evento, terreno, ids) {
   const erros = [];
-  for (const campo of ['lugares', 'ruinas']) {
+  for (const campo of ['lugares', 'ruinas', 'ausentes', 'antigas']) {
     const citados = evento[campo] ?? [];
     if (!Array.isArray(citados)) {
       erros.push(`"${campo}" deve ser uma lista de ids`);
@@ -1026,14 +827,22 @@ export function conferirEvento(evento, terreno, ids) {
     const estranhos = citados.filter((id) => !ids.has(id));
     if (estranhos.length) erros.push(`"${campo}" cita o que não existe em lugares.json: ${estranhos.join(', ')}`);
   }
+  const apelidos = evento.nomes ?? {};
+  const semNome = Object.keys(apelidos).filter((id) => !ids.has(id) || typeof apelidos[id] !== 'string' || !apelidos[id]);
+  if (semNome.length) erros.push(`"nomes" precisa de ids de lugares.json, cada um com o seu texto; confira: ${semNome.join(', ')}`);
+  const submersas = evento.submersas ?? [];
+  if (!Array.isArray(submersas)) erros.push('"submersas" deve ser uma lista de camadas');
+  else for (const camada of submersas) if (!terreno.temCamada(camada, evento.era)) erros.push(`"submersas": a camada "${camada}" não existe nesta era de relevo.json`);
   if (!deZeroAUm(evento.escuridao)) erros.push('"escuridao" deve ir de 0 a 1');
   const { oeste, leste, norte, sul } = terreno.limitesDaEra(evento.era);
-  for (const campo of ['id', 'titulo', 'data', 'descricao']) {
+  for (const campo of ['id', 'titulo', 'data', ...(evento.viajantes ? [] : ['descricao'])]) {
     if (typeof evento[campo] !== 'string' || !evento[campo]) erros.push(`falta "${campo}"`);
   }
   if (!ERAS.includes(evento.era)) erros.push('"era" deve ser 0, 1, 2 ou 3');
-  if (!(evento.duracao > 0)) erros.push('"duracao" deve ser um número de segundos maior que zero');
+  if (!evento.viajantes && !(evento.duracao > 0)) erros.push('"duracao" deve ser um número de segundos maior que zero');
   if (!numero(evento.foco?.x) || !numero(evento.foco?.y)) erros.push('"foco" precisa de "x" e "y"');
+  if (evento.viajantes) erros.push(...conferirViagens(evento, terreno));
+  if (evento.viajantes && !evento.etapas) return erros;
   if (!Array.isArray(evento.etapas) || !evento.etapas.length) return [...erros, '"etapas" está vazia'];
 
   evento.etapas.forEach((etapa, i) => {
@@ -1075,7 +884,10 @@ function criarAnimacao(evento, { terreno, construcoes, ambiente, movimentoReduzi
     }
     return marcas.get(nome);
   };
-  const etapas = evento.etapas.map((dados, id) => {
+  const viagens = evento.viajantes ? criarViagens(evento, terreno) : null;
+  if (viagens) grupo.add(viagens.objeto);
+  const roteiro = evento.etapas ?? [];
+  const etapas = roteiro.map((dados, id) => {
     const tipo = tipoDe(dados);
     const desenho = tipo.criar(dados, { terreno, construcoes, marcaDe, id, movimentoReduzido });
     grupo.add(desenho.objeto);
@@ -1087,9 +899,14 @@ function criarAnimacao(evento, { terreno, construcoes, ambiente, movimentoReduzi
     };
   });
   // Lugares que o evento deixa em ruínas, com o instante: o meio da etapa, ou desde o começo.
+  // Lugares que ainda estão como na era anterior. Vem antes das ruínas, que dependem da versão de cada lugar.
+  construcoes.antecipar(evento.antigas ?? []);
   const quedas = new Map((evento.ruinas ?? []).map((id) => [id, -1]));
-  for (const { arruina, inicio, fim } of evento.etapas) if (arruina) quedas.set(arruina, (inicio + fim) / 2);
+  for (const { arruina, inicio, fim } of roteiro) if (arruina) quedas.set(arruina, (inicio + fim) / 2);
   for (const id of quedas.keys()) construcoes.adiantarRuina(id);
+  // Lugares que não existem no começo do evento; uma etapa "fundar" pode erguer alguns deles.
+  const ausentes = evento.ausentes ?? [];
+  const fundados = roteiro.filter((etapa) => tipoDe(etapa) === TIPOS.fundar).flatMap(({ lugar }) => lugar);
   // Só etapas com texto ou foco conduzem a câmera; as outras são acompanhamento.
   const conduzem = etapas.filter(({ dados }) => dados.texto || dados.foco);
   const vistaGeral = { ...VISTA_PADRAO, ...evento.foco };
@@ -1102,19 +919,22 @@ function criarAnimacao(evento, { terreno, construcoes, ambiente, movimentoReduzi
     grupo,
 
     /** Etapa cuja legenda vale no instante dado, ou null antes da primeira. */
-    etapaEm: (tempo) => evento.etapas.findLast((etapa) => etapa.texto && tempo >= etapa.inicio) ?? null,
+    etapaEm: (tempo) => roteiro.findLast((etapa) => etapa.texto && tempo >= etapa.inicio) ?? null,
 
     definirTempo(tempo) {
+      viagens?.definirTempo(tempo);
       let escuridao = evento.escuridao ?? 0;
       for (const { dados } of etapas) {
         if (dados.escuridao !== undefined) escuridao = misturar(escuridao, dados.escuridao, progresso(dados, tempo));
       }
       ambiente.escurecer(escuridao);
+      for (const camada of evento.submersas ?? []) terreno.definirSubmersao(camada, 1);
       for (const [id, instante] of quedas) construcoes.arruinar(id, tempo >= instante);
+      for (const id of ausentes) construcoes.fundar(id, 0);
 
       // Cada marca fica com a última rota que a usa; antes de tudo, espera no ponto de partida.
       const donas = new Map();
-      if (tempo < etapas[0].dados.inicio && etapas[0].marca) donas.set(etapas[0].marca, etapas[0]);
+      if (tempo < etapas[0]?.dados.inicio && etapas[0].marca) donas.set(etapas[0].marca, etapas[0]);
       for (const etapa of etapas) {
         if (etapa.marca && tempo >= etapa.dados.inicio) donas.set(etapa.marca, etapa);
       }
@@ -1132,9 +952,13 @@ function criarAnimacao(evento, { terreno, construcoes, ambiente, movimentoReduzi
       }
     },
 
-    /** Enquadramento da câmera no instante dado, em milhas. */
-    vistaEm(tempo) {
-      if (movimentoReduzido.matches) return vistaGeral;
+    /** Onde está e o que faz cada viajante, ou undefined se o evento não tem viajantes. */
+    relatosEm: (tempo) => viagens?.relatosEm(tempo),
+
+    /** Enquadramento da câmera no instante dado, em milhas. `alvo` é o viajante acompanhado, ou null para todos. */
+    vistaEm(tempo, alvo) {
+      if (movimentoReduzido.matches && alvo === null) return vistaGeral;
+      if (viagens) return { ...VISTA_PADRAO, ...viagens.vistaEm(tempo, alvo) };
       let vista = vistaGeral;
       for (const { dados, desenho } of conduzem) {
         if (tempo <= dados.inicio) break;
@@ -1159,7 +983,8 @@ function criarAnimacao(evento, { terreno, construcoes, ambiente, movimentoReduzi
 
     /** Devolve as áreas da tela cobertas por marcas, bandeiras e criaturas, com os seus nomes. */
     ajustarTela(camera, largura, altura) {
-      const caixas = etapas.map(({ desenho }) => desenho.ajustarTela(camera, largura, altura));
+      const caixas = viagens?.ajustarTela(camera, largura, altura) ?? [];
+      caixas.push(...etapas.map(({ desenho }) => desenho.ajustarTela(camera, largura, altura)));
       for (const marca of marcas.values()) {
         marca.ajustarTela(camera, altura);
         caixas.push(marca.caixa(camera, largura, altura));
@@ -1168,8 +993,10 @@ function criarAnimacao(evento, { terreno, construcoes, ambiente, movimentoReduzi
     },
 
     descartar() {
-      for (const { derruba } of evento.etapas) if (derruba) construcoes.ruir(derruba, 0);
+      for (const { derruba } of roteiro) if (derruba) construcoes.ruir(derruba, 0);
       for (const id of quedas.keys()) construcoes.arruinar(id, false);
+      construcoes.antecipar([]);
+      for (const id of [...ausentes, ...fundados]) construcoes.fundar(id, 1);
       ambiente.escurecer(0);
       grupo.traverse((objeto) => {
         objeto.geometry?.dispose();
@@ -1184,7 +1011,7 @@ function criarAnimacao(evento, { terreno, construcoes, ambiente, movimentoReduzi
 
 /**
  * Controla o evento aberto. A cada mudança chama `aoMudar` com
- * { evento, tempo, tocando, seguindo, etapa }, ou com null quando o evento é fechado.
+ * { evento, tempo, tocando, seguindo, etapa, relatos, alvo }, ou com null quando o evento é fechado.
  */
 export function criarReprodutor({ cena, terreno, construcoes, ambiente, camera, movimentoReduzido, preparar }) {
   let evento = null;
@@ -1193,12 +1020,23 @@ export function criarReprodutor({ cena, terreno, construcoes, ambiente, camera, 
   let tempo = 0;
   let tocando = false;
   let seguindo = true;
+  let alvo = null; // viajante que a câmera acompanha sozinho
   let pendente = false; // algo mudou e a cena precisa ser redesenhada
 
   const api = {
     aoMudar: () => {},
 
-    abrir(novo) {
+    get terminou() {
+      return Boolean(evento) && !tocando && tempo >= evento.duracao;
+    },
+
+    /** O evento e o instante dele, enquanto toca; pausado ou sem evento, null. */
+    get momento() {
+      return tocando ? { evento, tempo } : null;
+    },
+
+    /** Com movimento reduzido, a animação só começa quando a pessoa pedir. */
+    abrir(novo, tocar = !movimentoReduzido.matches) {
       api.fechar();
       evento = novo;
       animacao = criarAnimacao(evento, { terreno, construcoes, ambiente, movimentoReduzido });
@@ -1207,8 +1045,8 @@ export function criarReprodutor({ cena, terreno, construcoes, ambiente, camera, 
       preparar(animacao.grupo);
       tempo = 0;
       seguindo = true;
-      // Com movimento reduzido, a animação só começa quando a pessoa pedir.
-      tocando = !movimentoReduzido.matches;
+      alvo = null;
+      tocando = tocar;
       aplicar();
     },
 
@@ -1241,8 +1079,21 @@ export function criarReprodutor({ cena, terreno, construcoes, ambiente, camera, 
 
     acompanhar(valor) {
       seguindo = valor;
+      alvo = null;
       if (!valor) camera.pararDeSeguir();
       aplicar();
+    },
+
+    /** A câmera passa a seguir só o viajante dado; de novo, volta a mostrar todos. */
+    acompanharViajante(qual) {
+      alvo = seguindo && alvo === qual ? null : qual;
+      seguindo = true;
+      aplicar(true);
+    },
+
+    /** Em um evento com calendário, vai ao fim do dia seguinte (1) ou do anterior (-1). */
+    mudarDia(passo) {
+      if (evento?.diario) api.irPara(evento.diario.fimDoDia(evento.diario.numeroEm(evento.diario.diaEm(tempo)) + passo));
     },
 
     definirCores(novas) {
@@ -1267,12 +1118,12 @@ export function criarReprodutor({ cena, terreno, construcoes, ambiente, camera, 
   };
 
   function avisar() {
-    api.aoMudar({ evento, tempo, tocando, seguindo, etapa: animacao.etapaEm(tempo) });
+    api.aoMudar({ evento, tempo, tocando, seguindo, etapa: animacao.etapaEm(tempo), relatos: animacao.relatosEm(tempo), alvo });
   }
 
   function aplicar(salto = false) {
     animacao.definirTempo(tempo);
-    if (seguindo) camera.seguir(animacao.vistaEm(tempo), salto);
+    if (seguindo) camera.seguir(animacao.vistaEm(tempo, alvo), salto);
     pendente = true;
     avisar();
   }

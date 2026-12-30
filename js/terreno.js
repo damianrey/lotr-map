@@ -7,6 +7,7 @@
 // têm arquivo próprio e só são carregados quando uma era deles é escolhida.
 
 import * as THREE from 'three';
+import { t } from './idioma.js';
 
 export const MILHAS_POR_UNIDADE = 10;
 export const ERAS = [0, 1, 2, 3]; // 0 = Anos das Árvores
@@ -654,7 +655,7 @@ function criarRosa(paraCena) {
     ctx.font = '600 46px "Palatino Linotype", Palatino, "Book Antiqua", serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    [['N', 0, -218], ['L', 218, 0], ['S', 0, 220], ['O', -218, 0]].forEach(([t, x, y]) => ctx.fillText(t, x, y));
+    [['N', 0, -218], ['L', 218, 0], ['S', 0, 220], ['O', -218, 0]].forEach(([letra, x, y]) => ctx.fillText(t(letra), x, y));
     ctx.restore();
   }
 
@@ -1098,6 +1099,16 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
 
     /** Como alturaEm, mas negativa debaixo d'água. */
     soloEm: (x, y) => blocoEm(x, y).solo(x, y),
+
+    /** Floresta daquele ponto, ou null. É `silenciosa` nas eras em que nenhum pássaro canta nela. */
+    florestaEm(x, y) {
+      for (const camada of blocoEm(x, y).camadas) {
+        if (!naEraAtual(camada)) continue;
+        const floresta = camada.florestas.find((f) => naEraAtual(f) && dentroDoPoligono(x, y, f.pontos));
+        if (floresta) return { silenciosa: Boolean(floresta.silenciosa) && naEraAtual({ eras: floresta.silenciosa }) };
+      }
+      return null;
+    },
 
     /** true se havia terra ali nesta era e um evento a afundou. */
     perdido(x, y) {

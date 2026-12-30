@@ -870,7 +870,19 @@ const MODELOS = {
   },
 
   // Cidade de madeira sobre estacas, ligada à margem por uma ponte.
-  esgaroth(m) {
+  esgaroth(m, { ruina }) {
+    if (ruina) {
+      // Queimada por Smaug: estacas negras e restos do cais saindo da água.
+      m.agua(0, -1.4, 0, 90, 84, 0, COR.agua);
+      for (let i = 0; i < 9; i++) for (let j = 0; j < 8; j++) {
+        const alta = m.sorteio();
+        if (alta > 0.25) m.cilindro(-26 + i * 6.5, -30, -23 + j * 6.5, 0.7, 0.5, 31 + alta * 9, '#2f2621', 5);
+      }
+      for (const [x, z, l, p, g] of [[-14, -13, 15, 9, 8], [15, 10, 12, 13, -14], [-12, 15, 9, 7, 25], [12, -15, 8, 11, 0]]) m.caixa(x, 3, z, l, 1.3, p, '#4a3b30', g);
+      m.ponte(-34, 0, -60, 0, 4, 5, madeira, 4);
+      m.casa(-52, 5.4, 0, 6, 5, 7, madeira, madeiraEscura, 0);
+      return;
+    }
     const quadras = [[-14, -13], [14, -13], [-14, 13], [14, 13]];
     m.agua(0, -1.4, 0, 90, 84, 0, COR.agua);
     for (const [x, z] of quadras) {
@@ -945,19 +957,24 @@ const MODELOS = {
   },
 
   // Paredão com três portas às margens do Narog.
-  nargothrond(m) {
-    m.base(48, relva, 0.6);
+  // Saqueada, perde as portas e a ponte, e o paredão fica enegrecido.
+  nargothrond(m, { ruina }) {
+    const pedra = ruina ? '#8d8371' : marfim;
+    m.base(48, ruina ? '#7d7550' : relva, 0.6);
     m.rochedo(0, -20, -22, 50, 62, rocha, 0.62, 11, 13);
-    m.caixa(0, 0, 9, 56, 25, 14, '#a69880');
-    for (const [x, l, h] of [[0, 9, 16], [-17, 6, 11], [17, 6, 11]]) m.arco(x, 4, 16, l, h, marfim, 0, '#3b2f26');
-    for (const x of [-26, -9, 9, 26]) m.cilindro(x, 4, 18, 1.8, 1.4, 18, marfim, 8);
-    m.caixa(0, 22, 16, 58, 3, 6, marfim);
-    m.caixa(0, -4, 22, 58, 8, 11, '#b7a98f');
+    m.caixa(0, 0, 9, 56, 25, 14, ruina ? '#6f6557' : '#a69880');
+    for (const [x, l, h] of [[0, 9, 16], [-17, 6, 11], [17, 6, 11]]) m.arco(x, 4, 16, l, h, pedra, 0, ruina ? '#17110e' : '#3b2f26');
+    for (const [x, h] of ruina ? [[-26, 18], [-9, 5], [9, 11], [26, 3]] : [[-26, 18], [-9, 18], [9, 18], [26, 18]]) m.cilindro(x, 4, 18, 1.8, 1.4, h, pedra, 8);
+    if (ruina) m.caixa(-19, 22, 16, 20, 3, 6, pedra);
+    else m.caixa(0, 22, 16, 58, 3, 6, pedra);
+    m.caixa(0, -4, 22, 58, 8, 11, ruina ? '#857a68' : '#b7a98f');
+    if (ruina) destrocos(m, 4, 25, 13, 9, pedra);
     m.agua(0, 0.8, 38, 112, 13, -5);
-    m.ponte(0, 27, 0, 52, 4, 7, cinza, 3); // a ponte de Túrin
+    if (ruina) m.ponte(0, 27, 0, 34, 4, 7, cinza, 1);
+    else m.ponte(0, 27, 0, 52, 4, 7, cinza, 3); // a ponte de Túrin
     for (const [x, z] of [[-34, 26], [36, 24], [-38, 50], [30, 52]]) m.arvore(x, 1, z, 11, verde);
     for (const [x, z] of [[-24, -24], [-6, -34], [16, -26], [2, -14]]) m.arvore(x, 34, z, 12, verdeEscuro);
-    m.luz(0, 9, 18.6, 1.2, '#ffcf7a');
+    if (!ruina) m.luz(0, 9, 18.6, 1.2, '#ffcf7a');
   },
 
   // As Mil Cavernas: colina com portões de pedra, faias esculpidas e a ponte do Esgalduin.
@@ -2613,6 +2630,7 @@ const ESCALA = 0.021; // das medidas da maquete para unidades da cena
 const RAIO_SITIO = 13.5; // milhas de terreno plano sob uma maquete de tamanho 1
 const RAIO_CUME = 5; // as que ficam no alto de um pico só aplainam o cume
 const NO_CUME = new Set(['meneltarma', 'topo-vento', 'ilmarin']);
+const COM_RUINA = new Set(['osgiliath', 'annuminas', 'fornost', 'tharbad', 'ezellohar', 'formenos', 'esgaroth', 'nargothrond']); // sabem se desenhar em ruínas
 const SOBRE_AGUA = new Set(['esgaroth']); // sobre estacas: ficam na linha d'água, e não no fundo do lago
 const PIXELS_MINIMOS = [15, 24]; // largura na tela em que a maquete começa a surgir e fica inteira
 const DISTANCIA_REAL = 30; // até aqui (unidades da cena), a maquete tem o tamanho modelado
@@ -2649,6 +2667,8 @@ export function criarConstrucoes(lugares, terreno, movimentoReduzido, simples = 
   const obras = new Map(); // id do lugar + variante → obra
   const desabadas = new Map(); // id do lugar → quanto desabou, de 0 a 1
   const arruinadas = new Set(); // lugares que um evento pôs em ruínas
+  let antigas = new Set(); // lugares que um evento mostra como eram na era anterior
+  const fundadas = new Map(); // id do lugar → quanto dele já existe no evento, de 0 a 1
   let atuais = new Map(); // id do lugar → obra da era atual
   let fila = []; // lugares da era atual ainda sem maquete
   let eraAtual = null;
@@ -2670,10 +2690,12 @@ export function criarConstrucoes(lugares, terreno, movimentoReduzido, simples = 
 
   const estaEmRuinas = (lugar, era) => arruinadas.has(lugar.id) || Boolean(lugar.ruinas?.includes(era));
 
-  function erguer(lugar, era, ruina = estaEmRuinas(lugar, era)) {
+  const eraDe = (lugar) => (antigas.has(lugar.id) ? eraAtual - 1 : eraAtual);
+
+  function erguer(lugar, era = eraDe(lugar), ruina = estaEmRuinas(lugar, era)) {
     const { modelo, giro, tamanho, desvio, nivel = -Infinity, aumento = AUMENTO } = lerConstrucao(lugar);
-    // Em ruínas, um modelo comum dá lugar ao modelo "ruina".
-    const nome = ruina && modelo !== lugar.id ? 'ruina' : modelo;
+    // Em ruínas, quem não tem desenho próprio para isso dá lugar ao modelo "ruina".
+    const nome = ruina && !COM_RUINA.has(modelo) ? 'ruina' : modelo;
     if (!Object.hasOwn(MODELOS, nome)) {
       console.error(`lugares.json, "${lugar.id}": construção "${nome}" não existe; use ${NOMES_DE_MODELOS.join(', ')}`);
       return null;
@@ -2689,7 +2711,7 @@ export function criarConstrucoes(lugares, terreno, movimentoReduzido, simples = 
     grupo.add(objeto);
     const [x, y] = [lugar.x + desvio[0], lugar.y + desvio[1]];
     const ponto = terreno.paraCena(x, y);
-    const obra = { objeto, cume: NO_CUME.has(nome), estacas: SOBRE_AGUA.has(nome), nivel, x, y, ponto, raio: raio * tamanho, altura: altura * tamanho, tamanho, presenca: 0, ruir: 0, aumento, limite: aumento, escala: 0, largura: 0 };
+    const obra = { id: lugar.id, feita: 1, objeto, cume: NO_CUME.has(nome), estacas: SOBRE_AGUA.has(nome), nivel, x, y, ponto, raio: raio * tamanho, altura: altura * tamanho, tamanho, presenca: 0, ruir: 0, aumento, limite: aumento, escala: 0, largura: 0 };
     obras.set(chave, obra);
     return obra;
   }
@@ -2704,11 +2726,23 @@ export function criarConstrucoes(lugares, terreno, movimentoReduzido, simples = 
     return Math.max(media, alturas[0], Math.min(nivel, alturas[0] + 0.6)); // o nível pedido desce junto se a terra afunda
   }
 
+  // Põe no lugar a versão que vale agora, sem animação.
+  function refazer(id) {
+    const velha = atuais.get(id);
+    const nova = velha && erguer(lugares.find((lugar) => lugar.id === id));
+    if (!nova || nova === velha) return;
+    nova.presenca = velha.presenca;
+    nova.limite = velha.limite;
+    nova.ruir = velha.ruir;
+    velha.presenca = 0;
+    atuais.set(id, nova);
+  }
+
   function avancarFila() {
     const inicio = performance.now();
     while (fila.length && performance.now() - inicio < TEMPO_DE_OBRA) {
       const lugar = fila.shift();
-      const obra = erguer(lugar, eraAtual);
+      const obra = erguer(lugar);
       if (!obra) continue;
       obra.ruir = desabadas.get(lugar.id) ?? 0;
       atuais.set(lugar.id, obra);
@@ -2760,7 +2794,8 @@ export function criarConstrucoes(lugares, terreno, movimentoReduzido, simples = 
         obra.ponto.y = solo;
         obra.objeto.visible = false;
         obra.largura = 0;
-        if (!obra.presenca || firme < 0.02 || solo < -obra.altura * obra.limite) continue;
+        obra.feita = fundadas.get(obra.id) ?? 1;
+        if (!obra.presenca || !obra.feita || firme < 0.02 || solo < -obra.altura * obra.limite) continue;
         const distancia = camera.position.distanceTo(obra.ponto);
         const aumento = Math.min(obra.limite, Math.max(1, distancia / DISTANCIA_REAL));
         const largura = (2 * obra.raio * aumento) / (porPixel * distancia);
@@ -2771,7 +2806,7 @@ export function criarConstrucoes(lugares, terreno, movimentoReduzido, simples = 
         obra.largura = largura * surgir;
         const e = obra.escala * obra.tamanho;
         obra.objeto.visible = true;
-        obra.objeto.scale.set(e, e * obra.presenca * firme * (1 - 0.88 * obra.ruir), e);
+        obra.objeto.scale.set(e, e * obra.presenca * obra.feita * firme * (1 - 0.88 * obra.ruir), e);
       }
     },
 
@@ -2780,7 +2815,7 @@ export function criarConstrucoes(lugares, terreno, movimentoReduzido, simples = 
       const obra = atuais.get(id);
       if (!obra?.objeto.visible) return null;
       const meia = obra.largura / 2;
-      return { ponto: obra.ponto, meia, altura: (obra.altura / obra.raio) * meia * obra.presenca, alto: obra.altura * obra.escala };
+      return { ponto: obra.ponto, meia, altura: (obra.altura / obra.raio) * meia * obra.presenca * obra.feita, alto: obra.altura * obra.escala * obra.feita };
     },
 
     /** Faz a construção de um lugar desabar: 0 = de pé, 1 = no chão. */
@@ -2790,10 +2825,19 @@ export function criarConstrucoes(lugares, terreno, movimentoReduzido, simples = 
       if (obra) obra.ruir = valor;
     },
 
+    /** Quanto de um lugar já existe: 0 = ainda não foi fundado, 1 = pronto. */
+    fundar(id, valor) {
+      if (valor >= 1) fundadas.delete(id);
+      else fundadas.set(id, valor);
+    },
+
+    /** Um lugar que não existe no momento do evento não tem nome no mapa. */
+    ausente: (id) => (fundadas.get(id) ?? 1) < 0.3,
+
     /** Deixa pronta a versão em ruínas, para a troca não travar a animação. */
     adiantarRuina(id) {
       const lugar = lugares.find((l) => l.id === id);
-      if (lugar?.construcao && lugar.eras.includes(eraAtual)) erguer(lugar, eraAtual, true);
+      if (lugar?.construcao && lugar.eras.includes(eraAtual)) erguer(lugar, undefined, true);
     },
 
     /** Mostra o lugar em ruínas, ou de novo como a era pede. A troca é imediata. */
@@ -2801,14 +2845,14 @@ export function criarConstrucoes(lugares, terreno, movimentoReduzido, simples = 
       if (arruinadas.has(id) === sim) return;
       if (sim) arruinadas.add(id);
       else arruinadas.delete(id);
-      const velha = atuais.get(id);
-      const nova = velha && erguer(lugares.find((lugar) => lugar.id === id), eraAtual);
-      if (!nova || nova === velha) return;
-      nova.presenca = velha.presenca;
-      nova.limite = velha.limite;
-      nova.ruir = velha.ruir;
-      velha.presenca = 0;
-      atuais.set(id, nova);
+      refazer(id);
+    },
+
+    /** Mostra os lugares dados como eram na era anterior, e os demais como a era atual pede. */
+    antecipar(ids) {
+      const mudam = new Set([...antigas, ...ids]);
+      antigas = new Set(ids);
+      mudam.forEach(refazer);
     },
 
     /** Altura aproximada das construções sobre um ponto da cena. */

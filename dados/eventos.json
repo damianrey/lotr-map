@@ -6,8 +6,9 @@
       "titulo": "Grande Jornada dos Eldar",
       "descricao": "Os Elfos despertam no leste distante, e os Valar os convidam a viver em Aman.",
       "foco": { "x": -130, "y": 190, "distancia": 250 },
-      "duracao": 91,
+      "duracao": 93,
       "lugares": ["mar-rhun", "nan-elmoth", "tol-eressea", "tirion", "alqualonde", "ezellohar"],
+      "ausentes": ["doriath", "menegroth", "brithombar", "eglarest", "belegost", "nogrod", "formenos", "tirion", "alqualonde"],
       "etapas": [
         {
           "tipo": "exercito", "figura": "orome", "nome": "Oromë", "tamanho": 2, "inicio": 2, "fim": 14, "ate": 23,
@@ -55,12 +56,15 @@
           "aproximado": true
         },
         {
-          "tipo": "exercito", "povo": "elfos", "nome": "Vanyar e Noldor", "tamanho": 2, "inicio": 62.5, "fim": 67, "ate": 91,
+          "tipo": "exercito", "povo": "elfos", "nome": "Vanyar e Noldor", "tamanho": 2, "inicio": 62.5, "fim": 67, "ate": 93,
           "data": "1133–1140",
           "texto": "Os Valar abrem a passagem de Calacirya, e a luz das Árvores chega à costa. Ali os Elfos constroem Tirion, sobre a colina de Túna.",
           "foco": { "x": -1700, "y": 232, "distancia": 46, "giro": 1.1 },
           "pontos": [[-1626, 278], [-1640, 264], [-1656, 254]],
           "aproximado": true
+        },
+        {
+          "tipo": "fundar", "lugar": "tirion", "inicio": 65.5, "fim": 69
         },
         {
           "tipo": "navios", "figura": "ilha", "povo": "teleri", "nome": "A ilha de Ulmo", "inicio": 69, "fim": 79, "ate": 80.5,
@@ -80,6 +84,9 @@
           "foco": { "x": -1545, "y": 150, "distancia": 48 },
           "pontos": [[-1492, 190], [-1525, 165], [-1552, 125], [-1588, 93]],
           "aproximado": true
+        },
+        {
+          "tipo": "fundar", "lugar": "alqualonde", "inicio": 88.5, "fim": 91.5
         }
       ]
     },
@@ -423,6 +430,97 @@
       ]
     },
     {
+      "id": "beren-e-luthien",
+      "era": 1, "data": "464–466",
+      "titulo": "Beren e Lúthien",
+      "descricao": "Um homem mortal e uma princesa élfica tomam de Morgoth uma das Silmarils.",
+      "foco": { "x": -590, "y": -270, "distancia": 95 },
+      "duracao": 101,
+      "lugares": ["menegroth", "nargothrond", "minas-tirith-sirion", "angband", "doriath", "dorthonion"],
+      "etapas": [
+        {
+          "tipo": "rota", "inicio": 2, "fim": 11, "ate": 64,
+          "data": "464",
+          "texto": "Beren, último do bando de Barahir, foge de Dorthonion pelos vales das aranhas. Num bosque de Doriath, vê dançar Lúthien, filha do rei Thingol.",
+          "foco": { "distancia": 40 },
+          "pontos": [[-529, -280], [-542, -258], [-550, -236], [-546, -215], [-541, -197]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 13, "fim": 22, "ate": 64,
+          "data": "465",
+          "texto": "Thingol só cede a mão da filha em troca de uma Silmaril da coroa de Morgoth. Beren vai a Nargothrond pedir ajuda a Finrod.",
+          "foco": { "distancia": 50 },
+          "pontos": [[-541, -197], [-531, -174], [-572, -138], [-640, -128], [-680, -122], [-706, -113]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 24, "fim": 33, "ate": 64,
+          "texto": "Finrod cumpre o juramento feito a Barahir e parte com ele e dez Elfos, disfarçados de Orques. Sauron os prende na torre que tomou, em uma ilha do Sirion.",
+          "foco": { "distancia": 46 },
+          "pontos": [[-706, -113], [-710, -160], [-704, -205], [-685, -240], [-662, -252], [-649, -264]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Lúthien e Huan", "quantos": 2, "inicio": 35, "fim": 44, "ate": 52,
+          "texto": "Nos calabouços, Finrod morre ao salvar Beren de um lobo. Lúthien foge do pai e, com Huan, o cão de Valinor, vence Sauron diante da torre.",
+          "foco": { "distancia": 42 },
+          "pontos": [[-531, -174], [-585, -190], [-625, -212], [-634, -245], [-641, -262]],
+          "aproximado": true
+        },
+        {
+          "tipo": "erupcao", "x": -645, "y": -268, "forca": 0.7, "brasas": false, "arruina": "minas-tirith-sirion", "inicio": 45, "fim": 51, "ate": 52,
+          "texto": "Sauron entrega a torre e foge pelo céu, na forma de um vampiro. As paredes desabam, e Beren está livre.",
+          "foco": { "distancia": 28 },
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 54, "fim": 63, "ate": 64,
+          "texto": "Disfarçados com peles de lobo e de morcego, os dois entram em Angband. O canto de Lúthien adormece Morgoth, e Beren arranca uma Silmaril da coroa.",
+          "foco": { "distancia": 52 },
+          "pontos": [[-645, -268], [-638, -300], [-606, -345], [-592, -400], [-602, -452], [-612, -486]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "carcharoth", "nome": "Carcharoth", "tamanho": 3, "inicio": 57, "fim": 58, "ate": 65,
+          "pontos": [[-592, -463], [-578, -451]],
+          "aproximado": true
+        },
+        {
+          "tipo": "voo", "figura": "aguia", "nome": "Thorondor", "quantos": 3, "altitude": 5, "inicio": 65, "fim": 74, "ate": 75,
+          "texto": "No portão, o lobo Carcharoth devora a mão de Beren com a joia e enlouquece de dor. As águias levam os dois de volta a Doriath.",
+          "foco": { "distancia": 58 },
+          "pontos": [[-612, -480], [-585, -380], [-560, -280], [-543, -200]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "carcharoth", "nome": "Carcharoth", "tamanho": 3, "inicio": 65, "fim": 76, "ate": 85,
+          "pontos": [[-578, -451], [-545, -400], [-478, -330], [-468, -262], [-492, -215], [-515, -196]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Thingol e Beren", "quantos": 7, "inicio": 77, "fim": 84, "ate": 88,
+          "data": "466",
+          "texto": "Carcharoth invade Doriath, e Beren ajuda a caçá-lo. Huan mata o lobo e morre. Ferido, Beren entrega a Silmaril a Thingol e também morre.",
+          "foco": { "x": -522, "y": -186, "distancia": 24 },
+          "pontos": [[-531, -172], [-532, -182], [-524, -192]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "marca": "silmaril", "inicio": 84.5, "fim": 88,
+          "pontos": [[-515, -196], [-522, -186], [-529, -173]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 90, "fim": 98,
+          "texto": "Lúthien morre de tristeza, mas o seu canto comove Mandos, o juiz dos mortos. Os dois voltam à vida e moram longe de todos, em Tol Galen.",
+          "foco": { "distancia": 56 },
+          "pontos": [[-529, -173], [-482, -122], [-412, -72], [-366, 10], [-346, 90], [-338, 122]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
       "id": "nirnaeth-arnoediad",
       "era": 1, "data": "472",
       "titulo": "Nirnaeth Arnoediad",
@@ -430,6 +528,7 @@
       "foco": { "x": -560, "y": -340, "distancia": 95 },
       "duracao": 62,
       "lugares": ["angband", "barad-eithel", "himring", "gondolin"],
+      "ruinas": ["minas-tirith-sirion"],
       "etapas": [
         {
           "tipo": "exercito", "povo": "elfos", "nome": "Fingon", "tamanho": 3, "inicio": 2, "fim": 9, "ate": 19,
@@ -521,6 +620,108 @@
       ]
     },
     {
+      "id": "queda-de-nargothrond",
+      "era": 1, "data": "473–499",
+      "titulo": "Túrin e a Queda de Nargothrond",
+      "descricao": "A maldição de Morgoth persegue o filho de Húrin e quem o acolhe.",
+      "foco": { "x": -650, "y": -250, "distancia": 90 },
+      "duracao": 97,
+      "lugares": ["nargothrond", "menegroth", "amon-rudh", "brethil", "hithlum", "dorthonion"],
+      "ruinas": ["minas-tirith-sirion", "barad-eithel", "brithombar", "eglarest"],
+      "etapas": [
+        {
+          "tipo": "rota", "inicio": 2, "fim": 11, "ate": 23,
+          "data": "473",
+          "texto": "Morgoth prende Húrin e amaldiçoa a família dele. O filho, Túrin, ainda menino, é mandado para Doriath, onde o rei Thingol o cria.",
+          "foco": { "distancia": 52 },
+          "pontos": [[-765, -285], [-738, -258], [-700, -230], [-645, -206], [-590, -188], [-536, -172]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 13, "fim": 21, "ate": 41,
+          "data": "484",
+          "texto": "Já guerreiro, Túrin é culpado pela morte de um Elfo e foge antes de ser perdoado. Vira chefe de um bando de proscritos e se esconde em Amon Rûdh.",
+          "foco": { "distancia": 38 },
+          "pontos": [[-536, -172], [-575, -172], [-618, -160], [-646, -150]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Orques", "quantos": 14, "inicio": 23, "fim": 30, "ate": 33,
+          "texto": "Mîm, o anão dono da colina, revela o esconderijo aos Orques. O bando é morto, e Túrin é levado preso para o norte.",
+          "foco": { "distancia": 32 },
+          "pontos": [[-672, -215], [-662, -190], [-650, -156]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 32, "fim": 40, "ate": 52,
+          "data": "489",
+          "texto": "Nas matas sombrias de Dorthonion, o seu amigo Beleg o liberta durante a noite. No escuro, Túrin o toma por um inimigo e o mata.",
+          "foco": { "distancia": 42 },
+          "pontos": [[-646, -150], [-628, -200], [-590, -228], [-566, -262], [-548, -284]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 42, "fim": 51, "ate": 72,
+          "data": "490",
+          "texto": "Gwindor, que escapou de Angband, o leva a Nargothrond. Túrin convence o rei Orodreth a lutar às claras e a construir uma ponte diante dos portões.",
+          "foco": { "distancia": 50 },
+          "pontos": [[-548, -284], [-588, -246], [-625, -218], [-684, -236], [-706, -214], [-709, -160], [-706, -114]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "glaurung", "nome": "Glaurung", "tamanho": 2, "inicio": 53, "fim": 62, "ate": 64,
+          "data": "495",
+          "texto": "O dragão Glaurung desce do norte com um exército de Orques. Na planície de Tumhalad, os Elfos são destruídos, e Orodreth morre.",
+          "foco": { "distancia": 52 },
+          "pontos": [[-606, -440], [-620, -370], [-640, -300], [-664, -244], [-702, -212], [-718, -172]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Orques", "inicio": 54, "fim": 62, "ate": 74,
+          "pontos": [[-590, -420], [-604, -350], [-630, -290], [-655, -235], [-692, -200], [-702, -168]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Orodreth", "inicio": 54, "fim": 60, "ate": 64,
+          "pontos": [[-707, -116], [-713, -134], [-718, -150]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "glaurung", "nome": "Glaurung", "tamanho": 2, "inicio": 64, "fim": 71, "ate": 84,
+          "data": "495",
+          "texto": "O dragão entra pela ponte, e Nargothrond é saqueada. O olhar de Glaurung enfeitiça Túrin, que parte atrás de uma mentira e abandona os prisioneiros.",
+          "foco": { "x": -707, "y": -116, "distancia": 28 },
+          "pontos": [[-718, -172], [-712, -142], [-700, -126], [-699, -113]],
+          "aproximado": true
+        },
+        {
+          "tipo": "fogo", "x": -709, "y": -108, "raio": 8, "arruina": "nargothrond", "inicio": 67, "fim": 72, "ate": 80,
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 74, "fim": 83,
+          "data": "495–496",
+          "texto": "Em Dor-lómin, Túrin não encontra a mãe nem a irmã. Finduilas, filha de Orodreth, é morta pelos Orques, e ele fica entre os homens de Brethil.",
+          "foco": { "distancia": 50 },
+          "pontos": [[-706, -114], [-712, -190], [-738, -250], [-762, -283], [-740, -252], [-695, -222], [-656, -194]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "glaurung", "nome": "Glaurung", "tamanho": 2, "inicio": 85, "fim": 93,
+          "data": "499",
+          "texto": "Sem saber quem ela é, Túrin se casa com a irmã, Nienor, enfeitiçada pelo dragão. Ele mata Glaurung à beira do Teiglin, mas nenhum dos dois sobrevive à verdade.",
+          "foco": { "distancia": 34 },
+          "pontos": [[-699, -113], [-702, -150], [-692, -172], [-676, -178]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 87, "fim": 93,
+          "pontos": [[-656, -194], [-660, -184], [-667, -176]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
       "id": "queda-de-gondolin",
       "era": 1, "data": "510",
       "titulo": "Queda de Gondolin",
@@ -528,6 +729,7 @@
       "foco": { "x": -620, "y": -240, "distancia": 85 },
       "duracao": 51,
       "lugares": ["gondolin", "angband", "fozes-sirion"],
+      "ruinas": ["minas-tirith-sirion", "barad-eithel", "brithombar", "eglarest", "nargothrond", "menegroth"],
       "etapas": [
         {
           "tipo": "exercito", "povo": "sombra", "nome": "Balrogs, dragões e Orques", "tamanho": 3, "inicio": 2, "fim": 11,
@@ -542,7 +744,7 @@
           "aproximado": true
         },
         {
-          "tipo": "fogo", "x": -617, "y": -259, "raio": 9, "inicio": 13, "fim": 20,
+          "tipo": "fogo", "x": -617, "y": -259, "raio": 9, "arruina": "gondolin", "inicio": 13, "fim": 20,
           "texto": "Gondolin arde. Ecthelion e Gothmog matam um ao outro na praça do rei, e Turgon morre na queda da sua torre.",
           "foco": { "distancia": 34 },
           "aproximado": true
@@ -576,6 +778,7 @@
       "foco": { "x": -1000, "y": -140, "distancia": 190 },
       "duracao": 84,
       "lugares": ["tirion", "alqualonde", "angband", "brithombar", "gondolin", "barad-eithel"],
+      "ruinas": ["minas-tirith-sirion", "barad-eithel", "brithombar", "eglarest", "nargothrond", "menegroth", "gondolin"],
       "etapas": [
         {
           "tipo": "navios", "figura": "cisne", "quantos": 1, "povo": "elfos", "nome": "Eärendil", "inicio": 2, "fim": 14, "ate": 16,
@@ -651,6 +854,7 @@
       "foco": { "x": 600, "y": 370, "distancia": 125 },
       "duracao": 57,
       "lugares": ["ost-in-edhil", "orodruin", "barad-dur", "portao-negro", "moria"],
+      "ausentes": ["arnor", "gondor", "ithilien", "valfenda", "annuminas", "fornost", "topo-vento", "isengard", "minas-tirith", "osgiliath", "minas-morgul", "pelargir", "umbar", "dagorlad"],
       "etapas": [
         {
           "tipo": "fogo", "x": 347, "y": 187, "raio": 5, "inicio": 2, "fim": 11, "ate": 46,
@@ -687,6 +891,9 @@
           "aproximado": true
         },
         {
+          "tipo": "fundar", "lugar": "barad-dur", "de": 0.4, "inicio": 37, "fim": 43
+        },
+        {
           "tipo": "exercito", "povo": "elfos", "nome": "Celebrimbor", "tamanho": 1, "inicio": 45, "fim": 53,
           "texto": "Assim que ele põe o Anel, os Elfos percebem a traição e tiram os seus. Os Três, que Celebrimbor fez sozinho, nunca foram tocados por Sauron.",
           "foco": { "x": 347, "y": 187, "distancia": 42 },
@@ -703,6 +910,7 @@
       "foco": { "x": 200, "y": 250, "distancia": 150 },
       "duracao": 69,
       "lugares": ["ost-in-edhil", "valfenda", "portos-cinzentos", "moria", "tharbad", "lond-daer"],
+      "ausentes": ["arnor", "gondor", "ithilien", "valfenda", "annuminas", "fornost", "topo-vento", "isengard", "minas-tirith", "osgiliath", "minas-morgul", "pelargir", "umbar", "dagorlad"],
       "etapas": [
         {
           "tipo": "exercito", "povo": "sombra", "nome": "Sauron", "tamanho": 3, "inicio": 2, "fim": 12, "ate": 33,
@@ -718,7 +926,7 @@
           "aproximado": true
         },
         {
-          "tipo": "fogo", "x": 347, "y": 187, "raio": 9, "inicio": 14, "fim": 22, "ate": 50,
+          "tipo": "fogo", "x": 347, "y": 187, "raio": 9, "arruina": "ost-in-edhil", "inicio": 14, "fim": 22, "ate": 50,
           "data": "1697",
           "texto": "Ost-in-Edhil é saqueada e queimada. Celebrimbor morre sem dizer onde estão os Três, e os Anãos fecham as portas de Khazad-dûm.",
           "foco": { "distancia": 42 },
@@ -731,6 +939,9 @@
           "foco": { "distancia": 46 },
           "pontos": [[340, 130], [360, 70], [384, 22], [417, -10]],
           "aproximado": true
+        },
+        {
+          "tipo": "fundar", "lugar": "valfenda", "inicio": 30, "fim": 33
         },
         {
           "tipo": "exercito", "povo": "sombra", "nome": "Sauron", "tamanho": 3, "inicio": 33, "fim": 42, "ate": 55,
@@ -781,6 +992,8 @@
       "foco": { "x": -1130, "y": 600, "distancia": 170 },
       "duracao": 83,
       "lugares": ["tirion", "avallone", "armenelos", "meneltarma", "andunie", "romenna", "portos-cinzentos", "pelargir"],
+      "ausentes": ["arnor", "gondor", "ithilien", "annuminas", "fornost", "topo-vento", "isengard", "minas-tirith", "osgiliath", "minas-morgul", "dagorlad"],
+      "ruinas": ["ost-in-edhil"],
       "etapas": [
         {
           "tipo": "navios", "povo": "numenor", "nome": "Ar-Pharazôn", "tamanho": 3, "inicio": 2, "fim": 14, "ate": 27,
@@ -849,6 +1062,9 @@
           "tipo": "navios", "povo": "homens", "nome": "Isildur e Anárion", "tamanho": 2, "inicio": 67, "fim": 78,
           "pontos": [[-440, 804], [-300, 860], [-100, 880], [150, 870], [370, 835], [440, 872], [508, 866], [523, 836], [529, 808]],
           "aproximado": true
+        },
+        {
+          "tipo": "fundar", "lugar": ["arnor", "annuminas", "gondor", "ithilien", "osgiliath", "minas-tirith", "minas-morgul"], "inicio": 77, "fim": 81.5
         }
       ]
     },
@@ -860,6 +1076,8 @@
       "foco": { "x": 480, "y": 250, "distancia": 165 },
       "duracao": 73,
       "lugares": ["portos-cinzentos", "annuminas", "topo-vento", "valfenda", "dagorlad", "portao-negro", "barad-dur", "orodruin", "osgiliath"],
+      "ruinas": ["ost-in-edhil"],
+      "submersas": ["numenor", "aman"],
       "etapas": [
         {
           "tipo": "exercito", "povo": "elfos", "nome": "Gil-galad", "tamanho": 3, "inicio": 2, "fim": 12, "ate": 14,
@@ -944,6 +1162,9 @@
       "foco": { "x": 610, "y": 270, "distancia": 130 },
       "duracao": 47,
       "lugares": ["osgiliath", "campos-lis", "valfenda"],
+      "ausentes": ["esgaroth", "condado", "angmar", "rhudaur", "vila-hobbits", "carn-dum", "edoras", "barad-dur", "dol-guldur", "thranduil", "erebor", "valle"],
+      "antigas": ["minas-tirith", "minas-morgul", "osgiliath", "annuminas", "fornost", "tharbad", "topo-vento", "isengard", "moria", "lorien"],
+      "nomes": { "trevamata": "Verdemata, a Grande", "rohan": "Calenardhon", "helm": "Aglarond" },
       "etapas": [
         {
           "tipo": "exercito", "povo": "homens", "nome": "Isildur", "inicio": 2, "fim": 14, "ate": 34,
@@ -985,6 +1206,9 @@
       "foco": { "x": 60, "y": -150, "distancia": 120 },
       "duracao": 59,
       "lugares": ["fornost", "carn-dum", "portos-cinzentos", "valfenda"],
+      "ausentes": ["esgaroth", "edoras", "barad-dur", "erebor", "valle"],
+      "antigas": ["fornost", "minas-tirith", "minas-morgul", "tharbad", "isengard", "moria"],
+      "nomes": { "rohan": "Calenardhon", "helm": "Aglarond" },
       "etapas": [
         {
           "tipo": "exercito", "povo": "sombra", "nome": "Rei-bruxo de Angmar", "tamanho": 3, "inicio": 2, "fim": 10, "ate": 48,
@@ -995,7 +1219,7 @@
           "aproximado": true
         },
         {
-          "tipo": "fogo", "x": 116, "y": -92, "raio": 7, "inicio": 9, "fim": 13, "ate": 40,
+          "tipo": "fogo", "x": 116, "y": -92, "raio": 7, "arruina": "fornost", "inicio": 9, "fim": 13, "ate": 40,
           "aproximado": true
         },
         {
@@ -1047,8 +1271,10 @@
       "titulo": "Retomada de Erebor",
       "descricao": "Treze Anãos e um hobbit partem para tomar de volta uma montanha guardada por um dragão.",
       "foco": { "x": 420, "y": -40, "distancia": 150 },
-      "duracao": 69,
+      "duracao": 66,
       "lugares": ["vila-hobbits", "bri", "valfenda", "carrocha", "thranduil", "esgaroth", "erebor"],
+      "ausentes": ["barad-dur"],
+      "ruinas": ["valle"],
       "etapas": [
         {
           "tipo": "rota", "inicio": 2, "fim": 11,
@@ -1096,35 +1322,117 @@
           "aproximado": true
         },
         {
-          "tipo": "fogo", "x": 772, "y": -89, "raio": 5, "inicio": 47, "fim": 51, "ate": 58,
+          "tipo": "fogo", "x": 772, "y": -89, "raio": 5, "arruina": "esgaroth", "inicio": 47, "fim": 51, "ate": 58,
           "aproximado": true
         },
         {
-          "tipo": "exercito", "povo": "anoes", "nome": "Dáin", "inicio": 54, "fim": 64,
+          "tipo": "exercito", "povo": "elfos", "nome": "Thranduil", "inicio": 54, "fim": 63,
           "data": "Novembro",
-          "texto": "Anãos, Elfos e Homens disputam o tesouro, até que Gobelins e wargs atacam. Os três povos se unem e vencem, mas Thorin morre.",
-          "foco": { "x": 768, "y": -128, "distancia": 40 },
-          "pontos": [[960, -128], [900, -122], [830, -124], [782, -126]],
-          "aproximado": true
-        },
-        {
-          "tipo": "exercito", "povo": "elfos", "nome": "Thranduil", "inicio": 55, "fim": 63,
-          "pontos": [[729, -121], [742, -112], [753, -113]],
+          "texto": "Morto o dragão, Elfos e Homens marcham até a montanha para pedir parte do tesouro. Thorin fecha o portão e se prepara para um cerco.",
+          "foco": { "x": 764, "y": -112, "distancia": 34 },
+          "pontos": [[729, -121], [742, -104], [755, -112]],
           "aproximado": true
         },
         {
           "tipo": "exercito", "povo": "homens", "nome": "Bard", "tamanho": 1, "inicio": 55, "fim": 63,
-          "pontos": [[765, -94], [766, -104], [768, -113]],
+          "pontos": [[786, -88], [782, -100], [775, -112]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "batalha-dos-cinco-exercitos",
+      "era": 3, "data": "2941",
+      "titulo": "Batalha dos Cinco Exércitos",
+      "descricao": "O dragão está morto, e todos querem o tesouro que ele guardava.",
+      "foco": { "x": 790, "y": -125, "distancia": 62 },
+      "duracao": 78,
+      "lugares": ["erebor", "valle", "esgaroth", "thranduil"],
+      "ausentes": ["barad-dur"],
+      "ruinas": ["valle", "esgaroth"],
+      "etapas": [
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Thranduil", "inicio": 2, "fim": 9, "ate": 33,
+          "data": "Novembro",
+          "texto": "Elfos e Homens cercam Erebor e pedem parte do tesouro. Thorin recusa e manda corvos chamarem os seus parentes das Colinas de Ferro.",
+          "foco": { "x": 766, "y": -116, "distancia": 20 },
+          "pontos": [[738, -103], [748, -106], [755, -112]],
           "aproximado": true
         },
         {
-          "tipo": "exercito", "povo": "sombra", "nome": "Gobelins e wargs", "tamanho": 3, "inicio": 56, "fim": 64,
-          "pontos": [[610, -190], [680, -172], [728, -155], [744, -138]],
+          "tipo": "exercito", "povo": "homens", "nome": "Bard", "tamanho": 1, "inicio": 2, "fim": 9, "ate": 33,
+          "pontos": [[778, -96], [778, -105], [775, -112]],
           "aproximado": true
         },
         {
-          "tipo": "voo", "figura": "aguia", "nome": "Águias", "quantos": 5, "altitude": 5, "inicio": 60, "fim": 66,
-          "pontos": [[600, -90], [690, -140], [742, -142]],
+          "tipo": "rota", "inicio": 11, "fim": 18, "ate": 20, "escuridao": 0.5,
+          "data": "22 de novembro",
+          "texto": "À noite, Bilbo sai escondido e entrega aos sitiantes a Pedra Arken, a joia que Thorin mais procurava. Espera trocar a guerra por um acordo.",
+          "foco": { "x": 763, "y": -120, "distancia": 16 },
+          "pontos": [[764, -131], [760, -124], [757, -115]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "anoes", "nome": "Dáin", "inicio": 20, "fim": 30, "ate": 33, "escuridao": 0,
+          "data": "23 de novembro",
+          "texto": "Dáin chega com quinhentos Anãos das Colinas de Ferro. Os três povos já vão lutar entre si quando uma nuvem escura cobre o céu.",
+          "foco": { "distancia": 30 },
+          "pontos": [[966, -131], [900, -124], [840, -122], [792, -122]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Bolg e os Gobelins", "quantos": 28, "inicio": 32, "fim": 42, "ate": 59, "escuridao": 0.35,
+          "data": "23 de novembro",
+          "texto": "Bolg traz do norte Gobelins e wargs. Gandalf une Elfos, Homens e Anãos, que esperam o inimigo nos dois braços da montanha.",
+          "foco": { "x": 770, "y": -128, "distancia": 25 },
+          "pontos": [[655, -215], [700, -196], [728, -172], [738, -150], [743, -133]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Wargs", "inicio": 32.5, "fim": 42, "ate": 59,
+          "pontos": [[720, -222], [780, -200], [806, -172], [806, -150], [800, -135]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "elfos", "nome": "Thranduil", "inicio": 33, "fim": 38,
+          "pontos": [[755, -112], [752, -115], [749, -117]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "homens", "nome": "Bard", "tamanho": 1, "inicio": 33, "fim": 38,
+          "pontos": [[775, -112], [778, -113], [781, -116]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "anoes", "nome": "Dáin", "inicio": 33, "fim": 38,
+          "pontos": [[792, -122], [796, -118], [796, -123]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "anoes", "nome": "Thorin", "quantos": 13, "inicio": 44, "fim": 50, "ate": 59,
+          "texto": "Os aliados recuam, até que Thorin rompe o muro do portão e ataca com os companheiros. Ele cai ferido diante da guarda de Bolg.",
+          "foco": { "x": 766, "y": -124, "distancia": 17 },
+          "pontos": [[764, -131], [763, -126], [758, -125]],
+          "aproximado": true
+        },
+        {
+          "tipo": "voo", "figura": "aguia", "nome": "Águias", "quantos": 5, "altitude": 4, "inicio": 52, "fim": 60, "ate": 62,
+          "texto": "As águias varrem os Gobelins das encostas. Beorn chega na forma de um urso, tira Thorin da luta e mata Bolg.",
+          "foco": { "x": 766, "y": -126, "distancia": 22 },
+          "pontos": [[640, -120], [710, -140], [750, -142], [790, -130]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "figura": "urso", "nome": "Beorn", "tamanho": 2, "inicio": 53, "fim": 59, "ate": 63,
+          "pontos": [[700, -118], [725, -124], [744, -126]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 64, "fim": 75, "escuridao": 0,
+          "data": "2941–2942",
+          "texto": "Thorin faz as pazes com Bilbo antes de morrer, e Dáin se torna Rei sob a Montanha. O hobbit volta para casa com algum ouro e um anel que ninguém sabe o que é.",
+          "foco": { "x": 400, "y": -60, "distancia": 120 },
+          "pontos": [[757, -115], [735, -150], [690, -195], [610, -205], [552, -150], [538, -51], [490, -38], [469, -29], [417, -10], [304, -12], [196, 4], [121, 0], [0, 0]],
           "aproximado": true
         }
       ]
@@ -1392,6 +1700,253 @@
           "texto": "Gandalf voa com as águias e tira Frodo e Sam das encostas em chamas.",
           "foco": { "distancia": 36 },
           "pontos": [[746, 470], [790, 515], [832, 560]],
+          "aproximado": true
+        }
+      ]
+    },
+    {
+      "id": "caminhos-da-guerra",
+      "era": 3,
+      "data": "3018–3019",
+      "titulo": "Caminhos da Guerra do Anel",
+      "foco": { "x": 430, "y": 280, "distancia": 165, "inclinacao": 0.6 },
+      "calendario": {
+        "inicio": "23/9/3018",
+        "fim": "25/3/3019",
+        "ritmo": [
+          { "ate": "25/10", "segundos": 0.9 },
+          { "ate": "24/12", "segundos": 0.1 },
+          { "ate": "25/1", "segundos": 0.9 },
+          { "ate": "13/2", "segundos": 0.15 },
+          { "ate": "25/2", "segundos": 1.1 },
+          { "ate": "25/3", "segundos": 4 }
+        ]
+      },
+      "lugares": ["vila-hobbits", "bri", "topo-vento", "valfenda", "moria", "caras-galadhon", "edoras", "isengard", "helm", "minas-tirith", "pelargir", "erech", "portao-negro", "cirith-ungol", "orodruin"],
+      "viajantes": [
+        {
+          "nome": "Frodo e Sam",
+          "cor": "#b3243a",
+          "aproximado": true,
+          "percurso": [
+            { "dia": "23/9 18h", "pontos": [[0, 0]], "texto": "Deixam a Vila-dos-Hobbits ao anoitecer, com Pippin." },
+            { "dia": "24/9 22h", "pontos": [[12, 5], [24, 8]], "texto": "Escapam de um Cavaleiro Negro e dormem entre os Elfos de Gildor." },
+            { "dia": "25/9 21h", "ate": "26/9 7h", "pontos": [[42, 8], [64, 7]], "texto": "Cruzam o Brandevin de balsa. Merry e Pippin decidem ir com eles." },
+            { "dia": "26/9 20h", "ate": "28/9 8h", "pontos": [[78, 14], [92, 27]], "texto": "Entram na Floresta Velha e acham abrigo na casa de Tom Bombadil." },
+            { "dia": "28/9 18h", "ate": "29/9 9h", "pontos": [[102, 20]], "texto": "São presos por uma criatura tumular nas colinas. Tom os salva." },
+            { "dia": "29/9 21h", "ate": "30/9 10h", "pontos": [[112, 8], [121, 0]], "texto": "Chegam a Bri e conhecem Passolargo." },
+            { "dia": "30/9 10h", "texto": "Deixam Bri com Passolargo, por fora da estrada." },
+            { "dia": "3/10 22h", "ate": "4/10 7h", "pontos": [[140, -11], [162, -14]], "texto": "Atravessam os brejos e veem clarões no Topo-do-Vento." },
+            { "dia": "6/10 18h", "ate": "7/10 7h", "pontos": [[184, -9], [196, -6]], "texto": "Os Nazgûl atacam à noite no Topo-do-Vento, e Frodo é ferido." },
+            { "dia": "13/10", "pontos": [[224, 9], [262, 6], [288, -6], [300, -12]], "texto": "Cruzam a Última Ponte. O ferimento de Frodo piora." },
+            { "dia": "18/10 18h", "ate": "19/10 6h", "pontos": [[330, -22], [358, -23]], "texto": "Glorfindel, um senhor élfico, os encontra ao anoitecer." },
+            { "dia": "20/10 18h", "pontos": [[382, -8], [401, -2], [417, -10]], "texto": "Passam o Vau do Bruinen. A enchente leva os Nazgûl." },
+            { "dia": "24/10", "texto": "Frodo acorda, curado, em Valfenda." },
+            { "dia": "25/10", "texto": "O Conselho de Elrond decide destruir o Anel, e Frodo aceita levá-lo." },
+            { "dia": "1/11", "texto": "Descansam em Valfenda enquanto os batedores vigiam as estradas." },
+            { "dia": "25/12 17h", "texto": "Partem ao entardecer com outros sete companheiros." },
+            { "dia": "8/1", "pontos": [[398, 18], [386, 58], [372, 98]], "texto": "Chegam a Azevim, onde viveram os Elfos de Eregion." },
+            { "dia": "11/1 18h", "ate": "12/1 8h", "pontos": [[364, 130], [380, 149], [395, 153]], "texto": "A neve barra a passagem do Caradhras." },
+            { "dia": "13/1 20h", "pontos": [[382, 160], [386, 170]], "texto": "Lobos atacam de madrugada. À noite, entram em Moria." },
+            { "dia": "15/1 13h", "pontos": [[403, 167], [420, 176]], "texto": "Fogem pela ponte de Khazad-dûm e perdem Gandalf." },
+            { "dia": "15/1 22h", "ate": "16/1 9h", "pontos": [[438, 190], [452, 198]] },
+            { "dia": "17/1 18h", "pontos": [[466, 206], [490, 217]], "texto": "Chegam a Caras Galadhon, no coração de Lothlórien." },
+            { "dia": "14/2 20h", "ate": "16/2 10h", "texto": "Olham no Espelho de Galadriel." },
+            { "dia": "16/2 10h", "texto": "Deixam Lórien em barcos élficos." },
+            { "dia": "23/2 22h", "ate": "25/2 7h", "pontos": [[508, 217], [525, 230], [534, 254], [552, 272], [575, 285], [581, 320], [607, 325], [605, 363], [618, 403], [611, 432]], "texto": "Orques atiram nos barcos, à noite, nas corredeiras de Sarn Gebir." },
+            { "dia": "25/2 18h", "pontos": [[611, 445], [614, 470], [610, 492]], "texto": "Passam pelos Argonath e acampam em Parth Galen." },
+            { "dia": "26/2 13h", "texto": "Boromir tenta tomar o Anel. Frodo foge, e só Sam vai com ele." },
+            { "dia": "26/2 17h", "ate": "27/2 7h", "pontos": [[629, 488]] },
+            { "dia": "28/2", "pontos": [[641, 468]], "texto": "Procuram uma descida entre os penhascos das Emyn Muil." },
+            { "dia": "29/2 20h", "ate": "30/2 7h", "pontos": [[651, 450], [666, 438]], "texto": "Descem das Emyn Muil e capturam Gollum, que vira guia." },
+            { "dia": "1/3 6h", "pontos": [[674, 444], [682, 454]], "texto": "Entram nos Pântanos Mortos ao amanhecer." },
+            { "dia": "2/3 20h", "pontos": [[692, 464], [707, 474], [722, 477]], "texto": "Chegam ao fim dos Pântanos Mortos." },
+            { "dia": "4/3", "pontos": [[737, 481]], "texto": "Alcançam a terra devastada diante de Mordor." },
+            { "dia": "5/3 8h", "ate": "5/3 19h", "pontos": [[747, 478]], "texto": "Encontram o Portão Negro fechado. Gollum conhece outro caminho." },
+            { "dia": "7/3 17h", "ate": "8/3 10h", "pontos": [[741, 492], [736, 522], [728, 548]], "texto": "Em Ithilien, Faramir os leva ao refúgio de Henneth Annûn." },
+            { "dia": "8/3 10h", "texto": "Faramir os deixa seguir viagem." },
+            { "dia": "9/3 19h", "pontos": [[733, 572], [737, 595]], "texto": "Chegam à estrada de Morgul ao anoitecer." },
+            { "dia": "10/3 18h", "pontos": [[740, 604], [752, 607]], "texto": "Veem o exército do Rei-bruxo sair de Minas Morgul." },
+            { "dia": "11/3", "pontos": [[758, 605]], "texto": "Sobem as escadas de Cirith Ungol, e Gollum vai atrás de Laracna." },
+            { "dia": "12/3 18h", "pontos": [[762, 602]], "texto": "Gollum os leva à toca de Laracna." },
+            { "dia": "13/3 18h", "pontos": [[766, 599]], "texto": "Laracna fere Frodo, e os Orques o capturam. Sam fica com o Anel." },
+            { "dia": "14/3 20h", "texto": "Sam encontra Frodo preso na torre." },
+            { "dia": "15/3 6h", "texto": "Os dois fogem da torre e seguem para o norte." },
+            { "dia": "16/3 18h", "pontos": [[776, 595], [788, 586]], "texto": "Avistam a Montanha da Perdição, além dos acampamentos de Mordor." },
+            { "dia": "18/3 18h", "pontos": [[789, 568], [786, 554], [797, 549]], "texto": "Orques os tomam por desertores e os obrigam a marchar." },
+            { "dia": "19/3 6h", "texto": "Escapam e pegam a estrada para Barad-dûr." },
+            { "dia": "22/3 18h", "pontos": [[816, 551], [834, 551]], "texto": "Deixam a estrada e viram para o sul, rumo à montanha." },
+            { "dia": "23/3 18h", "pontos": [[836, 556]], "texto": "Jogam fora armas e bagagem para aliviar o peso." },
+            { "dia": "24/3 18h", "ate": "25/3 6h", "pontos": [[838, 561]], "texto": "Chegam, quase sem forças, ao pé da montanha." },
+            { "dia": "25/3", "pontos": [[839, 568]], "texto": "Gollum arranca o Anel de Frodo e cai com ele no fogo." }
+          ]
+        },
+        {
+          "nome": "Aragorn",
+          "cor": "#1c6a94",
+          "aproximado": true,
+          "percurso": [
+            { "dia": "23/9", "ate": "29/9 20h", "pontos": [[112, 5]], "texto": "Vigia a estrada perto de Bri, à espera de Frodo." },
+            { "dia": "29/9 21h", "ate": "30/9 9h", "pontos": [[121, 0]], "texto": "Encontra os hobbits em Bri e oferece ajuda." },
+            { "dia": "30/9 10h", "com": "Frodo e Sam", "texto": "Guia os hobbits por fora da estrada." },
+            { "dia": "6/10", "com": "Frodo e Sam", "texto": "Afasta os Nazgûl com tochas e trata a ferida de Frodo." },
+            { "dia": "13/10", "com": "Frodo e Sam", "texto": "Acha na ponte uma pedra élfica, sinal de que o caminho está livre." },
+            { "dia": "18/10", "com": "Frodo e Sam", "texto": "Segue com Glorfindel, que procurava por eles." },
+            { "dia": "20/10", "com": "Frodo e Sam", "texto": "Empurra os Nazgûl para a enchente com fogo." },
+            { "dia": "25/10", "com": "Frodo e Sam", "texto": "Mostra no Conselho a espada partida de Elendil." },
+            { "dia": "1/11", "com": "Frodo e Sam", "texto": "Ajuda os batedores a procurar sinais dos Nazgûl." },
+            { "dia": "25/12", "com": "Frodo e Sam", "texto": "Leva a espada refeita, agora chamada Andúril." },
+            { "dia": "11/1", "com": "Frodo e Sam", "texto": "Abre caminho na neve com Boromir." },
+            { "dia": "13/1", "com": "Frodo e Sam", "texto": "Entra em Moria, apesar do mau pressentimento." },
+            { "dia": "15/1", "com": "Frodo e Sam", "texto": "Assume a liderança depois da queda de Gandalf." },
+            { "dia": "17/1", "com": "Frodo e Sam", "texto": "Descansa em Lothlórien com a Comitiva." },
+            { "dia": "16/2", "ate": "26/2 13h", "com": "Frodo e Sam", "texto": "Conduz os barcos pelo Anduin." },
+            { "dia": "26/2 18h", "pontos": [[605, 483]], "texto": "Encontra Boromir à morte. Parte atrás dos Orques que levaram Merry e Pippin." },
+            { "dia": "27/2 7h", "pontos": [[588, 468]], "texto": "Alcança as planícies de Rohan ao nascer do sol." },
+            { "dia": "28/2 20h", "ate": "29/2 6h", "pontos": [[556, 450], [516, 424]], "texto": "Corre atrás dos Orques, a pé, com Legolas e Gimli." },
+            { "dia": "30/2 20h", "ate": "1/3 7h", "pontos": [[486, 400], [468, 385]], "texto": "Encontra Éomer, que lhe empresta cavalos. Acampa junto a Fangorn." },
+            { "dia": "1/3 11h", "pontos": [[452, 371]], "texto": "Reencontra Gandalf na floresta de Fangorn." },
+            { "dia": "2/3 9h", "ate": "2/3 14h", "pontos": [[466, 392], [458, 450], [435, 497]], "texto": "Chega a Edoras e cavalga com Théoden para o oeste." },
+            { "dia": "3/3 19h", "ate": "4/3 16h", "pontos": [[410, 481], [374, 459]], "texto": "Defende o Abismo de Helm durante a noite." },
+            { "dia": "4/3 16h", "texto": "Vence a batalha ao amanhecer e segue para Isengard." },
+            { "dia": "5/3", "ate": "5/3 17h", "pontos": [[350, 441], [325, 428], [328, 384]], "texto": "Reencontra Merry e Pippin nas ruínas de Isengard." },
+            { "dia": "5/3 20h", "ate": "5/3 23h", "pontos": [[332, 404]] },
+            { "dia": "6/3 10h", "ate": "6/3 15h", "pontos": [[327, 428], [350, 441], [374, 459]], "texto": "Desafia Sauron na pedra de Orthanc. Os Dúnedain se juntam a ele." },
+            { "dia": "7/3 20h", "ate": "8/3 6h", "pontos": [[410, 482], [431, 499], [438, 514]], "texto": "Chega ao Templo da Colina, à porta das Sendas dos Mortos." },
+            { "dia": "8/3 23h", "ate": "9/3 6h", "pontos": [[434, 540], [428, 576]], "texto": "Atravessa a montanha e chama os Mortos em Erech." },
+            { "dia": "9/3 20h", "ate": "10/3 6h", "pontos": [[446, 610]], "texto": "Cavalga por Lamedon, seguido pelos Mortos." },
+            { "dia": "10/3 20h", "ate": "11/3 5h", "pontos": [[464, 630], [492, 650]], "texto": "Passa o Ringló no dia sem amanhecer." },
+            { "dia": "11/3 18h", "pontos": [[530, 692], [556, 712]], "texto": "Chega a Linhir e entra em Lebennin." },
+            { "dia": "12/3 20h", "pontos": [[612, 724]], "texto": "Empurra os aliados de Sauron para Pelargir." },
+            { "dia": "13/3 15h", "ate": "14/3 6h", "pontos": [[677, 737]], "texto": "Os Mortos tomam a frota de Umbar, e Aragorn os liberta do juramento." },
+            { "dia": "14/3 23h", "pontos": [[696, 715], [713, 681]], "texto": "Sobe o Anduin com a frota capturada." },
+            { "dia": "15/3 10h", "pontos": [[723, 634], [717, 607], [709, 600]], "texto": "Desembarca em plena batalha e ajuda a salvar Minas Tirith." },
+            { "dia": "16/3", "ate": "18/3 9h", "texto": "Aceita atacar Mordor para desviar o olhar de Sauron." },
+            { "dia": "18/3 9h", "texto": "Parte com menos de sete mil homens." },
+            { "dia": "19/3", "pontos": [[721, 592], [740, 603]], "texto": "Passa pela Encruzilhada, diante do vale de Morgul." },
+            { "dia": "23/3", "pontos": [[737, 575], [734, 540], [736, 505]], "texto": "Deixa Ithilien e dispensa os que estão com medo." },
+            { "dia": "24/3 18h", "ate": "25/3 8h", "pontos": [[743, 484]], "texto": "Acampa perto do Portão Negro." },
+            { "dia": "25/3 10h", "pontos": [[750, 474]], "texto": "Luta cercado diante do Portão Negro, até Sauron cair." }
+          ]
+        },
+        {
+          "nome": "Gandalf",
+          "cor": "#f6f2e6",
+          "aproximado": true,
+          "percurso": [
+            { "dia": "23/9 10h", "pontos": [[420, 455]], "texto": "Doma Scadufax em Rohan e corre para o norte, atrás de Frodo." },
+            { "dia": "24/9 15h", "pontos": [[370, 442], [322, 428]], "texto": "Cruza o Isen." },
+            { "dia": "27/9", "pontos": [[285, 395], [245, 310], [205, 220], [185, 180]], "texto": "Passa o Gwathló em Tharbad." },
+            { "dia": "28/9 18h", "ate": "29/9 7h", "pontos": [[110, 155], [18, 121]], "texto": "Chega ao Vau Sarn, na fronteira do Condado." },
+            { "dia": "29/9 16h", "ate": "30/9 7h", "pontos": [[10, 60], [0, 0]], "texto": "Procura Frodo na Vila-dos-Hobbits, seis dias atrasado." },
+            { "dia": "30/9 21h", "ate": "1/10 8h", "pontos": [[30, 6], [64, 7], [95, 5], [121, 0]], "texto": "Acha a casa de Frodo invadida e galopa até Bri." },
+            { "dia": "1/10 8h", "texto": "Deixa Bri um dia depois de Frodo." },
+            { "dia": "3/10 20h", "ate": "4/10 6h", "pontos": [[160, 8], [196, -6]], "texto": "Luta a noite toda contra os Nazgûl no Topo-do-Vento." },
+            { "dia": "6/10", "pontos": [[222, -34]], "texto": "Segue a pé pelo norte, com quatro Nazgûl atrás dele." },
+            { "dia": "18/10", "pontos": [[258, -68], [300, -98], [350, -122], [408, -72], [417, -10]], "texto": "Chega a Valfenda, dois dias antes de Frodo." },
+            { "dia": "24/10", "texto": "Está ao lado de Frodo quando ele acorda." },
+            { "dia": "25/10", "com": "Frodo e Sam", "texto": "Conta ao Conselho que Saruman os traiu." },
+            { "dia": "1/11", "com": "Frodo e Sam", "texto": "Prepara a viagem com Elrond." },
+            { "dia": "25/12", "com": "Frodo e Sam", "texto": "Parte como guia da Comitiva." },
+            { "dia": "11/1", "com": "Frodo e Sam", "texto": "Acende fogo na neve para salvar os companheiros do frio." },
+            { "dia": "13/1", "com": "Frodo e Sam", "texto": "Descobre a senha das portas de Moria." },
+            { "dia": "15/1", "ate": "15/1 13h", "com": "Frodo e Sam", "texto": "Enfrenta o Balrog na ponte e cai com ele no abismo." },
+            { "dia": "23/1", "pontos": [[414, 172], [409, 181]], "texto": "Persegue o Balrog até o pico de Zirakzigil." },
+            { "dia": "25/1", "texto": "Derrota o Balrog e morre no alto da montanha." },
+            { "dia": "14/2", "ate": "17/2 7h", "texto": "Volta à vida no alto da montanha." },
+            { "dia": "17/2 18h", "ate": "20/2", "pontos": [[450, 199], [490, 217]], "texto": "A águia Gwaihir o leva a Lórien, onde ele se veste de branco." },
+            { "dia": "26/2", "ate": "27/2 7h", "pontos": [[484, 262], [474, 318]], "texto": "Do alto de um monte, ajuda Frodo a escapar do olhar de Sauron." },
+            { "dia": "1/3 11h", "pontos": [[462, 350], [452, 371]], "texto": "Aparece a Aragorn como Gandalf, o Branco." },
+            { "dia": "1/3 11h", "com": "Aragorn" },
+            { "dia": "2/3", "ate": "3/3 8h", "com": "Aragorn", "texto": "Cura Théoden em Edoras e o convence a lutar." },
+            { "dia": "3/3 20h", "pontos": [[366, 440], [331, 425], [329, 386]], "texto": "Deixa a tropa e sai em busca de reforços." },
+            { "dia": "4/3 6h", "ate": "4/3 15h", "pontos": [[326, 428], [350, 449], [371, 456]], "texto": "Chega ao amanhecer com reforços e salva o Abismo de Helm." },
+            { "dia": "4/3 16h", "com": "Aragorn" },
+            { "dia": "5/3", "ate": "5/3 21h", "com": "Aragorn", "texto": "Quebra o cajado de Saruman. À noite, parte com Pippin." },
+            { "dia": "6/3 6h", "ate": "6/3 20h", "pontos": [[352, 448], [392, 470], [435, 497]], "texto": "Chega a Edoras ao amanhecer, montado em Scadufax." },
+            { "dia": "7/3 6h", "ate": "7/3 20h", "pontos": [[490, 498], [525, 506]], "texto": "Cavalga só à noite, com Pippin, enquanto os faróis de Gondor se acendem." },
+            { "dia": "9/3 6h", "pontos": [[590, 524], [650, 550], [692, 578], [705, 597]], "texto": "Chega a Minas Tirith com Pippin." },
+            { "dia": "10/3", "texto": "Sai a cavalo e salva Faramir dos Nazgûl." },
+            { "dia": "13/3", "texto": "Protege a retirada dos feridos para a cidade." },
+            { "dia": "14/3", "texto": "Comanda a defesa de Minas Tirith, cercada." },
+            { "dia": "15/3", "texto": "Barra o Rei-bruxo no portão e salva Faramir da fogueira." },
+            { "dia": "16/3", "ate": "18/3 9h", "texto": "Propõe atacar Mordor para dar tempo a Frodo." },
+            { "dia": "18/3 9h", "com": "Aragorn", "texto": "Marcha com Aragorn para o Portão Negro." },
+            { "dia": "25/3", "ate": "25/3 13h", "com": "Aragorn", "texto": "Recusa as exigências do mensageiro de Sauron." },
+            { "dia": "25/3 18h", "pontos": [[790, 515], [839, 568]], "texto": "Voa com as águias e salva Frodo e Sam do fogo." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expurgo-do-condado",
+      "era": 3, "data": "3019",
+      "titulo": "Expurgo do Condado",
+      "descricao": "Na volta para casa, os quatro hobbits descobrem que a guerra chegou antes deles.",
+      "foco": { "x": 20, "y": 12, "distancia": 42 },
+      "duracao": 74,
+      "lugares": ["vila-hobbits", "bri", "condado", "isengard", "tharbad"],
+      "ruinas": ["barad-dur"],
+      "etapas": [
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Saruman", "quantos": 2, "inicio": 2, "fim": 12, "ate": 60,
+          "data": "Agosto e setembro",
+          "texto": "Sem poder e sem casa, Saruman vaga pelas estradas com Gríma, o Língua de Cobra. Vai para o Condado, onde os seus capangas já mandam.",
+          "foco": { "x": 160, "y": 190, "distancia": 78 },
+          "pontos": [[328, 379], [262, 330], [205, 215], [185, 180], [110, 150], [18, 122], [-2, 60], [8, 20], [13, 6], [10, -3]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 14, "fim": 22,
+          "data": "30 de outubro",
+          "texto": "Frodo, Sam, Merry e Pippin encontram fechada a ponte do Brandevin. Há regras por toda parte, casas demolidas e árvores cortadas à toa.",
+          "foco": { "distancia": 20 },
+          "pontos": [[121, 0], [95, -1], [60, 0]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 24, "fim": 32,
+          "data": "2 de novembro",
+          "texto": "Em Beirágua, Merry toca a trompa que ganhou em Rohan, e os hobbits pegam em armas.",
+          "foco": { "x": 26, "y": 7, "distancia": 14 },
+          "pontos": [[60, 0], [38, 4], [17, 7]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "hobbits", "nome": "Hobbits", "tamanho": 1, "inicio": 28, "fim": 33, "ate": 63,
+          "pontos": [[24, 16], [20, 12], [17, 9]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "hobbits", "nome": "Pippin e os Tûks", "inicio": 34, "fim": 42, "ate": 63,
+          "data": "2 e 3 de novembro",
+          "texto": "Pippin cavalga até Tuqueburgo durante a noite e volta de manhã com cem parentes.",
+          "foco": { "x": 7, "y": 14, "distancia": 13 },
+          "pontos": [[-14, 34], [-6, 26], [4, 20], [11, 15]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "sombra", "nome": "Capangas", "quantos": 28, "inicio": 44, "fim": 51, "ate": 54,
+          "data": "3 de novembro",
+          "texto": "Mais de cem capangas caem em uma emboscada na estrada de Beirágua. Setenta morrem, e com eles dezenove hobbits.",
+          "foco": { "x": 4, "y": 10, "distancia": 13 },
+          "pontos": [[-46, 20], [-28, 17], [-10, 13], [7, 10]],
+          "aproximado": true
+        },
+        {
+          "tipo": "rota", "inicio": 55, "fim": 61, "ate": 64,
+          "data": "3 de novembro",
+          "texto": "Na porta de Bolsão, Frodo poupa a vida de Saruman e o manda embora. Gríma, humilhado mais uma vez, mata o próprio mestre. É o fim da guerra.",
+          "foco": { "x": 5, "y": 2, "distancia": 11 },
+          "pontos": [[17, 7], [14, 5], [11, 0]],
+          "aproximado": true
+        },
+        {
+          "tipo": "exercito", "povo": "hobbits", "nome": "Sam", "quantos": 1, "inicio": 64, "fim": 71,
+          "data": "Primavera de 3020",
+          "texto": "Sam espalha pelo Condado a terra que ganhou de Galadriel. Tudo volta a crescer, e uma árvore de Lórien nasce no lugar da que foi derrubada.",
+          "foco": { "x": 0, "y": 0, "distancia": 12 },
+          "pontos": [[4, 9], [-8, 13], [-15, 4], [-10, -9], [6, -10], [13, 3]],
           "aproximado": true
         }
       ]

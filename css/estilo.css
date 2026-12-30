@@ -68,6 +68,10 @@ body {
   touch-action: none;
 }
 
+.mapa canvas.sobre-lugar {
+  cursor: pointer;
+}
+
 .mapa canvas:active {
   cursor: grabbing;
 }
@@ -111,6 +115,28 @@ body {
   line-height: 1.1;
   /* Halo na cor do fundo: mantém o título legível sobre o mapa. */
   text-shadow: 0 0 3px var(--fundo), 0 0 8px var(--fundo), 0 0 16px var(--fundo), 0 0 16px var(--fundo);
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1rem;
+}
+
+.idioma {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -8px; /* área de toque maior, sem afastar o título dos botões */
+  color: inherit;
+  pointer-events: auto;
+  text-underline-offset: 0.2em;
+  text-shadow: 0 0 3px var(--fundo), 0 0 8px var(--fundo), 0 0 16px var(--fundo), 0 0 16px var(--fundo);
+}
+
+.idioma:hover {
+  color: var(--destaque);
 }
 
 .so-leitor {
@@ -219,7 +245,7 @@ body {
   box-shadow: var(--sombra);
 }
 
-.eventos-menu ul {
+.eventos-menu :is(ul, ol) {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -269,13 +295,180 @@ body {
   opacity: 1;
 }
 
+/* ---------- linha do tempo ---------- */
+
+/* Só a lista rola: o botão "Assistir tudo" fica sempre à vista. */
+#eventos-menu {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#eventos-tudo {
+  flex: none;
+  align-items: center;
+}
+
+#eventos-lista {
+  --eixo: 1.25rem;
+  overflow-y: auto;
+}
+
+/* O traço passa pelos pontos de cada evento da era. */
+#eventos-lista ol {
+  position: relative;
+}
+
+#eventos-lista ol::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 var(--eixo);
+  z-index: 1;
+  width: 1px;
+  background: var(--tinta-suave);
+}
+
+#eventos-lista header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  background: var(--papel);
+  border-block: 1px solid var(--tinta);
+}
+
+#eventos-lista h3 {
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+#eventos-lista li {
+  border: 0;
+}
+
+#eventos-lista li button {
+  position: relative;
+  padding-left: calc(var(--eixo) * 2);
+}
+
+#eventos-lista li button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: var(--eixo);
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  background: var(--papel);
+  border: 1.5px solid currentcolor;
+  border-radius: 50%;
+  transform: translate(calc(-50% + 0.5px), -50%);
+}
+
+#eventos-lista li button[aria-current]::before {
+  background: var(--papel);
+}
+
+#eventos-lista header button {
+  align-items: center;
+  width: auto;
+  color: var(--tinta-suave);
+  font-size: 0.94rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
 .eventos[inert] summary {
   opacity: 0.6;
 }
 
-/* ---------- caixa que liga e desliga as criaturas ---------- */
+/* ---------- busca ---------- */
 
-.criaturas {
+.busca summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.busca summary::-webkit-details-marker {
+  display: none;
+}
+
+.busca svg,
+.copiar svg {
+  flex: none;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.busca .eventos-menu {
+  width: min(24rem, calc(100vw - 2 * var(--margem)));
+}
+
+#busca-campo {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 0.9rem;
+  border: 0;
+  border-bottom: 1px solid var(--tinta);
+  border-radius: 0;
+  background: var(--papel);
+  color: inherit;
+  font: inherit;
+}
+
+#busca-campo::placeholder {
+  color: var(--tinta-suave);
+  opacity: 1;
+}
+
+#busca-campo:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: -3px;
+}
+
+#busca-lista li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+
+#busca-lista span {
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+}
+
+#busca-lista li:hover {
+  color: var(--destaque);
+}
+
+#busca-lista li[aria-selected='true'],
+#busca-lista li[aria-selected='true'] span {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+/* ---------- criaturas e som: ligar e desligar ---------- */
+
+.criaturas,
+.som {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -289,11 +482,23 @@ body {
   pointer-events: auto;
 }
 
-.criaturas[hidden] {
+.som {
+  color: inherit;
+  font: inherit;
+}
+
+.som[aria-pressed='true'] .icone-desligado,
+.som[aria-pressed='false'] .icone-ligado {
   display: none;
 }
 
-.criaturas:hover {
+.criaturas[hidden],
+.som[hidden] {
+  display: none;
+}
+
+.criaturas:hover,
+.som:hover {
   color: var(--destaque);
 }
 
@@ -378,6 +583,7 @@ body {
 }
 
 .reprodutor header span {
+  white-space: nowrap;
   color: var(--tinta-suave);
   font-size: 0.94rem;
 }
@@ -398,9 +604,19 @@ body {
   color: var(--destaque);
 }
 
-#evento-fechar {
+.reprodutor header button {
+  flex: none;
   align-self: start;
-  margin: -0.5rem -0.8rem -0.6rem auto;
+  margin-block: -0.5rem -0.6rem;
+}
+
+.reprodutor .copiar {
+  margin-left: auto;
+}
+
+#evento-fechar,
+#ficha-fechar {
+  margin: -0.5rem -0.8rem -0.6rem -0.7rem;
 }
 
 #evento-texto {
@@ -409,6 +625,121 @@ body {
   margin: 0.15rem 0 0;
   font-size: 0.97rem;
   line-height: 1.4;
+}
+
+/* ---------- viajantes: uma linha para cada um, que também é um botão ---------- */
+
+.viajantes {
+  margin: 0.2rem -0.45rem 0;
+}
+
+.reprodutor .viajantes button {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.1rem 0.45rem 0.1rem 1.6rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  text-align: left;
+}
+
+/* A mesma cor da linha no mapa. */
+.viajantes button::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.4rem);
+  left: 0.5rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--cor);
+  border: 1.5px solid var(--tinta);
+  border-radius: 50%;
+}
+
+.viajantes strong::after {
+  content: ' ';
+}
+
+.viajantes button[aria-pressed='true'] {
+  outline: 2px solid var(--destaque);
+  outline-offset: -2px;
+}
+
+.reprodutor .viajantes button:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: -3px;
+}
+
+.dia path {
+  fill: none;
+}
+
+.reprodutor .dia {
+  min-width: 2.4rem;
+  margin-right: -0.5rem;
+}
+
+.reprodutor #evento-dia-anterior {
+  margin-left: -0.7rem;
+}
+
+#evento-dia-anterior:not([hidden]) + #evento-tocar {
+  margin-left: 0;
+}
+
+/* ---------- ficha de um lugar ---------- */
+
+.ficha h2:focus {
+  outline: none;
+}
+
+.ficha-corpo {
+  max-height: 34dvh;
+  margin-top: 0.15rem;
+  overflow-y: auto;
+  font-size: 0.97rem;
+  line-height: 1.4;
+}
+
+.ficha-corpo p {
+  margin: 0 0 0.35rem;
+}
+
+#ficha-texto {
+  min-height: 2.8em;
+}
+
+.ficha-outras {
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+}
+
+.ficha-eventos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+}
+
+.ficha-eventos h3 {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.ficha-eventos ul {
+  display: contents;
+  list-style: none;
+}
+
+.ficha-eventos button {
+  min-height: 36px;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 .linha-do-tempo {
@@ -523,6 +854,30 @@ body {
   white-space: nowrap;
 }
 
+.sequencia {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  border-top: 1px solid var(--tinta-suave);
+}
+
+.sequencia[hidden] {
+  display: none;
+}
+
+#sequencia-rotulo {
+  min-width: 0;
+  color: var(--tinta-suave);
+  font-size: 0.94rem;
+  text-align: center;
+}
+
+.sequencia button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .reprodutor #evento-seguir {
   margin-right: -0.4rem;
   padding: 0 0.4rem;
@@ -565,6 +920,8 @@ body {
   color: var(--destaque);
 }
 
+.busca svg,
+.som svg,
 .controles svg,
 .passos svg,
 .reprodutor svg {
@@ -659,6 +1016,7 @@ body {
   margin: 0;
 }
 
+a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
   outline: 3px solid var(--destaque);
@@ -705,12 +1063,71 @@ summary:focus-visible {
     font-size: 0.94rem;
   }
 
+  .eventos summary,
+  .criaturas,
+  .som {
+    padding-inline: 0.6rem;
+    font-size: 0.94rem;
+  }
+
+  .som {
+    min-width: 44px;
+  }
+
   #evento-texto {
     min-height: 7em;
   }
 
   /* A barra ganha a largura toda; "Acompanhar" aparece quando a câmera se solta do evento. */
   #evento-seguir[aria-pressed='true']:not(:focus) {
+    display: none;
+  }
+}
+
+/* Tela média ou celular em pé: os menus abrem alinhados à barra, para não passar da borda direita. */
+@media (max-width: 62rem) and (min-height: 30.01rem), (max-width: 35.99rem) {
+  .escolhas {
+    position: relative;
+  }
+
+  .eventos {
+    position: static;
+  }
+
+  .eventos-menu {
+    left: 0;
+    min-width: 0;
+  }
+}
+
+/* Sem largura para todos em uma linha: o som fica só com o ícone. */
+@media (max-width: 65rem) {
+  .som span {
+    display: none;
+  }
+}
+
+/* Celular, em pé ou deitado: a lupa também fica sem o texto. */
+@media (max-width: 34rem), (max-height: 30rem) and (min-width: 36rem) {
+  .busca summary span {
+    display: none;
+  }
+}
+
+/* Nas mesmas telas, a data completa dos viajantes fica embaixo do título, e a barra ocupa o lugar da contagem de dias. */
+@media (max-width: 34rem), (max-height: 30rem) and (min-width: 36rem) {
+  .com-viajantes header {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0;
+  }
+
+  .com-viajantes #evento-data {
+    grid-area: 2 / 1 / auto / -1;
+  }
+
+  .com-viajantes .tempo,
+  .com-viajantes:has(.viajantes [aria-pressed='true']) #evento-seguir {
     display: none;
   }
 }
@@ -740,7 +1157,14 @@ summary:focus-visible {
 }
 
 @media (max-width: 22rem) {
-  .eras span {
+  .escolhas {
+    gap: 8px 5px;
+  }
+
+  .eras span,
+  .eventos summary,
+  .criaturas,
+  .som {
     padding-inline: 0.35rem;
   }
 }
@@ -766,9 +1190,15 @@ summary:focus-visible {
     flex-wrap: nowrap;
   }
 
+  /* Se faltar largura, só as eras encolhem, em duas linhas. */
+  .escolhas > :not(.eras) {
+    flex: none;
+  }
+
   .eras span,
   .eventos summary,
-  .criaturas {
+  .criaturas,
+  .som {
     padding-inline: 0.6rem;
     font-size: 0.94rem;
   }
@@ -803,10 +1233,20 @@ summary:focus-visible {
     max-height: calc(100dvh - var(--alto-cabecalho) - 4rem);
   }
 
+  .viajantes {
+    max-height: calc(100dvh - 13rem);
+    overflow-y: auto;
+  }
+
   #evento-texto {
     min-height: 7em;
     max-height: calc(100dvh - 12.5rem);
     overflow-y: auto;
+  }
+
+  .reprodutor:has(.sequencia:not([hidden])) #evento-texto {
+    min-height: 4.2em;
+    max-height: calc(100dvh - 15.4rem);
   }
 
   #evento-seguir[aria-pressed='true']:not(:focus) {
@@ -816,14 +1256,70 @@ summary:focus-visible {
 
 /* Deitado e estreito: sem espaço para o título na mesma linha. */
 @media (max-height: 30rem) and (min-width: 36rem) and (max-width: 47rem) {
+  .cabecalho,
+  .escolhas {
+    gap: 5px;
+  }
+
+  .eras span,
+  .eventos summary,
+  .criaturas,
+  .som {
+    padding-inline: 0.4rem;
+  }
+
   .titulo {
     position: absolute;
     clip-path: inset(50%);
   }
 }
 
+/* Nas telas baixas e estreitas, o idioma vira uma sigla. */
+@media (max-height: 30rem) and (max-width: 47rem) {
+  .idioma span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .idioma::after {
+    content: attr(data-curto);
+    content: attr(data-curto) / '';
+  }
+}
+
 /* Tela muito pequena, ou página muito ampliada: o rodapé rola em vez de cobrir o topo. */
 @media (max-height: 30rem) and (max-width: 35.99rem) {
+  /* Sem o título, o idioma fica depois dos botões, e não em uma linha só dele. */
+  .cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .escolhas {
+    display: contents;
+  }
+
+  .topo {
+    order: 1;
+    padding-inline: 0.4rem;
+  }
+
+  .idioma {
+    margin-block: 0;
+  }
+
+  @media (max-width: 22rem) {
+    .cabecalho {
+      gap: 8px 4px;
+    }
+
+    .topo {
+      padding: 0;
+      font-size: 0.85rem;
+    }
+  }
+
   :root {
     --alto-cabecalho: 8.5rem;
   }

@@ -1,0 +1,226 @@
+# Guia de edição
+
+Como mudar o que aparece no mapa: lugares, eventos, criaturas, relevo e traduções. Quase tudo se faz só nos arquivos de `dados/`. A apresentação do projeto está no [README](../README.md).
+
+- [Arquivos](#arquivos)
+- [Eventos](#eventos), com [viagens dia a dia](#viagens-dia-a-dia)
+- [Lugares](#lugares), com [fichas](#fichas) e [construções](#construções)
+- [Criaturas](#criaturas)
+- [Inglês](#inglês)
+- [Relevo](#relevo) e [blocos do mapa](#blocos-do-mapa)
+- [Arquivos novos e uso sem internet](#arquivos-novos-e-uso-sem-internet)
+
+Um item com erro fica fora do mapa, sem derrubar o resto, e o console do navegador diz o que corrigir.
+
+## Arquivos
+
+| Caminho | Conteúdo |
+| --- | --- |
+| `js/main.js` | Carga e laço de desenho |
+| `js/terreno.js` | Relevo, mar, rios e florestas |
+| `js/construcoes.js` | Maquetes dos lugares |
+| `js/camera.js` | Câmera, por mouse, toque e teclado |
+| `js/animacoes.js` | Eventos e tipos de etapa |
+| `js/criaturas.js` | Modelos e movimento das criaturas |
+| `js/figuras.js` | Figuras usadas em eventos e criaturas |
+| `js/interface.js` | Menus, reprodutor e nomes |
+| `js/busca.js` | Busca e ficha dos lugares |
+| `js/linha.js` | Linha do tempo e sequência de eventos |
+| `js/rotas.js` | Caminhos, linhas e marcas das rotas |
+| `js/viagens.js` | Calendário e viajantes dia a dia |
+| `js/som.js` | Som ambiente |
+| `js/idioma.js` | Escolha do idioma e tradução |
+| `sw.js` | Cópia do site para uso sem internet |
+| `dados/` | Lugares, fichas, eventos, criaturas, relevo e textos em inglês, em JSON |
+| `vendor/` | Three.js 0.188.0 |
+
+## Eventos
+
+Um evento novo só precisa de um item em `dados/eventos.json`:
+
+```json
+{
+  "id": "exemplo",
+  "era": 3,
+  "data": "2941",
+  "titulo": "Exemplo",
+  "descricao": "Texto mostrado antes da primeira etapa.",
+  "foco": { "x": 430, "y": 280, "distancia": 165 },
+  "duracao": 12,
+  "lugares": ["bri", "valfenda"],
+  "etapas": [
+    { "tipo": "rota", "inicio": 2, "fim": 10, "data": "Primavera", "texto": "Legenda da etapa.", "pontos": [[121, 0], [304, -12], [417, -10]] }
+  ]
+}
+```
+
+- `foco` do evento: vista geral da câmera. `x` e `y` em milhas; `distancia` em unidades da cena (1 unidade = 10 milhas). Opcionais: `inclinacao` (0 = a pino) e `giro`, em radianos.
+- `duracao`, `inicio` e `fim`: segundos. As etapas ficam em ordem de `inicio`.
+- Na linha do tempo e na sequência, os eventos de cada era seguem a ordem do arquivo.
+- `lugares` (opcional): ids de `lugares.json` cujos nomes ganham prioridade durante o evento.
+- `escuridao` (opcional, de 0 a 1) e `ruinas` (opcional, ids de lugares): luz do mapa e construções em ruínas no início do evento.
+- `ausentes` (opcional, ids de lugares): o que ainda não foi fundado, ou já não existe, na época do evento. Fica sem nome e sem construção, a menos que uma etapa `fundar` o erga.
+- `antigas` (opcional, ids de lugares): o que ainda está como na era anterior, com o nome, a construção e o estado de então. É assim que Minas Morgul volta a ser Minas Ithil no ano 2.
+- `nomes` (opcional): outros nomes da época, como `{ "rohan": "Calenardhon" }`.
+- `submersas` (opcional, ids de camadas): terras que já afundaram quando o evento começa.
+- Toda etapa aceita `data`, `texto`, `foco`, `ate` (segundo em que ela some), `aproximado`, `escuridao` (luz do mapa ao fim da etapa) e `arruina` (id do lugar que fica em ruínas no meio dela). Só etapas com `texto` ou `foco` movem a câmera; sem `foco`, o enquadramento é automático.
+
+| `tipo` | O que mostra | Campos obrigatórios | Opcionais |
+| --- | --- | --- | --- |
+| `rota` | Linha que avança | `pontos` (2 ou mais) | `marca` (`ponto`, `anel` ou `silmaril`), `cor` |
+| `exercito` | Tropa ou personagem em marcha; com 1 ponto, fica parado | `pontos`, `povo` ou `figura` | `nome`, `tamanho` (1 a 3), `quantos` |
+| `navios` | Frota | `pontos`, `povo` | `nome`, `tamanho` (1 a 3), `quantos`, `figura` |
+| `voo` | Criatura ou barco no ar | `pontos` (2 ou mais), `figura` | `nome`, `quantos`, `altitude`, `queda` |
+| `fogo` | Incêndio | `pontos` (2 ou mais) ou `x` e `y` | `raio`, `derruba` (id do lugar cuja construção desaba) |
+| `sombra` | Nuvem de escuridão | `pontos` (2 ou mais) ou `x` e `y` | `raio` |
+| `erupcao` | Fumaça e lava | `x`, `y` | `forca`, `brasas` (`false` deixa só a poeira) |
+| `onda` | Onda que varre o caminho | `pontos` (2 ou mais) | `largura`, `altura` |
+| `afundar` | Terra que submerge | `camada` (`beleriand`, `numenor`, `aman` ou `tol-eressea`) | `ergue` (`true` faz a terra surgir) |
+| `fundar` | Construção que se ergue | `lugar` (um id ou uma lista) | `de` (parte já pronta no começo, de 0 a 1) |
+
+- `povo`: `elfos`, `teleri`, `homens`, `anoes`, `numenor`, `valinor`, `ents`, `hobbits` ou `sombra`.
+- `figura` em `voo`: `dragao`, `nazgul`, `aguia` ou `barco`. Em `exercito`: `ungoliant`, `melkor`, `orome`, `carcharoth`, `glaurung` ou `urso`. Em `navios`: `vela` (padrão), `cisne` ou `ilha`.
+
+Um evento com erro fica fora da lista, e o console do navegador diz o que corrigir.
+
+### Viagens dia a dia
+
+Um evento também pode comparar viajantes por data, como "Caminhos da Guerra do Anel". Ele usa `calendario` e `viajantes` no lugar de `duracao`, `descricao` e `etapas`:
+
+```json
+"calendario": { "inicio": "23/9/3018", "fim": "20/10/3018", "ritmo": [{ "ate": "30/9", "segundos": 2 }, { "ate": "20/10", "segundos": 1 }] },
+"viajantes": [
+  { "nome": "Frodo", "cor": "#b3243a", "percurso": [
+    { "dia": "23/9 18h", "pontos": [[0, 0]], "texto": "Deixa a Vila-dos-Hobbits." },
+    { "dia": "29/9 21h", "ate": "30/9 10h", "pontos": [[64, 7], [121, 0]], "texto": "Chega a Bri." },
+    { "dia": "20/10", "pontos": [[196, -6], [417, -10]], "texto": "Chega a Valfenda." }
+  ] },
+  { "nome": "Aragorn", "cor": "#1c6a94", "percurso": [
+    { "dia": "23/9", "ate": "29/9 20h", "pontos": [[112, 5]], "texto": "Espera por Frodo." },
+    { "dia": "30/9 10h", "com": "Frodo", "texto": "Guia os hobbits." }
+  ] }
+]
+```
+
+- Datas: `dia/mês`, com ano (`23/9/3018`) ou hora (`23/9 18h`) se preciso; sem hora, vale o meio-dia. É o calendário do Condado: todo mês tem 30 dias, e há dois dias de Yule entre dezembro e janeiro.
+- `ritmo`: quantos segundos dura cada dia, até a data dada. A duração do evento sai dessa conta.
+- Cada parada do `percurso` diz quando ele chega (`dia`) e, se demorar, quando parte (`ate`). O último par de `pontos` é o lugar da parada; os outros são o caminho até lá. A primeira parada tem um par só. Uma parada só com `texto` deixa o viajante onde está.
+- `com`: ele viaja junto com outro, que precisa vir antes na lista, até a parada seguinte ou até `ate`.
+- `texto`: o que aparece no painel a partir daquele dia.
+
+Esses eventos aparecem na lista, mas não na sequência, porque recontam o que outros já mostram.
+
+## Lugares
+
+Cada lugar é um item de `dados/lugares.json`:
+
+```json
+{ "id": "moria", "nome": "Moria", "tipo": "fortaleza", "importancia": 1, "x": 403, "y": 166, "eras": [1, 2, 3], "nomes": { "1": "Khazad-dûm", "2": "Khazad-dûm" } }
+```
+
+- `tipo`: `regiao`, `mar`, `agua`, `serra`, `mata`, `ilha`, `cidade`, `fortaleza`, `pico` ou `marco`.
+- `importancia`: 1 aparece sempre, 2 e 3 só com o mapa mais perto.
+- `x` e `y`: milhas, como no relevo.
+- `eras`: eras em que o lugar aparece (`0` são os Anos das Árvores).
+- Opcionais: `nomes` (nome diferente em cada era), `ruinas` (eras em que a marca fica vazada), `lado` (posição preferida do nome: `direita`, `esquerda`, `acima` ou `abaixo`), `construcao` e `aproximado`.
+- Para a busca e a ficha, também opcionais: `classe` (o que o lugar é, como `"Vulcão"`; sem ela, vale o `tipo`) e `busca` (lista de outros nomes pelos quais ele é encontrado).
+
+Quando dois nomes não cabem juntos, fica o mais importante.
+
+### Fichas
+
+O texto de cada lugar está em `dados/fichas.json`, com o `id` como chave. Se ele muda com a era, use um texto para cada grupo de eras:
+
+```json
+"tharbad": {
+  "2": "Porto de rio no Gwathló, na passagem entre o norte e o sul.",
+  "3": "Cidade da antiga ponte sobre o Gwathló. Ficou deserta depois das grandes enchentes do ano 2912."
+}
+```
+
+A chave junta as eras em que o texto vale: `"012"` serve para as três primeiras. Um lugar sem texto mostra só o nome. A lista de eventos da ficha sai do campo `lugares` de cada evento.
+
+### Construções
+
+O campo `construcao` põe uma maquete no lugar. Pode ser só o nome do modelo ou um objeto:
+
+```json
+"construcao": { "modelo": "porto-humano", "giro": 45, "tamanho": 1, "desvio": [-15, 15] }
+```
+
+- Modelos para qualquer lugar: `cidade-humana`, `cidade-elfica`, `porto-humano`, `porto-elfico`, `fortaleza`, `fortaleza-sombria`, `salao-anao` e `ruina`. Cada lugar que já vem no mapa tem um modelo próprio, com o mesmo nome do `id` (como `umbar` e `fornost`), em `js/construcoes.js`; alguns mudam conforme a era ou têm uma versão em ruínas. Os genéricos servem para os lugares que você acrescentar. Se o nome estiver errado, o console lista todos.
+- `giro`: graus, no sentido horário. Com 0, a frente fica para o sul.
+- `desvio`: milhas para leste e para o sul, a partir de `x` e `y`.
+- `planicie` (raio, em milhas) e `nivel` (altura) ajustam o terreno aplainado em volta.
+- `aumento` limita quanto a maquete cresce quando vista de longe (padrão 1,6; use 1 para não crescer).
+
+Um lugar em `ruinas` cujo modelo não tem versão em ruínas usa `ruina` sozinho. As maquetes são desenhadas em código, sem arquivos externos, e ficam bem maiores que a escala do mapa. Elas interpretam as descrições dos livros; onde o texto não detalha, a inspiração são ilustrações conhecidas e os filmes.
+
+## Criaturas
+
+Cada criatura é um item de `dados/criaturas.json`:
+
+```json
+{ "id": "ents", "nome": "Ents", "modelo": "ent", "eras": [2, 3], "quantos": 5, "pontos": [[385, 292], [425, 290], [458, 310], [410, 360]], "velocidade": 3.5, "espalhados": true, "paradas": true, "someEm": ["abismo-de-helm"] }
+```
+
+- `modelo`: `aguia`, `dragao`, `nazgul`, `glaurung`, `ent`, `aranha`, `mumak`, `cavalo`, `lobo`, `lobisomem`, `carcharoth`, `urso`, `trol`, `balrog`, `vigia`, `ungoliant` ou `orome`.
+- Trajeto: `pontos` (três ou mais, em milhas; o último se liga ao primeiro) ou um círculo, com `x`, `y` e `raio`. Só com `x` e `y`, a criatura fica no lugar, sem precisar de `velocidade`; `giro` a vira, em graus, no sentido horário (com 0, olha para o sul).
+- `velocidade`: milhas do mapa por segundo.
+- Opcionais: `quantos`, `tamanho` (1 é o normal), `altitude` (para quem voa, em unidades da cena), `espalhados` (cada uma em um ponto do trajeto, em vez de em bando), `paradas` (anda e para), `clareira` (milhas sem árvores de cada lado de `pontos`, para ela ser vista na mata) e `aproximado`.
+- `someEm`: ids dos eventos em que ela sai de cena, por participar deles ou não existir na época. Use `"todos"` para que saia em qualquer evento.
+
+As criaturas são bem maiores que a escala do mapa. Uma criatura com erro fica de fora, e o console diz o que corrigir.
+
+## Inglês
+
+O site é escrito em português, e `dados/ingles.json` liga cada texto à tradução:
+
+```json
+"eventos": {
+  "Queda de Gondolin": "Fall of Gondolin",
+  "Gondolin arde.": "Gondolin burns."
+}
+```
+
+- Vale para qualquer texto que aparece no mapa: nomes, classes, títulos, datas, descrições, legendas, fichas e interface. O texto em português precisa estar igual ao original, com a mesma pontuação.
+- Um texto sem tradução aparece em português. Por isso, um evento novo funciona sem mexer neste arquivo; e, ao mudar um texto em português, é preciso mudá-lo aqui também.
+- Os grupos (`interface`, `lugares`, `fichas`, `criaturas` e `eventos`) só organizam o arquivo. Um texto repetido precisa de uma tradução só.
+- `{nome}` e outras palavras entre chaves são trocadas pelo valor: mantenha-as como estão.
+
+Se o arquivo tiver erro, o site abre em português, e o console diz onde está o erro.
+
+## Relevo
+
+Tudo é desenhado a partir de `dados/relevo.json`, em milhas contadas da Vila-dos-Hobbits (x para leste, y para o sul). Itens com `"aproximado": true` não têm posição confirmada nos mapas oficiais.
+
+`celula` é o detalhe da malha, em milhas: menor deixa as montanhas mais recortadas e o mapa mais pesado. `celulaSimples` vale para celulares.
+
+As texturas `texturas/pergaminho.png` e `texturas/mar.png` são originais e podem ser trocadas por qualquer imagem que se repita sem emendas.
+
+## Blocos do mapa
+
+O mapa principal está em `dados/relevo.json`. Aman é um bloco à parte, em `dados/aman.json`, baixado só quando se escolhe uma era em que ela existe. Cada bloco extra é um item de `meta.blocos`, em `relevo.json`:
+
+- `arquivo`: JSON com as `camadas` do bloco, no mesmo formato de `relevo.json`.
+- `camadas`: ids dessas camadas, para os eventos poderem citá-las antes de o arquivo ser baixado.
+- `eras`: eras em que ele aparece. A moldura e a câmera se ajustam sozinhas.
+- `limites`: em milhas, encostado no mapa principal e com o mesmo `norte` e `sul`.
+- `celula` e `celulaSimples`: tamanho dos triângulos no computador e em telas de toque; quanto maior, mais leve.
+
+Uma camada de relevo aceita ainda:
+
+- `acompanha`: id de outra camada; quando um evento afunda aquela, esta afunda junto.
+- `some`: com `"veu"`, a terra se desvanece em vez de afundar. É assim que Aman deixa o mundo.
+- `gelo`: com `true`, a terra é pintada como gelo.
+- `ilhas`: contornos de terra dentro de um lago.
+
+Uma floresta aceita `silenciosa`: a lista das eras em que nenhum pássaro canta nela, como Trevamata na Terceira Era.
+
+Um pico aceita `neve`: a fração da altura em que a neve começa (0,4 cobre do meio para cima).
+
+Tolkien não deixou mapa detalhado de Aman nem a largura do Grande Mar. Aqui o contorno é dedução, o oceano está encurtado e tudo em Aman tem `aproximado`. As posições relativas seguem os textos e os esboços do *Ambarkanta*. Os Anos das Árvores mostram o fim do período, pouco antes do Escurecimento de Valinor.
+
+## Arquivos novos e uso sem internet
+
+Com conexão, vale sempre a versão publicada: não é preciso mudar nada em `sw.js` ao editar um arquivo. Ao criar ou apagar um arquivo usado pelo mapa, atualize a lista `ARQUIVOS`, no começo de `sw.js`. Se um arquivo da lista não existir, nada é guardado para quem visita pela primeira vez.

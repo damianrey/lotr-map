@@ -1,33 +1,84 @@
+<div align="center">
+
 # Mapa 3D das Eras
 
-Mapa 3D interativo da Terra-média e de Aman, dos Anos das Árvores à Terceira Era. Site estático em HTML, CSS e JavaScript, sem build.
+Mapa 3D interativo da Terra-média e de Aman, dos Anos das Árvores à Terceira Era.
 
-**Abrir o mapa:** <https://damianrey.github.io/lotr-map/>
+**[Abrir o mapa](https://damianrey.github.io/lotr-map/)**
 
-Troque de era, explore o relevo, encontre criaturas em suas regiões e reproduza 19 acontecimentos, da Grande Jornada dos Eldar à Destruição do Anel. Funciona em computador e celular, com temas claro e escuro.
+[O que há no mapa](#o-que-há-no-mapa) · [Eventos](#eventos) · [Controles](#controles) · [Rodar localmente](#rodar-localmente) · [Adicionar um evento](#adicionar-um-evento) · [Guia de edição](docs/GUIA.md)
 
-Precisa de um navegador com WebGL 2 e *import maps*: Chrome ou Edge 108, Firefox 121, Safari 16.4 ou mais recentes.
+<a href="https://damianrey.github.io/lotr-map/">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/imagens/mapa-escuro.jpg">
+<img src="docs/imagens/mapa-claro.jpg" alt="O mapa da Terceira Era visto de cima, em estilo de cartografia antiga, com o seletor de eras e os botões de busca, eventos, criaturas e som">
+</picture>
+</a>
 
-## Rodar localmente
+</div>
 
-```
-python -m http.server
-```
+> **In English:** an interactive 3D map of Middle-earth and Aman, from the Years of the Trees to the Third Age, with 23 animated events. A free fan project. **[Open the map in English](https://damianrey.github.io/lotr-map/?lang=en)**.
 
-Depois abra <http://localhost:8000>. Abrir o `index.html` direto do disco não funciona, porque o navegador bloqueia módulos em `file://`.
+Funciona direto no navegador, em computador e celular, sem instalar nada. É um projeto de fã, gratuito.
 
-O endereço guarda a era escolhida (`?era=0` para os Anos das Árvores, `?era=1`, `?era=2` ou `?era=3`) e pode ser compartilhado.
+## O que há no mapa
 
-## Publicar no GitHub Pages
+- **Quatro eras.** Terras, nomes, cidades e ruínas mudam com o tempo: Beleriand afunda, Númenor aparece e some.
+- **23 acontecimentos animados**, da Grande Jornada dos Eldar ao Expurgo do Condado, um a um ou todos em sequência.
+- **Caminhos da Guerra do Anel**, que compara dia a dia onde estavam Frodo e Sam, Aragorn e Gandalf.
+- **185 lugares**, com busca e uma ficha curta sobre cada um.
+- **21 criaturas** em suas regiões, das Águias de Manwë a Smaug.
+- **Português e inglês**, temas claro e escuro, som ambiente opcional e uso sem internet depois da primeira visita.
 
-1. Crie um repositório no GitHub e envie todos os arquivos desta pasta, com o `index.html` na raiz.
-2. No repositório, abra **Settings → Pages**.
-3. Em **Build and deployment**, escolha **Deploy from a branch**, a branch `main` e a pasta `/ (root)`. Salve.
-4. Em alguns minutos o site fica em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://damianrey.github.io/lotr-map/?era=0"><img src="docs/imagens/anos-das-arvores.jpg" alt="A cidade branca de Tirion entre as montanhas e a baía, com Alqualondë ao fundo"></a>
+<p><strong><a href="https://damianrey.github.io/lotr-map/?era=0">Anos das Árvores</a></strong><br>Aman antes do Sol e da Lua, com Tirion e as Duas Árvores.</p>
+</td>
+<td width="50%" valign="top">
+<a href="https://damianrey.github.io/lotr-map/?era=1"><img src="docs/imagens/primeira-era.jpg" alt="Beleriand vista do sul, com Angband ao norte, Gondolin, Menegroth e Nargothrond"></a>
+<p><strong><a href="https://damianrey.github.io/lotr-map/?era=1">Primeira Era</a></strong><br>Beleriand inteira, sob a sombra de Angband.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://damianrey.github.io/lotr-map/?era=2"><img src="docs/imagens/segunda-era.jpg" alt="A ilha de Númenor, com o monte Meneltarma e a cidade de Armenelos"></a>
+<p><strong><a href="https://damianrey.github.io/lotr-map/?era=2">Segunda Era</a></strong><br>Númenor no auge, com Armenelos ao pé do Meneltarma.</p>
+</td>
+<td width="50%" valign="top">
+<a href="https://damianrey.github.io/lotr-map/?era=3"><img src="docs/imagens/terceira-era.jpg" alt="Minas Tirith, em sete níveis na encosta, diante de Osgiliath e de Minas Morgul"></a>
+<p><strong><a href="https://damianrey.github.io/lotr-map/?era=3">Terceira Era</a></strong><br>Minas Tirith diante de Osgiliath e de Minas Morgul.</p>
+</td>
+</tr>
+</table>
 
-Não há build. Os caminhos são relativos e funcionam em qualquer subdiretório. O arquivo vazio `.nojekyll` faz o GitHub servir os arquivos como estão. Depois disso, cada envio para a `main` atualiza o site.
+## Eventos
 
-Em uma cópia com outro endereço, troque o endereço em `og:url` e `og:image`, no `index.html`: são a prévia mostrada quando o link é compartilhado (`texturas/previa.jpg`).
+<div align="center">
+<a href="https://damianrey.github.io/lotr-map/?evento=queda-de-numenor"><img src="docs/imagens/numenor.gif" width="720" alt="Animação: uma onda enorme atravessa Númenor, e a ilha desce para o fundo do mar, enquanto os navios de Elendil esperam ao lado"></a>
+<br>
+<em>Queda de Númenor</em>
+</div>
+
+- **Anos das Árvores:** [Grande Jornada dos Eldar](https://damianrey.github.io/lotr-map/?evento=grande-jornada) (1105–1161) · [Escurecimento de Valinor](https://damianrey.github.io/lotr-map/?evento=escurecimento-de-valinor) (1495) · [Fuga dos Noldor](https://damianrey.github.io/lotr-map/?evento=fuga-dos-noldor) (1495–1497) · [Travessia do Helcaraxë](https://damianrey.github.io/lotr-map/?evento=travessia-do-helcaraxe) (1497–1500)
+- **Primeira Era:** [Dagor Bragollach](https://damianrey.github.io/lotr-map/?evento=dagor-bragollach) (455) · [Beren e Lúthien](https://damianrey.github.io/lotr-map/?evento=beren-e-luthien) (464–466) · [Nirnaeth Arnoediad](https://damianrey.github.io/lotr-map/?evento=nirnaeth-arnoediad) (472) · [Túrin e a Queda de Nargothrond](https://damianrey.github.io/lotr-map/?evento=queda-de-nargothrond) (473–499) · [Queda de Gondolin](https://damianrey.github.io/lotr-map/?evento=queda-de-gondolin) (510) · [Guerra da Ira](https://damianrey.github.io/lotr-map/?evento=guerra-da-ira) (545–587)
+- **Segunda Era:** [Forja do Um Anel](https://damianrey.github.io/lotr-map/?evento=forja-do-um-anel) (c. 1600) · [Saque de Eregion](https://damianrey.github.io/lotr-map/?evento=saque-de-eregion) (1693–1701) · [Queda de Númenor](https://damianrey.github.io/lotr-map/?evento=queda-de-numenor) (3319) · [Última Aliança](https://damianrey.github.io/lotr-map/?evento=ultima-alianca) (3434–3441)
+- **Terceira Era:** [Campos de Lis](https://damianrey.github.io/lotr-map/?evento=campos-de-lis) (2) · [Queda de Arthedain](https://damianrey.github.io/lotr-map/?evento=queda-de-arthedain) (1974–1975) · [Retomada de Erebor](https://damianrey.github.io/lotr-map/?evento=retomada-de-erebor) (2941) · [Batalha dos Cinco Exércitos](https://damianrey.github.io/lotr-map/?evento=batalha-dos-cinco-exercitos) (2941) · [Jornada do Anel](https://damianrey.github.io/lotr-map/?evento=jornada-do-anel) (3018–3019) · [Abismo de Helm](https://damianrey.github.io/lotr-map/?evento=abismo-de-helm) (3019) · [Campos do Pelennor](https://damianrey.github.io/lotr-map/?evento=campos-do-pelennor) (3019) · [Destruição do Anel](https://damianrey.github.io/lotr-map/?evento=destruicao-do-anel) (3019) · [Expurgo do Condado](https://damianrey.github.io/lotr-map/?evento=expurgo-do-condado) (3019)
+
+### Caminhos da Guerra do Anel
+
+[Este evento](https://damianrey.github.io/lotr-map/?evento=caminhos-da-guerra) segue os viajantes por 185 dias, de 23 de setembro de 3018 a 25 de março de 3019. Dá para avançar um dia por vez e acompanhar só um deles.
+
+<a href="https://damianrey.github.io/lotr-map/?evento=caminhos-da-guerra"><img src="docs/imagens/caminhos-da-guerra.jpg" alt="Gondor e Mordor em 12 de março de 3019: Frodo e Sam em Cirith Ungol, Aragorn a caminho de Pelargir e Gandalf em Minas Tirith, com o relato do dia de cada um"></a>
+
+## No celular
+
+<div align="center">
+<img src="docs/imagens/celular-mapa.jpg" width="31%" alt="Mapa da Segunda Era em um celular, com Aman, Númenor e a Terra-média">
+<img src="docs/imagens/celular-evento.jpg" width="31%" alt="Evento Abismo de Helm em um celular, com a legenda e a barra de tempo">
+<img src="docs/imagens/celular-ficha.jpg" width="31%" alt="Ficha de Valfenda em um celular, com os eventos ligados ao lugar">
+</div>
 
 ## Controles
 
@@ -38,93 +89,49 @@ Em uma cópia com outro endereço, troque o endereço em `og:url` e `og:image`, 
 | Zoom | Roda | Pinça | + e − |
 | Mapa todo | Botão | Botão | 0 ou Home |
 | Reproduzir e pausar | Botão | Botão | Espaço |
+| Ficha de um lugar | Clicar no nome ou na construção | Tocar nele | Pela busca |
 
-A caixa **Criaturas** liga e desliga as criaturas, e o navegador lembra a escolha. Elas aparecem ao aproximar o mapa.
+Na barra do evento, as setas avançam e voltam 2 segundos. Esc fecha os menus. Em **Ajuda**, há botões que substituem os gestos.
 
-Na barra do evento, as setas avançam e voltam 2 segundos. Esc fecha os menus.
+O endereço acompanha o que está aberto e pode ser compartilhado: `?era=1&lugar=gondolin`, `?evento=queda-de-numenor`. Com `lang=en` ou `lang=pt`, abre em um idioma certo; sem isso, vale a última escolha ou o idioma do navegador.
 
-### Acessibilidade
+<details>
+<summary><strong>Acessibilidade, som, desempenho e uso sem internet</strong></summary>
 
-- Tudo funciona pelo teclado. Em **Ajuda** há botões que substituem os gestos de mover, girar e inclinar.
-- Os nomes do mapa são desenhados em um canvas; uma lista oculta, por era, os entrega aos leitores de tela. A legenda de cada etapa é anunciada quando muda.
-- Com `prefers-reduced-motion`, os eventos não começam sozinhos, as criaturas ficam paradas e a câmera e as trocas de era não deslizam.
-- O alto contraste do sistema é respeitado.
+- **Teclado e leitor de tela:** tudo funciona pelo teclado. Os nomes do mapa também estão em uma lista para leitores de tela, e a legenda de cada etapa é anunciada.
+- **Movimento reduzido:** com `prefers-reduced-motion`, os eventos não começam sozinhos, a não ser em sequência, e a câmera e as criaturas não se movem por conta própria. O alto contraste do sistema é respeitado.
+- **Som:** vento, mar, folhas e pássaros, conforme o lugar para onde a câmera olha. É gerado por código, sem música nem arquivos de áudio, e a página sempre abre em silêncio.
+- **Desempenho:** o mapa só é redesenhado quando algo muda. Desligar as criaturas poupa bateria.
+- **Sem internet:** na primeira visita, o navegador guarda o site inteiro, cerca de 3 MB. Ele pode apagar a cópia se precisar de espaço.
 
-### Desempenho
+</details>
 
-O mapa só é redesenhado quando algo muda. Com criaturas à vista, são até 30 quadros por segundo; desligá-las poupa bateria. Em telas de toque, texturas e sombras têm metade da resolução, e a sombra acompanha com menos frequência as terras que se movem. Aman só é baixada nas eras em que existe. Se os quadros ficarem lentos, a nitidez diminui sozinha.
+## Rodar localmente
 
-## Estrutura
+Não há dependências para instalar nem etapa de build. Na pasta do projeto:
 
-| Caminho | Conteúdo |
-| --- | --- |
-| `js/main.js` | Carga e laço de desenho |
-| `js/terreno.js` | Relevo, mar, rios e florestas |
-| `js/construcoes.js` | Maquetes dos lugares |
-| `js/camera.js` | Câmera, por mouse, toque e teclado |
-| `js/animacoes.js` | Eventos e tipos de etapa |
-| `js/criaturas.js` | Modelos e movimento das criaturas |
-| `js/figuras.js` | Figuras usadas em eventos e criaturas |
-| `js/interface.js` | Menus, reprodutor e nomes |
-| `dados/` | Lugares, eventos, criaturas e relevo, em JSON |
-| `vendor/` | Three.js 0.188.0 |
-
-## Blocos do mapa
-
-O mapa principal está em `dados/relevo.json`. Aman é um bloco à parte, em `dados/aman.json`, baixado só quando se escolhe uma era em que ela existe. Cada bloco extra é um item de `meta.blocos`, em `relevo.json`:
-
-- `arquivo`: JSON com as `camadas` do bloco, no mesmo formato de `relevo.json`.
-- `camadas`: ids dessas camadas, para os eventos poderem citá-las antes de o arquivo ser baixado.
-- `eras`: eras em que ele aparece. A moldura e a câmera se ajustam sozinhas.
-- `limites`: em milhas, encostado no mapa principal e com o mesmo `norte` e `sul`.
-- `celula` e `celulaSimples`: tamanho dos triângulos no computador e em telas de toque; quanto maior, mais leve.
-
-Uma camada de relevo aceita ainda:
-
-- `acompanha`: id de outra camada; quando um evento afunda aquela, esta afunda junto.
-- `some`: com `"veu"`, a terra se desvanece em vez de afundar. É assim que Aman deixa o mundo.
-- `gelo`: com `true`, a terra é pintada como gelo.
-- `ilhas`: contornos de terra dentro de um lago.
-
-Um pico aceita `neve`: a fração da altura em que a neve começa (0,4 cobre do meio para cima).
-
-Tolkien não deixou mapa detalhado de Aman nem a largura do Grande Mar. Aqui o contorno é dedução, o oceano está encurtado e tudo em Aman tem `aproximado`. As posições relativas seguem os textos e os esboços do *Ambarkanta*. Os Anos das Árvores mostram o fim do período, pouco antes do Escurecimento de Valinor.
-
-## Lugares
-
-Cada lugar é um item de `dados/lugares.json`:
-
-```json
-{ "id": "moria", "nome": "Moria", "tipo": "fortaleza", "importancia": 1, "x": 403, "y": 166, "eras": [1, 2, 3], "nomes": { "1": "Khazad-dûm", "2": "Khazad-dûm" } }
+```
+python -m http.server
 ```
 
-- `tipo`: `regiao`, `mar`, `agua`, `serra`, `mata`, `ilha`, `cidade`, `fortaleza`, `pico` ou `marco`.
-- `importancia`: 1 aparece sempre, 2 e 3 só com o mapa mais perto.
-- `x` e `y`: milhas, como no relevo.
-- `eras`: eras em que o lugar aparece (`0` são os Anos das Árvores).
-- Opcionais: `nomes` (nome diferente em cada era), `ruinas` (eras em que a marca fica vazada), `lado` (posição preferida do nome: `direita`, `esquerda`, `acima` ou `abaixo`), `construcao` e `aproximado`.
+Depois abra <http://localhost:8000>. Abrir o `index.html` direto do disco não funciona, porque o navegador bloqueia módulos em `file://`.
 
-Quando dois nomes não cabem juntos, fica o mais importante.
+O navegador precisa de WebGL 2 e *import maps*: Chrome ou Edge 108, Firefox 121, Safari 16.4 ou mais recentes.
 
-### Construções
+## Publicar no GitHub Pages
 
-O campo `construcao` põe uma maquete no lugar. Pode ser só o nome do modelo ou um objeto:
+1. Crie um repositório no GitHub e envie todos os arquivos desta pasta, com o `index.html` na raiz.
+2. No repositório, abra **Settings → Pages**.
+3. Em **Build and deployment**, escolha **Deploy from a branch**, a branch `main` e a pasta `/ (root)`. Salve.
+4. Em alguns minutos o site fica em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
 
-```json
-"construcao": { "modelo": "porto-humano", "giro": 45, "tamanho": 1, "desvio": [-15, 15] }
-```
+Não há build. Os caminhos são relativos e funcionam em qualquer subdiretório. O arquivo vazio `.nojekyll` faz o GitHub servir os arquivos como estão. Depois disso, cada envio para a `main` atualiza o site.
 
-- Modelos para qualquer lugar: `cidade-humana`, `cidade-elfica`, `porto-humano`, `porto-elfico`, `fortaleza`, `fortaleza-sombria`, `salao-anao` e `ruina`. Cada lugar que já vem no mapa tem um modelo próprio, com o mesmo nome do `id` (como `umbar` e `fornost`), em `js/construcoes.js`; alguns mudam conforme a era ou ficam em ruínas. Os genéricos servem para os lugares que você acrescentar. Se o nome estiver errado, o console lista todos.
-- `giro`: graus, no sentido horário. Com 0, a frente fica para o sul.
-- `desvio`: milhas para leste e para o sul, a partir de `x` e `y`.
-- `planicie` (raio, em milhas) e `nivel` (altura) ajustam o terreno aplainado em volta.
-- `aumento` limita quanto a maquete cresce quando vista de longe (padrão 1,6; use 1 para não crescer).
+Em uma cópia com outro endereço, troque-o no começo do `index.html`: em `og:url` e `og:image`, que formam a prévia mostrada quando o link é compartilhado (`texturas/previa.jpg`), e nos dois links com `hreflang`.
 
-Um lugar em `ruinas` sem modelo próprio usa `ruina` sozinho. As maquetes são desenhadas em código, sem arquivos externos, e ficam bem maiores que a escala do mapa. Elas interpretam as descrições dos livros; onde o texto não detalha, a inspiração são ilustrações conhecidas e os filmes.
+## Adicionar um evento
 
-## Eventos
-
-Um evento novo só precisa de um item em `dados/eventos.json`:
+Basta um item novo em `dados/eventos.json`. Ele entra sozinho na linha do tempo:
 
 ```json
 {
@@ -142,53 +149,23 @@ Um evento novo só precisa de um item em `dados/eventos.json`:
 }
 ```
 
-- `foco` do evento: vista geral da câmera. `x` e `y` em milhas; `distancia` em unidades da cena (1 unidade = 10 milhas). Opcionais: `inclinacao` (0 = a pino) e `giro`, em radianos.
-- `duracao`, `inicio` e `fim`: segundos. As etapas ficam em ordem de `inicio`.
-- `lugares` (opcional): ids de `lugares.json` cujos nomes ganham prioridade durante o evento.
-- `escuridao` (opcional, de 0 a 1) e `ruinas` (opcional, ids de lugares): luz do mapa e construções em ruínas no início do evento.
-- Toda etapa aceita `data`, `texto`, `foco`, `ate` (segundo em que ela some), `aproximado`, `escuridao` (luz do mapa ao fim da etapa) e `arruina` (id do lugar que fica em ruínas no meio dela). Só etapas com `texto` ou `foco` movem a câmera; sem `foco`, o enquadramento é automático.
+As posições são em milhas, contadas da Vila-dos-Hobbits: `x` para leste, `y` para o sul. O tempo é em segundos. Além de `rota`, há exércitos, navios, voos, fogo, sombra, erupções, ondas, terras que afundam e cidades que se erguem.
 
-| `tipo` | O que mostra | Campos obrigatórios | Opcionais |
-| --- | --- | --- | --- |
-| `rota` | Linha que avança | `pontos` (2 ou mais) | `marca` (`ponto` ou `anel`), `cor` |
-| `exercito` | Tropa ou personagem em marcha; com 1 ponto, fica parado | `pontos`, `povo` ou `figura` | `nome`, `tamanho` (1 a 3), `quantos` |
-| `navios` | Frota | `pontos`, `povo` | `nome`, `tamanho` (1 a 3), `quantos`, `figura` |
-| `voo` | Criatura ou barco no ar | `pontos` (2 ou mais), `figura` | `nome`, `quantos`, `altitude`, `queda` |
-| `fogo` | Incêndio | `pontos` (2 ou mais) ou `x` e `y` | `raio`, `derruba` (id do lugar cuja construção desaba) |
-| `sombra` | Nuvem de escuridão | `pontos` (2 ou mais) ou `x` e `y` | `raio` |
-| `erupcao` | Fumaça e lava | `x`, `y` | `forca`, `brasas` (`false` deixa só a poeira) |
-| `onda` | Onda que varre o caminho | `pontos` (2 ou mais) | `largura`, `altura` |
-| `afundar` | Terra que submerge | `camada` (`beleriand`, `numenor`, `aman` ou `tol-eressea`) | `ergue` (`true` faz a terra surgir) |
+O **[guia de edição](docs/GUIA.md)** explica todos os campos e como mudar lugares, fichas, construções, criaturas, relevo e traduções.
 
-- `povo`: `elfos`, `teleri`, `homens`, `anoes`, `numenor`, `valinor`, `ents` ou `sombra`.
-- `figura` em `voo`: `dragao`, `nazgul`, `aguia` ou `barco`. Em `exercito`: `ungoliant`, `melkor` ou `orome`. Em `navios`: `vela` (padrão), `cisne` ou `ilha`.
+## Como é feito
 
-Um evento com erro fica fora da lista, e o console do navegador diz o que corrigir.
+HTML, CSS e JavaScript puros, em módulos, com o [Three.js](https://threejs.org/) 0.188.0 guardado em `vendor/`. O relevo, as construções e as criaturas são gerados por código a partir dos arquivos de `dados/`; não há modelos 3D prontos. A posição de tudo em um evento depende só do instante, por isso a barra de tempo avança e volta à vontade.
 
-## Criaturas
+## Fontes e fidelidade
 
-Cada criatura é um item de `dados/criaturas.json`:
+- Os mapas publicados nos livros de Tolkien são a fonte principal para costas, montanhas, rios e distâncias. O [LotrProject](https://lotrproject.com/map/) serviu de referência de recursos.
+- Tudo foi redesenhado. Não há imagens, texturas, modelos, dados nem trechos copiados dessas fontes.
+- Posições sem confirmação nos mapas oficiais têm `"aproximado": true` nos dados, e a ficha do lugar avisa. É o caso de Aman inteira, de que Tolkien não deixou mapa detalhado; o Grande Mar está encurtado.
+- As construções seguem as descrições dos livros e, onde o texto não detalha, ilustrações conhecidas e os filmes. Elas e as criaturas são bem maiores que a escala do mapa.
 
-```json
-{ "id": "ents", "nome": "Ents", "modelo": "ent", "eras": [2, 3], "quantos": 5, "pontos": [[385, 292], [425, 290], [458, 310], [410, 360]], "velocidade": 3.5, "espalhados": true, "paradas": true, "someEm": ["abismo-de-helm"] }
-```
+## Aviso e licença
 
-- `modelo`: `aguia`, `dragao`, `nazgul`, `glaurung`, `ent`, `aranha`, `mumak`, `cavalo`, `lobo`, `lobisomem`, `carcharoth`, `urso`, `trol`, `balrog`, `vigia`, `ungoliant` ou `orome`.
-- Trajeto: `pontos` (três ou mais, em milhas; o último se liga ao primeiro) ou um círculo, com `x`, `y` e `raio`. Só com `x` e `y`, a criatura fica no lugar, sem precisar de `velocidade`; `giro` a vira, em graus, no sentido horário (com 0, olha para o sul).
-- `velocidade`: milhas do mapa por segundo.
-- Opcionais: `quantos`, `tamanho` (1 é o normal), `altitude` (para quem voa, em unidades da cena), `espalhados` (cada uma em um ponto do trajeto, em vez de em bando), `paradas` (anda e para), `clareira` (milhas sem árvores de cada lado de `pontos`, para ela ser vista na mata) e `aproximado`.
-- `someEm`: ids dos eventos em que ela sai de cena, por participar deles ou não existir na época. Use `"todos"` para que saia em qualquer evento.
+Projeto de fã, gratuito, sem vínculo com o Tolkien Estate, a Middle-earth Enterprises ou o LotrProject.
 
-As criaturas são bem maiores que a escala do mapa. Uma criatura com erro fica de fora, e o console diz o que corrigir.
-
-## Relevo
-
-Tudo é desenhado a partir de `dados/relevo.json`, em milhas contadas da Vila-dos-Hobbits (x para leste, y para o sul). Itens com `"aproximado": true` não têm posição confirmada nos mapas oficiais.
-
-`celula` é o detalhe da malha, em milhas: menor deixa as montanhas mais recortadas e o mapa mais pesado. `celulaSimples` vale para celulares.
-
-As texturas `texturas/pergaminho.png` e `texturas/mar.png` são originais e podem ser trocadas por qualquer imagem que se repita sem emendas.
-
-## Aviso
-
-Projeto de fã, gratuito, sem vínculo com o Tolkien Estate, a Middle-earth Enterprises ou o LotrProject. A licença MIT cobre só o código deste repositório. O Three.js 0.188.0, em `vendor/`, tem licença MIT própria (`vendor/LICENSE-three.txt`).
+A [licença MIT](LICENSE) cobre só o código deste repositório. O Three.js tem licença MIT própria, em [vendor/LICENSE-three.txt](vendor/LICENSE-three.txt).

@@ -1,6 +1,7 @@
 // Interface: avisos, seletor de era, eventos, nomes dos lugares, botões da câmera e cores de cada tema.
 
 import * as THREE from 'three';
+import { idiomaAtual, t } from './idioma.js';
 
 const TEMAS = {
   claro: {
@@ -22,6 +23,7 @@ const TEMAS = {
       serra: '#4a2e1c',
       mata: '#1d3a25',
       agua: '#123a47',
+      escolhido: '#8e2433',
       halo: 'rgb(246 236 208 / 88%)',
       haloAgua: 'rgb(196 220 208 / 85%)',
     },
@@ -45,6 +47,7 @@ const TEMAS = {
       serra: '#f3d6b2',
       mata: '#d3e8b9',
       agua: '#d2ebe4',
+      escolhido: '#ff9aa2',
       halo: 'rgb(27 22 17 / 86%)',
       haloAgua: 'rgb(16 38 48 / 86%)',
     },
@@ -59,7 +62,7 @@ let avisoPassageiro;
 export function mostrarAviso(texto, segundos) {
   clearTimeout(avisoPassageiro);
   if (segundos) avisoPassageiro = setTimeout(esconderAviso, segundos * 1000);
-  aviso.textContent = texto;
+  aviso.textContent = t(texto);
   aviso.hidden = false;
 }
 
@@ -121,12 +124,43 @@ export function ligarCriaturas(ligar) {
   caixa.parentElement.hidden = false;
 }
 
-function fecharComEsc(detalhes) {
+/** Liga o botão "Som". A página sempre abre em silêncio, então a escolha não é lembrada. */
+export function ligarSom(som) {
+  if (!som.disponivel) return;
+  const botao = document.getElementById('som');
+  botao.addEventListener('click', () => {
+    const ligar = botao.getAttribute('aria-pressed') !== 'true';
+    botao.setAttribute('aria-pressed', ligar);
+    som.ligar(ligar);
+  });
+  botao.hidden = false;
+}
+
+export function fecharComEsc(detalhes) {
   detalhes.addEventListener('keydown', (evento) => {
     if (evento.key !== 'Escape' || !detalhes.open) return;
     detalhes.open = false;
     detalhes.querySelector('summary').focus();
   });
+}
+
+/** Botões que passam adiante o endereço da página, que já guarda a era, o lugar ou o evento. */
+export function ligarLinks() {
+  async function copiar() {
+    const endereco = location.href;
+    try {
+      // No celular, abre o menu de compartilhar do aparelho.
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        await navigator.share({ title: document.title, url: endereco });
+        return;
+      }
+      await navigator.clipboard.writeText(endereco);
+      mostrarAviso('Link copiado.', 2);
+    } catch (erro) {
+      if (erro.name !== 'AbortError') mostrarAviso('Copie o endereço na barra do navegador.', 5);
+    }
+  }
+  for (const botao of document.querySelectorAll('.copiar')) botao.addEventListener('click', copiar);
 }
 
 /* ---------- lista de lugares para leitores de tela ---------- */
@@ -149,15 +183,15 @@ export function listarLugares(lugares, era, criaturas = []) {
     titulo,
     daEra
       .filter((lugar) => tipos.includes(lugar.tipo))
-      .map((lugar) => (lugar.nomes?.[era] ?? lugar.nome) + (lugar.ruinas?.includes(era) ? ' (em ruínas)' : ''))
-      .sort((a, b) => a.localeCompare(b, 'pt-BR')),
+      .map((lugar) => (lugar.nomes?.[era] ?? lugar.nome) + (lugar.ruinas?.includes(era) ? ` (${t('em ruínas')})` : ''))
+      .sort((a, b) => a.localeCompare(b, idiomaAtual())),
   ]);
   grupos.push(['Criaturas', criaturas]);
   for (const [titulo, nomes] of grupos) {
     if (!nomes.length) continue;
     const termo = document.createElement('dt');
     const definicao = document.createElement('dd');
-    termo.textContent = titulo;
+    termo.textContent = t(titulo);
     definicao.textContent = nomes.join(', ');
     lista.append(termo, definicao);
   }
@@ -186,13 +220,11 @@ const relogio = (segundos) => {
 };
 
 /**
- * Liga a lista de eventos e o painel de reprodução ao motor. Devolve { mostrarEra, esperar }.
- * `aoTrocar` recebe o evento que vai abrir, ou null quando ele é fechado.
+ * Liga o painel de reprodução ao motor. `aoTrocar` recebe o evento aberto, ou null ao fechar.
+ * Devolve { abrir }.
  */
-export function ligarEventos(eventos, reprodutor, aoTrocar) {
+export function ligarPainelDoEvento(reprodutor, aoTrocar) {
   const id = (nome) => document.getElementById(nome);
-  const menu = id('eventos');
-  const lista = id('eventos-lista');
   const painel = id('reprodutor');
   const texto = id('evento-texto');
   const tocar = id('evento-tocar');
@@ -200,29 +232,69 @@ export function ligarEventos(eventos, reprodutor, aoTrocar) {
   const tempo = id('evento-tempo');
   const seguir = id('evento-seguir');
   const marcos = id('evento-marcos');
+  const data = id('evento-data');
+  const viajantes = id('evento-viajantes');
+  const dias = [id('evento-dia-anterior'), id('evento-dia-seguinte')];
   let aberto = null;
   let legenda = null;
 
-  function abrir(evento) {
-    menu.open = false;
+  function abrir(evento, tocarJa) {
     reprodutor.fechar();
     aoTrocar(evento);
-    reprodutor.abrir(evento);
-    tocar.focus({ preventScroll: true });
+    reprodutor.abrir(evento, tocarJa);
   }
 
   function montarPainel(evento) {
     id('evento-titulo').textContent = evento.titulo;
-    id('evento-data').textContent = evento.data;
+    const { diario } = evento;
+    data.textContent = evento.data;
     barra.max = evento.duracao;
+    // Com calendário, o painel mostra a data, os viajantes e os botões de dia no lugar do texto da etapa.
+    painel.classList.toggle('com-viajantes', Boolean(diario));
+    texto.hidden = Boolean(diario);
+    viajantes.hidden = !diario;
+    for (const botao of dias) botao.hidden = !diario;
+    viajantes.replaceChildren(...(evento.viajantes ?? []).map(criarViajante));
+    // Riscos na barra: o começo de cada etapa ou de cada mês.
+    const inicios = diario
+      ? diario.meses.map(diario.tempoDe)
+      : evento.etapas.filter((etapa) => etapa.texto).map(({ inicio }) => inicio);
     marcos.replaceChildren(
-      ...evento.etapas.filter((etapa) => etapa.texto).map(({ inicio }) => {
+      ...inicios.map((inicio) => {
         const marco = document.createElement('i');
         marco.style.setProperty('--em', inicio / evento.duracao);
         return marco;
       }),
     );
     legenda = null;
+  }
+
+  function criarViajante({ nome, cor }, i) {
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.style.setProperty('--cor', cor);
+    const titulo = document.createElement('strong');
+    titulo.textContent = nome;
+    const relato = document.createElement('span');
+    botao.append(titulo, relato);
+    botao.addEventListener('click', () => reprodutor.acompanharViajante(i));
+    return botao;
+  }
+
+  function escreverDia({ evento: { diario }, tempo: segundo, tocando, seguindo, relatos, alvo }) {
+    const dia = diario.diaEm(segundo);
+    const nome = diario.nomeDe(dia);
+    // Tocando, os dias passam depressa demais para o leitor de tela contar cada um.
+    viajantes.setAttribute('aria-live', tocando ? 'off' : 'polite');
+    if (data.textContent !== nome) data.textContent = nome;
+    relatos.forEach(({ texto: novo }, i) => {
+      const botao = viajantes.children[i];
+      const relato = botao.lastChild;
+      if (relato.textContent !== novo) relato.textContent = novo;
+      const seguido = String(seguindo && alvo === i);
+      if (botao.getAttribute('aria-pressed') !== seguido) botao.setAttribute('aria-pressed', seguido);
+    });
+    return { curto: t('Dia {n} de {total}', { n: diario.numeroEm(dia) + 1, total: diario.total }), longo: nome };
   }
 
   function escreverLegenda(evento, etapa) {
@@ -244,27 +316,25 @@ export function ligarEventos(eventos, reprodutor, aoTrocar) {
       aberto = evento;
       painel.hidden = !evento;
       if (evento) montarPainel(evento);
-      for (const botao of lista.querySelectorAll('button')) {
-        if (botao.dataset.id === evento?.id) botao.setAttribute('aria-current', 'true');
-        else botao.removeAttribute('aria-current');
-      }
     }
     if (!evento) {
       aoTrocar(null);
       return;
     }
-    escreverLegenda(evento, estado.etapa);
-    const rotulo = estado.tocando ? 'Pausar' : 'Reproduzir';
+    if (!evento.diario) escreverLegenda(evento, estado.etapa);
+    const rotulo = t(estado.tocando ? 'Pausar' : 'Reproduzir');
     if (tocar.getAttribute('aria-label') !== rotulo) tocar.setAttribute('aria-label', rotulo);
     tocar.classList.toggle('tocando', estado.tocando);
     barra.value = estado.tempo;
     barra.style.setProperty('--em', estado.tempo / evento.duracao);
-    const agora = `${relogio(estado.tempo)} / ${relogio(evento.duracao)}`;
-    if (tempo.textContent !== agora) {
-      tempo.textContent = agora;
-      barra.setAttribute('aria-valuetext', `${relogio(estado.tempo)} de ${relogio(evento.duracao)}`);
+    const { curto, longo } = evento.diario
+      ? escreverDia(estado)
+      : { curto: `${relogio(estado.tempo)} / ${relogio(evento.duracao)}`, longo: t('{n} de {total}', { n: relogio(estado.tempo), total: relogio(evento.duracao) }) };
+    if (tempo.textContent !== curto) {
+      tempo.textContent = curto;
+      barra.setAttribute('aria-valuetext', longo);
     }
-    seguir.setAttribute('aria-pressed', estado.seguindo);
+    seguir.setAttribute('aria-pressed', estado.seguindo && estado.alvo === null);
   };
 
   tocar.addEventListener('click', () => reprodutor.alternar());
@@ -273,58 +343,29 @@ export function ligarEventos(eventos, reprodutor, aoTrocar) {
     const sentido = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[evento.key];
     if (!sentido) return;
     evento.preventDefault();
-    reprodutor.irPara(Number(barra.value) + sentido * PASSO_TECLADO);
+    if (aberto.diario) reprodutor.mudarDia(sentido);
+    else reprodutor.irPara(Number(barra.value) + sentido * PASSO_TECLADO);
   });
+  dias.forEach((botao, i) => botao.addEventListener('click', () => reprodutor.mudarDia(i ? 1 : -1)));
   seguir.addEventListener('click', () => reprodutor.acompanhar(seguir.getAttribute('aria-pressed') !== 'true'));
   id('evento-fechar').addEventListener('click', () => {
     reprodutor.fechar();
-    menu.querySelector('summary').focus({ preventScroll: true });
+    document.querySelector('#eventos summary').focus({ preventScroll: true });
   });
 
   // Espaço reproduz e pausa, exceto onde a tecla já tem outra função.
   document.addEventListener('keydown', (evento) => {
-    if (evento.code !== 'Space' || !aberto || evento.target.closest('button, summary, input[type="radio"], input[type="checkbox"]')) return;
+    if (evento.code !== 'Space' || !aberto || evento.target.closest('button, summary, input:not([type="range"])')) return;
     evento.preventDefault();
     if (!evento.repeat) reprodutor.alternar();
   });
 
-  fecharComEsc(menu);
-  document.addEventListener('pointerdown', (evento) => {
-    if (!menu.contains(evento.target)) menu.open = false;
-  });
-  menu.addEventListener('focusout', ({ relatedTarget }) => {
-    if (relatedTarget && !menu.contains(relatedTarget)) menu.open = false;
-  });
-
-  menu.hidden = false;
-  return {
-    /** Trava a lista enquanto a era escolhida ainda está sendo baixada. */
-    esperar(sim) {
-      menu.inert = sim;
-    },
-
-    mostrarEra(era) {
-      const daEra = eventos.filter((evento) => evento.era === era);
-      lista.replaceChildren(
-        ...daEra.map((evento) => {
-          const item = document.createElement('li');
-          const botao = document.createElement('button');
-          const data = document.createElement('span');
-          botao.type = 'button';
-          botao.dataset.id = evento.id;
-          data.textContent = evento.data;
-          botao.append(evento.titulo, data);
-          botao.addEventListener('click', () => abrir(evento));
-          item.append(botao);
-          return item;
-        }),
-      );
-      id('eventos-vazio').hidden = daEra.length > 0;
-    },
-  };
+  return { abrir };
 }
 
 /* ---------- nomes dos lugares ---------- */
+
+export const nomeNaEra = (lugar, era) => lugar.nomes?.[era] ?? lugar.nome;
 
 const LETRA = '"Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", serif';
 
@@ -376,7 +417,12 @@ export function criarNomes(tela, lugares, terreno, construcoes, camera, moviment
   let cores = null;
   let obstaculos = [];
   let etiquetas = [];
-  let destacados = new Set(); // lugares do evento aberto
+  let destacados = new Set(); // lugares do evento ou da ficha
+  let eraAtual = null;
+  let antigos = new Set(); // lugares com o nome da era anterior
+  let apelidos = {}; // nomes que os lugares têm na época do evento, por id
+  let escolhido = null; // id do lugar da ficha aberta
+  let naTela = []; // etiquetas escritas no último quadro
   const ladosMarcas = new Map(); // lado em que cada marca de evento teve o nome escrito
   let ultimo = 0;
 
@@ -433,6 +479,7 @@ export function criarNomes(tela, lugares, terreno, construcoes, camera, moviment
 
   function projetar(etiqueta) {
     const { lugar } = etiqueta;
+    if (construcoes.ausente(lugar.id)) return false;
     const medida = construcoes.medidaDe(lugar.id);
     const ponto = medida ? medida.ponto : etiqueta.ponto;
     const solo = terreno.alturaEm(lugar.x, lugar.y);
@@ -484,8 +531,11 @@ export function criarNomes(tela, lugares, terreno, construcoes, camera, moviment
       etiqueta.lado = lado;
       etiqueta.caixa = c;
       ocupadas.push(c);
-      if (maquete) ocupadas.push({ x0: x - maquete.meia * 0.85, x1: x + maquete.meia * 0.85, y0: y - maquete.topo, y1: y + maquete.pe * 0.8 });
-      else if (marca) ocupadas.push(marca);
+      // Onde está o desenho do lugar: a maquete ou a marca.
+      etiqueta.corpo = maquete
+        ? { x0: x - maquete.meia * 0.85, x1: x + maquete.meia * 0.85, y0: y - maquete.topo, y1: y + maquete.pe * 0.8 }
+        : marca;
+      if (etiqueta.corpo) ocupadas.push(etiqueta.corpo);
       return true;
     }
     return false;
@@ -527,7 +577,7 @@ export function criarNomes(tela, lugares, terreno, construcoes, camera, moviment
     ctx.lineWidth = 4;
     ctx.strokeStyle = cores[tipo.halo];
     ctx.strokeText(etiqueta.texto, c.x0, (c.y0 + c.y1) / 2);
-    ctx.fillStyle = cores[tipo.cor];
+    ctx.fillStyle = etiqueta.lugar.id === escolhido ? cores.escolhido : cores[tipo.cor];
     ctx.fillText(etiqueta.texto, c.x0, (c.y0 + c.y1) / 2);
   }
 
@@ -566,6 +616,12 @@ export function criarNomes(tela, lugares, terreno, construcoes, camera, moviment
     return escritas;
   }
 
+  // Durante um evento, um lugar pode ter o nome da era anterior ou outro, só daquela época.
+  function textoDe(lugar, tipo) {
+    const nome = apelidos[lugar.id] ?? nomeNaEra(lugar, antigos.has(lugar.id) ? eraAtual - 1 : eraAtual);
+    return tipo.caixaAlta ? nome.toLocaleUpperCase(idiomaAtual()) : nome;
+  }
+
   // Lugares do evento primeiro, depois por importância. Dentro da mesma importância,
   // pontos exatos vêm antes das áreas, que podem deslizar.
   function ordenar() {
@@ -575,15 +631,15 @@ export function criarNomes(tela, lugares, terreno, construcoes, camera, moviment
 
   return {
     definirEra(era) {
+      eraAtual = era;
       etiquetas = lugares
         .filter((lugar) => lugar.eras.includes(era))
         .map((lugar) => {
           const tipo = TIPOS[lugar.tipo];
-          const nome = lugar.nomes?.[era] ?? lugar.nome;
           return {
             lugar,
             tipo,
-            texto: tipo.caixaAlta ? nome.toLocaleUpperCase('pt-BR') : nome,
+            texto: textoDe(lugar, tipo),
             ruina: lugar.ruinas?.includes(era),
             ponto: terreno.paraCena(lugar.x, lugar.y),
             opacidade: 0,
@@ -594,11 +650,29 @@ export function criarNomes(tela, lugares, terreno, construcoes, camera, moviment
       etiquetas.forEach(medir);
     },
 
-    /** Dá prioridade aos lugares citados por um evento, em qualquer zoom. */
-    destacar(ids = []) {
+    /** Lugar cujo nome, marca ou maquete está no ponto (x, y) da tela, ou undefined. */
+    lugarEm(x, y) {
+      const dentro = (c, folga) => c && x > c.x0 - folga && x < c.x1 + folga && y > c.y0 - folga && y < c.y1 + folga;
+      const alcanca = (folga) => (e) => dentro(e.caixa, folga) || dentro(e.corpo, folga);
+      return (naTela.find(alcanca(0)) ?? naTela.find(alcanca(9)))?.lugar;
+    },
+
+    /** Dá prioridade aos lugares dados, em qualquer zoom. O da ficha aberta também muda de cor. */
+    destacar(ids = [], daFicha = null) {
       destacados = new Set(ids);
+      escolhido = daFicha;
       ladosMarcas.clear();
       ordenar();
+    },
+
+    /** Usa os nomes da época do evento ("nomes" e "antigas"), ou os da era, sem evento. */
+    definirEpoca({ nomes = {}, antigas = [] } = {}) {
+      apelidos = nomes;
+      antigos = new Set(antigas);
+      for (const etiqueta of etiquetas) {
+        etiqueta.texto = textoDe(etiqueta.lugar, etiqueta.tipo);
+        medir(etiqueta);
+      }
     },
 
     definirCores(novas) {
@@ -652,6 +726,7 @@ export function criarNomes(tela, lugares, terreno, construcoes, camera, moviment
         }
       }
       escritas = [...(escritas ?? acomodarMarcas(marcas, ocupadas)), ...acomodarMarcas(criaturas, ocupadas)];
+      naTela = [...visiveis];
       let surgindo = false;
       // Do menos ao mais importante: os halos nunca cobrem um nome principal.
       for (const etiqueta of visiveis.reverse()) {

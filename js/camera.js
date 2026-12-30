@@ -10,6 +10,7 @@ const ALVO_NO_CHAO = [16, 48]; // entre estas distâncias, o alvo desce do relev
 const INCLINACAO_MINIMA = 0.02; // quase a pino
 const INCLINACAO_MAXIMA = 1.24;
 const MARGEM_MOLDURA = 9;
+const INCLINACAO_VISITA = 0.95;
 const DURACAO_TRANSICAO = 1100; // ms
 const LONGE = 1600; // fim do campo de visão, para um mapa de até 250 unidades de largura
 const FAIXA_CONFORTAVEL = 0.72; // parte da altura da tela para a qual as vistas dos eventos foram pensadas
@@ -197,11 +198,16 @@ export function criarCamera(elemento, terreno, movimentoReduzido) {
       distancia * limitar(Math.max(1 / (camera.aspect * (1 - livre.esquerda)), FAIXA_CONFORTAVEL / livre.metade), 1, 2.2),
       controles.maxDistance,
     );
+    return centrar({ alvo, distancia: longe, inclinacao, giro });
+  }
+
+  // Recua o alvo para ele aparecer no meio da área livre, e não no meio da tela.
+  function centrar(pose) {
     const abertura = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const recuo = (livre.meio * longe * abertura) / Math.cos(inclinacao);
-    alvo.x += Math.sin(giro) * recuo;
-    alvo.z += Math.cos(giro) * recuo;
-    return { alvo, distancia: longe, inclinacao, giro };
+    const recuo = (livre.meio * pose.distancia * abertura) / Math.cos(pose.inclinacao);
+    pose.alvo.x += Math.sin(pose.giro) * recuo;
+    pose.alvo.z += Math.cos(pose.giro) * recuo;
+    return pose;
   }
 
   function avancarSeguimento(agora) {
@@ -324,6 +330,11 @@ export function criarCamera(elemento, terreno, movimentoReduzido) {
   const api = {
     camera,
 
+    /** Para onde a câmera olha, em milhas, e a que distância, em unidades da cena. */
+    get vista() {
+      return { ...terreno.emMilhas(controles.target), distancia: camera.position.distanceTo(controles.target) };
+    },
+
     /** Avança um quadro. Devolve true se a câmera mudou e a cena precisa ser redesenhada. */
     atualizar(agora, dt) {
       const falta = livre.esquerda - desvio;
@@ -390,6 +401,17 @@ export function criarCamera(elemento, terreno, movimentoReduzido) {
       soltar();
       irPara(poseMapaTodo());
       vistaInteira = true;
+    },
+
+    /** Leva a câmera a um lugar, em milhas. Sem `distancia`, só desliza até ele, com o zoom e o ângulo atuais. */
+    visitar({ x, y, distancia }) {
+      soltar();
+      vistaInteira = false;
+      irPara(
+        distancia
+          ? poseDaVista({ x, y, distancia, inclinacao: INCLINACAO_VISITA, giro: 0 })
+          : centrar({ ...lerPose(), alvo: terreno.paraCena(x, y) }),
+      );
     },
 
     /** Aproxima (fator < 1) ou afasta (fator > 1) mantendo o centro. */

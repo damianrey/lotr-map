@@ -15,7 +15,7 @@
     {
       "id": "thorondor", "nome": "Águias de Thorondor", "modelo": "aguia", "eras": [1], "quantos": 3, "espalhados": true,
       "x": -617, "y": -262, "raio": 36, "velocidade": 11, "altitude": 4, "aproximado": true,
-      "someEm": ["dagor-bragollach", "queda-de-gondolin", "guerra-da-ira"]
+      "someEm": ["beren-e-luthien", "dagor-bragollach", "queda-de-gondolin", "guerra-da-ira"]
     },
     {
       "id": "glaurung", "nome": "Glaurung", "modelo": "glaurung", "eras": [1],
@@ -40,7 +40,7 @@
     {
       "id": "aguias-nevoentas", "nome": "Grandes Águias", "modelo": "aguia", "eras": [3], "quantos": 4, "espalhados": true,
       "x": 471, "y": -85, "raio": 42, "velocidade": 11, "altitude": 4, "aproximado": true,
-      "someEm": ["retomada-de-erebor", "destruicao-do-anel"]
+      "someEm": ["batalha-dos-cinco-exercitos", "retomada-de-erebor", "destruicao-do-anel"]
     },
     {
       "id": "smaug", "nome": "Smaug", "modelo": "dragao", "eras": [3],
@@ -50,7 +50,7 @@
       "id": "nazgul", "nome": "Nazgûl", "modelo": "nazgul", "eras": [3], "quantos": 4,
       "pontos": [[758, 600], [800, 570], [850, 585], [905, 575], [915, 625], [840, 640], [785, 630]],
       "velocidade": 13, "altitude": 4, "aproximado": true,
-      "someEm": ["campos-de-lis", "queda-de-arthedain", "retomada-de-erebor", "campos-do-pelennor", "destruicao-do-anel"]
+      "someEm": ["batalha-dos-cinco-exercitos", "expurgo-do-condado", "campos-de-lis", "queda-de-arthedain", "retomada-de-erebor", "campos-do-pelennor", "destruicao-do-anel"]
     },
     {
       "id": "mumakil", "nome": "Mûmakil", "modelo": "mumak", "eras": [3], "quantos": 5,
@@ -73,7 +73,7 @@
     {
       "id": "balrog", "nome": "Balrog", "modelo": "balrog", "eras": [3],
       "x": 419, "y": 176, "giro": -30, "tamanho": 1.2, "aproximado": true,
-      "someEm": ["campos-de-lis", "queda-de-arthedain", "jornada-do-anel", "abismo-de-helm", "campos-do-pelennor", "destruicao-do-anel"]
+      "someEm": ["expurgo-do-condado", "campos-de-lis", "queda-de-arthedain", "jornada-do-anel", "caminhos-da-guerra", "abismo-de-helm", "campos-do-pelennor", "destruicao-do-anel"]
     },
     {
       "id": "vigia", "nome": "Vigia na Água", "modelo": "vigia", "eras": [3],
@@ -92,13 +92,14 @@
     {
       "id": "wargs", "nome": "Wargs", "modelo": "lobo", "eras": [3], "quantos": 6,
       "pontos": [[506, 0], [526, -8], [532, 18], [534, 44], [518, 52], [506, 30]],
-      "velocidade": 8, "aproximado": true
+      "velocidade": 8, "aproximado": true,
+      "someEm": ["batalha-dos-cinco-exercitos"]
     },
     {
       "id": "beorn", "nome": "Beorn", "modelo": "urso", "eras": [3], "paradas": true,
       "pontos": [[558, -52], [570, -46], [574, -28], [560, -24]],
       "velocidade": 3, "tamanho": 1.2, "aproximado": true,
-      "someEm": ["campos-de-lis", "queda-de-arthedain", "jornada-do-anel", "abismo-de-helm", "campos-do-pelennor", "destruicao-do-anel"]
+      "someEm": ["batalha-dos-cinco-exercitos", "expurgo-do-condado", "campos-de-lis", "queda-de-arthedain", "jornada-do-anel", "caminhos-da-guerra", "abismo-de-helm", "campos-do-pelennor", "destruicao-do-anel"]
     },
     {
       "id": "trols", "nome": "Trols", "modelo": "trol", "eras": [3], "quantos": 3, "espalhados": true, "paradas": true,

@@ -36,6 +36,58 @@ export const bola = (raio, [x, y, z], [l, h, p], cor, detalhe = 2) => [new THREE
 // Parte que gira em torno de um ponto: { geometria, pivo, eixo, fase, amplitude }.
 export const perna = (x, y, z, fase, amplitude, pecas) => ({ geometria: juntar(pecas), pivo: [x, y, z], eixo: 'x', fase, amplitude });
 
+// Parte que se mexe mesmo com a criatura parada: cabeça, cauda, tentáculos.
+export const viva = (pivo, eixo, amplitude, fase, pecas) => ({ geometria: juntar(pecas), pivo, eixo, amplitude, fase, viva: true });
+
+export const deLobo = ({ pelo, sombra, crina, olho, feroz = false }) => ({
+  raio: 13,
+  cadencia: feroz ? 2 : 9,
+  cadenciaMarcha: 9,
+  salto: feroz ? 0 : 0.8,
+  clarao: feroz ? '#ff5a1e' : null,
+  criar() {
+    const pata = (x, z, fase) => perna(x, 9, z, fase, 0.6, [
+      haste([0, 1, 0], [0, -4, z > 0 ? 0.6 : -1], 1.5, 0.95, pelo, 8),
+      haste([0, -4, z > 0 ? 0.6 : -1], [0, -8.4, 0.2], 0.9, 0.65, sombra, 7),
+      bola(1, [0, -8.5, 0.8], [0.95, 0.5, 1.4], sombra, 1),
+    ]);
+    const boca = feroz ? 0.5 : 0.16;
+    const presas = [-1, 1].flatMap((lado) => [0, 1].map((i) => [
+      new THREE.ConeGeometry(0.28, feroz ? 1.5 : 0.8, 4).rotateX(Math.PI).translate(lado * 0.9, -1.5, 5.2 - i * 1.7), '#efe5cb']));
+    return {
+      corpo: juntar([
+        bola(4, [0, 10.6, 3.6], [0.85, 1.02, 1.2], pelo),
+        bola(3, [0, 10, -4], [0.82, 0.98, 1.6], pelo),
+        haste([0, 11.4, 5], [0, 14, 9.6], 3.1, 2.2, crina, 9),
+        // Crina eriçada, da nuca à garupa.
+        ...[7, 4.6, 2.2, -0.4, -3, -5.4].map((z, i) => [
+          new THREE.ConeGeometry(1.2 - i * 0.1, 3.4 - i * 0.3, 5).rotateX(-0.75).translate(0, 14.6 - i * 0.42 - (i > 2 ? 0.5 : 0), z), crina]),
+      ]),
+      partes: [
+        pata(-1.8, 4.4, 0), pata(1.8, 4.4, 0.7), pata(-1.7, -6, Math.PI), pata(1.7, -6, Math.PI + 0.7),
+        {
+          ...viva([0, 14.2, 9.8], 'x', feroz ? 0.12 : 0.07, 0, [
+            bola(2.4, [0, 0.2, 0.6], [1, 0.95, 1.1], pelo),
+            haste([0, 0, 2], [0, -0.5, 6.4], 1.6, 0.9, pelo, 7),
+            haste([0, -1, 1.4], [0, -1.4 - boca * 4, 5.6], 1.2, 0.6, sombra, 6),
+            bola(0.6, [0, 0, 6.6], [1, 0.8, 0.8], '#151012', 1),
+            ...presas,
+            ...[-1, 1].map((lado) => [new THREE.ConeGeometry(0.85, 2.8, 4).rotateZ(-lado * 0.2).translate(lado * 1.4, 3, -0.2), sombra]),
+          ]),
+          brasas: juntar([
+            ...[-1, 1].map((lado) => bola(0.45, [lado * 1.25, 1, 2.3], [1, 0.7, 1], olho, 1)),
+            ...(feroz ? [bola(1, [0, -1.5, 3.2], [0.8, 0.7, 1.6], '#ff8a30', 1)] : []),
+          ]),
+        },
+        viva([0, 10.6, -8], 'y', 0.25, 1, [
+          haste([0, 0, 0], [0, -2.6, -4], 0.9, 1.4, pelo, 7),
+          haste([0, -2.6, -4], [0, -5.4, -6.6], 1.4, 0.2, crina, 7),
+        ]),
+      ],
+    };
+  },
+});
+
 /* ---------- quem voa ---------- */
 
 export const FIGURAS_VOO = {
@@ -241,6 +293,70 @@ export const FIGURAS_MARCHA = {
         ]),
         partes,
       };
+    },
+  },
+
+  // O lobo que guarda o portão de Angband.
+  carcharoth: deLobo({ pelo: '#3a2a2a', sombra: '#281c1e', crina: '#1c1416', olho: '#ff6a2a', feroz: true }),
+
+  urso: {
+    raio: 12,
+    cadencia: 4,
+    criar() {
+      const [pelo, sombra, focinho] = ['#5a3d26', '#432c1b', '#8a6a48'];
+      const pata = (x, z, fase) => perna(x, 8, z, fase, 0.42, [
+        haste([0, 1, 0], [0, -6.8, 0.2], 2.2, 1.7, pelo, 9),
+        bola(1.9, [0, -7.1, 0.9], [1, 0.5, 1.4], sombra, 1),
+      ]);
+      return {
+        corpo: juntar([
+          bola(5.4, [0, 11, -4], [0.95, 0.95, 1.2], pelo),
+          bola(5.2, [0, 12.2, 3], [0.95, 1, 1.1], pelo),
+          haste([0, 12.6, 6], [0, 12.4, 10], 3.9, 2.9, sombra, 9),
+          bola(1, [0, 12, -10.6], [1, 1, 1], sombra, 1),
+        ]),
+        partes: [
+          pata(-2.9, 4, 0), pata(2.9, 4, Math.PI), pata(-2.9, -6, Math.PI * 1.4), pata(2.9, -6, Math.PI * 0.4),
+          viva([0, 12.4, 10], 'x', 0.09, 0, [
+            bola(3, [0, 0.4, 1.2], [1, 0.95, 1.05], pelo),
+            haste([0, -0.4, 2.6], [0, -1, 6], 1.7, 1.1, focinho, 8),
+            bola(0.7, [0, -0.6, 6.1], [1, 0.8, 0.8], '#1d1512', 1),
+            ...[-1, 1].flatMap((lado) => [
+              bola(1, [lado * 2.2, 2.9, 0.4], [1, 1, 0.6], sombra, 1),
+              bola(0.35, [lado * 1.2, 0.9, 3.8], [1, 1, 1], '#1d1512', 0),
+            ]),
+          ]),
+        ],
+      };
+    },
+  },
+
+  // Dragão sem asas: gomos que seguem um ao outro e serpenteiam.
+  glaurung: {
+    raio: 28,
+    perfil: 0.2,
+    cadencia: 2.4,
+    vaoGomos: 6.2,
+    criar() {
+      const [ouro, bronze, ventre] = ['#b98a2c', '#8a5a1e', '#d9b65a'];
+      const patas = (r) => [-1, 1].flatMap((lado) => [
+        haste([lado * r * 0.6, r * 0.8, 0], [lado * (r + 3.2), r * 0.9, 1], 1.4, 1.1, bronze),
+        haste([lado * (r + 3.2), r * 0.9, 1], [lado * (r + 3.6), 0, 2.6], 1.1, 1.5, bronze),
+      ]);
+      const gomo = (r, extras = []) => juntar([
+        [new THREE.SphereGeometry(r, 12, 8).scale(1, 0.8, 5 / r).translate(0, r * 0.75, 0), ouro],
+        [new THREE.ConeGeometry(r * 0.34, r * 0.95, 4).translate(0, r * 1.75, 0), bronze],
+        ...extras,
+      ]);
+      const cabeca = juntar([
+        [new THREE.BoxGeometry(5, 3.2, 6).translate(0, 5, 0), ouro],
+        [new THREE.BoxGeometry(3.6, 1.8, 6).translate(0, 5.2, 5.4), ouro],
+        [new THREE.BoxGeometry(3.2, 0.9, 5.4).rotateX(0.22).translate(0, 3, 4.8), ventre],
+        [new THREE.BoxGeometry(5.2, 0.8, 1).translate(0, 6.2, 2.4), '#f2e36b'],
+        haste([-1.8, 6.4, -1], [-2.8, 9.4, -5], 0.8, 0.15, bronze),
+        haste([1.8, 6.4, -1], [2.8, 9.4, -5], 0.8, 0.15, bronze),
+      ]);
+      return { gomos: [cabeca, gomo(3), gomo(4.2, patas(4.2)), gomo(4.8), gomo(4.8), gomo(4.3, patas(4.3)), gomo(3.3), gomo(2.3), gomo(1.5), gomo(0.8)] };
     },
   },
 };
