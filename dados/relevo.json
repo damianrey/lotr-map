@@ -75,7 +75,7 @@
         {"nome":"Montes de Lamedon","altura":2.6,"largura":24,"pontos":[[420,541],[433,587],[455,622]]},
         {"nome":"Colinas de Belfalas","altura":2,"largura":24,"pontos":[[508,680],[468,721],[449,756]]},
         {"nome":"Emyn Muil","altura":1.8,"largura":24,"pontos":[[667,409],[640,428],[624,463]]},
-        {"nome":"Ephel Dúath","altura":5,"largura":40,"pontos":[[722, 508], [745, 556],[764,610],[775,673],[778,737],[783,798],[804,828]]},
+        {"nome":"Ephel Dúath","altura":5,"largura":30,"pontos":[[736,520],[753,556],[767,610],[777,673],[778,737],[783,798],[804,828]]},
         {"nome":"Montanhas da Sombra do sul","altura":4.2,"largura":38,"pontos":[[804,828],[863,825],[942,833],[1022,829],[1086,809],[1149,769],[1191,729],[1248,708]]},
         {"nome":"Ered Lithui","altura":4.4,"largura":38,"pontos":[[786, 504], [815, 506],[879,517],[942,522],[1022,517],[1102,506],[1181,486],[1248,484]]},
         {"nome":"Muralha de Udûn","altura":3,"largura":18,"pontos":[[761,537],[793,543],[831,537],[844,514]]},
