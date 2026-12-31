@@ -80,6 +80,8 @@ Um evento novo só precisa de um item em `dados/eventos.json`:
 
 - `povo`: `elfos`, `teleri`, `homens`, `anoes`, `numenor`, `valinor`, `ents`, `hobbits` ou `sombra`.
 - `figura` em `voo`: `dragao`, `nazgul`, `aguia` ou `barco`. Em `exercito`: `ungoliant`, `melkor`, `orome`, `carcharoth`, `glaurung` ou `urso`. Em `navios`: `vela` (padrão), `cisne` ou `ilha`.
+- O movimento se ajeita ao relevo sozinho. Tropas saem até 14 milhas da linha dada, e rotas até 8, para contornar cumes, e navios se afastam da praia; o primeiro e o último ponto valem à risca. Comece as tropas em terra e os navios na água.
+- Uma tropa da `sombra` e outra de qualquer povo que cheguem a cerca de 20 milhas uma da outra lutam enquanto as duas estiverem ali.
 
 Um evento com erro fica fora da lista, e o console do navegador diz o que corrigir.
 
@@ -195,6 +197,8 @@ Se o arquivo tiver erro, o site abre em português, e o console diz onde está o
 Tudo é desenhado a partir de `dados/relevo.json`, em milhas contadas da Vila-dos-Hobbits (x para leste, y para o sul). Itens com `"aproximado": true` não têm posição confirmada nos mapas oficiais.
 
 `celula` é o detalhe da malha, em milhas: menor deixa as montanhas mais recortadas e o mapa mais pesado. `celulaSimples` vale para celulares.
+
+`passos` abre passagens nas serras, para tropas e rotas não escalarem os cumes: `pontos` é a linha da passagem. São opcionais `largura` (milhas de cada lado; o normal é 13) e `fundo` (parte da altura da serra que sobra no meio; o normal é 0.3).
 
 As texturas `texturas/pergaminho.png` e `texturas/mar.png` são originais e podem ser trocadas por qualquer imagem que se repita sem emendas.
 

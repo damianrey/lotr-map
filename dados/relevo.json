@@ -76,6 +76,11 @@
         {"nome":"Colinas do Norte Gelado","altura":1.6,"largura":28,"pontos":[[89,-298],[154,-295],[229,-279]],"aproximado":true},
         {"nome":"Colina de Himling","altura":0.9,"largura":12,"pontos":[[-420,-253],[-416,-248]]}
       ],
+      "passos": [
+        {"nome":"Passo Alto","pontos":[[436,-19],[455,-27],[469,-30],[492,-34]]},
+        {"nome":"Passo do Chifre Vermelho","pontos":[[376,144],[392,146],[408,149],[428,163]],"aproximado":true},
+        {"nome":"Estrada de Ithilien","largura":16,"fundo":0.2,"pontos":[[724,590],[728,562],[727,535],[731,508],[742,484]],"aproximado":true}
+      ],
       "picos": [
         {"nome":"Monte Gundabad","altura":7.2,"raio":24,"ponto":[428,-209]},
         {"nome":"Caradhras","altura":8,"raio":24,"ponto":[404,159]},
@@ -180,6 +185,10 @@
         {"nome":"Colinas do Falas","altura":1,"largura":18,"pontos":[[-842,-160],[-819,-187]]},
         {"nome":"Colinas de Brithombar","altura":0.9,"largura":16,"pontos":[[-862,-99],[-826,-97]]},
         {"nome":"Ered Engrin","altura":5.2,"largura":44,"pontos":[[-887,-539],[-778,-552],[-682,-542],[-612,-531],[-522,-539],[-426,-549],[-330,-545],[-247,-528]],"aproximado":true}
+      ],
+      "passos": [
+        {"nome":"Passagem para Eithel Sirion","pontos":[[-690,-340],[-666,-333],[-642,-338]],"aproximado":true},
+        {"nome":"Passagem para Eithel Ivrin","pontos":[[-752,-270],[-732,-250],[-708,-233]],"aproximado":true}
       ],
       "picos": [
         {"nome":"Monte Taras","altura":4.2,"raio":20,"ponto":[-905,-205]},

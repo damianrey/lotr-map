@@ -21,6 +21,7 @@ export function naTela(ponto, camera, largura, altura) {
 
 const ALTURA_CAMINHO = 0.12;
 export const PASSO_CAMINHO = 0.35; // unidades entre amostras
+const ALCANCE_DIRECAO = 0.9; // unidades para a frente e para trás que dão a direção da marcha
 const VIZINHAS = 5; // amostras de cada lado que suavizam a altura
 
 /** Põe os pontos sobre o relevo: passa por cima das facetas em vez de repetir cada quina delas. */
@@ -33,7 +34,66 @@ export function apoiar(pontos, soloEm) {
   });
 }
 
-export function criarCaminho(pontosEmMilhas, terreno) {
+// Unidades que o caminho pode sair da linha do JSON para achar terreno melhor.
+const FOLGAS = { terra: 1.4, mar: 1.4, trilha: 0.8 };
+const FAIXAS = 7; // desvios testados de cada lado
+const PASSO_DESVIO = 0.7;
+
+/**
+ * Procura, perto da linha dada, por onde se andaria: por terra ("terra"), pelas gargantas em vez dos cumes
+ * e sem entrar na água; por mar ("mar"), longe da praia; em uma viagem ("trilha"), que pode ter trechos de barco, só fugindo dos cumes. As duas pontas ficam onde estão.
+ */
+function desviar(curva, comprimento, soloEm, meio) {
+  const total = Math.max(2, Math.ceil(comprimento / PASSO_DESVIO));
+  const linha = curva.getSpacedPoints(total);
+  const altura = linha.map(soloEm);
+  // Um rio é só pintado no chão: quem navega por ele segue a linha à risca.
+  if (meio === 'mar' && altura.filter((h) => h > 0).length > total * 0.4) return linha;
+  const largura = FAIXAS * 2 + 1;
+  const lado = new THREE.Vector3();
+  const ponto = new THREE.Vector3();
+  const lugares = [];
+  const origem = [];
+  let custos = Array.from({ length: largura }, (_, j) => (j === FAIXAS ? 0 : Infinity));
+  for (let i = 0; i <= total; i++) {
+    lado.subVectors(linha[Math.min(i + 1, total)], linha[Math.max(i - 1, 0)]).setY(0).normalize();
+    lado.set(lado.z, 0, -lado.x);
+    const folga = Math.min(FOLGAS[meio], Math.min(i, total - i) * PASSO_DESVIO * 0.6);
+    const novos = [];
+    lugares.push([]);
+    origem.push([]);
+    for (let j = 0; j < largura; j++) {
+      const desvio = ((j - FAIXAS) / FAIXAS) * folga;
+      ponto.copy(linha[i]).addScaledVector(lado, desvio);
+      lugares[i].push(ponto.clone());
+      const h = soloEm(ponto);
+      const ruim = meio === 'mar' ? (h > 0 ? 9 : 0) : Math.max(0, h - 0.8) ** 1.5 + (h > 0 || meio === 'trilha' ? 0 : 6);
+      let [melhor, de] = [Infinity, j];
+      for (let k = Math.max(0, j - 2); k <= Math.min(largura - 1, j + 2); k++) {
+        const custo = custos[k] + (i ? (j - k) ** 2 * 0.12 : 0);
+        if (custo < melhor) [melhor, de] = [custo, k];
+      }
+      novos.push(melhor + ruim + desvio * desvio * 0.25);
+      origem[i].push(de);
+    }
+    custos = novos;
+  }
+  let j = custos.indexOf(Math.min(...custos));
+  const achado = [];
+  for (let i = total; i >= 0; i--) {
+    achado.unshift(lugares[i][j]);
+    j = origem[i][j];
+  }
+  // Desfaz os dentes que a busca em faixas deixa.
+  for (let volta = 0; volta < 2; volta++) {
+    const antes = achado.map((p) => p.clone());
+    for (let i = 1; i < total; i++) achado[i].copy(antes[i]).multiplyScalar(2).add(antes[i - 1]).add(antes[i + 1]).multiplyScalar(0.25);
+  }
+  return achado;
+}
+
+/** Curva pelos pontos dados, em milhas. `meio` ("terra", "mar" ou "trilha") deixa o caminho se ajeitar ao relevo; sem ele, segue a linha à risca. */
+export function criarCaminho(pontosEmMilhas, terreno, meio) {
   const { emMilhas } = terreno;
   const soloEm = (p) => {
     const { x, y } = emMilhas(p);
@@ -43,9 +103,14 @@ export function criarCaminho(pontosEmMilhas, terreno) {
   let pontos = base;
   let comprimento = 0;
   if (base.length > 1) {
-    const curva = new THREE.CatmullRomCurve3(base, false, 'centripetal');
-    curva.arcLengthDivisions = base.length * 40;
-    comprimento = curva.getLength();
+    const curvaPor = (nos) => {
+      const curva = new THREE.CatmullRomCurve3(nos, false, 'centripetal');
+      curva.arcLengthDivisions = nos.length * 40;
+      comprimento = curva.getLength();
+      return curva;
+    };
+    let curva = curvaPor(base);
+    if (meio && comprimento > PASSO_DESVIO * 2) curva = curvaPor(desviar(curva, comprimento, soloEm, meio));
     pontos = curva.getSpacedPoints(Math.max(1, Math.ceil(comprimento / PASSO_CAMINHO)));
   }
   const total = pontos.length;
@@ -55,6 +120,8 @@ export function criarCaminho(pontosEmMilhas, terreno) {
   const centro = caixa.getCenter(new THREE.Vector3());
   const tamanho = caixa.getSize(new THREE.Vector3());
   const alvo = new THREE.Vector3();
+  const atras = new THREE.Vector3();
+  const [ladoA, ladoB] = [new THREE.Vector3(), new THREE.Vector3()];
 
   const trecho = (s) => {
     // Pontos repetidos dão um caminho sem comprimento.
@@ -76,14 +143,22 @@ export function criarCaminho(pontosEmMilhas, terreno) {
     em,
     soloEm,
 
-    /** Direção horizontal da marcha. Parado, olha para o sul. */
-    direcaoEm(s, destino) {
-      if (total === 1) return destino.set(0, 0, 1);
-      const [antes] = trecho(s);
-      return destino
-        .subVectors(pontos[Math.min(antes + 3, total - 1)], pontos[Math.max(antes - 2, 0)])
-        .setY(0)
-        .normalize();
+    /** Direção horizontal da marcha, que gira aos poucos nas curvas. Parado, olha para o sul. */
+    direcaoEm(s, destino, alcance = ALCANCE_DIRECAO) {
+      if (total === 1 || !comprimento) return destino.set(0, 0, 1);
+      const vao = Math.min(alcance, comprimento / 2);
+      const onde = limitar(s, 0, comprimento);
+      em(Math.min(onde + vao, comprimento), destino);
+      destino.sub(em(Math.max(onde - vao, 0), atras)).setY(0);
+      return destino.lengthSq() > 1e-8 ? destino.normalize() : destino.set(0, 0, 1);
+    },
+
+    /** Quanto a direção gira por unidade andada: positivo para a esquerda. */
+    curvaEm(s, alcance = 1.6) {
+      if (total === 1 || !comprimento) return 0;
+      const a = this.direcaoEm(s - alcance / 2, ladoA);
+      const b = this.direcaoEm(s + alcance / 2, ladoB);
+      return Math.atan2(a.z * b.x - a.x * b.z, a.dot(b)) / alcance;
     },
 
     /** Enquadramento sugerido quando a etapa não define o próprio foco. */
@@ -93,6 +168,46 @@ export function criarCaminho(pontosEmMilhas, terreno) {
       return { ...emMilhas(alvo), distancia: limitar(extensao * 1.5 + 25, 35, 160) };
     },
   };
+}
+
+/* ---------- pés no chão ---------- */
+
+const RAMPA = 0.75; // tangente da maior inclinação que uma figura acompanha
+
+/**
+ * Chão sob uma figura que ocupa `meia` unidade para cada lado e olha para `direcao`.
+ * Devolve { altura, arfagem, tombo }: a altura e as inclinações, em radianos, para a frente e para o lado.
+ */
+export function pisar(ponto, direcao, meia, soloEm, chao = {}) {
+  const { x, z } = ponto;
+  const aqui = soloEm(ponto);
+  const medir = (dx, dz) => {
+    ponto.x = x + dx;
+    ponto.z = z + dz;
+    return soloEm(ponto);
+  };
+  const [fx, fz] = [direcao.x * meia, direcao.z * meia];
+  const [frente, atras, um, outro] = [medir(fx, fz), medir(-fx, -fz), medir(fz, -fx), medir(-fz, fx)];
+  ponto.x = x;
+  ponto.z = z;
+  // A média amacia as quinas do relevo; o ponto exato não deixa os pés afundarem.
+  chao.altura = limitar((aqui * 2 + frente + atras + um + outro) / 6, aqui, aqui + meia * 0.5);
+  chao.arfagem = -Math.atan(limitar((frente - atras) / (2 * meia), -RAMPA, RAMPA));
+  chao.tombo = Math.atan(limitar((um - outro) / (2 * meia), -RAMPA, RAMPA));
+  return chao;
+}
+
+// Linha de voo: passa por cima do que vem pela frente sem repetir cada pico. Devolve a altura em cada amostra.
+export function tracarVoo(solos, alcance, volta = false) {
+  const n = solos.length;
+  const indice = (i) => (volta ? (i + n) % n : limitar(i, 0, n - 1));
+  const passar = (valores, juntarValores) => valores.map((_, i) => {
+    const perto = [];
+    for (let k = -alcance; k <= alcance; k++) perto.push(valores[indice(i + k)]);
+    return juntarValores(perto);
+  });
+  const media = (perto) => perto.reduce((a, b) => a + b, 0) / perto.length;
+  return passar(passar(passar(solos, (perto) => Math.max(...perto)), media), media);
 }
 
 /* ---------- linha que avança pelo relevo ---------- */

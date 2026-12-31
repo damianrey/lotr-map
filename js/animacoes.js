@@ -5,20 +5,37 @@
 import * as THREE from 'three';
 import { acaso, juntar } from './construcoes.js';
 import { bola, FIGURAS_MARCHA, FIGURAS_VOO, haste } from './figuras.js';
-import { criarCaminho, criarLinha, criarMarca, MARCAS, naTela, pixelEm } from './rotas.js';
+import { criarCaminho, criarLinha, criarMarca, MARCAS, naTela, pisar, pixelEm, tracarVoo } from './rotas.js';
 import { ERAS, MILHAS_POR_UNIDADE } from './terreno.js';
 import { conferirViagens, criarViagens } from './viagens.js';
 
 const { clamp: limitar, lerp: misturar } = THREE.MathUtils;
 const suave = (t) => t * t * (3 - 2 * t);
+const entre0e1 = (v) => limitar(v, 0, 1);
+const degrau = (v, de, ate) => suave(entre0e1((v - de) / (ate - de)));
 
 const VISTA_PADRAO = { distancia: 60, inclinacao: 0.8, giro: 0 };
 const APROXIMACAO = 3.5; // segundos, no máximo, para a câmera passar de uma etapa à outra
 
+const ARRANQUE = 1.2; // segundos para quem anda pegar velocidade, e para parar
+
+/**
+ * Marcha de quem parte, segue em passo constante e para. `u` é a parte do tempo já passada.
+ * Devolve a parte do caminho e o ímpeto: 0 parado, 1 a toda.
+ */
+function marchar(u, duracao) {
+  const a = Math.min(0.35, ARRANQUE / duracao);
+  const rampa = (v) => (a * (v ** 3 - v ** 4 / 2)) / (1 - a);
+  const impeto = Math.min(degrau(u, 0, a), degrau(1 - u, 0, a));
+  if (u < a) return { progresso: rampa(u / a), impeto };
+  if (u > 1 - a) return { progresso: 1 - rampa((1 - u) / a), impeto };
+  return { progresso: (u - a / 2) / (1 - a), impeto };
+}
+
 /* ---------- rota: linha que avança pelo relevo, com uma marca na ponta ---------- */
 
 function criarRota(etapa, { terreno, marcaDe }) {
-  const caminho = criarCaminho(etapa.pontos, terreno);
+  const caminho = criarCaminho(etapa.pontos, terreno, 'trilha');
   const { pontos, comprimento } = caminho;
   const linha = criarLinha(pontos, pontos.map((p, i) => (i / (pontos.length - 1)) * comprimento));
   const marca = marcaDe(etapa.marca ?? 'ponto');
@@ -129,23 +146,45 @@ const PASSAGEM = 0.35; // segundos para surgir ou sumir
 const ALTURA_MASTRO = 27;
 
 const FORMACOES = {
-  exercito: { colunas: 4, passo: 7.5, tamanhos: [8, 20, 40], cadencia: 9, salto: 1.3 },
-  navios: { colunas: 3, passo: 21, tamanhos: [3, 6, 12], cadencia: 1.6, salto: 0.7 },
+  exercito: { colunas: 4, passo: 7.5, tamanhos: [8, 20, 40], cadencia: 9, salto: 1.2 },
+  navios: { colunas: 3, passo: 21, tamanhos: [3, 6, 12], navega: true },
 };
 
-function criarBandeira(cor) {
-  const pano = new THREE.Shape([[0, 0], [17, 0], [12.5, 5.5], [17, 11], [0, 11]].map((p) => new THREE.Vector2(...p)));
-  const borda = new THREE.Shape(
-    [[-2.4, -2], [21, -2], [15.3, 5.5], [21, 13], [-2.4, 13]].map((p) => new THREE.Vector2(...p)),
-  );
+// O pano ondula preso ao mastro. `vento.value` é o instante.
+function aoVento(material, vento) {
+  material.onBeforeCompile = (programa) => {
+    programa.uniforms.vento = vento;
+    programa.vertexShader = programa.vertexShader
+      .replace('#include <common>', '#include <common>\nuniform float vento;')
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        float solto = max(0.0, transformed.x) / 17.0;
+        transformed.y += sin(transformed.x * 0.42 - vento * 5.0) * 1.5 * solto;
+        transformed.x -= (0.5 + 0.5 * sin(vento * 2.1)) * 1.6 * solto;`);
+  };
+  material.customProgramCacheKey = () => 'ao vento';
+  return material;
+}
+
+// Retângulo dividido ao comprido, para o pano poder ondular, com um corte em rabo de andorinha.
+function pano(x0, x1, corte, y0, y1) {
+  const geometria = new THREE.PlaneGeometry(1, 1, 8, 2);
+  const lugar = geometria.attributes.position;
+  for (let i = 0; i < lugar.count; i++) {
+    const [u, v] = [lugar.getX(i) + 0.5, lugar.getY(i) * 2];
+    lugar.setXY(i, x0 + (x1 - x0 - corte * (1 - Math.abs(v))) * u, (y0 + y1) / 2 + ((y1 - y0) / 2) * v);
+  }
+  return geometria;
+}
+
+function criarBandeira(cor, vento) {
   const material = (tinta) => new THREE.MeshBasicMaterial({ color: tinta, transparent: true, side: THREE.DoubleSide, forceSinglePass: true });
   const topo = ALTURA_MASTRO - 11;
   const grupo = new THREE.Group();
   grupo.add(
     new THREE.Mesh(new THREE.PlaneGeometry(4.6, ALTURA_MASTRO).translate(0, ALTURA_MASTRO / 2, 0), material(CONTORNO)),
-    new THREE.Mesh(new THREE.ShapeGeometry(borda).translate(0, topo, 0.1), material(CONTORNO)),
+    new THREE.Mesh(pano(-2.4, 21, 5.7, -2, 13).translate(0, topo, 0.1), aoVento(material(CONTORNO), vento)),
     new THREE.Mesh(new THREE.PlaneGeometry(1.8, ALTURA_MASTRO + 1).translate(0, ALTURA_MASTRO / 2, 0.2), material('#2a1a08')),
-    new THREE.Mesh(new THREE.ShapeGeometry(pano).translate(0.9, topo, 0.3), material(cor)),
+    new THREE.Mesh(pano(0, 17, 4.5, 0, 11).translate(0.9, topo, 0.3), aoVento(material(cor), vento)),
   );
   grupo.children.forEach((malha, i) => {
     malha.renderOrder = 9 + i * 0.01;
@@ -170,8 +209,62 @@ function materialDeContorno(espessura = 1.1) {
   return material;
 }
 
+// Esteira de espuma: um V que se abre atrás da popa e se desfaz. Em pixels, rente à água.
+function criarEsteira(total, { min, max }) {
+  const [largo, popa] = [max.x * 0.5, min.z * 0.7];
+  const comprida = 34;
+  const vertices = [];
+  const cores = [];
+  const indices = [];
+  const DIVISOES = 6;
+  for (const lado of [-1, 0, 1]) {
+    for (let k = 0; k <= DIVISOES; k++) {
+      const u = k / DIVISOES;
+      const meio = lado * (largo * 0.55 + u * comprida * 0.24);
+      const meia = lado ? 1.1 * (1 - u * 0.5) : largo * 0.45 * (1 - u);
+      const i = vertices.length / 3;
+      vertices.push(meio - meia, 0, popa - u * comprida, meio + meia, 0, popa - u * comprida);
+      const forca = (1 - u) ** 1.4 * (lado ? 0.8 : 0.5);
+      cores.push(1, 1, 1, forca, 1, 1, 1, forca);
+      if (k) indices.push(i - 2, i - 1, i, i, i - 1, i + 1);
+    }
+  }
+  const geometria = new THREE.BufferGeometry();
+  geometria.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+  geometria.setAttribute('color', new THREE.Float32BufferAttribute(cores, 4));
+  geometria.setIndex(indices);
+  const material = new THREE.MeshBasicMaterial({
+    color: '#f2f6ee', vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true,
+    polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8,
+  });
+  const esteira = new THREE.InstancedMesh(geometria, material, total);
+  esteira.frustumCulled = false;
+  esteira.renderOrder = 3;
+  return esteira;
+}
+
+const CIMA = new THREE.Vector3(0, 1, 0);
+const ALCANCE_LEME = 2.2; // um navio vira mais devagar que uma coluna a pé
+
+// Quanto a coluna pode se abrir em cada trecho, de 0,45 a 1: em uma garganta, ela se estreita.
+function medirLarguras({ pontos, soloEm, direcaoEm, comprimento }) {
+  const direcao = new THREE.Vector3();
+  const lado = new THREE.Vector3();
+  const livres = pontos.map((p, i) => {
+    direcaoEm((i / Math.max(1, pontos.length - 1)) * comprimento, direcao);
+    const aqui = soloEm(p);
+    const paredes = [-0.8, 0.8].map((d) => soloEm(lado.set(p.x + direcao.z * d, 0, p.z - direcao.x * d)) - aqui);
+    return 1 - 0.55 * degrau(Math.max(Math.abs(paredes[0]), Math.abs(paredes[1])), 0.25, 1.1);
+  });
+  return livres.map((_, i) => {
+    const perto = livres.slice(Math.max(0, i - 4), i + 5);
+    return perto.reduce((a, b) => a + b, 0) / perto.length;
+  });
+}
+
 function criarTropa(etapa, { terreno, id, movimentoReduzido }, formacao, desenharFigura) {
-  const caminho = criarCaminho(etapa.pontos, terreno);
+  const { navega } = formacao;
+  const caminho = criarCaminho(etapa.pontos, terreno, navega ? 'mar' : 'terra');
   const parado = etapa.pontos.length === 1;
   const total = etapa.quantos ?? formacao.tamanhos[(etapa.tamanho ?? 2) - 1];
   const fileiras = Math.ceil(total / formacao.colunas);
@@ -186,60 +279,121 @@ function criarTropa(etapa, { terreno, id, movimentoReduzido }, formacao, desenha
   contorno.instanceMatrix = corpo.instanceMatrix;
   corpo.frustumCulled = false;
   contorno.frustumCulled = false;
-  const bandeira = criarBandeira(povo.bandeira);
+  const vento = { value: 0 };
+  const bandeira = criarBandeira(povo.bandeira, vento);
   const objeto = new THREE.Group();
   objeto.add(contorno, corpo, bandeira);
+  let esteira = null;
+  if (navega && !parado) {
+    geometria.computeBoundingBox();
+    esteira = criarEsteira(total, geometria.boundingBox);
+    objeto.add(esteira);
+  }
+  const larguras = navega ? null : medirLarguras(caminho);
+  const larguraEm = (s) => {
+    if (!larguras || !caminho.comprimento) return 1;
+    const i = entre0e1(s / caminho.comprimento) * (larguras.length - 1);
+    const antes = Math.min(Math.floor(i), larguras.length - 2);
+    return misturar(larguras[antes], larguras[antes + 1], i - antes);
+  };
+  // Cada figura tem o próprio jeito: um pouco fora da fila e do compasso.
+  const jeitos = Array.from({ length: total }, (_, i) => ({
+    lado: (acaso(i, 1) - 0.5) * 0.35, avanco: (acaso(i, 2) - 0.5) * 0.3, compasso: acaso(i, 3) * 6.28, vigor: 0.7 + acaso(i, 4) * 0.6,
+  }));
+  const passadas = (etapa.fim - etapa.inicio) * (formacao.cadencia ?? 0);
+  const ent = etapa.povo === 'ents';
 
-  const estado = { progresso: 0, presenca: 0, tempo: 0 };
+  const estado = { progresso: 0, presenca: 0, tempo: 0, impeto: 0, luta: 0 };
   const cabeca = new THREE.Vector3();
   const lugar = new THREE.Vector3();
   const direcao = new THREE.Vector3();
   const escala = new THREE.Vector3();
   const giro = new THREE.Quaternion();
+  const angulos = new THREE.Euler(0, 0, 0, 'YXZ');
   const matriz = new THREE.Matrix4();
-  const CIMA = new THREE.Vector3(0, 1, 0);
+  const chao = {};
+  let encarado = null; // direção de quem espera parado um inimigo
 
   return {
     objeto,
     vista: caminho.vista,
+    fim: caminho.pontos.at(-1),
     definirCores() {},
 
-    definir({ progresso, presenca, tempo }) {
-      Object.assign(estado, { progresso, presenca, tempo });
-      objeto.visible = presenca > 0;
+    /** Quem está parado se vira para o ponto dado. */
+    encarar(ponto) {
+      if (parado) encarado = new THREE.Vector3().subVectors(ponto, caminho.pontos[0]).setY(0).normalize();
+    },
+
+    definir(novo) {
+      Object.assign(estado, novo);
+      objeto.visible = novo.presenca > 0;
     },
 
     // As figuras têm tamanho fixo na tela, então o lugar de cada uma depende da câmera.
     ajustarTela(camera, largura, altura) {
-      const { progresso, presenca, tempo } = estado;
+      const { progresso, presenca } = estado;
       if (!presenca) return null;
+      const quieto = movimentoReduzido.matches;
+      const tempo = quieto ? 0 : estado.tempo;
+      const impeto = quieto ? 0 : estado.impeto;
+      const luta = quieto ? 0 : estado.luta;
       const frente = progresso * caminho.comprimento;
       caminho.em(frente, cabeca);
       const pixel = pixelEm(camera, cabeca, altura);
       const passo = formacao.passo * pixel;
-      const andando = progresso > 0 && progresso < 1 && !movimentoReduzido.matches;
+      vento.value = tempo;
       for (let i = 0; i < total; i++) {
+        const jeito = jeitos[i];
         const fila = Math.floor(i / formacao.colunas);
         const naFila = Math.min(formacao.colunas, total - fila * formacao.colunas);
-        const recuo = fila * passo;
-        const s = parado ? 0 : frente - recuo;
-        // Quem ainda não saiu do ponto de partida não aparece.
-        const visivel = parado || s >= 0 || (fila === 0 && progresso === 0);
+        const s = parado ? 0 : frente - fila * passo;
+        // Cada fila surge ao deixar o ponto de partida.
+        const nascida = parado || !fila ? 1 : suave(entre0e1(s / passo + 0.15));
         caminho.em(Math.max(s, 0), lugar);
-        caminho.direcaoEm(Math.max(s, 0), direcao);
-        const lateral = ((i % formacao.colunas) - (naFila - 1) / 2 + (acaso(i, 1) - 0.5) * 0.35) * passo;
-        const avanco = (parado ? (fileiras - 1) / 2 - fila : 0) * passo + (acaso(i, 2) - 0.5) * 0.3 * passo;
+        caminho.direcaoEm(Math.max(s, 0), direcao, navega ? ALCANCE_LEME : undefined);
+        if (encarado) direcao.copy(encarado);
+        // Na luta, quem está na frente investe e recua.
+        const investida = luta * Math.sin(tempo * 4.6 * jeito.vigor + jeito.compasso) * (fila < 3 ? 0.34 : 0.12);
+        const lateral = ((i % formacao.colunas) - (naFila - 1) / 2 + jeito.lado) * passo * larguraEm(s);
+        const avanco = ((parado ? (fileiras - 1) / 2 - fila : 0) + jeito.avanco + investida) * passo;
         lugar.x += direcao.z * lateral + direcao.x * avanco;
         lugar.z += -direcao.x * lateral + direcao.z * avanco;
-        lugar.y = caminho.soloEm(lugar);
-        if (andando) lugar.y += Math.abs(Math.sin(tempo * formacao.cadencia + acaso(i, 3) * 6)) * formacao.salto * pixel;
-        giro.setFromAxisAngle(CIMA, Math.atan2(direcao.x, direcao.z));
-        corpo.setMatrixAt(i, matriz.compose(lugar, giro, escala.setScalar(visivel ? pixel * presenca : 0)));
+        pisar(lugar, direcao, passo * 0.4, caminho.soloEm, chao);
+        lugar.y = chao.altura;
+        angulos.set(0, Math.atan2(direcao.x, direcao.z), 0);
+        const tamanho = pixel * presenca * nascida;
+        if (navega) {
+          if (esteira) {
+            const espuma = suave(impeto) * nascida;
+            giro.setFromAxisAngle(CIMA, angulos.y);
+            esteira.setMatrixAt(i, matriz.compose(lugar, giro, escala.set(tamanho * (0.7 + espuma * 0.3), tamanho, tamanho * espuma)));
+            lugar.y += 0.02;
+          }
+          // Balança nas ondas; em movimento, a proa se ergue um pouco.
+          const onda = tempo * 1.25 * jeito.vigor + jeito.compasso;
+          lugar.y += Math.sin(onda) * 0.45 * pixel;
+          angulos.x = Math.cos(onda) * 0.055 - impeto * 0.05;
+          angulos.z = Math.sin(onda * 0.8 + 1) * 0.075;
+        } else {
+          // O passo segue o caminho andado: acelera, freia e para junto com a tropa.
+          const pe = progresso * passadas * (ent ? 0.45 : 1) + jeito.compasso;
+          const agito = Math.max(impeto, luta * 0.8);
+          const batida = impeto >= luta ? pe : tempo * 7 * jeito.vigor + jeito.compasso;
+          lugar.y += Math.abs(Math.sin(batida)) * formacao.salto * agito * pixel;
+          angulos.x = impeto * 0.09 + luta * 0.12 * Math.sin(batida);
+          angulos.z = Math.sin(batida) * (ent ? 0.13 : 0.075) * agito;
+        }
+        corpo.setMatrixAt(i, matriz.compose(lugar, giro.setFromEuler(angulos), escala.setScalar(tamanho)));
       }
       corpo.instanceMatrix.needsUpdate = true;
+      if (esteira) {
+        esteira.visible = impeto > 0;
+        esteira.instanceMatrix.needsUpdate = true;
+      }
 
-      bandeira.position.copy(cabeca);
-      bandeira.position.y = caminho.soloEm(cabeca);
+      caminho.direcaoEm(frente, direcao);
+      bandeira.position.copy(cabeca).setY(pisar(cabeca, direcao, passo, caminho.soloEm, chao).altura);
       bandeira.quaternion.copy(camera.quaternion);
       bandeira.scale.setScalar(pixel * presenca);
       const p = naTela(bandeira.position, camera, largura, altura);
@@ -266,7 +420,7 @@ function criarNavios(etapa, contexto) {
 const PORTES = [1, 1.35, 1.75]; // "tamanho" 1, 2 e 3
 
 function criarMarcha(etapa, { terreno, id, movimentoReduzido }) {
-  const caminho = criarCaminho(etapa.pontos, terreno);
+  const caminho = criarCaminho(etapa.pontos, terreno, 'terra');
   const modelo = FIGURAS_MARCHA[etapa.figura];
   const { corpo, brasas, partes = [], gomos } = modelo.criar();
   const porte = PORTES[(etapa.tamanho ?? 1) - 1];
@@ -293,23 +447,26 @@ function criarMarcha(etapa, { terreno, id, movimentoReduzido }) {
     o.frustumCulled = false;
   });
 
-  const estado = { progresso: 0, presenca: 0, tempo: 0 };
+  const passadas = (etapa.fim - etapa.inicio) * (modelo.cadenciaMarcha ?? modelo.cadencia);
+  const estado = { progresso: 0, presenca: 0, tempo: 0, impeto: 0 };
   const direcao = new THREE.Vector3();
   const cabeca = new THREE.Vector3();
+  const chao = {};
 
   // Serpenteia ao andar; antes do ponto de partida, o corpo se estende para trás em linha reta.
-  function posarGomos(s, escala, andando, tempo) {
+  function posarGomos(s, escala, impeto, ciclo) {
     anel.forEach((gomo, k) => {
       const onde = s - k * modelo.vaoGomos * escala;
-      const fase = tempo * modelo.cadencia - k * 0.75;
+      const fase = ciclo - k * 0.75;
       caminho.em(Math.max(onde, 0), gomo.position);
       caminho.direcaoEm(Math.max(onde, 0), direcao);
       gomo.position.addScaledVector(direcao, Math.min(onde, 0));
-      const desvio = Math.sin(fase * andando) * 2.4 * escala;
+      const desvio = Math.sin(fase) * (0.8 + 1.6 * impeto) * escala;
       gomo.position.x += direcao.z * desvio;
       gomo.position.z -= direcao.x * desvio;
-      gomo.position.y = caminho.soloEm(gomo.position);
-      gomo.rotation.y = Math.atan2(direcao.x, direcao.z) + Math.cos(fase) * 0.28 * andando;
+      pisar(gomo.position, direcao, modelo.vaoGomos * 0.8 * escala, caminho.soloEm, chao);
+      gomo.position.y = chao.altura;
+      gomo.rotation.set(chao.arfagem, Math.atan2(direcao.x, direcao.z) + Math.cos(fase) * 0.28 * (0.3 + 0.7 * impeto), chao.tombo * 0.7, 'YXZ');
       gomo.scale.setScalar(escala);
     });
     return anel[0].position;
@@ -318,11 +475,12 @@ function criarMarcha(etapa, { terreno, id, movimentoReduzido }) {
   return {
     objeto: figura,
     vista: caminho.vista,
+    fim: caminho.pontos.at(-1),
     definirCores() {},
 
-    definir({ progresso, presenca, tempo }) {
-      Object.assign(estado, { progresso, presenca, tempo });
-      figura.visible = presenca > 0;
+    definir(novo) {
+      Object.assign(estado, novo);
+      figura.visible = novo.presenca > 0;
     },
 
     ajustarTela(camera, largura, altura) {
@@ -331,19 +489,25 @@ function criarMarcha(etapa, { terreno, id, movimentoReduzido }) {
       const s = progresso * caminho.comprimento;
       caminho.em(s, cabeca);
       const pixel = pixelEm(camera, cabeca, altura) * porte;
-      const andando = progresso > 0 && progresso < 1 && !movimentoReduzido.matches ? 1 : 0;
-      const ciclo = tempo * (modelo.cadenciaMarcha ?? modelo.cadencia);
+      const quieto = movimentoReduzido.matches;
+      const impeto = quieto ? 0 : estado.impeto;
+      const ciclo = progresso * passadas; // o passo segue o caminho andado
       if (anel) {
-        cabeca.copy(posarGomos(s, pixel * presenca, andando, tempo));
+        cabeca.copy(posarGomos(s, pixel * presenca, impeto, ciclo));
       } else {
         caminho.direcaoEm(s, direcao);
-        cabeca.y = caminho.soloEm(cabeca) + Math.abs(Math.sin(ciclo)) * (modelo.salto ?? 0) * andando * pixel;
+        pisar(cabeca, direcao, modelo.raio * 0.45 * pixel, caminho.soloEm, chao);
+        cabeca.y = chao.altura + Math.abs(Math.sin(ciclo)) * (modelo.salto ?? 0) * impeto * pixel;
         figura.position.copy(cabeca);
-        figura.rotation.y = Math.atan2(direcao.x, direcao.z);
+        // Quem tem patas acompanha a encosta; quem anda ereto só se inclina um pouco.
+        const apoio = partes.length ? 0.85 : 0.15;
+        figura.rotation.set(chao.arfagem * apoio + Math.sin(ciclo * 2) * 0.025 * impeto, Math.atan2(direcao.x, direcao.z), chao.tombo * apoio, 'YXZ');
         figura.scale.setScalar(pixel * presenca);
       }
-      partes.forEach(({ eixo, fase, amplitude }, k) => {
-        moveis[k].rotation[eixo] = Math.sin(ciclo + fase) * amplitude * andando;
+      partes.forEach(({ eixo, fase, amplitude, viva }, k) => {
+        // Cabeça e cauda se mexem mesmo com o corpo parado.
+        const angulo = viva && !quieto ? tempo * 1.7 : ciclo;
+        moveis[k].rotation[eixo] = Math.sin(angulo + fase) * amplitude * (viva ? 1 : impeto);
       });
       const p = naTela(cabeca, camera, largura, altura);
       const r = modelo.raio * porte * 0.8;
@@ -355,6 +519,7 @@ function criarMarcha(etapa, { terreno, id, movimentoReduzido }) {
 /* ---------- voo: criaturas (ou um navio encantado) que cruzam o céu ---------- */
 
 const ALTITUDE_VOO = 5; // unidades da cena acima do solo
+const VISAO_VOO = 9; // amostras do caminho, para a frente e para trás, em que o voo já conta com o relevo
 const QUEDA = 0.78; // com "queda", parte do percurso em que a figura começa a cair
 
 function criarVoo(etapa, { terreno, id, movimentoReduzido }) {
@@ -362,6 +527,12 @@ function criarVoo(etapa, { terreno, id, movimentoReduzido }) {
   const modelo = FIGURAS_VOO[etapa.figura];
   const quantos = etapa.quantos ?? 1;
   const altitude = etapa.altitude ?? ALTITUDE_VOO;
+  const teto = tracarVoo(caminho.pontos.map(caminho.soloEm), VISAO_VOO);
+  const tetoEm = (s) => {
+    const i = caminho.comprimento ? entre0e1(s / caminho.comprimento) * (teto.length - 1) : 0;
+    const antes = Math.min(Math.floor(i), Math.max(0, teto.length - 2));
+    return misturar(teto[antes], teto[antes + 1] ?? teto[antes], i - antes);
+  };
   const tinta = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide });
   const tintaSombra = new THREE.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: 0.28, depthWrite: false });
   const corpo = modelo.corpo();
@@ -386,28 +557,34 @@ function criarVoo(etapa, { terreno, id, movimentoReduzido }) {
     o.frustumCulled = false;
   });
 
-  const estado = { progresso: 0, presenca: 0, tempo: 0 };
+  const estado = { progresso: 0, presenca: 0, tempo: 0, impeto: 0 };
   const cabeca = new THREE.Vector3();
   const direcao = new THREE.Vector3();
+  const chao = {};
 
   return {
     objeto,
     vista: caminho.vista,
     definirCores() {},
 
-    definir({ progresso, presenca, tempo }) {
-      Object.assign(estado, { progresso, presenca, tempo });
-      objeto.visible = presenca > 0;
+    definir(novo) {
+      Object.assign(estado, novo);
+      objeto.visible = novo.presenca > 0;
     },
 
     ajustarTela(camera, largura, altura) {
-      const { progresso, presenca } = estado;
+      const { progresso, presenca, impeto } = estado;
       if (!presenca) return null;
       const tempo = movimentoReduzido.matches ? 0 : estado.tempo;
       const caindo = etapa.queda ? limitar((progresso - QUEDA) / (1 - QUEDA), 0, 1) : 0;
-      caminho.em(progresso * caminho.comprimento, cabeca);
-      caminho.direcaoEm(progresso * caminho.comprimento, direcao);
+      const s = progresso * caminho.comprimento;
+      caminho.em(s, cabeca);
+      caminho.direcaoEm(s, direcao, 1.6);
       const pixel = pixelEm(camera, cabeca, altura);
+      const subida = (tetoEm(s + 1) - tetoEm(s - 1)) / 2;
+      // Inclina-se para dentro da curva, conforme ela aperta.
+      const curva = limitar(-caminho.curvaEm(s, 3) * 2.2, -0.75, 0.75) * impeto;
+      const plana = modelo.bater > 0;
       bando.forEach(({ figura, asas, sombra }, i) => {
         // Bando em cunha atrás de quem vai na frente.
         const lado = i % 2 ? 1 : -1;
@@ -415,11 +592,17 @@ function criarVoo(etapa, { terreno, id, movimentoReduzido }) {
         figura.position.copy(cabeca);
         figura.position.x += direcao.z * lado * fila - direcao.x * fila;
         figura.position.z += -direcao.x * lado * fila - direcao.z * fila;
-        const solo = caminho.soloEm(figura.position);
-        sombra.position.copy(figura.position).setY(solo + 0.15);
-        figura.position.y += altitude * (1 - caindo * caindo) + Math.sin(tempo * 1.3 + i * 2) * 0.12;
-        figura.rotation.set(caindo * 0.9, Math.atan2(direcao.x, direcao.z), caindo * 2.2, 'YXZ');
-        const abertura = modelo.bater ? Math.sin(tempo * modelo.bater + i * 1.7) * 0.5 * (1 - caindo) + 0.12 : 0;
+        pisar(figura.position, direcao, modelo.raio * 0.4 * pixel, caminho.soloEm, chao);
+        sombra.position.copy(figura.position).setY(chao.altura + 0.1);
+        sombra.rotation.set(chao.arfagem, Math.atan2(direcao.x, direcao.z), chao.tombo, 'YXZ');
+        const rumo = tempo * 1.3 + i * 2;
+        // Bate mais as asas ao subir, ao partir e ao chegar; no resto, plana entre uma batida e outra.
+        const esforco = plana ? Math.max(degrau(subida, 0.05, 0.5), 1 - impeto, degrau(Math.sin(tempo * 0.9 + i * 2.1), -0.35, 0.45)) : 0;
+        const batida = tempo * modelo.bater + i * 1.7;
+        const alto = Math.max(tetoEm(s - fila) + altitude * 0.85, chao.altura + altitude * 0.5);
+        figura.position.y = misturar(alto, chao.altura, caindo * caindo) + Math.sin(rumo) * 0.12 - Math.sin(batida) * 1.1 * esforco * (1 - caindo) * pixel;
+        figura.rotation.set(caindo * 0.9 - Math.atan(subida) * 0.55 * impeto, Math.atan2(direcao.x, direcao.z), caindo * 2.2 + curva * (1 - caindo) + Math.sin(rumo * 0.7) * 0.05, 'YXZ');
+        const abertura = plana ? Math.sin(batida) * (0.08 + 0.46 * esforco) * (1 - caindo) + 0.14 : 0;
         asas.forEach((malha, j) => {
           malha.rotation.z = j ? -abertura : abertura;
         });
@@ -531,7 +714,7 @@ function materialDeVapor() {
 }
 
 function criarSombra(etapa, { terreno, movimentoReduzido }) {
-  const caminho = criarCaminho(etapa.pontos ?? [[etapa.x, etapa.y]], terreno);
+  const caminho = criarCaminho(etapa.pontos ?? [[etapa.x, etapa.y]], terreno, 'terra');
   const raio = (etapa.raio ?? 30) / MILHAS_POR_UNIDADE;
   const objeto = new THREE.InstancedMesh(
     new THREE.SphereGeometry(1, 18, 12),
@@ -626,6 +809,7 @@ function criarErupcao(etapa, { terreno, movimentoReduzido }) {
         const alcance = (0.6 + acaso(i, 11) * 2.8) * u * vigor;
         const subida = (6 + acaso(i, 12) * 5) * u - 9 * u * u;
         lugar.set(x + Math.cos(angulo) * alcance, boca + subida * vigor, z + Math.sin(angulo) * alcance);
+        lugar.y = Math.max(lugar.y, caminho.soloEm(lugar) + 0.08); // rola pela encosta em vez de entrar nela
         giro.setFromAxisAngle(EIXO, u * 9);
         brasas.setMatrixAt(i, matriz.compose(lugar, giro, escala.setScalar(vigor * (1.3 - u))));
       }
@@ -648,7 +832,7 @@ function criarErupcao(etapa, { terreno, movimentoReduzido }) {
 
 /* ---------- onda: muralha de água que avança por um caminho ---------- */
 
-function criarOnda(etapa, { terreno }) {
+function criarOnda(etapa, { terreno, movimentoReduzido }) {
   const caminho = criarCaminho(etapa.pontos, terreno);
   const meia = (etapa.largura ?? 200) / MILHAS_POR_UNIDADE / 2;
   const altura = etapa.altura ?? 5;
@@ -658,32 +842,32 @@ function criarOnda(etapa, { terreno }) {
     [1.1, 1, '#ffffff'], [1.7, 0.84, '#e3f0ea'], [1.1, 0.6, '#2d6674'], [0.8, 0.3, '#28596a'], [1.5, 0, '#dcebe4'],
   ];
   const SEGMENTOS = 44;
-  const vertices = [];
+  const colunas = SEGMENTOS + 1;
+  const vertices = new Float32Array(colunas * perfil.length * 3);
   const cores = [];
+  const indices = [];
   const cor = new THREE.Color();
-  const canto = (i, j) => {
-    const v = (i / SEGMENTOS) * 2 - 1;
-    const ponta = Math.sqrt(Math.max(0, 1 - v * v)); // some nas pontas
-    const [z, y, tinta] = perfil[j];
-    vertices.push(v * meia, y * ponta * altura * (0.9 + acaso(i, 15) * 0.2), z * (0.4 + ponta * 0.6) - v * v * meia * 0.3);
-    cor.set(tinta);
-    cores.push(cor.r, cor.g, cor.b);
-  };
-  for (let i = 0; i < SEGMENTOS; i++) {
-    for (let j = 0; j < perfil.length - 1; j++) {
-      for (const [a, b] of [[0, 0], [0, 1], [1, 0], [1, 0], [0, 1], [1, 1]]) canto(i + a, j + b);
-    }
+  for (let i = 0; i < colunas; i++) {
+    perfil.forEach(([, , tinta], j) => {
+      cor.set(tinta);
+      cores.push(cor.r, cor.g, cor.b);
+      const a = i * perfil.length + j;
+      if (i < SEGMENTOS && j < perfil.length - 1) indices.push(a, a + 1, a + perfil.length, a + perfil.length, a + 1, a + perfil.length + 1);
+    });
   }
   const geometria = new THREE.BufferGeometry();
-  geometria.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+  const posicao = new THREE.BufferAttribute(vertices, 3).setUsage(THREE.DynamicDrawUsage);
+  geometria.setAttribute('position', posicao);
   geometria.setAttribute('color', new THREE.Float32BufferAttribute(cores, 3));
-  geometria.computeVertexNormals();
+  geometria.setIndex(indices);
   const objeto = new THREE.Mesh(
     geometria,
     new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide }),
   );
   objeto.frustumCulled = false;
+  const centro = new THREE.Vector3();
   const direcao = new THREE.Vector3();
+  const ponto = new THREE.Vector3();
 
   return {
     objeto,
@@ -691,14 +875,30 @@ function criarOnda(etapa, { terreno }) {
     definirCores() {},
     ajustarTela() {},
 
-    definir({ progresso, presenca }) {
+    // A água sobe pelo relevo que encontra, e a crista ondula de ponta a ponta.
+    definir({ progresso, presenca, tempo: agora }) {
+      const tempo = movimentoReduzido.matches ? 0 : agora;
       const s = progresso * caminho.comprimento;
-      const crista = suave(limitar(progresso / 0.25, 0, 1)) * suave(limitar((1 - progresso) / 0.15, 0, 1));
+      const crista = degrau(progresso, 0, 0.25) * degrau(1 - progresso, 0, 0.15);
       objeto.visible = presenca > 0 && crista > 0;
-      caminho.em(s, objeto.position).setY(-0.05);
-      caminho.direcaoEm(s, direcao);
-      objeto.rotation.y = Math.atan2(direcao.x, direcao.z);
-      objeto.scale.y = Math.max(0.001, crista);
+      if (!objeto.visible) return;
+      caminho.em(s, centro);
+      caminho.direcaoEm(s, direcao, 3);
+      const pousar = (lateral, avanco) => ponto.set(centro.x + direcao.z * lateral + direcao.x * avanco, 0, centro.z - direcao.x * lateral + direcao.z * avanco);
+      for (let i = 0; i < colunas; i++) {
+        const v = (i / SEGMENTOS) * 2 - 1;
+        const ponta = Math.sqrt(Math.max(0, 1 - v * v)); // some nas pontas
+        const onda = Math.sin(v * 9 + tempo * 1.7) * 0.6 + Math.sin(v * 21 - tempo * 2.6) * 0.4;
+        const recuo = -v * v * meia * 0.3 + onda * 0.35 * ponta;
+        const alta = ponta * altura * crista * (0.9 + acaso(i, 15) * 0.2 + onda * 0.07);
+        const topo = caminho.soloEm(pousar(v * meia, recuo));
+        perfil.forEach(([z, y], j) => {
+          pousar(v * meia, z * (0.4 + ponta * 0.6) + recuo);
+          ponto.y = misturar(caminho.soloEm(ponto), topo, y) + y * alta - 0.05;
+          ponto.toArray(vertices, (i * perfil.length + j) * 3);
+        });
+      }
+      posicao.needsUpdate = true;
     },
   };
 }
@@ -774,11 +974,13 @@ const REGRAS_GERAIS = [
 ];
 
 // Tipos aceitos em eventos.json. `criar(etapa, contexto)` devolve
-// { objeto, vista(progresso), definir({ progresso, presenca, tempo, atual }), definirCores(cores), ajustarTela(...) }.
+// { objeto, vista(progresso), definir({ progresso, impeto, presenca, tempo, atual, luta }), definirCores(cores), ajustarTela(...) }.
+// Com `anda`, o progresso é o de uma marcha: parte, segue em passo constante e para.
 const TIPOS = {
-  rota: { criar: criarRota, regras: [comPontos(2), deLista('marca', MARCAS, true)] },
+  rota: { criar: criarRota, anda: true, regras: [comPontos(2), deLista('marca', MARCAS, true)] },
   exercito: {
     criar: criarExercito,
+    anda: true,
     regras: [
       comPontos(1),
       (etapa) => (etapa.figura ? deLista('figura', FIGURAS_MARCHA) : deLista('povo', POVOS))(etapa),
@@ -788,13 +990,14 @@ const TIPOS = {
   },
   navios: {
     criar: criarNavios,
+    anda: true,
     regras: [comPontos(1), deLista('povo', POVOS), deLista('figura', FIGURAS_NAVIO, true), deTamanho, inteiro('quantos')],
   },
-  voo: { criar: criarVoo, regras: [comPontos(2), deLista('figura', FIGURAS_VOO), inteiro('quantos'), positivos('altitude')] },
+  voo: { criar: criarVoo, anda: true, regras: [comPontos(2), deLista('figura', FIGURAS_VOO), inteiro('quantos'), positivos('altitude')] },
   fogo: { criar: criarFogo, regras: [pontosOuCentro, positivos('raio'), lugarConhecido('derruba')] },
-  sombra: { criar: criarSombra, regras: [pontosOuCentro, positivos('raio')] },
+  sombra: { criar: criarSombra, anda: true, regras: [pontosOuCentro, positivos('raio')] },
   erupcao: { criar: criarErupcao, regras: [comCentro, positivos('forca')] },
-  onda: { criar: criarOnda, regras: [comPontos(2), positivos('largura', 'altura')], someNoFim: true },
+  onda: { criar: criarOnda, anda: true, regras: [comPontos(2), positivos('largura', 'altura')], someNoFim: true },
   fundar: {
     criar: criarFundacao,
     regras: [lugaresConhecidos('lugar'), ({ de }) => (deZeroAUm(de) ? undefined : '"de" deve ir de 0 a 1')],
@@ -872,6 +1075,32 @@ export function conferirEvento(evento, terreno, ids) {
   return erros;
 }
 
+/* ---------- lutas: quem chega perto de um inimigo não fica parado olhando ---------- */
+
+const PERTO_DO_INIMIGO = 2.2; // unidades entre os pontos de chegada
+const INIMIGOS = ['glaurung', 'carcharoth']; // figuras que lutam ao lado da Sombra
+const daSombra = ({ povo, figura }) => povo === 'sombra' || INIMIGOS.includes(figura);
+
+/** Anota em cada tropa os intervalos em que ela está diante de um inimigo já chegado. */
+function marcarLutas(etapas) {
+  const chegada = ({ inicio, fim, pontos }) => (pontos.length > 1 ? fim : inicio);
+  const tropas = etapas.filter(({ dados }) => tipoDe(dados) === TIPOS.exercito && (dados.povo || INIMIGOS.includes(dados.figura)));
+  for (const a of tropas) {
+    if (!daSombra(a.dados)) continue;
+    for (const b of tropas) {
+      if (daSombra(b.dados)) continue;
+      const [ondeA, ondeB] = [a.desenho.fim, b.desenho.fim];
+      if (Math.hypot(ondeA.x - ondeB.x, ondeA.z - ondeB.z) > PERTO_DO_INIMIGO) continue;
+      const luta = [Math.max(chegada(a.dados), chegada(b.dados)) - 0.8, Math.min(a.ate, b.ate, 1e6)];
+      if (luta[1] - luta[0] < 1) continue;
+      a.lutas.push(luta);
+      b.lutas.push(luta);
+      a.desenho.encarar?.(ondeB);
+      b.desenho.encarar?.(ondeA);
+    }
+  }
+}
+
 /* ---------- animação de um evento ---------- */
 
 function criarAnimacao(evento, { terreno, construcoes, ambiente, movimentoReduzido }) {
@@ -894,6 +1123,8 @@ function criarAnimacao(evento, { terreno, construcoes, ambiente, movimentoReduzi
     return {
       dados,
       desenho,
+      anda: tipo.anda,
+      lutas: [],
       ate: dados.ate ?? (tipo.someNoFim ? dados.fim : Infinity),
       marca: tipo === TIPOS.rota ? (dados.marca ?? 'ponto') : null,
     };
@@ -911,7 +1142,15 @@ function criarAnimacao(evento, { terreno, construcoes, ambiente, movimentoReduzi
   const conduzem = etapas.filter(({ dados }) => dados.texto || dados.foco);
   const vistaGeral = { ...VISTA_PADRAO, ...evento.foco };
 
-  const progresso = ({ inicio, fim }, tempo) => suave(limitar((tempo - inicio) / (fim - inicio), 0, 1));
+  marcarLutas(etapas);
+  // A terra que afunda vem primeiro: quem pisa nela precisa da altura já certa.
+  const emOrdem = [...etapas].sort((a, b) => (tipoDe(b.dados) === TIPOS.afundar) - (tipoDe(a.dados) === TIPOS.afundar));
+
+  const progresso = ({ inicio, fim }, tempo) => suave(entre0e1((tempo - inicio) / (fim - inicio)));
+  const avancoDe = ({ dados, anda }, tempo) => {
+    const { inicio, fim } = dados;
+    return anda ? marchar(entre0e1((tempo - inicio) / (fim - inicio)), fim - inicio) : { progresso: progresso(dados, tempo), impeto: 0 };
+  };
   const presenca = ({ dados, ate }, tempo) =>
     tempo < dados.inicio ? 0 : Math.min(limitar((tempo - dados.inicio) / PASSAGEM, 0, 1), limitar(1 - (tempo - ate) / PASSAGEM, 0, 1));
 
@@ -942,9 +1181,10 @@ function criarAnimacao(evento, { terreno, construcoes, ambiente, movimentoReduzi
         marca.esconder();
         marca.balancar(movimentoReduzido.matches ? 0 : tempo);
       }
-      for (const etapa of etapas) {
+      for (const etapa of emOrdem) {
         etapa.desenho.definir({
-          progresso: progresso(etapa.dados, tempo),
+          ...avancoDe(etapa, tempo),
+          luta: Math.max(0, ...etapa.lutas.map(([de, ate]) => Math.min(degrau(tempo, de, de + 0.8), degrau(-tempo, -ate, 0.6 - ate)))),
           presenca: presenca(etapa, tempo),
           tempo,
           atual: donas.get(etapa.marca) === etapa && tempo < etapa.ate,
@@ -960,9 +1200,10 @@ function criarAnimacao(evento, { terreno, construcoes, ambiente, movimentoReduzi
       if (movimentoReduzido.matches && alvo === null) return vistaGeral;
       if (viagens) return { ...VISTA_PADRAO, ...viagens.vistaEm(tempo, alvo) };
       let vista = vistaGeral;
-      for (const { dados, desenho } of conduzem) {
+      for (const etapa of conduzem) {
+        const { dados, desenho } = etapa;
         if (tempo <= dados.inicio) break;
-        const sugerida = desenho.vista(progresso(dados, tempo)) ?? vistaGeral;
+        const sugerida = desenho.vista(avancoDe(etapa, tempo).progresso) ?? vistaGeral;
         const destino = { ...VISTA_PADRAO, ...sugerida, ...dados.foco };
         const passagem = Math.min(APROXIMACAO, (dados.fim - dados.inicio) * 0.6);
         const s = suave(limitar((tempo - dados.inicio) / passagem, 0, 1));

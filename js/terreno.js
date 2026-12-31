@@ -14,6 +14,8 @@ export const ERAS = [0, 1, 2, 3]; // 0 = Anos das Árvores
 
 const ALCANCE_COSTA = 90; // milhas em que a distância até a costa é calculada
 const DECLIVE = 0.06; // altura ganha (ou perdida) por milha a partir da costa
+const LARGURA_PASSO = 13; // milhas, de cada lado da linha de um passo entre montanhas
+const FUNDO_PASSO = 0.3; // parte da altura da serra que sobra no meio dele
 const FUNDO_MINIMO = -5;
 const PROFUNDIDADE_AFUNDAR = 16; // o suficiente para cobrir o pico mais alto
 const RITMO_AFUNDAR = 1.8; // > 1: começa devagar, para se ver a água avançar pelas planícies
@@ -191,6 +193,7 @@ function prepararCamada(dados, ordem) {
     rios: (dados.rios ?? []).map(linha),
     montanhas: (dados.montanhas ?? []).map((m) => ({ ...m, pontos: suavizarLinha(m.pontos, false, 4) })),
     picos: dados.picos ?? [],
+    passos: (dados.passos ?? []).map((p) => ({ ...p, pontos: suavizarLinha(p.pontos, false, 4) })),
     florestas: dados.florestas ?? [],
     regioes: dados.regioes ?? [],
   };
@@ -218,6 +221,7 @@ function calcularAlturas(camada, grade, posicoes, distancia, semente) {
   const serra = new Float32Array(grade.total);
   const pico = new Float32Array(grade.total);
   const rio = new Float32Array(grade.total).fill(99);
+  const passo = new Float32Array(grade.total).fill(1); // parte do relevo que sobra em uma passagem da serra
 
   // Percorre uma linha do JSON e acumula o seu efeito nos vértices próximos.
   const aplicar = (pontos, alcance, fn) => {
@@ -244,6 +248,12 @@ function calcularAlturas(camada, grade, posicoes, distancia, semente) {
     });
   }
 
+  for (const { pontos, largura = LARGURA_PASSO, fundo = FUNDO_PASSO } of camada.passos) {
+    aplicar(pontos, largura, (k, d) => {
+      passo[k] = Math.min(passo[k], fundo + (1 - fundo) * suave(d / largura));
+    });
+  }
+
   const alturas = new Float32Array(grade.total);
   for (let k = 0; k < grade.total; k++) {
     const x = posicoes[k * 2];
@@ -260,7 +270,7 @@ function calcularAlturas(camada, grade, posicoes, distancia, semente) {
     // Arestas e grotas menores, que a malha fina consegue mostrar.
     const lasca = 1 - Math.abs(ruido(x / 7.5, y / 7.5, semente + 3) * 2 - 1);
     const vale = 0.35 + 0.65 * suave(rio[k] / 15); // o rio corta a serra, mas não os picos nomeados
-    const relevo = Math.max(serra[k] * (0.45 + 0.72 * dobra + 0.13 * lasca) * vale, pico[k]);
+    const relevo = Math.max(serra[k] * (0.45 + 0.72 * dobra + 0.13 * lasca) * vale, pico[k]) * passo[k];
     alturas[k] = Math.min(d * DECLIVE, 0.36) + ondulado * interior * vale + relevo * suave(d / 14);
   }
   return alturas;
@@ -793,7 +803,7 @@ async function criarBloco({ limites, celula, semente, dados, base, paraCena, pap
     uvs[i * 2 + 1] = 1 - (posicoes[i * 2 + 1] - limites.norte) / grade.altura;
   }
   const indices = new Uint32Array((grade.colunas - 1) * (grade.linhas - 1) * 6);
-  let q = 0;
+  let q = 0; // cada quadrado da malha ocupa seis índices: dois triângulos
   for (let l = 0; l + 1 < grade.linhas; l++) {
     for (let c = 0; c + 1 < grade.colunas; c++) {
       const a = l * grade.colunas + c;
@@ -825,6 +835,30 @@ async function criarBloco({ limites, celula, semente, dados, base, paraCena, pap
   malha.receiveShadow = true;
   malha.name = 'relevo';
   malha.frustumCulled = false; // está sempre à vista; dispensa refazer os limites quando a terra afunda
+
+  // Altura exata do triângulo desenhado em um ponto. Os vértices ficam até um terço de quadrado
+  // fora do lugar, então o triângulo pode ser de um quadrado vizinho.
+  const VIZINHOS = [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]];
+  function pisoEm(x, y) {
+    const c = Math.floor((x - limites.oeste) / grade.dx);
+    const l = Math.floor((y - limites.norte) / grade.dy);
+    for (const [dc, dl] of VIZINHOS) {
+      const [coluna, linha] = [c + dc, l + dl];
+      if (coluna < 0 || linha < 0 || coluna > grade.colunas - 2 || linha > grade.linhas - 2) continue;
+      const inicio = (linha * (grade.colunas - 1) + coluna) * 6;
+      for (let k = inicio; k < inicio + 6; k += 3) {
+        const [i, j, m] = [indices[k], indices[k + 1], indices[k + 2]];
+        const [ax, ay] = [posicoes[i * 2], posicoes[i * 2 + 1]];
+        const [bx, by] = [posicoes[j * 2] - ax, posicoes[j * 2 + 1] - ay];
+        const [cx, cy] = [posicoes[m * 2] - ax, posicoes[m * 2 + 1] - ay];
+        const area = bx * cy - cx * by;
+        const u = ((x - ax) * cy - cx * (y - ay)) / area;
+        const v = (bx * (y - ay) - (x - ax) * by) / area;
+        if (u >= -1e-6 && v >= -1e-6 && u + v <= 1.000001) return alturas[i] * (1 - u - v) + alturas[j] * u + alturas[m] * v;
+      }
+    }
+    return grade.amostrar(alturas, x, y); // fora da malha
+  }
 
   /* mar */
   const dadosProfundidade = new Uint8Array(grade.total);
@@ -962,7 +996,7 @@ async function criarBloco({ limites, celula, semente, dados, base, paraCena, pap
     reconstruir,
     vestirEra,
     definirCores,
-    solo: (x, y) => grade.amostrar(alturas, x, y),
+    solo: pisoEm,
     alturaDaCamada: (camada, x, y) => grade.amostrar(camada.alturas, x, y),
     get veu() {
       return veu;

@@ -3,7 +3,7 @@
 // e só pedem novos quadros quando a região delas está à vista.
 
 import * as THREE from 'three';
-import { naTela, pixelEm } from './rotas.js';
+import { naTela, pisar, pixelEm, tracarVoo } from './rotas.js';
 import { acaso, juntar } from './construcoes.js';
 import { bola, cavalo, deLobo, FIGURAS_MARCHA, FIGURAS_VOO, haste, perna, viva } from './figuras.js';
 import { ERAS, limitesDaEra, MILHAS_POR_UNIDADE } from './terreno.js';
@@ -46,6 +46,7 @@ const MODELOS = {
   orome: FIGURAS_MARCHA.orome,
 
   ent: {
+    ereto: true,
     raio: 13,
     cadencia: 2.2,
     criar() {
@@ -158,6 +159,7 @@ const MODELOS = {
   glaurung: FIGURAS_MARCHA.glaurung,
 
   trol: {
+    ereto: true,
     raio: 13,
     cadencia: 2.4,
     criar() {
@@ -331,12 +333,16 @@ function criarPosto(centro, meio, giro) {
     },
     em: (_, destino) => destino.copy(centro).setY(solo),
     direcaoEm: (_, destino) => destino.copy(frente),
+    curvaEm: () => 0,
+    subidaEm: () => 0,
   };
 }
 
 /* ---------- trajeto fechado, em volta de um ponto ou por uma lista deles ---------- */
 
-function criarTrajeto({ x, y, raio, pontos, giro = 0 }, terreno) {
+const ALCANCE_DIRECAO = 0.7; // unidades para a frente e para trás que dão a direção
+
+function criarTrajeto({ x, y, raio, pontos, giro = 0 }, terreno, voa) {
   if (ehFixa({ pontos, raio })) return criarPosto(terreno.paraCena(x, y), [x, y], giro);
   const milhas = pontos ?? Array.from({ length: 12 }, (_, i) => {
     const a = (i / 12) * Math.PI * 2;
@@ -348,6 +354,8 @@ function criarTrajeto({ x, y, raio, pontos, giro = 0 }, terreno) {
   const total = Math.max(8, Math.ceil(comprimento / PASSO_TRAJETO));
   const amostras = curva.getSpacedPoints(total).slice(0, total);
   const solo = new Float32Array(total);
+  const atras = new THREE.Vector3();
+  const [ladoA, ladoB] = [new THREE.Vector3(), new THREE.Vector3()];
   const meio = milhas.reduce((soma, p) => [soma[0] + p[0] / milhas.length, soma[1] + p[1] / milhas.length], [0, 0]);
   const centro = terreno.paraCena(...meio);
   const trecho = (s) => {
@@ -356,35 +364,44 @@ function criarTrajeto({ x, y, raio, pontos, giro = 0 }, terreno) {
     return [antes, (antes + 1) % total, i - Math.floor(i)];
   };
 
+  function em(s, destino) {
+    const [a, b, t] = trecho(s);
+    destino.lerpVectors(amostras[a], amostras[b], t);
+    destino.y = solo[a] + (solo[b] - solo[a]) * t;
+    return destino;
+  }
+
+  // A direção sai de dois pontos afastados, para girar aos poucos.
+  function direcaoEm(s, destino, alcance = ALCANCE_DIRECAO) {
+    const vao = Math.min(alcance, comprimento / 8);
+    return em(s + vao, destino).sub(em(s - vao, atras)).setY(0).normalize();
+  }
+
   return {
     comprimento,
     meio,
     /** Esfera que contém o trajeto, com folga para a altura e o tamanho das figuras. */
     esfera: new THREE.Sphere(centro, Math.max(...amostras.map((p) => p.distanceTo(centro))) + 6),
 
-    /** Refaz a altura média do solo, usada por quem voa. Chamar quando o relevo da era estiver pronto. */
+    /** Refaz a linha de voo sobre o solo. Chamar quando o relevo da era estiver pronto. */
     medirSolo(soloEm) {
-      const alturas = amostras.map(soloEm);
-      const janela = Math.min(12, Math.floor(total / 3));
-      for (let i = 0; i < total; i++) {
-        let soma = 0;
-        for (let k = -janela; k <= janela; k++) soma += alturas[(i + k + total) % total];
-        solo[i] = soma / (janela * 2 + 1);
-      }
+      if (voa) solo.set(tracarVoo(amostras.map(soloEm), Math.min(10, Math.floor(total / 6)), true));
     },
 
-    /** Ponto do trajeto; y é a altura média do solo ali. */
-    em(s, destino) {
-      const [a, b, t] = trecho(s);
-      destino.lerpVectors(amostras[a], amostras[b], t);
-      destino.y = solo[a] + (solo[b] - solo[a]) * t;
-      return destino;
+    /** Ponto do trajeto; para quem voa, y é a altura de onde se conta a altitude. */
+    em,
+    direcaoEm,
+
+    /** Quanto a direção gira por unidade andada: positivo para a esquerda. */
+    curvaEm(s) {
+      const alcance = Math.min(2, comprimento / 6);
+      const a = direcaoEm(s - alcance / 2, ladoA);
+      const b = direcaoEm(s + alcance / 2, ladoB);
+      return Math.atan2(a.z * b.x - a.x * b.z, a.dot(b)) / alcance;
     },
 
-    direcaoEm(s, destino) {
-      const [a, b] = trecho(s);
-      return destino.subVectors(amostras[b], amostras[(a - 1 + total) % total]).setY(0).normalize();
-    },
+    /** Inclinação da linha de voo. */
+    subidaEm: (s) => (em(s + 0.8, ladoA).y - em(s - 0.8, ladoB).y) / 1.6,
   };
 }
 
@@ -446,7 +463,7 @@ export function criarCriaturas(lista, terreno, camera, movimentoReduzido, prepar
   const criaturas = lista.map((dados) => ({
     dados,
     modelo: MODELOS[dados.modelo],
-    trajeto: criarTrajeto(dados, terreno),
+    trajeto: criarTrajeto(dados, terreno, MODELOS[dados.modelo].voa),
     presenca: 0,
     figuras: null, // feitas em um momento calmo ou, no mais tardar, quando a criatura aparece
     soloMedido: false,
@@ -463,6 +480,7 @@ export function criarCriaturas(lista, terreno, camera, movimentoReduzido, prepar
   const projecao = new THREE.Matrix4();
   const direcao = new THREE.Vector3();
   const lugar = new THREE.Vector3();
+  const chao = {};
 
   function moldar(criatura) {
     const { modelo, dados } = criatura;
@@ -512,20 +530,23 @@ export function criarCriaturas(lista, terreno, camera, movimentoReduzido, prepar
     camera.position.distanceTo(trajeto.esfera.center) - trajeto.esfera.radius < DISTANCIA_SUMIR[1] &&
     campo.intersectsSphere(trajeto.esfera);
 
-  // Quanto cada figura já andou e com que ímpeto anda agora, de 0 (parada) a 1.
+  // Quanto cada figura já andou, com que ímpeto anda agora, de 0 (parada) a 1, e o tempo de marcha,
+  // que para quando ela para: é ele que move as patas.
   function andamento({ dados, trajeto }, i) {
-    if (ehFixa(dados)) return [0, 0];
+    if (ehFixa(dados)) return [0, 0, tempo];
     const velocidade = dados.velocidade / MILHAS_POR_UNIDADE;
     const inicio = dados.espalhados ? ((i + acaso(i, 5) * 0.5) / (dados.quantos ?? 1)) * trajeto.comprimento : 0;
-    if (!dados.paradas) return [inicio + velocidade * tempo, 1];
+    if (!dados.paradas) return [inicio + velocidade * tempo, 1, tempo];
     const fase = tempo * RITMO_PARADAS + i * 2.1;
-    return [inicio + velocidade * (tempo + Math.sin(fase) / RITMO_PARADAS), (1 + Math.cos(fase)) / 2];
+    const marcha = tempo + Math.sin(fase) / RITMO_PARADAS;
+    return [inicio + velocidade * marcha, (1 + Math.cos(fase)) / 2, marcha];
   }
 
   function posar(criatura, escala, impulso) {
     const { dados, modelo, trajeto, figuras, partes } = criatura;
     figuras.forEach(({ figura, moveis, gomos, sombra, clarao }, i) => {
-      let [s, impeto] = andamento(criatura, i);
+      const [andado, impeto, marcha] = andamento(criatura, i);
+      let s = andado;
       const vao = modelo.raio * escala;
       let lateral = 0;
       if (!dados.espalhados && i) {
@@ -548,7 +569,10 @@ export function criarCriaturas(lista, terreno, camera, movimentoReduzido, prepar
         const onda = (k) => Math.sin(tempo * modelo.cadencia - k * 0.75);
         gomos.forEach((gomo, k) => {
           por(gomo, s - k * modelo.vaoGomos * escala, onda(k) * 2.4 * escala);
-          gomo.position.y = soloEm(gomo.position);
+          pisar(gomo.position, direcao, modelo.vaoGomos * 0.8 * escala, soloEm, chao);
+          gomo.position.y = chao.altura;
+          gomo.rotation.x = chao.arfagem;
+          gomo.rotation.z = chao.tombo * 0.7;
           gomo.rotation.y += Math.cos(tempo * modelo.cadencia - k * 0.75) * 0.28;
         });
         sombra.visible = false;
@@ -557,19 +581,29 @@ export function criarCriaturas(lista, terreno, camera, movimentoReduzido, prepar
       }
 
       por(figura, s, lateral);
-      const solo = soloEm(figura.position);
+      pisar(figura.position, direcao, vao * 0.45, soloEm, chao);
+      const solo = chao.altura;
       sombra.position.copy(figura.position).setY(solo + 0.1);
+      sombra.rotation.set(chao.arfagem, figura.rotation.y, chao.tombo, 'YXZ');
       sombra.scale.setScalar(modelo.raio * escala * 0.55);
-      const ciclo = tempo * modelo.cadencia + i * 1.7;
+      const ciclo = marcha * modelo.cadencia + i * 1.7;
       let forca = impeto;
       if (modelo.voa) {
         const altitude = (dados.altitude ?? ALTITUDE) + Math.sin(tempo * 0.6 + i * 2.3) * 0.35;
         figura.position.y = Math.max(lugar.y + altitude, solo + 1.5);
-        // Em círculos, a figura se inclina para dentro da curva; águias e dragões planam entre uma batida e outra.
-        if (!dados.pontos) figura.rotation.z = 0.28;
-        if (modelo.planar) forca = 0.12 + 0.88 * THREE.MathUtils.smoothstep(Math.sin(tempo * 0.55 + i * 2.1), 0.1, 0.7);
+        // A figura se inclina para dentro da curva e aponta para onde sobe ou desce.
+        const subida = trajeto.subidaEm(s);
+        figura.rotation.z = THREE.MathUtils.clamp(-trajeto.curvaEm(s) * 2.4, -0.6, 0.6) + Math.sin(tempo * 0.8 + i) * 0.05;
+        figura.rotation.x = -Math.atan(subida) * 0.55;
+        // Águias e dragões planam entre uma batida e outra, e batem mais as asas ao subir.
+        if (modelo.planar) forca = 0.12 + 0.88 * Math.max(smoothstep(Math.sin(tempo * 0.55 + i * 2.1), 0.1, 0.7), smoothstep(subida, 0.08, 0.5));
+        figura.position.y -= Math.sin(ciclo) * forca * escala * 0.9;
       } else {
         figura.position.y = solo + Math.abs(Math.sin(ciclo)) * (modelo.salto ?? 0) * impeto * escala;
+        // Quem tem patas acompanha a encosta; quem anda ereto só se inclina um pouco.
+        const apoio = ehFixa(dados) ? 0 : modelo.ereto ? 0.15 : 0.85;
+        figura.rotation.x = chao.arfagem * apoio;
+        figura.rotation.z = chao.tombo * apoio;
       }
       // O fogo tremula.
       clarao?.scale.setScalar(modelo.raio * (2.9 + Math.sin(tempo * 5.3) * 0.14 + Math.sin(tempo * 8.9) * 0.1));

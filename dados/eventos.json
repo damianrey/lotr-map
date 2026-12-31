@@ -60,7 +60,7 @@
           "data": "1133–1140",
           "texto": "Os Valar abrem a passagem de Calacirya, e a luz das Árvores chega à costa. Ali os Elfos constroem Tirion, sobre a colina de Túna.",
           "foco": { "x": -1700, "y": 232, "distancia": 46, "giro": 1.1 },
-          "pontos": [[-1626, 278], [-1640, 264], [-1656, 254]],
+          "pontos": [[-1637, 282], [-1644, 268], [-1656, 254]],
           "aproximado": true
         },
         {
@@ -353,7 +353,7 @@
           "tipo": "exercito", "povo": "elfos", "nome": "Fingolfin", "tamanho": 3, "inicio": 44, "fim": 60, "escuridao": 0,
           "texto": "Pouco depois nasce o Sol, e as criaturas de Morgoth se escondem. Fingolfin bate às portas de Angband, mas ninguém sai, e ele segue para o Lago Mithrim.",
           "foco": { "x": -700, "y": -400, "distancia": 54 },
-          "pontos": [[-750, -480], [-690, -482], [-640, -476], [-690, -478], [-735, -455], [-742, -400], [-728, -350], [-712, -325]],
+          "pontos": [[-750, -480], [-692, -486], [-645, -486], [-627, -475], [-645, -464], [-692, -464], [-733, -446], [-742, -400], [-728, -350], [-712, -325]],
           "aproximado": true
         }
       ]
@@ -917,7 +917,7 @@
           "data": "1695",
           "texto": "Sauron exige os Anéis e invade Eriador. Os Três já estão a salvo: Celebrimbor os confiou a Galadriel e a Gil-galad.",
           "foco": { "distancia": 95 },
-          "pontos": [[752, 474], [722, 512], [650, 524], [560, 484], [450, 466], [370, 438], [322, 416], [302, 350], [314, 270], [332, 209]],
+          "pontos": [[752, 474], [722, 512], [650, 524], [560, 484], [450, 466], [370, 438], [322, 426], [282, 392], [258, 335], [272, 272], [306, 230], [332, 209]],
           "aproximado": true
         },
         {
@@ -974,12 +974,12 @@
           "data": "1701",
           "texto": "Atacado por dois lados, Sauron é esmagado e foge para Mordor com poucos guardas. Eriador está livre, mas arruinada.",
           "foco": { "distancia": 95 },
-          "pontos": [[-160, -20], [-50, 2], [50, 60], [180, 182], [245, 290], [305, 380]],
+          "pontos": [[-160, -20], [-50, 2], [50, 60], [180, 182], [232, 285], [270, 372]],
           "aproximado": true
         },
         {
           "tipo": "exercito", "povo": "sombra", "nome": "Sauron", "tamanho": 1, "inicio": 55, "fim": 64,
-          "pontos": [[-105, -6], [30, 30], [182, 176], [290, 330], [330, 425], [440, 466], [560, 486]],
+          "pontos": [[-105, -6], [30, 30], [182, 176], [240, 300], [282, 398], [330, 427], [440, 466], [560, 486]],
           "aproximado": true
         }
       ]
@@ -1006,12 +1006,12 @@
           "tipo": "exercito", "povo": "numenor", "nome": "Ar-Pharazôn", "tamanho": 3, "inicio": 15, "fim": 22, "ate": 29,
           "texto": "O rei desembarca em Aman e acampa em volta da colina de Túna. Os Valar, proibidos de ferir os Homens, pedem a ajuda de Ilúvatar.",
           "foco": { "x": -1672, "y": 238, "distancia": 42, "giro": 0.8 },
-          "pontos": [[-1632, 264], [-1652, 266], [-1678, 268], [-1702, 262]],
+          "pontos": [[-1644, 266], [-1656, 267], [-1678, 268], [-1702, 262]],
           "aproximado": true
         },
         {
           "tipo": "exercito", "povo": "numenor", "nome": "Númenóreanos", "tamanho": 2, "inicio": 16, "fim": 23, "ate": 29,
-          "pontos": [[-1638, 232], [-1652, 205], [-1674, 192], [-1702, 196]],
+          "pontos": [[-1651, 232], [-1660, 208], [-1676, 194], [-1702, 196]],
           "aproximado": true
         },
         {
@@ -1335,7 +1335,7 @@
         },
         {
           "tipo": "exercito", "povo": "homens", "nome": "Bard", "tamanho": 1, "inicio": 55, "fim": 63,
-          "pontos": [[786, -88], [782, -100], [775, -112]],
+          "pontos": [[761, -88], [758, -100], [766, -113]],
           "aproximado": true
         }
       ]
@@ -1361,7 +1361,7 @@
         },
         {
           "tipo": "exercito", "povo": "homens", "nome": "Bard", "tamanho": 1, "inicio": 2, "fim": 9, "ate": 33,
-          "pontos": [[778, -96], [778, -105], [775, -112]],
+          "pontos": [[760, -98], [759, -106], [766, -113]],
           "aproximado": true
         },
         {
@@ -1400,7 +1400,7 @@
         },
         {
           "tipo": "exercito", "povo": "homens", "nome": "Bard", "tamanho": 1, "inicio": 33, "fim": 38,
-          "pontos": [[775, -112], [778, -113], [781, -116]],
+          "pontos": [[766, -113], [769, -115], [772, -117]],
           "aproximado": true
         },
         {
@@ -1893,7 +1893,7 @@
           "data": "Agosto e setembro",
           "texto": "Sem poder e sem casa, Saruman vaga pelas estradas com Gríma, o Língua de Cobra. Vai para o Condado, onde os seus capangas já mandam.",
           "foco": { "x": 160, "y": 190, "distancia": 78 },
-          "pontos": [[328, 379], [262, 330], [205, 215], [185, 180], [110, 150], [18, 122], [-2, 60], [8, 20], [13, 6], [10, -3]],
+          "pontos": [[328, 379], [331, 400], [322, 418], [300, 416], [272, 376], [245, 310], [205, 215], [185, 180], [110, 150], [18, 122], [-2, 60], [8, 20], [13, 6], [10, -3]],
           "aproximado": true
         },
         {
