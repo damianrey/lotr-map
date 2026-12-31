@@ -221,6 +221,14 @@
     {"id":"dorwinion","nome":"Dorwinion","tipo":"regiao","importancia":3,"x":1118,"y":208,"eras":[3],"construcao":{"modelo":"dorwinion","tamanho":0.6},"aproximado":true},
     {"id":"colinas-tumulos","nome":"Colinas dos Túmulos","tipo":"marco","importancia":3,"x":107,"y":25,"eras":[3],"construcao":{"modelo":"colinas-tumulos","tamanho":0.45,"nivel":1.35},"classe":"Colinas","busca":["Barrow-downs","Tyrn Gorthad"],"aproximado":true},
     {"id":"caradhras","nome":"Caradhras","tipo":"pico","importancia":3,"x":404,"y":159,"eras":[0,1,2,3],"busca":["Chifre-vermelho","Redhorn"],"aproximado":true},
-    {"id":"torres-brancas","nome":"Torres Brancas","tipo":"marco","importancia":3,"x":-83,"y":2,"eras":[2,3],"construcao":{"modelo":"torres-brancas","tamanho":0.5},"classe":"Torres","busca":["White Towers","Emyn Beraid","Elostirion","Colinas das Torres"],"aproximado":true}
+    {"id":"torres-brancas","nome":"Torres Brancas","tipo":"marco","importancia":3,"x":-83,"y":2,"eras":[2,3],"construcao":{"modelo":"torres-brancas","tamanho":0.5},"classe":"Torres","busca":["White Towers","Emyn Beraid","Elostirion","Colinas das Torres"],"aproximado":true},
+    {"id":"serech","nome":"Pântano de Serech","tipo":"marco","importancia":3,"x":-613,"y":-334,"eras":[1],"construcao":{"modelo":"serech","tamanho":0.5,"nivel":1.2},"classe":"Pântano","busca":["Fen of Serech","Rivil"],"aproximado":true},
+    {"id":"cabed-en-aras","nome":"Cabed-en-Aras","tipo":"marco","importancia":3,"x":-668,"y":-177,"eras":[1],"construcao":{"modelo":"cabed-en-aras","tamanho":0.5,"giro":45},"classe":"Garganta","busca":["Pedra dos Desafortunados","Stone of the Hapless","Cabed Naeramarth","Teiglin"],"aproximado":true},
+    {"id":"tumhalad","nome":"Tumhalad","tipo":"marco","importancia":3,"x":-739,"y":-172,"eras":[1],"classe":"Campo","aproximado":true},
+    {"id":"nan-tathren","nome":"Nan-tathren","tipo":"marco","importancia":3,"x":-644,"y":-15,"eras":[0,1],"construcao":{"modelo":"nan-tathren","tamanho":0.55},"classe":"Vale","busca":["Terra dos Salgueiros","Land of Willows","Tasarinan"],"aproximado":true},
+    {"id":"aelin-uial","nome":"Aelin-uial","tipo":"agua","importancia":3,"x":-624,"y":-101,"eras":[0,1],"classe":"Lagoas","busca":["Alagados do Crepúsculo","Meres of Twilight"],"aproximado":true},
+    {"id":"helevorn","nome":"Lago Helevorn","tipo":"agua","importancia":3,"x":-291,"y":-218,"eras":[0,1],"classe":"Lago","busca":["Rerir"],"aproximado":true},
+    {"id":"aglon","nome":"Passo de Aglon","tipo":"marco","importancia":3,"x":-432,"y":-261,"eras":[1],"classe":"Passagem","aproximado":true},
+    {"id":"oromet","nome":"Oromet","tipo":"marco","importancia":3,"x":-908,"y":677,"eras":[2],"construcao":{"modelo":"oromet","tamanho":0.5},"classe":"Colina","busca":["Tar-Minastir"],"aproximado":true}
   ]
 }

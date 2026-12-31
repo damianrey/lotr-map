@@ -365,8 +365,8 @@
       "descricao": "A Batalha das Chamas Repentinas rompe o cerco de quase quatrocentos anos a Angband.",
       "foco": { "x": -560, "y": -340, "distancia": 95 },
       "duracao": 58,
-      "lugares": ["angband", "barad-eithel", "himring", "gondolin", "minas-tirith-sirion"],
-      "ausentes": ["haudh-en-ndengin", "tol-galen"],
+      "lugares": ["angband", "barad-eithel", "himring", "gondolin", "minas-tirith-sirion", "serech", "aglon"],
+      "ausentes": ["haudh-en-ndengin", "tol-galen", "cabed-en-aras"],
       "etapas": [
         {
           "tipo": "fogo", "raio": 18, "inicio": 2, "fim": 12, "ate": 44,
@@ -405,13 +405,13 @@
         {
           "tipo": "exercito", "povo": "homens", "nome": "Barahir", "tamanho": 1, "inicio": 25, "fim": 32, "ate": 44,
           "texto": "No Pântano de Serech, Barahir e seus homens salvam Finrod Felagund. Em troca, o rei élfico lhe dá um anel e um juramento de amizade.",
-          "foco": { "x": -612, "y": -298, "distancia": 40 },
-          "pontos": [[-572, -288], [-592, -292], [-612, -300]],
+          "foco": { "x": -612, "y": -320, "distancia": 40 },
+          "pontos": [[-572, -288], [-588, -306], [-601, -326]],
           "aproximado": true
         },
         {
           "tipo": "exercito", "povo": "elfos", "nome": "Finrod", "tamanho": 1, "inicio": 25, "fim": 31, "ate": 44,
-          "pontos": [[-644, -282], [-636, -292], [-624, -303]],
+          "pontos": [[-640, -290], [-632, -308], [-624, -327]],
           "aproximado": true
         },
         {
@@ -438,7 +438,7 @@
       "foco": { "x": -590, "y": -270, "distancia": 95 },
       "duracao": 101,
       "lugares": ["menegroth", "nargothrond", "minas-tirith-sirion", "angband", "doriath", "dorthonion", "tarn-aeluin", "nan-dungortheb"],
-      "ausentes": ["haudh-en-ndengin", "tol-galen"],
+      "ausentes": ["haudh-en-ndengin", "tol-galen", "cabed-en-aras"],
       "etapas": [
         {
           "tipo": "rota", "inicio": 2, "fim": 11, "ate": 64,
@@ -529,8 +529,8 @@
       "descricao": "Na Batalha das Lágrimas Inumeráveis, Elfos, Homens e Anãos tentam derrubar Morgoth de uma vez.",
       "foco": { "x": -560, "y": -340, "distancia": 95 },
       "duracao": 67,
-      "lugares": ["angband", "barad-eithel", "himring", "gondolin", "haudh-en-ndengin", "dor-lomin"],
-      "ausentes": ["haudh-en-ndengin"],
+      "lugares": ["angband", "barad-eithel", "himring", "gondolin", "haudh-en-ndengin", "dor-lomin", "serech"],
+      "ausentes": ["haudh-en-ndengin", "cabed-en-aras"],
       "ruinas": ["minas-tirith-sirion"],
       "etapas": [
         {
@@ -633,8 +633,9 @@
       "titulo": "Túrin e a Queda de Nargothrond",
       "descricao": "A maldição de Morgoth persegue o filho de Húrin e quem o acolhe.",
       "foco": { "x": -650, "y": -250, "distancia": 90 },
-      "duracao": 97,
-      "lugares": ["nargothrond", "menegroth", "amon-rudh", "brethil", "hithlum", "dorthonion", "eithel-ivrin", "dor-lomin"],
+      "duracao": 104,
+      "lugares": ["nargothrond", "menegroth", "amon-rudh", "brethil", "hithlum", "dorthonion", "eithel-ivrin", "dor-lomin", "tumhalad", "cabed-en-aras"],
+      "ausentes": ["cabed-en-aras"],
       "ruinas": ["minas-tirith-sirion", "barad-eithel", "brithombar", "eglarest"],
       "etapas": [
         {
@@ -715,7 +716,7 @@
           "aproximado": true
         },
         {
-          "tipo": "exercito", "figura": "glaurung", "nome": "Glaurung", "tamanho": 2, "inicio": 85, "fim": 93,
+          "tipo": "exercito", "figura": "glaurung", "nome": "Glaurung", "tamanho": 2, "inicio": 85, "fim": 93, "ate": 96,
           "data": "499",
           "texto": "Sem saber quem ela é, Túrin se casa com a irmã, Nienor, enfeitiçada pelo dragão. Ele mata Glaurung à beira do Teiglin, mas nenhum dos dois sobrevive à verdade.",
           "foco": { "distancia": 34 },
@@ -723,9 +724,14 @@
           "aproximado": true
         },
         {
-          "tipo": "rota", "inicio": 87, "fim": 93,
+          "tipo": "rota", "inicio": 87, "fim": 93, "ate": 96,
           "pontos": [[-656, -194], [-660, -184], [-667, -176]],
           "aproximado": true
+        },
+        {
+          "tipo": "fundar", "lugar": "cabed-en-aras", "inicio": 95, "fim": 99,
+          "texto": "Elfos e homens enterram Túrin à beira da garganta de Cabed-en-Aras. Sobre o túmulo fica uma pedra cinzenta com o nome dos dois irmãos.",
+          "foco": { "x": -668, "y": -177, "distancia": 24 }
         }
       ]
     },
@@ -736,7 +742,7 @@
       "descricao": "A última grande cidade dos Noldor é descoberta e destruída.",
       "foco": { "x": -620, "y": -240, "distancia": 85 },
       "duracao": 51,
-      "lugares": ["gondolin", "angband", "fozes-sirion", "echoriath"],
+      "lugares": ["gondolin", "angband", "fozes-sirion", "echoriath", "nan-tathren"],
       "ruinas": ["minas-tirith-sirion", "barad-eithel", "brithombar", "eglarest", "nargothrond", "menegroth"],
       "etapas": [
         {
@@ -771,7 +777,7 @@
         },
         {
           "tipo": "rota", "inicio": 34, "fim": 46,
-          "texto": "Os fugitivos descem o Sirion até o mar. Com eles vai Eärendil, filho de Tuor e Idril, com sete anos de idade.",
+          "texto": "Os fugitivos descansam em Nan-tathren e descem o Sirion até o mar. Com eles vai Eärendil, filho de Tuor e Idril, com sete anos de idade.",
           "foco": { "distancia": 72 },
           "pontos": [[-589, -272], [-580, -252], [-590, -222], [-598, -178], [-592, -148], [-600, -118], [-602, -92], [-630, -66], [-636, -20], [-634, 20], [-636, 55]],
           "aproximado": true
@@ -862,7 +868,7 @@
       "foco": { "x": 600, "y": 370, "distancia": 125 },
       "duracao": 57,
       "lugares": ["ost-in-edhil", "orodruin", "barad-dur", "portao-negro", "moria"],
-      "ausentes": ["arnor", "gondor", "ithilien", "valfenda", "annuminas", "fornost", "topo-vento", "isengard", "minas-tirith", "osgiliath", "minas-morgul", "pelargir", "umbar", "dagorlad", "torres-brancas"],
+      "ausentes": ["arnor", "gondor", "ithilien", "valfenda", "annuminas", "fornost", "topo-vento", "isengard", "minas-tirith", "osgiliath", "minas-morgul", "pelargir", "umbar", "dagorlad", "torres-brancas", "oromet"],
       "etapas": [
         {
           "tipo": "fogo", "x": 347, "y": 187, "raio": 5, "inicio": 2, "fim": 11, "ate": 46,

@@ -217,6 +217,15 @@ function calcularDistancia(camada, grade) {
   return distancia;
 }
 
+// Marca os vértices dentro dos lagos da camada, fora as ilhas. Sem lagos, devolve null.
+function marcarLagos(camada, grade) {
+  if (!camada.lagos.length) return null;
+  const marcas = new Uint8Array(grade.total);
+  for (const { pontos } of camada.lagos) grade.preencher(pontos, marcas, 1);
+  for (const { pontos } of camada.ilhas) grade.preencher(pontos, marcas, 0);
+  return marcas;
+}
+
 function calcularAlturas(camada, grade, posicoes, distancia, semente) {
   const serra = new Float32Array(grade.total);
   const pico = new Float32Array(grade.total);
@@ -775,6 +784,7 @@ async function criarBloco({ limites, celula, semente, dados, base, paraCena, pap
     camada.alturas = calcularAlturas(camada, grade, posicoes, camada.distancia, semente + ordem * 7);
     aplainar(camada, grade, posicoes, sitios);
     camada.nevados = marcarNeve(camada, posicoes);
+    camada.dentroDeLago = marcarLagos(camada, grade);
     camada.submersao = 1; // 0 = emersa, 1 = no fundo do mar
     // Vértices que esta camada pode mover: os que ela ergue acima do fundo.
     camada.regiao = Uint32Array.from(camada.alturas.keys()).filter((k) => camada.alturas[k] > FUNDO_MINIMO);
@@ -911,6 +921,7 @@ async function criarBloco({ limites, celula, semente, dados, base, paraCena, pap
     }
     const ativas = camadas.filter((c) => c.submersao < 1);
     const fundos = ativas.map((c) => (c.some === 'veu' ? 0 : c.submersao * PROFUNDIDADE_AFUNDAR));
+    const comLagos = ativas.filter((c) => c.dentroDeLago);
     const regiao = movida?.regiao;
     const quantos = regiao ? regiao.length : grade.total;
     for (let n = 0; n < quantos; n++) {
@@ -923,6 +934,10 @@ async function criarBloco({ limites, celula, semente, dados, base, paraCena, pap
           h = altura;
           gelo = ativas[k].gelo || ativas[k].nevados?.[i];
         }
+      }
+      // O lago de uma camada também corta a terra das outras. Se ela afunda, a terra volta aos poucos.
+      for (const c of comLagos) {
+        if (c.dentroDeLago[i]) h = Math.min(h, c.alturas[i] + c.submersao * PROFUNDIDADE_AFUNDAR);
       }
       h = Math.fround(h);
       if (h === alturas[i]) continue;

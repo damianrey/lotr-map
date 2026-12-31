@@ -251,7 +251,16 @@
     "Chifre-vermelho": "Redhorn",
     "Torres Brancas": "White Towers",
     "Torres": "Towers",
-    "Colinas das Torres": "Tower Hills"
+    "Colinas das Torres": "Tower Hills",
+    "Pântano de Serech": "Fen of Serech",
+    "Lago Helevorn": "Lake Helevorn",
+    "Passo de Aglon": "Pass of Aglon",
+    "Garganta": "Gorge",
+    "Campo": "Field",
+    "Lagoas": "Pools",
+    "Terra dos Salgueiros": "Land of Willows",
+    "Alagados do Crepúsculo": "Meres of Twilight",
+    "Pedra dos Desafortunados": "Stone of the Hapless"
   },
   "fichas": {
     "Terra larga entre as Ered Luin e as Montanhas Nevoentas. Abrigou os reinos do norte dos Homens e, mais tarde, o Condado.": "The wide land between the Ered Luin and the Misty Mountains. It held the northern kingdoms of Men and, later, the Shire.",
@@ -492,7 +501,15 @@
     "Terra de vinhedos a noroeste do Mar de Rhûn. O vinho forte dali chegava às adegas do rei Thranduil.": "A land of vineyards north-west of the Sea of Rhûn. Its strong wine reached the cellars of King Thranduil.",
     "Colinas com túmulos muito antigos, a leste da Floresta Velha. O Rei-bruxo mandou espíritos maus para elas, e um deles prendeu Frodo e os amigos.": "Hills with very old burial mounds, east of the Old Forest. The Witch-king sent evil spirits there, and one of them trapped Frodo and his friends.",
     "O Chifre-vermelho, o mais alto dos três picos acima de Khazad-dûm. A neve no seu passo obrigou a Comitiva do Anel a desistir e a entrar em Moria.": "The Redhorn, the tallest of the three peaks above Khazad-dûm. Snow on its pass forced the Fellowship of the Ring to give up and go through Moria.",
-    "Três torres em colinas a oeste do Condado. Diz-se que Gil-galad as ergueu para Elendil, e na mais alta ficava uma palantír voltada para o mar.": "Three towers on hills west of the Shire. It is said that Gil-galad raised them for Elendil, and the tallest held a palantír that looked out to sea."
+    "Três torres em colinas a oeste do Condado. Diz-se que Gil-galad as ergueu para Elendil, e na mais alta ficava uma palantír voltada para o mar.": "Three towers on hills west of the Shire. It is said that Gil-galad raised them for Elendil, and the tallest held a palantír that looked out to sea.",
+    "Brejo ao norte do Passo do Sirion, onde desaguava o Rivil. Na Dagor Bragollach, Barahir salvou ali o rei Finrod e recebeu dele um anel.": "A fen north of the Pass of Sirion, where the Rivil flowed in. In the Dagor Bragollach, Barahir saved King Finrod there and was given his ring.",
+    "Garganta funda e estreita do rio Teiglin. Túrin matou ali o dragão Glaurung, e ali morreram ele e a irmã, Nienor. A Pedra dos Desafortunados guarda os nomes dos dois.": "A deep, narrow gorge of the river Teiglin. Túrin killed the dragon Glaurung there, and there he and his sister Nienor died. The Stone of the Hapless bears both their names.",
+    "Campo entre os rios Ginglith e Narog. Em 495, Glaurung e os Orques destruíram ali o exército de Nargothrond.": "A field between the rivers Ginglith and Narog. In 495, Glaurung and the Orcs destroyed the army of Nargothrond there.",
+    "A Terra dos Salgueiros, onde o Narog encontra o Sirion. Os sobreviventes de Gondolin descansaram ali antes de seguir para o mar.": "The Land of Willows, where the Narog meets the Sirion. The survivors of Gondolin rested there before going on to the sea.",
+    "Os Alagados do Crepúsculo, lagoas cobertas de bruma onde o Aros deságua no Sirion. O encanto de Doriath também os protegia.": "The Meres of Twilight, misty pools where the Aros flows into the Sirion. The enchantment of Doriath protected them too.",
+    "Lago fundo e escuro sob o Monte Rerir. Caranthir, filho de Fëanor, morou ao lado dele até a Dagor Bragollach.": "A deep, dark lake below Mount Rerir. Caranthir, son of Fëanor, lived beside it until the Dagor Bragollach.",
+    "Passagem íngreme entre Dorthonion e Himring, por onde soprava o vento do norte. Celegorm e Curufin a guardaram até a Dagor Bragollach.": "A steep pass between Dorthonion and Himring, swept by the north wind. Celegorm and Curufin held it until the Dagor Bragollach.",
+    "Colina perto de Andúnië com a torre do rei Tar-Minastir. Muito depois, Tar-Palantir subia ali para olhar o oeste, à espera de um navio dos Elfos.": "A hill near Andúnië with the tower of King Tar-Minastir. Long after, Tar-Palantir would climb it to look west, hoping for a ship of the Elves."
   },
   "criaturas": {
     "Oromë em Nahar": "Oromë on Nahar",
@@ -592,7 +609,7 @@
     "Gondolin arde. Ecthelion e Gothmog matam um ao outro na praça do rei, e Turgon morre na queda da sua torre.": "Gondolin burns. Ecthelion and Gothmog kill each other in the king’s square, and Turgon dies in the fall of his tower.",
     "Tuor e Idril fogem com os sobreviventes por um túnel secreto. No passo de Cirith Thoronath, Glorfindel enfrenta um Balrog, e os dois despencam.": "Tuor and Idril flee with the survivors through a secret tunnel. In the pass of Cirith Thoronath, Glorfindel faces a Balrog, and both fall into the abyss.",
     "Águias de Thorondor": "Eagles of Thorondor",
-    "Os fugitivos descem o Sirion até o mar. Com eles vai Eärendil, filho de Tuor e Idril, com sete anos de idade.": "The refugees follow the Sirion down to the sea. With them goes Eärendil, son of Tuor and Idril, seven years old.",
+    "Os fugitivos descansam em Nan-tathren e descem o Sirion até o mar. Com eles vai Eärendil, filho de Tuor e Idril, com sete anos de idade.": "The refugees rest in Nan-tathren and follow the Sirion down to the sea. With them goes Eärendil, son of Tuor and Idril, seven years old.",
     "Guerra da Ira": "War of Wrath",
     "Os Valar enfim atendem ao pedido de socorro, e a guerra que derrota Morgoth destrói a própria terra.": "The Valar at last answer the plea for help, and the war that defeats Morgoth destroys the land itself.",
     "Eärendil navega em busca dos Valar com uma Silmaril na testa. Ele passa pelas Ilhas Encantadas, chega a Aman e pede socorro para Elfos e Homens.": "Eärendil sails in search of the Valar with a Silmaril on his brow. He passes the Enchanted Isles, reaches Aman and asks for help for Elves and Men.",
@@ -887,6 +904,7 @@
     "Na porta de Bolsão, Frodo poupa a vida de Saruman e o manda embora. Gríma, humilhado mais uma vez, mata o próprio mestre. É o fim da guerra.": "At the door of Bag End, Frodo spares Saruman’s life and sends him away. Gríma, humiliated once more, kills his own master. It is the end of the war.",
     "Primavera de 3020": "Spring 3020",
     "Sam espalha pelo Condado a terra que ganhou de Galadriel. Tudo volta a crescer, e uma árvore de Lórien nasce no lugar da que foi derrubada.": "Sam spreads the earth he was given by Galadriel all over the Shire. Everything grows again, and a tree from Lórien springs up where the old one was felled.",
-    "Os Orques juntam os mortos em uma colina no meio da planície. É Haudh-en-Ndengin, a Colina dos Mortos.": "The Orcs pile the dead into a hill in the middle of the plain. It is Haudh-en-Ndengin, the Hill of the Slain."
+    "Os Orques juntam os mortos em uma colina no meio da planície. É Haudh-en-Ndengin, a Colina dos Mortos.": "The Orcs pile the dead into a hill in the middle of the plain. It is Haudh-en-Ndengin, the Hill of the Slain.",
+    "Elfos e homens enterram Túrin à beira da garganta de Cabed-en-Aras. Sobre o túmulo fica uma pedra cinzenta com o nome dos dois irmãos.": "Elves and men bury Túrin at the edge of the gorge of Cabed-en-Aras. On the grave stands a grey stone with the names of brother and sister."
   }
 }

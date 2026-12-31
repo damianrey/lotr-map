@@ -227,7 +227,7 @@ Tolkien não deixou mapa detalhado de Aman nem a largura do Grande Mar. Aqui o c
 
 O leste também é dedução. Para Cuiviénen, o mapa usa cerca de 450 milhas a leste do Mar de Rhûn, distância atribuída a *The Nature of Middle-earth*; outros textos dão 200 milhas, ou 2.000 a partir de Eglarest. O contorno do Mar de Helcar e das Orocarni é próprio.
 
-Outros lugares são conhecidos só pelos textos ou por mapas pouco detalhados, e a posição é aproximada: Rhosgobel fica na borda oeste de Trevamata, entre a Carrocha e a Estrada Velha da Floresta, como em *Contos Inacabados* (outros textos sugerem um ponto mais ao sul); Framsburg, junto às nascentes do Anduin; Dorwinion, a noroeste do Mar de Rhûn; e Tarn Aeluin, no leste de Dorthonion.
+Outros lugares são conhecidos só pelos textos ou por mapas pouco detalhados, e a posição é aproximada: Rhosgobel fica na borda oeste de Trevamata, entre a Carrocha e a Estrada Velha da Floresta, como em *Contos Inacabados* (outros textos sugerem um ponto mais ao sul); Framsburg, junto às nascentes do Anduin; Dorwinion, a noroeste do Mar de Rhûn; Tarn Aeluin, no leste de Dorthonion; Cabed-en-Aras, no Teiglin, a oeste de Brethil; e Oromet, a oeste de Andúnië.
 
 ## Arquivos novos e uso sem internet
 

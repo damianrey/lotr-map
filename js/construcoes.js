@@ -2921,6 +2921,104 @@ const MODELOS = {
     for (const [x, z, h] of [[-4, 34, 13], [4, 38, 15], [-40, 22, 13], [42, -4, 14], [-8, -38, 15], [-16, -34, 13]]) m.arvore(x, 0, z, h, verde);
   },
 
+  // Serech: brejo de poças escuras, juncos e troncos mortos, com o Rivil descendo do leste.
+  serech(m) {
+    m.base(52, '#6f7350', 0.5);
+    m.agua(28, 0.6, -10, 50, 5, 158, '#5f8f9a');
+    for (const [x, z, r, s] of [[-4, 2, 17, 0.7], [-28, -14, 11, 0.8], [-22, 22, 13, 0.62], [20, 24, 12, 0.7], [8, -30, 11, 0.6], [34, 6, 7, 0.8], [-40, 6, 6, 0.9]]) {
+      m.pecas.push([new THREE.CylinderGeometry(r, r, 0.6, m.voltas(12)).scale(1.15, 1, s).translate(x, 0.6, z), '#43616a']);
+      for (let i = 0; i < 13; i++) {
+        const g = (i * 27.7 + x) * GRAU;
+        const [jx, jz] = [x + Math.cos(g) * r * 1.2, z + Math.sin(g) * r * s * 1.08];
+        if (Math.hypot(jx, jz) < 49) m.cone(jx, 0.3, jz, 0.7, 5 + m.sorteio() * 5, i % 3 ? '#9a9a55' : '#7d7c48', 4);
+      }
+    }
+    for (const [x, z, h] of [[-14, -32, 15], [30, -28, 12], [-36, 34, 11], [2, 40, 14], [42, 22, 10]]) {
+      galho(m, [x, -1, z], [x + 1.5, h, z - 1], 1.4, 0.6, madeiraEscura);
+      galho(m, [x + 0.9, h * 0.55, z - 0.5], [x + 6, h * 0.9, z + 2], 0.6, 0.25, madeiraEscura);
+      galho(m, [x + 1.1, h * 0.7, z - 0.7], [x - 4, h * 1.1, z - 3], 0.5, 0.2, madeiraEscura);
+    }
+    for (let i = 0; i < 12; i++) m.cupula(Math.cos(i * 2.4) * (12 + i * 3), 0.3, Math.sin(i * 2.4) * (12 + i * 3), 2 + (i % 3), '#7d8450', 0.45);
+  },
+
+  // Cabed-en-Aras: a garganta estreita do Teiglin e, na beira, o túmulo de Túrin com a pedra cinzenta.
+  'cabed-en-aras'(m) {
+    m.base(54, '#8a8262', 0.4);
+    m.agua(0, 0.6, 0, 108, 13);
+    for (let i = 0; i < 7; i++) m.pecas.push([new THREE.IcosahedronGeometry(1.7, 1).scale(1.8, 0.35, 0.8).translate(-42 + i * 14, 1.2, Math.sin(i * 2.1) * 3), COR.espuma]);
+    // Cada margem é um paredão só, de beira recortada, em três degraus.
+    for (const s of [1, -1]) {
+      for (const [folga, fora, y, h, cor] of [[4.6, 53, -4, 9, '#7d766b'], [6.2, 48, 5, 6, '#878074'], [7.6, 43, 11, 5, '#918a7d'], [8.8, 38.5, 16, 3.4, '#9a9385'], [9.6, 36.5, 19.4, 0.6, '#8d8d58']]) {
+        const beira = [];
+        for (let k = 0; k <= 14; k++) {
+          const x = -fora * 0.985 + (k / 14) * fora * 1.97;
+          beira.push([x, folga + (k % 2) * 1.8 + acaso(k, s + 5) * 2.4]);
+        }
+        for (let k = 1; k < 12; k++) {
+          const g = k * 15 * GRAU;
+          const r = fora * (0.84 + acaso(k + y, s + 9) * 0.16);
+          beira.push([Math.cos(g) * r, Math.max(folga + 5, Math.sin(g) * r)]);
+        }
+        const forma = new THREE.Shape(beira.map(([a, b]) => new THREE.Vector2(a, b * -s)));
+        m.pecas.push([facetar(new THREE.ExtrudeGeometry(forma, { depth: h, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, y, 0)), cor]);
+      }
+    }
+    m.cupula(-2, 19.6, -21, 8.6, '#7f8a4c', 0.42);
+    m.caixa(-2, 22.4, -21, 7.4, 14, 2.4, '#c4c1b8');
+    m.caixa(-2, 22.4, -21, 9.4, 1.8, 4, '#a5a299');
+    for (const [x, z, h] of [[21, -18, 14], [-24, -16, 12], [17, 21, 13], [-19, 19, 15]]) {
+      galho(m, [x, 19, z], [x + 1.2, 19 + h, z + 0.8], 1.2, 0.5, madeiraEscura);
+      galho(m, [x + 0.6, 19 + h * 0.55, z + 0.4], [x + 5, 19 + h * 0.95, z - 2], 0.55, 0.2, madeiraEscura);
+      galho(m, [x + 0.8, 19 + h * 0.7, z + 0.5], [x - 4, 19 + h * 1.15, z + 2], 0.5, 0.2, madeiraEscura);
+    }
+  },
+
+  // Nan-tathren: salgueiros à beira d'água em um prado cheio de flores.
+  'nan-tathren'(m) {
+    m.base(52, '#86a552', 0.5);
+    m.agua(0, 0.6, 6, 108, 10, 14);
+    for (const [x, z, h] of [[-32, -22, 27], [-4, -26, 31], [26, -16, 28], [-22, 22, 26], [12, 32, 29], [38, 32 - 6, 22]]) {
+      m.cilindro(x, -2, z, h * 0.075, h * 0.05, h * 0.62 + 2, '#6d5a3f', 7);
+      m.pecas.push([m.copa(h * 0.32).scale(1.15, 0.62, 1.15).translate(x, h * 0.78, z), '#8fae5a']);
+      for (let i = 0; i < 20; i++) {
+        const g = i * 18 * GRAU;
+        const r = h * (i % 2 ? 0.33 : 0.27);
+        const baixo = h * (0.1 + m.sorteio() * 0.16);
+        m.cilindro(x + Math.cos(g) * r, baixo, z + Math.sin(g) * r, h * 0.014, h * 0.05, h * 0.82 - baixo, i % 3 ? '#9dbb63' : '#7f9f4d', 5);
+      }
+    }
+    for (let i = 0; i < 60; i++) {
+      const r = 8 + 41 * Math.sqrt((i + 0.5) / 60);
+      const [x, z] = [Math.cos(i * 2.4) * r, Math.sin(i * 2.4) * r];
+      if (Math.abs(z - 6 - x * 0.25) > 7) m.cupula(x, 0.7, z, 1.05, ['#f3e27a', '#f2f0ea', '#d98fb4', '#8f8fd0'][i % 4], 0.8);
+    }
+  },
+
+  // Oromet: a torre branca de Tar-Minastir no alto de uma colina, com a varanda voltada para o oeste.
+  oromet(m) {
+    m.base(52, '#93a858', 0.5);
+    m.cupula(0, 0, 0, 45, '#86a04e', 0.42);
+    for (const [x, z, r, h] of [[-34, 14, 9, 13], [-27, -22, 8, 14], [30, 20, 8, 11], [22, -28, 7, 10]]) m.rochedo(x, -3, z, r, h + 3, '#9a968a', 0.45);
+    for (let i = 0; i < 22; i++) {
+      const g = (90 + i * 15) * GRAU;
+      const r = 43 - i * 1.5;
+      m.caixa(Math.cos(g) * r, 45 * 0.42 * Math.sqrt(1 - (r / 45) ** 2) - 0.6, Math.sin(g) * r, 3, 1.4, 6.4, '#d8cfb4', 90 + i * 15);
+    }
+    m.cilindro(0, 15, 0, 11.5, 10.5, 6, '#ddd6c4', 14);
+    m.cilindro(0, 20, 0, 6.6, 5, 38, branco, 14);
+    for (const y of [32, 45]) m.cilindro(0, y, 0, 6.6, 6.6, 1.2, '#d9d2c0', 14);
+    m.cilindro(0, 58, 0, 5, 8.4, 3, '#ddd6c4', 14);
+    m.muro(7.8, 61, 1.6, 0.8, branco, { lados: 16, ameias: false });
+    for (let i = 0; i < 8; i++) m.cilindro(Math.cos(i * 45 * GRAU) * 5, 61, Math.sin(i * 45 * GRAU) * 5, 0.6, 0.6, 7, branco, 6);
+    m.cilindro(0, 68, 0, 6.4, 6.4, 1.2, '#ddd6c4', 14);
+    m.cupula(0, 69, 0, 5.8, '#5f8fa8', 0.85);
+    m.cone(0, 73.5, 0, 0.6, 5, '#e2c25a', 6);
+    m.luz(0, 64, 0, 1.8, '#ffe2a0');
+    m.arco(0, 20, 6.3, 3.4, 5, '#d9d2c0', 0);
+    for (const y of [27, 38, 50]) for (const a of [180, 60, 300]) m.janela(0, y, 0, 6.1 - (y - 20) * 0.03, a, 1.8);
+    for (const [x, z, h] of [[16, 30, 13], [-10, 38, 12], [38, -6, 13], [4, -40, 12]]) m.arvore(x, 18.9 * Math.sqrt(1 - (x * x + z * z) / 2025) - 0.5, z, h, verdeEscuro, true);
+  },
+
   // Templo da Colina: a subida em zigue-zague com as figuras agachadas, o campo alto e as pedras até a Porta Escura.
   'templo-da-colina'(m) {
     const pedra = '#958d80';
