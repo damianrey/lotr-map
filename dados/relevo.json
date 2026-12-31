@@ -12,7 +12,16 @@
     "celula": 5,
     "celulaSimples": 6,
     "blocos": [
-      {"id":"aman","arquivo":"dados/aman.json","camadas":["aman","tol-eressea","ilhas-encantadas","helcaraxe-oeste"],"eras":[0,1,2],"celula":7,"celulaSimples":9,"limites":{"oeste":-2400,"leste":-1100,"norte":-680,"sul":1250}}
+      {"id":"aman","arquivo":"dados/aman.json","camadas":["aman","tol-eressea","ilhas-encantadas","helcaraxe-oeste"],"eras":[0,1,2],"celula":7,"celulaSimples":9,"limites":{"oeste":-2400,"leste":-1100,"norte":-680,"sul":1250}},
+      {
+        "id": "leste",
+        "arquivo": "dados/leste.json",
+        "camadas": ["leste"],
+        "eras": [0],
+        "celula": 6,
+        "celulaSimples": 9,
+        "limites": {"oeste": 1400, "leste": 2000, "norte": -680, "sul": 1250}
+      }
     ],
     "semente": 1937,
     "texturas": {
@@ -79,6 +88,12 @@
       "passos": [
         {"nome":"Passo Alto","pontos":[[436,-19],[455,-27],[469,-30],[492,-34]]},
         {"nome":"Passo do Chifre Vermelho","pontos":[[376,144],[392,146],[408,149],[428,163]],"aproximado":true},
+        {"nome":"Vista do Eilenach","largura":10,"fundo":0.5,"pontos":[[656,567],[655,585],[656,605]],"aproximado":true},
+        {"nome":"Vista do Nardol","largura":10,"fundo":0.5,"pontos":[[630,578],[629,592],[630,608]],"aproximado":true},
+        {"nome":"Vista do Min-Rimmon","largura":10,"fundo":0.5,"pontos":[[580,565],[579,583],[580,603]],"aproximado":true},
+        {"nome":"Vista do Calenhad","largura":10,"fundo":0.5,"pontos":[[553,560],[552,575],[553,592]],"aproximado":true},
+        {"nome":"Vista do Halifirien","largura":10,"fundo":0.5,"pontos":[[527,552],[526,567],[527,584]],"aproximado":true},
+        {"nome":"Sendas dos Mortos","largura":17,"fundo":0.4,"pontos":[[408,532],[414,547],[422,562],[428,576]],"aproximado":true},
         {"nome":"Estrada de Ithilien","largura":16,"fundo":0.2,"pontos":[[724,590],[728,562],[727,535],[731,508],[742,484]],"aproximado":true}
       ],
       "picos": [
@@ -253,13 +268,13 @@
       "lagos": [],
       "montanhas": [
         {"nome":"Montes de Forostar","altura":2.8,"largura":40,"pontos":[[-703,624],[-640,585],[-579,550],[-550,527]]},
-        {"nome":"Montes de Andustar","altura":1.8,"largura":28,"pontos":[[-925,665],[-884,670],[-796,663]]},
+        {"nome":"Montes de Andustar","altura":0.8,"largura":20,"pontos":[[-926,672],[-906,680]]},
         {"nome":"Falésias de Orrostar","altura":1.9,"largura":24,"pontos":[[-520,691],[-445,686],[-389,683]]},
         {"nome":"Montes de Hyarnustar","altura":2.1,"largura":30,"pontos":[[-947,985],[-925,951],[-889,919]]},
         {"nome":"Encostas do Meneltarma","altura":1.3,"largura":70,"pontos":[[-645,770],[-634,772]]}
       ],
       "picos": [
-        {"nome":"Meneltarma","altura":6.4,"raio":30,"ponto":[-640,770]}
+        {"nome":"Meneltarma","altura":6.4,"raio":27,"ponto":[-640,770]}
       ],
       "rios": [
         {"nome":"Siril","largura":3.4,"pontos":[[-645,787],[-662,829],[-670,877],[-646,914],[-642,948]]},

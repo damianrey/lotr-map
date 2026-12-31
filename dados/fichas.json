@@ -231,5 +231,32 @@
   "mares-sombrios": "Águas de sombra e confusão que os Valar puseram entre Aman e o resto do mundo.",
   "ekkaia": "O Mar de Fora, que cerca o mundo. Suas ondas chegam à costa oeste de Valinor.",
   "baia-eldamar": "Baía diante da costa dos Elfos, onde Tol Eressëa ficou ancorada.",
-  "lorellin": "Lago dos jardins de Lórien. Estë dorme durante o dia em uma ilha no meio dele."
+  "lorellin": "Lago dos jardins de Lórien. Estë dorme durante o dia em uma ilha no meio dele.",
+  "cuivienen": "Baía do Mar de Helcar onde os primeiros Elfos despertaram, sob as estrelas. Mudanças do mundo a apagaram, e não há volta para lá.",
+  "helcar": "Grande mar interior do leste, formado onde ficava uma das Lamparinas dos Valar. Cuiviénen era uma baía de sua margem leste.",
+  "orocarni": "As Montanhas Vermelhas do extremo leste. De suas encostas descem os rios que alimentam o Mar de Helcar.",
+  "utumno": "A primeira fortaleza de Melkor, cavada fundo no norte. Os Valar a destruíram para proteger os Elfos, mas não vasculharam todos os seus poços.",
+  "eithel-ivrin": "Nascente do Narog, ao pé das Montanhas Sombrias. Túrin curou ali o seu desespero, e mais tarde Glaurung sujou as águas.",
+  "tol-galen": "Ilha verde no rio Adurant. Beren e Lúthien viveram ali depois de voltarem da morte, longe do resto do mundo.",
+  "haudh-en-ndengin": "Colina feita pelos Orcs com os mortos da Nirnaeth Arnoediad. Foi o único lugar da planície queimada em que a relva voltou a crescer.",
+  "thangorodrim": "Três picos de cinza e pedra que Morgoth ergueu sobre os portões de Angband. Caíram quando Eärendil derrubou o dragão Ancalagon.",
+  "amon-lanc": "A colina nua no sul da Verdemata, onde Oropher, avô de Legolas, teve seu primeiro reino. Muito depois, virou Dol Guldur.",
+  "edhellond": "Porto dos Elfos na foz do Morthond. Dali muitos partiram para o Oeste, e o último navio esperou em vão por Nimrodel.",
+  "noirinan": "O Vale dos Túmulos, entre duas raízes do Meneltarma. Os reis e as rainhas de Númenor foram enterrados ali, em câmaras cortadas na rocha.",
+  "azanulbizar": {
+    "0": "Vale diante do portão leste de Khazad-dûm. No lago Kheled-zâram, Durin viu uma coroa de estrelas sobre a cabeça e soube que devia ficar ali.",
+    "3": "Vale diante do portão leste de Moria, com o lago Kheled-zâram. Em 2799, Anãos e Orcs travaram ali a última batalha da sua guerra."
+  },
+  "celebrant": "Campo ao sul de Lórien. Em 2510, Eorl chegou do norte com seus cavaleiros, salvou o exército de Gondor e recebeu a terra que seria Rohan.",
+  "argonath": "Isildur e Anárion em pedra, um em cada margem do Anduin. Marcavam a antiga fronteira norte de Gondor.",
+  "amon-hen": "Colina com o Assento da Visão, acima das quedas de Rauros. Ali Boromir tentou tomar o Anel, e a Sociedade se desfez.",
+  "henneth-annun": "Caverna escondida atrás de uma cachoeira em Ithilien. Era o refúgio dos guardas de Gondor, e Faramir levou Frodo e Sam até lá.",
+  "templo-da-colina": "Refúgio antigo de Rohan, no alto de uma encosta vigiada por figuras de pedra. Atrás dele, a Porta Escura leva às Sendas dos Mortos.",
+  "amon-din": "O primeiro dos sete faróis de Gondor e o mais perto de Minas Tirith.",
+  "eilenach": "Segundo farol, no ponto mais alto da Floresta Drúadan. O cume é estreito e só comporta um fogo pequeno.",
+  "nardol": "Terceiro farol. O cume largo permitia um grande fogo, visto até do Halifirien.",
+  "erelas": "Quarto farol, uma colina sem árvores no meio da linha.",
+  "min-rimmon": "Quinto farol, em um pico ao norte das Montanhas Brancas.",
+  "calenhad": "Sexto farol, uma colina de topo verde.",
+  "halifirien": "Último farol, na fronteira com Rohan. Elendil foi enterrado ali em segredo, e ali Cirion e Eorl juraram a aliança dos dois povos."
 }

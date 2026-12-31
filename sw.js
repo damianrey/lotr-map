@@ -13,6 +13,7 @@ const ARQUIVOS = [
   'dados/eventos.json',
   'dados/fichas.json',
   'dados/ingles.json',
+  'dados/leste.json',
   'dados/lugares.json',
   'dados/relevo.json',
   'js/animacoes.js',
@@ -39,7 +40,7 @@ const ARQUIVOS = [
 ];
 
 // Só são baixados em algumas eras ou em inglês: a cópia deles é renovada a cada visita, para não ficar para trás das outras.
-const SOB_DEMANDA = ['dados/aman.json', 'dados/ingles.json'];
+const SOB_DEMANDA = ['dados/aman.json', 'dados/ingles.json', 'dados/leste.json'];
 
 self.addEventListener('install', (evento) => {
   self.skipWaiting();

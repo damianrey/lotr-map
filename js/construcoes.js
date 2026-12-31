@@ -1494,9 +1494,9 @@ const MODELOS = {
   andunie(m) {
     const falesia = '#a29a89';
     m.base(48, '#9fa563', 0.6, 22);
-    m.rochedo(0, -20, -40, 34, 92, falesia, 0.62, 11, -20);
-    m.rochedo(-31, -20, -47, 13, 38, falesia, 0.6, 10);
-    m.rochedo(37, -20, -35, 19, 46, falesia, 0.6, 10);
+    m.rochedo(0, -20, -40, 34, 60, falesia, 0.62, 11, -20);
+    m.rochedo(-31, -20, -47, 13, 32, falesia, 0.6, 10);
+    m.rochedo(37, -20, -35, 19, 34, falesia, 0.6, 10);
     // Patamares talhados na encosta.
     [[42, 0, 9], [33, 9, 10], [23, 19, 10]].forEach(([r, y, h], i) => {
       m.cilindro(0, y - 6, -24, r * 1.03, r, h + 6, i % 2 ? '#c9bfa6' : '#bdb196', 24);
@@ -2595,6 +2595,272 @@ const MODELOS = {
 
 
   // Colunas e muros partidos.
+  /* lugares ligados a episódios, sem cidade */
+
+  // Baía de Cuiviénen: água que cai sobre pedra, bosque e o reflexo das estrelas. Os Elfos ainda não construíam.
+  cuivienen(m) {
+    m.base(56, '#8d9a55', 0.6);
+    m.pecas.push([new THREE.CylinderGeometry(24, 24, 0.7, m.voltas(18)).scale(1.15, 1, 1).translate(-25, 0.7, 2), '#33566f']);
+    m.agua(-48, 0.6, 2, 24, 20, 0, '#33566f');
+    for (const [x, z, r, h] of [[26, -30, 24, 40], [40, -6, 20, 32], [12, -42, 17, 28], [38, 20, 15, 20]]) m.rochedo(x, -6, z, r, h, '#8a6f60', 0.5);
+    m.cascata(13, 0.8, -22, 7, 24, -35);
+    m.cascata(24, 0.8, 0, 6, 17, -80);
+    m.agua(8, 0.9, -8, 40, 8, 150, '#5f93a6');
+    for (let i = 0; i < 15; i++) {
+      const g = (-70 + i * 17) * GRAU;
+      m.arvore(Math.cos(g) * (36 + (i % 3) * 7), 0, Math.sin(g) * (38 + (i % 2) * 8), 14 + (i % 4) * 3, i % 3 ? verde : verdeEscuro);
+    }
+    for (let i = 0; i < 22; i++) m.luz(-25 + Math.cos(i * 2.4) * Math.sqrt(i) * 5, 1.3, 2 + Math.sin(i * 2.4) * Math.sqrt(i) * 4.4, 0.55, '#eaf4ff');
+  },
+
+  // Utumno depois da guerra dos Valar: as montanhas rompidas, o poço destampado e as portas derrubadas.
+  utumno(m) {
+    const ferro = '#35333a';
+    m.base(70, '#6b6664', 0.5);
+    emCirculo(9, 52, (x, z, g, i) => {
+      if (i === 2 || i === 3) return; // a brecha, ao sul
+      picoNevado(m, x, -8, z, 23 + (i % 3) * 5, 44 + ((i * 7) % 5) * 9, rochaEscura);
+    }, 10);
+    m.cilindro(0, 0, 0, 27, 25, 2.4, ferro, 14);
+    m.cilindro(0, 2.2, 0, 21, 21, 0.4, '#0d0c10', 14);
+    for (const [g, h] of [[20, 26], [75, 9], [140, 34], [205, 15], [265, 22], [320, 7]]) {
+      const [x, z] = [Math.cos(g * GRAU) * 28, Math.sin(g * GRAU) * 28];
+      m.cilindro(x, -2, z, 6, 4.6, h, ferro, 6);
+      m.cone(x + 1.5, h - 2.5, z, 4.4, 5, ferro, 5);
+    }
+    for (const [x, z, g] of [[-9, 45, 18], [12, 49, -24]]) m.caixa(x, 0.5, z, 17, 2, 25, '#4a4148', g);
+    destrocos(m, 0, 44, 20, 16, ferro);
+    for (const [x, z] of [[-7, 4], [6, -5], [2, 9]]) m.luz(x, 2.6, z, 1.6, '#b8401f');
+  },
+
+  // Eithel Ivrin: as quedas ao pé das Ered Wethrin enchem uma lagoa clara, de onde sai o Narog.
+  ivrin(m) {
+    m.base(50, '#93a05a', 0.6);
+    for (const [x, z, r, h] of [[-30, -34, 26, 46], [0, -42, 28, 58], [30, -34, 25, 42]]) m.rochedo(x, -8, z, r, h, '#8b8a86', 0.5, 9, z + 14);
+    m.cascata(-14, 0.8, -26, 6, 30);
+    m.cascata(2, 0.8, -27, 9, 38);
+    m.cascata(18, 0.8, -26, 6, 27);
+    m.pecas.push([new THREE.CylinderGeometry(25, 25, 0.8, m.voltas(16)).scale(1.15, 1, 0.72).translate(1, 0.8, -8), '#79b9c4']);
+    m.agua(4, 0.7, 30, 9, 50, 6);
+    for (let i = 0; i < 14; i++) {
+      const g = (-14 + i * 16) * GRAU;
+      const [x, z] = [Math.cos(g) * (34 + (i % 3) * 5), 2 + Math.sin(g) * (28 + (i % 2) * 9)];
+      if (Math.abs(x - 4) > 9) m.arvore(x, 0, z, 12 + (i % 4) * 2.5, i % 3 ? '#93ab55' : verde);
+    }
+  },
+
+  // Tol Galen: ilha verde entre os braços do Adurant, com a casa de Beren e Lúthien.
+  'tol-galen'(m) {
+    m.base(52, '#8fa255', 0.5);
+    m.pecas.push([new THREE.CylinderGeometry(43, 43, 0.7, m.voltas(20)).scale(1, 1, 0.74).translate(0, 0.6, 0), COR.agua]);
+    m.agua(-46, 0.5, 0, 16, 12);
+    m.agua(46, 0.5, 0, 16, 12);
+    m.pecas.push([new THREE.SphereGeometry(33, m.voltas(16), 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.2, 0.7).translate(0, 0.6, 0), '#7fa04a']);
+    m.casa(0, 6.6, -2, 15, 6, 8, branco, '#8a9a58', 12);
+    m.casa(-9, 6, 3, 8, 4.6, 6, marfim, '#8a9a58', 100);
+    m.cilindro(8.5, 5, -4, 2.4, 2.2, 11, branco, 9);
+    m.cone(8.5, 16, -4, 3, 7, '#8a9a58', 9);
+    for (let i = 0; i < 15; i++) {
+      const g = i * 24 * GRAU;
+      m.arvore(Math.cos(g) * (21 + (i % 3) * 3), 2, Math.sin(g) * (14 + (i % 2) * 3), 9 + (i % 4) * 2, ['#e8dfd6', verde, '#a8bd62'][i % 3]);
+    }
+    for (let i = 0; i < 18; i++) m.luz(Math.cos(i * 2.4) * (7 + i * 0.9), 6.6 - i * 0.16, 7 + Math.sin(i * 2.4) * 4, 0.5, i % 2 ? '#fff6d8' : '#f6d6e4');
+  },
+
+  // Haudh-en-Ndengin: os mortos da Nirnaeth empilhados na planície de cinza. Só ali a relva voltou a crescer.
+  'haudh-en-ndengin'(m) {
+    m.base(54, '#8b8378', 0.4);
+    m.rochedo(0, -5, 0, 45, 27, '#7c9a48', 0.36, 14);
+    for (let i = 0; i < 26; i++) {
+      const [g, r] = [i * 137.5 * GRAU, 45 + (i % 4) * 1.9];
+      const [x, z] = [Math.cos(g) * r, Math.sin(g) * r];
+      if (i % 3) galho(m, [x, -1, z], [x + 2.5, 8 + (i % 4), z - 1.5], 0.45, 0.25, madeiraEscura);
+      else m.cilindro(x, 0.3, z, 2.7, 2.4, 0.9, ['#7b7f86', '#a07a3a', '#6b3f34'][i % 9 / 3], 9);
+    }
+    for (let i = 0; i < 40; i++) m.cone(Math.cos(i * 2.4) * (3 + i * 0.4), 19 - i * 0.12, Math.sin(i * 2.4) * (3 + i * 0.4), 0.7, 5, '#93b558', 4);
+  },
+
+  // Amon Lanc, a colina nua: salões de madeira de Oropher na encosta, cercados pela Verdemata.
+  'amon-lanc'(m) {
+    m.base(60, '#7f9450', 0.5);
+    m.rochedo(0, -8, -4, 40, 44, '#948c74', 0.42, 10);
+    m.cilindro(0, 33, -4, 15, 14, 3, '#9ba35c', 12);
+    m.casa(0, 36, -4, 17, 7, 9, '#a98757', '#5f7f43', 0);
+    emCirculo(6, 11.5, (x, z) => m.cilindro(x, 36, z - 4, 0.8, 0.6, 8, '#8c6a43', 6), 30);
+    emCirculo(9, 43, (x, z, g, i) => {
+      if (i % 3 === 1) return;
+      m.cilindro(x, 0, z, 1.5, 1.2, 13, '#7a6a52', 7);
+      m.cilindro(x, 12, z, 6.4, 6.4, 1, madeira, 9);
+      m.cilindro(x, 13, z, 4, 3.8, 4.4, '#b7935f', 8);
+      m.cone(x, 17.4, z, 5.6, 5.6, '#5f7f43', 8);
+      m.luz(x + Math.cos(g * GRAU) * 4, 14.6, z + Math.sin(g * GRAU) * 4, 0.8, '#ffdf9a');
+    });
+    emCirculo(20, 50, (x, z, g, i) => m.arvore(x * (0.92 + (i % 3) * 0.07), 0, z * (0.92 + (i % 3) * 0.07), 19 + (i % 4) * 4, i % 3 ? verdeEscuro : verde), 7);
+  },
+
+  // Edhellond: porto élfico na foz do Morthond, com cais de pedra clara e navios cinzentos.
+  edhellond(m) {
+    const teto = '#7f9aa6';
+    m.base(56, '#a9a566', 0.6);
+    m.agua(0, 0.7, 36, 124, 44, 0, COR.agua);
+    m.agua(-38, 0.7, -18, 9, 80, -8);
+    for (const [x, z, r, h] of [[34, -36, 20, 30], [10, -44, 18, 24]]) m.rochedo(x, -6, z, r, h, rocha, 0.5);
+    m.caixa(4, -3, 13, 70, 5, 4, marfim);
+    for (const x of [-22, 6, 32]) m.caixa(x, -3, 25, 4.4, 5, 24, marfim);
+    for (const [x, z, l, g] of [[-20, 0, 13, 0], [-3, -3, 16, 0], [16, 0, 13, 0], [32, -3, 12, 20], [-14, -17, 12, 40], [5, -20, 14, -10], [22, -18, 11, 15]]) {
+      casaQuilha(m, x, 1, z, l, 7, 8, branco, teto, g);
+    }
+    m.torre(44, 0, 10, 4.2, 34, branco, teto);
+    m.luz(44, 38, 10, 1.7, '#fff2c4');
+    navioCisne(m, -8, 0.6, 28, 9, 90);
+    navioCisne(m, 19, 0.6, 32, 8, 78);
+    m.navio(-34, 34, 9, 50, prata, '#a9adad');
+    for (const [x, z] of [[-26, -26], [-22, -36], [44, -14], [-8, -34]]) m.arvore(x, 0, z, 13, verde);
+  },
+
+  // Noirinan: vale entre duas raízes do Meneltarma, com os túmulos dos reis abertos na rocha.
+  noirinan(m) {
+    m.base(50, '#a7a565', 0.5);
+    const pedra = '#b5a88f';
+    for (const s of [1, -1]) {
+      for (const [z, r, h] of [[-30, 24, 38], [-4, 22, 31], [22, 18, 20]]) m.rochedo(s * 36, -8, z, r, h, rocha, 0.5);
+      for (const [i, z] of [-32, -14, 4, 22].entries()) {
+        const x = s * (15 + i * 0.8);
+        m.caixa(x, -2, z, 6, 17 - i * 1.6, 13, pedra);
+        m.telhado(x, 15 - i * 1.6, z, 14, 4.4, 8, marfim, 90);
+        m.caixa(x - s * 3, 0, z, 0.6, 9, 4.6, negro);
+        for (const d of [-4.6, 4.6]) m.cilindro(x - s * 3.6, 0, z + d, 0.9, 0.75, 13 - i * 1.5, branco, 8);
+      }
+    }
+    m.rochedo(0, -8, -46, 22, 44, rocha, 0.5);
+    m.caixa(0, 0.6, 6, 8, 0.5, 76, '#d6cbb0');
+    for (const z of [-24, -6, 12, 30]) for (const x of [-6.5, 6.5]) m.arvore(x, 0, z, 9, verdeEscuro, true);
+  },
+
+  // Azanulbizar: o Kheled-zâram, que reflete estrelas até de dia, e a Pedra de Durin na margem.
+  azanulbizar(m) {
+    m.base(54, '#8f9858', 0.5);
+    m.pecas.push([new THREE.CylinderGeometry(26, 26, 0.8, m.voltas(20)).scale(0.72, 1, 1.45).rotateY(0.5).translate(4, 0.7, 2), '#24405f']);
+    for (let i = 0; i < 7; i++) m.luz(4 + [-9, -3, 3, 9, -5, 1, 7][i] * 0.9, 1.4, 2 + [-7, -11, -11, -7, 2, 6, 2][i], 0.9, '#f2f7ff');
+    m.cilindro(-22, 0, 2, 2.6, 2.2, 15, '#a59f94', 8);
+    m.cone(-21.4, 14.6, 2, 2.2, 3, '#a59f94', 5);
+    m.cilindro(-22, -1, 2, 5, 4.6, 2.2, '#8f887c', 9);
+    for (const [x, z, r, h] of [[-38, -28, 17, 30], [-22, -42, 14, 22], [38, -30, 12, 13], [-42, 26, 13, 17]]) m.rochedo(x, -6, z, r, h, '#8a857c', 0.45);
+    m.cascata(-22, 0.8, -28, 5, 14, 30);
+    m.agua(-13, 0.6, -20, 22, 5, 40);
+    for (let i = 0; i < 9; i++) m.arvore(34 + (i % 3) * 6, 0, 8 + i * 4 - (i % 2) * 6, 11 + (i % 3) * 3, verdeEscuro, true);
+  },
+
+  // Os dois reis de pedra nas margens do Anduin, voltados para o norte, com a mão esquerda erguida em aviso.
+  argonath(m) {
+    const pedra = '#a39c90';
+    m.base(46, '#8f8a62', 0.4);
+    m.agua(0, 0.6, 0, 20, 100, 0);
+    for (const s of [1, -1]) {
+      m.rochedo(s * 34, -6, 6, 19, 36, '#847c70', 0.5);
+      m.rochedo(s * 30, -6, 30, 16, 26, '#847c70', 0.5);
+      const x = s * 18.5;
+      m.caixa(x, -8, -10, 17, 22, 17, '#8f887c');
+      m.caixa(x, 14, -10, 14.5, 2.5, 14.5, pedra);
+      m.cilindro(x, 16.5, -10, 7, 4.8, 27, pedra, 10); // manto
+      m.cilindro(x, 43, -10, 4.8, 6, 13, pedra, 10); // peito
+      m.cupula(x, 56, -10, 6, pedra, 0.4);
+      m.cilindro(x, 57, -10, 1.9, 1.9, 3, pedra, 8);
+      m.pecas.push([new THREE.SphereGeometry(3.5, m.voltas(8), 8).scale(0.9, 1.15, 0.95).translate(x, 62.6, -10), pedra]);
+      m.cilindro(x, 64, -10, 3.9, 3.7, 3.4, '#b6ad9b', 9); // elmo e coroa
+      emCirculo(6, 3.6, (a, b) => m.cone(x + a, 67, b - 10, 0.8, 2.8, '#b6ad9b', 5));
+      // Quem olha para o norte tem a mão esquerda a oeste.
+      galho(m, [x - 5, 54, -10], [x - 6.4, 52, -17], 1.9, 1.6, pedra, 8);
+      galho(m, [x - 6.4, 52, -17], [x - 6, 60, -21], 1.6, 1.2, pedra, 8);
+      m.caixa(x - 6, 59.5, -21.6, 3, 4.8, 0.9, pedra);
+      galho(m, [x + 5, 54, -10], [x + 6.8, 44, -13], 1.9, 1.5, pedra, 8);
+      galho(m, [x + 6.8, 26, -15], [x + 6.8, 54, -15], 0.7, 0.7, '#8f887c', 6);
+      m.caixa(x + 9, 47, -15, 4.6, 6, 0.9, '#8f887c');
+    }
+  },
+
+  // Amon Hen: a escada antiga e, no alto, o Assento da Visão sobre quatro pilares.
+  'amon-hen'(m) {
+    const pedra = '#b0a896';
+    m.base(48, '#8c9a50', 0.5);
+    dique(m, 0, 0, 0, 40, 18, '#7e9448', 24);
+    m.cilindro(0, 17, 0, 14, 13.4, 2.2, pedra, 14);
+    m.muro(13, 19, 3.4, 1.4, pedra, { de: 110, ate: 430, lados: 18 });
+    for (const [x, z] of [[-4, -4], [4, -4], [4, 4], [-4, 4]]) m.cilindro(x, 19, z, 1.3, 1.1, 13, pedra, 8);
+    m.caixa(0, 32, 0, 12, 1.6, 12, pedra);
+    m.caixa(0, 33.6, -1, 5, 2.6, 4.6, marfim);
+    m.caixa(0, 33.6, -3.6, 5, 8, 1.2, marfim);
+    for (let i = 0; i < 12; i++) m.caixa(0, 0.4 + i * 1.5, 37 - i * 2, 6, 1.6, 2.2, pedra);
+    for (let i = 0; i < 22; i++) {
+      const g = (110 + i * 14.6) * GRAU;
+      const r = 28 + (i % 3) * 6;
+      m.arvore(Math.cos(g) * r, 5 - (i % 3) * 2, Math.sin(g) * r, 12 + (i % 4) * 2, i % 3 ? verdeEscuro : verde);
+    }
+  },
+
+  // Henneth Annûn: a cortina de água voltada para o poente, com a caverna acesa por trás dela.
+  'henneth-annun'(m) {
+    m.base(48, '#8f9c52', 0.5);
+    m.rochedo(-24, -8, -24, 27, 48, '#8c8170', 0.55, 9, 0);
+    m.rochedo(24, -8, -24, 27, 44, '#8c8170', 0.55, 9, 0);
+    m.rochedo(0, -8, -38, 26, 50, '#8c8170', 0.6);
+    m.caixa(0, 8, -10, 26, 24, 14, '#8c8170');
+    // A queda é um lençol curvo e contínuo; no meio, a luz do poente.
+    const lencol = (raio, inicio, volta, cor) =>
+      m.pecas.push([new THREE.CylinderGeometry(raio, raio + 1.5, 32, m.voltas(10), 1, false, inicio, volta).scale(1, 1, 0.45).translate(0, 16.4, -3), cor]);
+    lencol(10, -Math.PI / 2, Math.PI, '#a8cdd3');
+    lencol(10.4, -0.95, 0.35, COR.espuma);
+    lencol(10.4, -0.3, 0.55, '#ffe2b0');
+    lencol(10.4, 0.65, 0.3, COR.espuma);
+    for (const [x, z] of [[-8, 3], [-3, 5], [3, 5], [8, 3]]) m.cupula(x, 0.8, z, 2.4, COR.espuma);
+    m.caixa(0, 32, -5, 20, 0.8, 12, COR.agua);
+    m.pecas.push([new THREE.CylinderGeometry(18, 18, 0.8, m.voltas(16)).scale(1.1, 1, 0.7).translate(0, 0.7, 12), '#5f9fae']);
+    m.agua(5, 0.6, 36, 6, 34, 12);
+    for (let i = 0; i < 16; i++) {
+      const g = (-10 + i * 13.5) * GRAU;
+      const [x, z] = [Math.cos(g) * (29 + (i % 3) * 6), 6 + Math.sin(g) * (22 + (i % 3) * 6)];
+      if (Math.abs(x - 5) > 6) m.arvore(x, 0, z, 11 + (i % 4) * 3, i % 2 ? verdeEscuro : verde, i % 4 === 1);
+    }
+  },
+
+  // Templo da Colina: a subida em zigue-zague com as figuras agachadas, o campo alto e as pedras até a Porta Escura.
+  'templo-da-colina'(m) {
+    const pedra = '#958d80';
+    m.base(56, '#93a055', 0.5);
+    m.rochedo(0, -10, -18, 50, 32, '#85807a', 0.82, 10, 14);
+    m.cilindro(0, 18, -18, 39, 37, 3, '#8ea253', 16);
+    picoNevado(m, -4, 12, -48, 34, 72, '#5b5758', -26);
+    m.arco(-4, 20, -25, 8, 13, '#4b484b', 0);
+    for (let i = 0; i < 7; i++) for (const s of [1, -1]) m.cone(-4 + s * 4.5, 21, -20 + i * 4.4, 1.2, 5 - (i % 2), '#4f4c4e', 5);
+    for (let i = 0; i < 4; i++) {
+      const [y, lado] = [i * 5.4, i % 2 ? -1 : 1];
+      m.pecas.push([new THREE.BoxGeometry(34, 1.4, 5).rotateZ(lado * 0.155).translate(16, y + 3, 26 - i * 4.4), '#c2b48f']);
+      m.caixa(16, -4, 26 - i * 4.4, 33, y + 4, 4.8, '#85807a');
+      const x = 16 + lado * 16; // em cada curva, uma das figuras de pedra
+      m.cilindro(x, y + 5, 25 - i * 4.4, 2, 1.5, 3, pedra, 8);
+      m.pecas.push([new THREE.IcosahedronGeometry(1.5, 1).translate(x, y + 9, 25.4 - i * 4.4), pedra]);
+    }
+    for (const [x, z, g] of [[20, -20, 0], [27, -12, 20], [18, -8, -15], [-22, -16, 10], [-27, -8, 0], [-18, -6, 25]]) {
+      m.telhado(x, 21, z, 7, 5, 6, i(x), g);
+    }
+    m.agua(-28, 0.6, 36, 7, 60, 40);
+    for (const [x, z] of [[-34, 14], [-40, 22], [40, 16], [44, 6], [-20, 42], [34, 38]]) m.arvore(x, 0, z, 13, verdeEscuro, true);
+    function i(x) { return x > 0 ? '#e6dcc0' : '#5f7f43'; }
+  },
+
+  // Farol de Gondor: pilha de lenha acesa no alto da colina, com o abrigo dos vigias e dos cavalos.
+  farol(m) {
+    m.base(50, '#93995a', 0.4);
+    m.rochedo(0, -8, 0, 40, 62, '#8a8172', 0.34, 9);
+    m.cilindro(0, 50, 0, 15, 14, 5, '#a39b8a', 12);
+    for (let k = 0; k < 4; k++) for (let i = -1; i <= 1; i++) tora(m, k % 2 ? i * 4 : 0, 55 + k * 2.6, k % 2 ? 0 : i * 4, 15 - k * 1.6, 1.3, madeira, k % 2 ? 90 : 0);
+    for (const [x, y, z, r, cor] of [[0, 69, 0, 6.4, '#ff8a2a'], [2.4, 75, 1, 4.4, '#ffb13d'], [-2, 78, -1, 3.2, '#ffd45e'], [0.6, 83, 0, 1.8, '#ffe9a0']]) {
+      m.luzes.push([new THREE.ConeGeometry(r, r * 2.4, 7).translate(x, y, z), cor]);
+    }
+    m.casa(27, 0, 27, 13, 6, 8, cinza, ardosia, 20);
+    for (const [x, z] of [[-36, 18], [-30, 28], [38, 4], [-8, 40], [-40, 4]]) m.arvore(x, 0, z, 13, verdeEscuro, true);
+  },
+
   ruina(m) {
     const pedra = '#cdc3aa';
     m.base(42, '#a3a068', 0.6);
@@ -2630,7 +2896,7 @@ const ESCALA = 0.021; // das medidas da maquete para unidades da cena
 const RAIO_SITIO = 13.5; // milhas de terreno plano sob uma maquete de tamanho 1
 const RAIO_CUME = 5; // as que ficam no alto de um pico só aplainam o cume
 const NO_CUME = new Set(['meneltarma', 'topo-vento', 'ilmarin']);
-const COM_RUINA = new Set(['osgiliath', 'annuminas', 'fornost', 'tharbad', 'ezellohar', 'formenos', 'esgaroth', 'nargothrond']); // sabem se desenhar em ruínas
+const COM_RUINA = new Set(['osgiliath', 'annuminas', 'fornost', 'tharbad', 'ezellohar', 'formenos', 'esgaroth', 'nargothrond', 'utumno']); // sabem se desenhar em ruínas
 const SOBRE_AGUA = new Set(['esgaroth']); // sobre estacas: ficam na linha d'água, e não no fundo do lago
 const PIXELS_MINIMOS = [15, 24]; // largura na tela em que a maquete começa a surgir e fica inteira
 const DISTANCIA_REAL = 30; // até aqui (unidades da cena), a maquete tem o tamanho modelado

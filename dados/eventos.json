@@ -5,26 +5,26 @@
       "era": 0, "data": "1105–1161",
       "titulo": "Grande Jornada dos Eldar",
       "descricao": "Os Elfos despertam no leste distante, e os Valar os convidam a viver em Aman.",
-      "foco": { "x": -130, "y": 190, "distancia": 250 },
-      "duracao": 93,
-      "lugares": ["mar-rhun", "nan-elmoth", "tol-eressea", "tirion", "alqualonde", "ezellohar"],
+      "foco": { "x": 1690, "y": 300, "distancia": 80 },
+      "duracao": 98,
+      "lugares": ["cuivienen", "helcar", "mar-rhun", "nan-elmoth", "tol-eressea", "tirion", "alqualonde", "ezellohar"],
       "ausentes": ["doriath", "menegroth", "brithombar", "eglarest", "belegost", "nogrod", "formenos", "tirion", "alqualonde"],
       "etapas": [
         {
-          "tipo": "exercito", "figura": "orome", "nome": "Oromë", "tamanho": 2, "inicio": 2, "fim": 14, "ate": 23,
+          "tipo": "exercito", "figura": "orome", "nome": "Oromë", "tamanho": 2, "inicio": 2, "fim": 19, "ate": 28,
           "data": "1105",
-          "texto": "De Cuiviénen, além da borda leste deste mapa, Oromë guia três povos para o oeste, montado em Nahar. São os Vanyar, os Noldor e os Teleri.",
+          "texto": "De Cuiviénen, Oromë guia três povos para o oeste, montado em Nahar. São os Vanyar, os Noldor e os Teleri.",
           "foco": { "distancia": 95 },
-          "pontos": [[1370, 126], [1290, 138], [1195, 132], [1085, 165], [955, 205], [850, 240], [760, 264], [660, 270], [600, 250], [515, 214]],
+          "pontos": [[1752, 290], [1738, 268], [1712, 214], [1640, 158], [1550, 150], [1455, 160], [1370, 148], [1290, 138], [1195, 132], [1085, 165], [955, 205], [850, 240], [760, 264], [660, 270], [600, 250], [515, 214]],
           "aproximado": true
         },
         {
-          "tipo": "exercito", "povo": "elfos", "nome": "Eldar", "tamanho": 3, "inicio": 2.5, "fim": 14.5, "ate": 23,
-          "pontos": [[1395, 122], [1290, 138], [1195, 132], [1085, 165], [955, 205], [850, 240], [760, 264], [660, 270], [600, 250], [546, 228]],
+          "tipo": "exercito", "povo": "elfos", "nome": "Eldar", "tamanho": 3, "inicio": 2.5, "fim": 19.5, "ate": 28,
+          "pontos": [[1776, 306], [1738, 268], [1712, 214], [1640, 158], [1550, 150], [1455, 160], [1370, 148], [1290, 138], [1195, 132], [1085, 165], [955, 205], [850, 240], [760, 264], [660, 270], [600, 250], [546, 228]],
           "aproximado": true
         },
         {
-          "tipo": "exercito", "povo": "teleri", "nome": "Nandor", "tamanho": 1, "inicio": 15.5, "fim": 22, "ate": 38,
+          "tipo": "exercito", "povo": "teleri", "nome": "Nandor", "tamanho": 1, "inicio": 20.5, "fim": 27, "ate": 43,
           "data": "1115",
           "texto": "Diante do Anduin e das Montanhas Nevoentas, parte dos Teleri desiste da marcha. Esses Elfos ficam no vale e passam a se chamar Nandor.",
           "foco": { "x": 520, "y": 235, "distancia": 58 },
@@ -32,7 +32,7 @@
           "aproximado": true
         },
         {
-          "tipo": "exercito", "povo": "elfos", "nome": "Vanyar e Noldor", "tamanho": 3, "inicio": 23.5, "fim": 37, "ate": 49,
+          "tipo": "exercito", "povo": "elfos", "nome": "Vanyar e Noldor", "tamanho": 3, "inicio": 28.5, "fim": 42, "ate": 54,
           "data": "1125",
           "texto": "Vanyar e Noldor atravessam as montanhas, Eriador e Beleriand. Quando chegam ao Grande Mar, sentem medo dele e param.",
           "foco": { "distancia": 88 },
@@ -40,7 +40,7 @@
           "aproximado": true
         },
         {
-          "tipo": "exercito", "povo": "teleri", "nome": "Teleri", "tamanho": 2, "inicio": 38.5, "fim": 47, "ate": 66,
+          "tipo": "exercito", "povo": "teleri", "nome": "Teleri", "tamanho": 2, "inicio": 43.5, "fim": 52, "ate": 71,
           "data": "1128–1130",
           "texto": "Os Teleri chegam por último. Elwë, o rei deles, encontra Melian em Nan Elmoth e desaparece, e muitos ficam para procurá-lo.",
           "foco": { "x": -370, "y": -110, "distancia": 52 },
@@ -48,7 +48,7 @@
           "aproximado": true
         },
         {
-          "tipo": "navios", "figura": "ilha", "povo": "elfos", "nome": "A ilha de Ulmo", "inicio": 49, "fim": 61, "ate": 62,
+          "tipo": "navios", "figura": "ilha", "povo": "elfos", "nome": "A ilha de Ulmo", "inicio": 54, "fim": 66, "ate": 67,
           "data": "1132",
           "texto": "Ulmo usa uma ilha como barco e leva Vanyar e Noldor pelo mar. Um pedaço dela se solta na costa e vira a Ilha de Balar.",
           "foco": { "distancia": 85 },
@@ -56,7 +56,7 @@
           "aproximado": true
         },
         {
-          "tipo": "exercito", "povo": "elfos", "nome": "Vanyar e Noldor", "tamanho": 2, "inicio": 62.5, "fim": 67, "ate": 93,
+          "tipo": "exercito", "povo": "elfos", "nome": "Vanyar e Noldor", "tamanho": 2, "inicio": 67.5, "fim": 72, "ate": 98,
           "data": "1133–1140",
           "texto": "Os Valar abrem a passagem de Calacirya, e a luz das Árvores chega à costa. Ali os Elfos constroem Tirion, sobre a colina de Túna.",
           "foco": { "x": -1700, "y": 232, "distancia": 46, "giro": 1.1 },
@@ -64,10 +64,10 @@
           "aproximado": true
         },
         {
-          "tipo": "fundar", "lugar": "tirion", "inicio": 65.5, "fim": 69
+          "tipo": "fundar", "lugar": "tirion", "inicio": 70.5, "fim": 74
         },
         {
-          "tipo": "navios", "figura": "ilha", "povo": "teleri", "nome": "A ilha de Ulmo", "inicio": 69, "fim": 79, "ate": 80.5,
+          "tipo": "navios", "figura": "ilha", "povo": "teleri", "nome": "A ilha de Ulmo", "inicio": 74, "fim": 84, "ate": 85.5,
           "data": "1150–1151",
           "texto": "Ulmo volta com a ilha para buscar os Teleri. A pedido deles, ela para à vista de Aman e se prende ao fundo do mar. É Tol Eressëa, a Ilha Solitária.",
           "foco": { "distancia": 75 },
@@ -75,10 +75,10 @@
           "aproximado": true
         },
         {
-          "tipo": "afundar", "camada": "tol-eressea", "ergue": true, "inicio": 78, "fim": 81.5
+          "tipo": "afundar", "camada": "tol-eressea", "ergue": true, "inicio": 83, "fim": 86.5
         },
         {
-          "tipo": "navios", "figura": "cisne", "povo": "teleri", "nome": "Teleri", "tamanho": 2, "inicio": 82.5, "fim": 89.5,
+          "tipo": "navios", "figura": "cisne", "povo": "teleri", "nome": "Teleri", "tamanho": 2, "inicio": 87.5, "fim": 94.5,
           "data": "1161",
           "texto": "Mais tarde, Ossë ensina os Teleri a construir navios. Puxados por cisnes, eles chegam enfim a Aman e fundam Alqualondë, o Porto dos Cisnes.",
           "foco": { "x": -1545, "y": 150, "distancia": 48 },
@@ -86,7 +86,7 @@
           "aproximado": true
         },
         {
-          "tipo": "fundar", "lugar": "alqualonde", "inicio": 88.5, "fim": 91.5
+          "tipo": "fundar", "lugar": "alqualonde", "inicio": 93.5, "fim": 96.5
         }
       ]
     },
@@ -366,6 +366,7 @@
       "foco": { "x": -560, "y": -340, "distancia": 95 },
       "duracao": 58,
       "lugares": ["angband", "barad-eithel", "himring", "gondolin", "minas-tirith-sirion"],
+      "ausentes": ["haudh-en-ndengin", "tol-galen"],
       "etapas": [
         {
           "tipo": "fogo", "raio": 18, "inicio": 2, "fim": 12, "ate": 44,
@@ -437,6 +438,7 @@
       "foco": { "x": -590, "y": -270, "distancia": 95 },
       "duracao": 101,
       "lugares": ["menegroth", "nargothrond", "minas-tirith-sirion", "angband", "doriath", "dorthonion"],
+      "ausentes": ["haudh-en-ndengin", "tol-galen"],
       "etapas": [
         {
           "tipo": "rota", "inicio": 2, "fim": 11, "ate": 64,
@@ -526,8 +528,9 @@
       "titulo": "Nirnaeth Arnoediad",
       "descricao": "Na Batalha das Lágrimas Inumeráveis, Elfos, Homens e Anãos tentam derrubar Morgoth de uma vez.",
       "foco": { "x": -560, "y": -340, "distancia": 95 },
-      "duracao": 62,
-      "lugares": ["angband", "barad-eithel", "himring", "gondolin"],
+      "duracao": 67,
+      "lugares": ["angband", "barad-eithel", "himring", "gondolin", "haudh-en-ndengin"],
+      "ausentes": ["haudh-en-ndengin"],
       "ruinas": ["minas-tirith-sirion"],
       "etapas": [
         {
@@ -616,6 +619,11 @@
           "tipo": "exercito", "povo": "elfos", "nome": "Turgon", "inicio": 49, "fim": 57,
           "pontos": [[-618, -335], [-640, -300], [-649, -262], [-631, -237], [-617, -259]],
           "aproximado": true
+        },
+        {
+          "tipo": "fundar", "lugar": "haudh-en-ndengin", "inicio": 58, "fim": 62,
+          "texto": "Os Orcs juntam os mortos em uma colina no meio da planície. É Haudh-en-Ndengin, a Colina dos Mortos.",
+          "foco": { "x": -582, "y": -352, "distancia": 34 }
         }
       ]
     },
@@ -626,7 +634,7 @@
       "descricao": "A maldição de Morgoth persegue o filho de Húrin e quem o acolhe.",
       "foco": { "x": -650, "y": -250, "distancia": 90 },
       "duracao": 97,
-      "lugares": ["nargothrond", "menegroth", "amon-rudh", "brethil", "hithlum", "dorthonion"],
+      "lugares": ["nargothrond", "menegroth", "amon-rudh", "brethil", "hithlum", "dorthonion", "eithel-ivrin"],
       "ruinas": ["minas-tirith-sirion", "barad-eithel", "brithombar", "eglarest"],
       "etapas": [
         {
@@ -777,7 +785,7 @@
       "descricao": "Os Valar enfim atendem ao pedido de socorro, e a guerra que derrota Morgoth destrói a própria terra.",
       "foco": { "x": -1000, "y": -140, "distancia": 190 },
       "duracao": 84,
-      "lugares": ["tirion", "alqualonde", "angband", "brithombar", "gondolin", "barad-eithel"],
+      "lugares": ["tirion", "alqualonde", "angband", "brithombar", "gondolin", "barad-eithel", "thangorodrim"],
       "ruinas": ["minas-tirith-sirion", "barad-eithel", "brithombar", "eglarest", "nargothrond", "menegroth", "gondolin"],
       "etapas": [
         {
@@ -991,7 +999,7 @@
       "descricao": "O reino mais poderoso dos Homens desafia os Valar e desaparece em um dia.",
       "foco": { "x": -1130, "y": 600, "distancia": 170 },
       "duracao": 83,
-      "lugares": ["tirion", "avallone", "armenelos", "meneltarma", "andunie", "romenna", "portos-cinzentos", "pelargir"],
+      "lugares": ["tirion", "avallone", "armenelos", "meneltarma", "andunie", "romenna", "portos-cinzentos", "pelargir", "noirinan"],
       "ausentes": ["arnor", "gondor", "ithilien", "annuminas", "fornost", "topo-vento", "isengard", "minas-tirith", "osgiliath", "minas-morgul", "dagorlad"],
       "ruinas": ["ost-in-edhil"],
       "etapas": [
@@ -1076,6 +1084,7 @@
       "foco": { "x": 480, "y": 250, "distancia": 165 },
       "duracao": 73,
       "lugares": ["portos-cinzentos", "annuminas", "topo-vento", "valfenda", "dagorlad", "portao-negro", "barad-dur", "orodruin", "osgiliath"],
+      "ausentes": ["amon-lanc"],
       "ruinas": ["ost-in-edhil"],
       "submersas": ["numenor", "aman"],
       "etapas": [
@@ -1162,7 +1171,7 @@
       "foco": { "x": 610, "y": 270, "distancia": 130 },
       "duracao": 47,
       "lugares": ["osgiliath", "campos-lis", "valfenda"],
-      "ausentes": ["esgaroth", "condado", "angmar", "rhudaur", "vila-hobbits", "carn-dum", "edoras", "barad-dur", "dol-guldur", "thranduil", "erebor", "valle"],
+      "ausentes": ["argonath", "amon-hen", "henneth-annun", "amon-din", "eilenach", "nardol", "erelas", "min-rimmon", "calenhad", "halifirien", "esgaroth", "condado", "angmar", "rhudaur", "vila-hobbits", "carn-dum", "edoras", "barad-dur", "dol-guldur", "thranduil", "erebor", "valle"],
       "antigas": ["minas-tirith", "minas-morgul", "osgiliath", "annuminas", "fornost", "tharbad", "topo-vento", "isengard", "moria", "lorien"],
       "nomes": { "trevamata": "Verdemata, a Grande", "rohan": "Calenardhon", "helm": "Aglarond" },
       "etapas": [
@@ -1206,7 +1215,7 @@
       "foco": { "x": 60, "y": -150, "distancia": 120 },
       "duracao": 59,
       "lugares": ["fornost", "carn-dum", "portos-cinzentos", "valfenda"],
-      "ausentes": ["esgaroth", "edoras", "barad-dur", "erebor", "valle"],
+      "ausentes": ["henneth-annun", "amon-din", "eilenach", "nardol", "erelas", "min-rimmon", "calenhad", "halifirien", "esgaroth", "edoras", "barad-dur", "erebor", "valle"],
       "antigas": ["fornost", "minas-tirith", "minas-morgul", "tharbad", "isengard", "moria"],
       "nomes": { "rohan": "Calenardhon", "helm": "Aglarond" },
       "etapas": [
@@ -1444,7 +1453,7 @@
       "descricao": "Seis meses de viagem levam o Um Anel de um jardim no Condado até o fogo em que foi forjado.",
       "foco": { "x": 430, "y": 280, "distancia": 165, "inclinacao": 0.6 },
       "duracao": 92,
-      "lugares": ["vila-hobbits", "bri", "topo-vento", "valfenda", "moria", "caras-galadhon", "rauros", "portao-negro", "cirith-ungol", "orodruin"],
+      "lugares": ["vila-hobbits", "bri", "topo-vento", "valfenda", "moria", "caras-galadhon", "rauros", "portao-negro", "cirith-ungol", "orodruin", "argonath", "amon-hen", "henneth-annun"],
       "etapas": [
         {
           "tipo": "rota", "marca": "anel", "inicio": 3, "fim": 11,
@@ -1722,7 +1731,7 @@
           { "ate": "25/3", "segundos": 4 }
         ]
       },
-      "lugares": ["vila-hobbits", "bri", "topo-vento", "valfenda", "moria", "caras-galadhon", "edoras", "isengard", "helm", "minas-tirith", "pelargir", "erech", "portao-negro", "cirith-ungol", "orodruin"],
+      "lugares": ["vila-hobbits", "bri", "topo-vento", "valfenda", "moria", "caras-galadhon", "edoras", "isengard", "helm", "minas-tirith", "pelargir", "erech", "portao-negro", "cirith-ungol", "orodruin", "argonath", "amon-hen", "henneth-annun", "templo-da-colina"],
       "viajantes": [
         {
           "nome": "Frodo e Sam",
@@ -1754,7 +1763,7 @@
             { "dia": "14/2 20h", "ate": "16/2 10h", "texto": "Olham no Espelho de Galadriel." },
             { "dia": "16/2 10h", "texto": "Deixam Lórien em barcos élficos." },
             { "dia": "23/2 22h", "ate": "25/2 7h", "pontos": [[508, 217], [525, 230], [534, 254], [552, 272], [575, 285], [581, 320], [607, 325], [605, 363], [618, 403], [611, 432]], "texto": "Orques atiram nos barcos, à noite, nas corredeiras de Sarn Gebir." },
-            { "dia": "25/2 18h", "pontos": [[611, 445], [614, 470], [610, 492]], "texto": "Passam pelos Argonath e acampam em Parth Galen." },
+            { "dia": "25/2 18h", "pontos": [[612, 440], [614, 468], [612, 490]], "texto": "Passam pelos Argonath e acampam em Parth Galen." },
             { "dia": "26/2 13h", "texto": "Boromir tenta tomar o Anel. Frodo foge, e só Sam vai com ele." },
             { "dia": "26/2 17h", "ate": "27/2 7h", "pontos": [[629, 488]] },
             { "dia": "28/2", "pontos": [[641, 468]], "texto": "Procuram uma descida entre os penhascos das Emyn Muil." },
@@ -1763,7 +1772,7 @@
             { "dia": "2/3 20h", "pontos": [[692, 464], [707, 474], [722, 477]], "texto": "Chegam ao fim dos Pântanos Mortos." },
             { "dia": "4/3", "pontos": [[737, 481]], "texto": "Alcançam a terra devastada diante de Mordor." },
             { "dia": "5/3 8h", "ate": "5/3 19h", "pontos": [[747, 478]], "texto": "Encontram o Portão Negro fechado. Gollum conhece outro caminho." },
-            { "dia": "7/3 17h", "ate": "8/3 10h", "pontos": [[741, 492], [736, 522], [728, 548]], "texto": "Em Ithilien, Faramir os leva ao refúgio de Henneth Annûn." },
+            { "dia": "7/3 17h", "ate": "8/3 10h", "pontos": [[741, 492], [737, 520], [737, 541]], "texto": "Em Ithilien, Faramir os leva ao refúgio de Henneth Annûn." },
             { "dia": "8/3 10h", "texto": "Faramir os deixa seguir viagem." },
             { "dia": "9/3 19h", "pontos": [[733, 572], [737, 595]], "texto": "Chegam à estrada de Morgul ao anoitecer." },
             { "dia": "10/3 18h", "pontos": [[740, 604], [752, 607]], "texto": "Veem o exército do Rei-bruxo sair de Minas Morgul." },
@@ -1812,7 +1821,7 @@
             { "dia": "5/3", "ate": "5/3 17h", "pontos": [[350, 441], [325, 428], [328, 384]], "texto": "Reencontra Merry e Pippin nas ruínas de Isengard." },
             { "dia": "5/3 20h", "ate": "5/3 23h", "pontos": [[332, 404]] },
             { "dia": "6/3 10h", "ate": "6/3 15h", "pontos": [[327, 428], [350, 441], [374, 459]], "texto": "Desafia Sauron na pedra de Orthanc. Os Dúnedain se juntam a ele." },
-            { "dia": "7/3 20h", "ate": "8/3 6h", "pontos": [[410, 482], [431, 499], [438, 514]], "texto": "Chega ao Templo da Colina, à porta das Sendas dos Mortos." },
+            { "dia": "7/3 20h", "ate": "8/3 6h", "pontos": [[410, 482], [420, 503], [409, 518]], "texto": "Chega ao Templo da Colina, à porta das Sendas dos Mortos." },
             { "dia": "8/3 23h", "ate": "9/3 6h", "pontos": [[434, 540], [428, 576]], "texto": "Atravessa a montanha e chama os Mortos em Erech." },
             { "dia": "9/3 20h", "ate": "10/3 6h", "pontos": [[446, 610]], "texto": "Cavalga por Lamedon, seguido pelos Mortos." },
             { "dia": "10/3 20h", "ate": "11/3 5h", "pontos": [[464, 630], [492, 650]], "texto": "Passa o Ringló no dia sem amanhecer." },

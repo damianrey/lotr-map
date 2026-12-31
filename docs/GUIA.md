@@ -204,7 +204,7 @@ As texturas `texturas/pergaminho.png` e `texturas/mar.png` são originais e pode
 
 ## Blocos do mapa
 
-O mapa principal está em `dados/relevo.json`. Aman é um bloco à parte, em `dados/aman.json`, baixado só quando se escolhe uma era em que ela existe. Cada bloco extra é um item de `meta.blocos`, em `relevo.json`:
+O mapa principal está em `dados/relevo.json`. Aman (`dados/aman.json`) e as terras do despertar dos Elfos, com Cuiviénen (`dados/leste.json`), são blocos à parte, baixados só quando se escolhe uma era em que aparecem. Cada bloco extra é um item de `meta.blocos`, em `relevo.json`:
 
 - `arquivo`: JSON com as `camadas` do bloco, no mesmo formato de `relevo.json`.
 - `camadas`: ids dessas camadas, para os eventos poderem citá-las antes de o arquivo ser baixado.
@@ -224,6 +224,8 @@ Uma floresta aceita `silenciosa`: a lista das eras em que nenhum pássaro canta 
 Um pico aceita `neve`: a fração da altura em que a neve começa (0,4 cobre do meio para cima).
 
 Tolkien não deixou mapa detalhado de Aman nem a largura do Grande Mar. Aqui o contorno é dedução, o oceano está encurtado e tudo em Aman tem `aproximado`. As posições relativas seguem os textos e os esboços do *Ambarkanta*. Os Anos das Árvores mostram o fim do período, pouco antes do Escurecimento de Valinor.
+
+O leste também é dedução. Para Cuiviénen, o mapa usa cerca de 450 milhas a leste do Mar de Rhûn, distância atribuída a *The Nature of Middle-earth*; outros textos dão 200 milhas, ou 2.000 a partir de Eglarest. O contorno do Mar de Helcar e das Orocarni é próprio.
 
 ## Arquivos novos e uso sem internet
 
