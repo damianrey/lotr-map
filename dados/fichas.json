@@ -190,7 +190,7 @@
   "meneltarma": "O Pilar dos Céus, montanha sagrada no centro de Númenor. No alto não se falava, a não ser o rei nas três orações do ano.",
   "armenelos": "Capital de Númenor, com o palácio dos reis. Sauron convenceu Ar-Pharazôn a erguer ali um templo a Morgoth.",
   "romenna": "Grande porto do leste de Númenor, voltado para a Terra-média. Dali escaparam os navios de Elendil.",
-  "andunie": "Porto do oeste, voltado para Aman, e casa dos senhores fiéis aos Valar. Deles descende Elendil.",
+  "andunie": "Porto do oeste, voltado para Aman. No princípio foi a maior cidade da ilha, e depois a casa dos senhores fiéis aos Valar, de quem Elendil descende.",
   "eldalonde": "O porto mais belo de Númenor, cercado de árvores perfumadas trazidas pelos Elfos de Tol Eressëa.",
   "nindamos": "Vila de pescadores na costa sul, junto aos pântanos da foz do Siril.",
   "forostar": "As Terras do Norte de Númenor, pedregosas e de ar limpo. O rei Tar-Meneldur observava ali as estrelas.",
@@ -238,14 +238,14 @@
   "utumno": "A primeira fortaleza de Melkor, cavada fundo no norte. Os Valar a destruíram para proteger os Elfos, mas não vasculharam todos os seus poços.",
   "eithel-ivrin": "Nascente do Narog, ao pé das Montanhas Sombrias. Túrin curou ali o seu desespero, e mais tarde Glaurung sujou as águas.",
   "tol-galen": "Ilha verde no rio Adurant. Beren e Lúthien viveram ali depois de voltarem da morte, longe do resto do mundo.",
-  "haudh-en-ndengin": "Colina feita pelos Orcs com os mortos da Nirnaeth Arnoediad. Foi o único lugar da planície queimada em que a relva voltou a crescer.",
+  "haudh-en-ndengin": "Colina feita pelos Orques com os mortos da Nirnaeth Arnoediad. Foi o único lugar da planície queimada em que a relva voltou a crescer.",
   "thangorodrim": "Três picos de cinza e pedra que Morgoth ergueu sobre os portões de Angband. Caíram quando Eärendil derrubou o dragão Ancalagon.",
   "amon-lanc": "A colina nua no sul da Verdemata, onde Oropher, avô de Legolas, teve seu primeiro reino. Muito depois, virou Dol Guldur.",
   "edhellond": "Porto dos Elfos na foz do Morthond. Dali muitos partiram para o Oeste, e o último navio esperou em vão por Nimrodel.",
   "noirinan": "O Vale dos Túmulos, entre duas raízes do Meneltarma. Os reis e as rainhas de Númenor foram enterrados ali, em câmaras cortadas na rocha.",
   "azanulbizar": {
     "0": "Vale diante do portão leste de Khazad-dûm. No lago Kheled-zâram, Durin viu uma coroa de estrelas sobre a cabeça e soube que devia ficar ali.",
-    "3": "Vale diante do portão leste de Moria, com o lago Kheled-zâram. Em 2799, Anãos e Orcs travaram ali a última batalha da sua guerra."
+    "3": "Vale diante do portão leste de Moria, com o lago Kheled-zâram. Em 2799, Anãos e Orques travaram ali a última batalha da sua guerra."
   },
   "celebrant": "Campo ao sul de Lórien. Em 2510, Eorl chegou do norte com seus cavaleiros, salvou o exército de Gondor e recebeu a terra que seria Rohan.",
   "argonath": "Isildur e Anárion em pedra, um em cada margem do Anduin. Marcavam a antiga fronteira norte de Gondor.",
@@ -258,5 +258,18 @@
   "erelas": "Quarto farol, uma colina sem árvores no meio da linha.",
   "min-rimmon": "Quinto farol, em um pico ao norte das Montanhas Brancas.",
   "calenhad": "Sexto farol, uma colina de topo verde.",
-  "halifirien": "Último farol, na fronteira com Rohan. Elendil foi enterrado ali em segredo, e ali Cirion e Eorl juraram a aliança dos dois povos."
+  "halifirien": "Último farol, na fronteira com Rohan. Elendil foi enterrado ali em segredo, e ali Cirion e Eorl juraram a aliança dos dois povos.",
+  "dor-lomin": "Terra do sul de Hithlum. Fingolfin a deu a Hador, e ali nasceu Túrin. Depois da Nirnaeth Arnoediad, Morgoth a entregou aos Lestenses.",
+  "nan-dungortheb": "O Vale da Morte Horrenda, entre as Ered Gorgoroth e os encantos de Melian. Ali viviam as crias de Ungoliant, e a água enlouquecia quem a bebesse.",
+  "tarn-aeluin": "Lago de águas claras no leste de Dorthonion, que se dizia abençoado por Melian. Barahir e doze companheiros se esconderam ali, até que Sauron os descobriu.",
+  "echoriath": "As Montanhas Circundantes, que escondiam o vale de Gondolin. Nos picos do sul, as Crissaegrim, ficavam os ninhos das águias de Thorondor.",
+  "mittalmar": "As Terras Centrais de Númenor, altas e de poucas árvores, com pastagens em volta do Meneltarma. Ali ficava Armenelos.",
+  "emerie": "Pastos de ovelhas a sudoeste do Meneltarma. Erendis, esposa de Tar-Aldarion, foi viver ali em uma casa branca, longe do mar que o levava.",
+  "sorontil": "O 'Chifre da Águia', monte que se ergue a pique do mar perto da ponta norte de Númenor. Era a morada de muitas águias.",
+  "rhosgobel": "Casa do mago Radagast, o Castanho, amigo das aves e dos animais, na borda oeste de Trevamata. Em 3018, os batedores de Elrond foram até lá e não o encontraram.",
+  "framsburg": "Burgo fortificado dos antepassados dos Rohirrim, junto às nascentes do Anduin. O nome parece vir de Fram, que matou o dragão Scatha. O povo partiu com Eorl para o sul, para o que seria Rohan.",
+  "dorwinion": "Terra de vinhedos a noroeste do Mar de Rhûn. O vinho forte dali chegava às adegas do rei Thranduil.",
+  "colinas-tumulos": "Colinas com túmulos muito antigos, a leste da Floresta Velha. O Rei-bruxo mandou espíritos maus para elas, e um deles prendeu Frodo e os amigos.",
+  "caradhras": "O Chifre-vermelho, o mais alto dos três picos acima de Khazad-dûm. A neve no seu passo obrigou a Comitiva do Anel a desistir e a entrar em Moria.",
+  "torres-brancas": "Três torres em colinas a oeste do Condado. Diz-se que Gil-galad as ergueu para Elendil, e na mais alta ficava uma palantír voltada para o mar."
 }

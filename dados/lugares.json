@@ -208,6 +208,19 @@
     {"id":"erelas","nome":"Erelas","tipo":"marco","importancia":3,"x":605,"y":553,"eras":[3],"aproximado":true,"construcao":{"modelo":"farol","tamanho":0.42,"planicie":4,"nivel":2.8},"classe":"Farol"},
     {"id":"min-rimmon","nome":"Min-Rimmon","tipo":"marco","importancia":3,"x":580,"y":551,"eras":[3],"aproximado":true,"construcao":{"modelo":"farol","tamanho":0.42,"planicie":4,"nivel":3.6},"classe":"Farol"},
     {"id":"calenhad","nome":"Calenhad","tipo":"marco","importancia":3,"x":553,"y":546,"eras":[3],"aproximado":true,"construcao":{"modelo":"farol","tamanho":0.42,"planicie":4,"nivel":3.6},"classe":"Farol"},
-    {"id":"halifirien","nome":"Halifirien","tipo":"marco","importancia":3,"x":527,"y":538,"eras":[3],"aproximado":true,"construcao":{"modelo":"farol","tamanho":0.42,"planicie":4,"nivel":3.6},"classe":"Farol","busca":["Amon Anwar"]}
+    {"id":"halifirien","nome":"Halifirien","tipo":"marco","importancia":3,"x":527,"y":538,"eras":[3],"aproximado":true,"construcao":{"modelo":"farol","tamanho":0.42,"planicie":4,"nivel":3.6},"classe":"Farol","busca":["Amon Anwar"]},
+    {"id":"dor-lomin","nome":"Dor-lómin","tipo":"regiao","importancia":3,"x":-768,"y":-286,"eras":[1],"aproximado":true},
+    {"id":"nan-dungortheb","nome":"Nan Dungortheb","tipo":"regiao","importancia":3,"x":-553,"y":-223,"eras":[1],"classe":"Vale","busca":["Vale da Morte Horrenda","Valley of Dreadful Death"],"aproximado":true},
+    {"id":"tarn-aeluin","nome":"Tarn Aeluin","tipo":"marco","importancia":3,"x":-468,"y":-284,"eras":[0,1],"construcao":{"modelo":"tarn-aeluin","tamanho":0.5},"classe":"Lago","aproximado":true},
+    {"id":"echoriath","nome":"Echoriath","tipo":"serra","importancia":3,"x":-596,"y":-281,"eras":[0,1],"busca":["Montanhas Circundantes","Encircling Mountains","Crissaegrim"],"aproximado":true},
+    {"id":"mittalmar","nome":"Mittalmar","tipo":"regiao","importancia":2,"x":-690,"y":738,"eras":[2],"busca":["Terras Centrais","Inlands"],"aproximado":true},
+    {"id":"emerie","nome":"Emerië","tipo":"marco","importancia":3,"x":-728,"y":848,"eras":[2],"construcao":{"modelo":"emerie","tamanho":0.5},"classe":"Pastagens","aproximado":true},
+    {"id":"sorontil","nome":"Sorontil","tipo":"pico","importancia":3,"x":-552,"y":530,"eras":[2],"aproximado":true},
+    {"id":"rhosgobel","nome":"Rhosgobel","tipo":"marco","importancia":3,"x":588,"y":-14,"eras":[3],"construcao":{"modelo":"rhosgobel","tamanho":0.5},"classe":"Casa","busca":["Radagast"],"aproximado":true},
+    {"id":"framsburg","nome":"Framsburg","tipo":"cidade","importancia":3,"x":494,"y":-176,"eras":[3],"ruinas":[3],"aproximado":true},
+    {"id":"dorwinion","nome":"Dorwinion","tipo":"regiao","importancia":3,"x":1118,"y":208,"eras":[3],"construcao":{"modelo":"dorwinion","tamanho":0.6},"aproximado":true},
+    {"id":"colinas-tumulos","nome":"Colinas dos Túmulos","tipo":"marco","importancia":3,"x":107,"y":25,"eras":[3],"construcao":{"modelo":"colinas-tumulos","tamanho":0.45,"nivel":1.35},"classe":"Colinas","busca":["Barrow-downs","Tyrn Gorthad"],"aproximado":true},
+    {"id":"caradhras","nome":"Caradhras","tipo":"pico","importancia":3,"x":404,"y":159,"eras":[0,1,2,3],"busca":["Chifre-vermelho","Redhorn"],"aproximado":true},
+    {"id":"torres-brancas","nome":"Torres Brancas","tipo":"marco","importancia":3,"x":-83,"y":2,"eras":[2,3],"construcao":{"modelo":"torres-brancas","tamanho":0.5},"classe":"Torres","busca":["White Towers","Emyn Beraid","Elostirion","Colinas das Torres"],"aproximado":true}
   ]
 }

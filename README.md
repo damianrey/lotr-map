@@ -26,7 +26,7 @@ Funciona direto no navegador, em computador e celular, sem instalar nada. É um 
 - **Quatro eras.** Terras, nomes, cidades e ruínas mudam com o tempo: Beleriand afunda, Númenor aparece e some.
 - **23 acontecimentos animados**, da Grande Jornada dos Eldar ao Expurgo do Condado, um a um ou todos em sequência.
 - **Caminhos da Guerra do Anel**, que compara dia a dia onde estavam Frodo e Sam, Aragorn e Gandalf.
-- **209 lugares**, com busca e uma ficha curta sobre cada um.
+- **222 lugares**, com busca e uma ficha curta sobre cada um.
 - **21 criaturas** em suas regiões, das Águias de Manwë a Smaug.
 - **Português e inglês**, temas claro e escuro, som ambiente opcional e uso sem internet depois da primeira visita.
 

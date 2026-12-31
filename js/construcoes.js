@@ -2823,6 +2823,104 @@ const MODELOS = {
     }
   },
 
+  // Tarn Aeluin: lago claro entre pedras e amieiros, com o teso de pedras de Barahir na margem.
+  'tarn-aeluin'(m) {
+    m.base(50, '#8a8f5c', 0.6);
+    m.pecas.push([new THREE.CylinderGeometry(30, 30, 0.8, m.voltas(18)).scale(1.15, 1, 0.8).translate(-3, 0.8, 2), '#4d86a8']);
+    for (let i = 0; i < 9; i++) m.luz(-3 + Math.cos(i * 2.4) * Math.sqrt(i) * 8, 1.4, 2 + Math.sin(i * 2.4) * Math.sqrt(i) * 5.6, 0.5, '#eef4ff');
+    for (const [x, z, r, h] of [[-28, -30, 15, 20], [2, -38, 17, 26], [30, -27, 13, 17], [41, 8, 8, 9]]) m.rochedo(x, -5, z, r, h, '#85827c', 0.5);
+    m.rochedo(26, -2, 27, 8, 11, '#9a968c', 0.3, 7);
+    for (let i = 0; i < 13; i++) {
+      const g = (i * 27 + 40) * GRAU;
+      const [x, z] = [-3 + Math.cos(g) * (39 + (i % 2) * 4), 2 + Math.sin(g) * (31 + (i % 3) * 5)];
+      if (Math.hypot(x, z) < 47 && Math.hypot(x - 26, z - 27) > 9) m.arvore(x, 0, z, 12 + (i % 4) * 2.5, i % 3 ? '#5f7a45' : verdeEscuro, i % 3 === 0);
+    }
+  },
+
+  // Emerië: a casa branca de Erendis entre pastos cercados e ovelhas.
+  emerie(m) {
+    m.base(50, '#93ad55', 0.6);
+    m.casa(-6, 0.6, -14, 30, 11, 14, branco, '#7f8a94');
+    m.casa(-26, 0.6, -4, 14, 8, 10, branco, '#7f8a94', 90);
+    m.casa(24, 0.6, -20, 13, 7, 9, '#c9b48c', '#8a6f45', 20);
+    for (const [a, b, p, q] of [[-38, 14, 36, 14], [36, 14, 28, 34], [-38, 14, -28, 34], [-28, 34, 28, 34]]) {
+      const n = Math.round(Math.hypot(p - a, q - b) / 7);
+      for (let i = 0; i <= n; i++) m.caixa(a + ((p - a) * i) / n, 0, b + ((q - b) * i) / n, 0.9, 4, 0.9, COR.madeira);
+      m.pano(a, b, p, q, 2.6, 0.7, 0.5, COR.madeira, false);
+    }
+    for (let i = 0; i < 14; i++) {
+      const [x, z] = [-26 + (i % 7) * 8.4 + m.sorteio() * 3, 19 + (i >> 2) * 3.4];
+      m.cupula(x, 1.6, z, 1.9, '#f1ece0', 0.9);
+      m.caixa(x + 1.9, 2, z, 1.1, 1.1, 0.9, '#5b5148');
+    }
+    for (const [x, z, h] of [[-38, -20, 17], [-31, -30, 20], [10, -36, 18], [40, -8, 16], [-44, 2, 14]]) m.arvore(x, 0, z, h, verde);
+  },
+
+  // Rhosgobel: a casa de Radagast, torta e coberta de musgo, junto a uma árvore grande e cheia de ninhos.
+  rhosgobel(m) {
+    m.base(48, '#76894a', 0.6);
+    m.cilindro(4, -2, -8, 7, 4.4, 34, '#6b5238', 9);
+    m.pecas.push([m.copa(21).scale(1.2, 0.72, 1.1).translate(5, 38, -9), '#5c7a3a']);
+    m.pecas.push([m.copa(13).scale(1.1, 0.75, 1).translate(-13, 31, -14), '#6c8a44']);
+    m.casa(-6, 0.6, 4, 24, 10, 14, '#a08a62', '#5f6b38', 8);
+    m.cilindro(12, -1, 6, 7, 6.2, 13, '#a08a62', 10);
+    m.cone(12, 12, 6, 9, 11, '#5f6b38', 9);
+    m.brilho(12, 5, 12.3, 2.2, 2.8, 0.5, '#ffcf7a');
+    for (const [x, y, z] of [[17, 29, 6], [-4, 27, -1], [25, 34, -6]]) m.cupula(x, y, z, 2.2, '#8a6f45', 0.6);
+    for (let i = 0; i < 11; i++) m.cone(-20 + i * 4.2, 0.6, 27 + (i % 3) * 3, 0.9, 3, ['#b6553f', '#d8c06a', '#8f6aa8'][i % 3], 5);
+    for (let i = 0; i < 12; i++) {
+      const g = (150 + i * 22) * GRAU;
+      if (Math.sin(g) < 0.55) m.arvore(Math.cos(g) * 39, 0, Math.sin(g) * 37, 17 + (i % 4) * 3, i % 2 ? verdeEscuro : '#4f6b38', i % 3 === 0);
+    }
+  },
+
+  // Dorwinion: fileiras de videiras, a casa do lagar e tonéis.
+  dorwinion(m) {
+    m.base(52, '#a5a457', 0.6);
+    for (let i = 0; i < 7; i++) {
+      const z = 2 + i * 6.4;
+      const l = Math.sqrt(Math.max(0, 46 * 46 - z * z)) * 0.94;
+      for (let x = -l; x <= l; x += 6) {
+        m.caixa(x, 0, z, 0.6, 4.6, 0.6, COR.madeira);
+        m.pecas.push([m.copa(2.3).scale(1.3, 0.8, 0.8).translate(x, 4.4, z), (Math.round(x) + i) % 3 ? '#6f8f3c' : '#7b3f5a']);
+      }
+    }
+    m.casa(-10, 0.6, -20, 30, 11, 15, '#d9c59a', '#b0623f');
+    m.casa(16, 0.6, -27, 16, 8, 11, '#d9c59a', '#b0623f', 90);
+    for (let i = 0; i < 6; i++) m.pecas.push([new THREE.CylinderGeometry(2.4, 2.4, 6, m.voltas(8)).rotateZ(Math.PI / 2).translate(26 + (i % 2) * 7, 3, -14 + (i >> 1) * 5.4), '#8a5a34']);
+    for (const [x, z] of [[-38, -18], [-32, -28], [36, -24], [4, -42]]) m.arvore(x, 0, z, 18, verdeEscuro, true);
+  },
+
+  // Colinas dos Túmulos: tesos de relva com portas de pedra, e um círculo com a pedra solitária.
+  'colinas-tumulos'(m) {
+    m.base(52, '#8f9a5c', 0.6);
+    for (const [x, z, r, h] of [[-26, -18, 19, 13], [14, -28, 17, 12], [30, 10, 16, 11], [-18, 24, 17, 11]]) {
+      m.cupula(x, 0, z, r, '#7d9150', h / r);
+      m.caixa(x - 3.4, 0, z + r * 0.9, 1.8, 6.4, 3.4, '#8e8b84');
+      m.caixa(x + 3.4, 0, z + r * 0.9, 1.8, 6.4, 3.4, '#8e8b84');
+      m.caixa(x, 6.2, z + r * 0.88, 10, 1.8, 4, '#8e8b84');
+      m.caixa(x, 0, z + r * 0.86, 5.2, 6.2, 2.4, COR.negro);
+      m.cone(x, h - 0.6, z, 1.1, 5.4, '#a09c92', 5);
+    }
+    m.caixa(6, 0, 6, 2.6, 15, 2, '#a5a196', 12);
+    for (let i = 0; i < 9; i++) {
+      const g = i * 40 * GRAU;
+      m.caixa(6 + Math.cos(g) * 9, 0, 6 + Math.sin(g) * 9, 1.6, 4 + (i % 3) * 1.4, 1.3, '#938f86', i * 40);
+    }
+  },
+
+  // Torres Brancas: três torres dos Elfos sobre colinas verdes. Elostirion, a mais alta, fica a oeste.
+  'torres-brancas'(m) {
+    m.base(52, '#8fa657', 0.6);
+    for (const [x, z, r, h, alto] of [[-22, 2, 25, 17, 62], [15, -20, 19, 11, 42], [24, 20, 18, 9, 36]]) {
+      m.cupula(x, 0, z, r, '#7f9b4c', h / r);
+      m.torre(x, h - 1, z, alto * 0.095, alto, '#f2efe6', '#cfd8dc');
+      m.cilindro(x, h - 2, z, alto * 0.16, alto * 0.13, 4, '#e2ddd0');
+      m.luz(x, h + alto * 1.33, z, 1.1, '#fff3cf');
+    }
+    for (const [x, z, h] of [[-4, 34, 13], [4, 38, 15], [-40, 22, 13], [42, -4, 14], [-8, -38, 15], [-16, -34, 13]]) m.arvore(x, 0, z, h, verde);
+  },
+
   // Templo da Colina: a subida em zigue-zague com as figuras agachadas, o campo alto e as pedras até a Porta Escura.
   'templo-da-colina'(m) {
     const pedra = '#958d80';

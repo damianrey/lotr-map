@@ -1255,7 +1255,7 @@ summary:focus-visible {
 }
 
 /* Deitado e estreito: sem espaço para o título na mesma linha. */
-@media (max-height: 30rem) and (min-width: 36rem) and (max-width: 47rem) {
+@media (max-height: 30rem) and (min-width: 36rem) and (max-width: 52rem) {
   .cabecalho,
   .escolhas {
     gap: 5px;
@@ -1275,7 +1275,7 @@ summary:focus-visible {
 }
 
 /* Nas telas baixas e estreitas, o idioma vira uma sigla. */
-@media (max-height: 30rem) and (max-width: 47rem) {
+@media (max-height: 30rem) and (max-width: 52rem) {
   .idioma span {
     position: absolute;
     clip-path: inset(50%);

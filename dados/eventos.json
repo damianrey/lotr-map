@@ -339,7 +339,7 @@
         {
           "tipo": "exercito", "povo": "elfos", "nome": "Fingolfin", "tamanho": 3, "inicio": 32, "fim": 43, "escuridao": 0.35, "ate": 44,
           "data": "1500",
-          "texto": "Quando eles pisam na Terra-média, a Lua nasce pela primeira vez. Fingolfin manda soar as trombetas e abre as bandeiras azuis e prateadas.",
+          "texto": "Quando eles pisam na Terra-média, a Lua nasce pela primeira vez. Fingolfin manda soar as trombetas de prata e começa a marcha.",
           "foco": { "distancia": 52 },
           "pontos": [[-912, -562], [-898, -520], [-870, -490], [-815, -478], [-750, -480]],
           "aproximado": true
@@ -351,7 +351,7 @@
         },
         {
           "tipo": "exercito", "povo": "elfos", "nome": "Fingolfin", "tamanho": 3, "inicio": 44, "fim": 60, "escuridao": 0,
-          "texto": "Pouco depois nasce o Sol, e as criaturas de Morgoth se escondem. Fingolfin bate às portas de Angband, mas ninguém sai, e ele segue para o Lago Mithrim.",
+          "texto": "Pouco depois nasce o Sol, e as criaturas de Morgoth se escondem. Fingolfin abre as bandeiras azuis e prateadas e bate às portas de Angband, mas ninguém sai. Ele segue para o Lago Mithrim.",
           "foco": { "x": -700, "y": -400, "distancia": 54 },
           "pontos": [[-750, -480], [-692, -486], [-645, -486], [-627, -475], [-645, -464], [-692, -464], [-733, -446], [-742, -400], [-728, -350], [-712, -325]],
           "aproximado": true
@@ -370,7 +370,7 @@
       "etapas": [
         {
           "tipo": "fogo", "raio": 18, "inicio": 2, "fim": 12, "ate": 44,
-          "texto": "Numa noite de inverno, rios de fogo descem das Thangorodrim e queimam a planície de Ard-galen. O cerco dos Noldor acaba em poucas horas.",
+          "texto": "Numa noite de inverno, rios de fogo descem das Thangorodrim e queimam a planície de Ard-galen. Muitos dos Noldor morrem nos seus acampamentos.",
           "foco": { "x": -560, "y": -385, "distancia": 72 },
           "pontos": [[-612, -488], [-590, -440], [-562, -390], [-545, -340], [-530, -305]],
           "aproximado": true
@@ -437,7 +437,7 @@
       "descricao": "Um homem mortal e uma princesa élfica tomam de Morgoth uma das Silmarils.",
       "foco": { "x": -590, "y": -270, "distancia": 95 },
       "duracao": 101,
-      "lugares": ["menegroth", "nargothrond", "minas-tirith-sirion", "angband", "doriath", "dorthonion"],
+      "lugares": ["menegroth", "nargothrond", "minas-tirith-sirion", "angband", "doriath", "dorthonion", "tarn-aeluin", "nan-dungortheb"],
       "ausentes": ["haudh-en-ndengin", "tol-galen"],
       "etapas": [
         {
@@ -529,7 +529,7 @@
       "descricao": "Na Batalha das Lágrimas Inumeráveis, Elfos, Homens e Anãos tentam derrubar Morgoth de uma vez.",
       "foco": { "x": -560, "y": -340, "distancia": 95 },
       "duracao": 67,
-      "lugares": ["angband", "barad-eithel", "himring", "gondolin", "haudh-en-ndengin"],
+      "lugares": ["angband", "barad-eithel", "himring", "gondolin", "haudh-en-ndengin", "dor-lomin"],
       "ausentes": ["haudh-en-ndengin"],
       "ruinas": ["minas-tirith-sirion"],
       "etapas": [
@@ -622,7 +622,7 @@
         },
         {
           "tipo": "fundar", "lugar": "haudh-en-ndengin", "inicio": 58, "fim": 62,
-          "texto": "Os Orcs juntam os mortos em uma colina no meio da planície. É Haudh-en-Ndengin, a Colina dos Mortos.",
+          "texto": "Os Orques juntam os mortos em uma colina no meio da planície. É Haudh-en-Ndengin, a Colina dos Mortos.",
           "foco": { "x": -582, "y": -352, "distancia": 34 }
         }
       ]
@@ -634,7 +634,7 @@
       "descricao": "A maldição de Morgoth persegue o filho de Húrin e quem o acolhe.",
       "foco": { "x": -650, "y": -250, "distancia": 90 },
       "duracao": 97,
-      "lugares": ["nargothrond", "menegroth", "amon-rudh", "brethil", "hithlum", "dorthonion", "eithel-ivrin"],
+      "lugares": ["nargothrond", "menegroth", "amon-rudh", "brethil", "hithlum", "dorthonion", "eithel-ivrin", "dor-lomin"],
       "ruinas": ["minas-tirith-sirion", "barad-eithel", "brithombar", "eglarest"],
       "etapas": [
         {
@@ -679,7 +679,7 @@
         {
           "tipo": "exercito", "figura": "glaurung", "nome": "Glaurung", "tamanho": 2, "inicio": 53, "fim": 62, "ate": 64,
           "data": "495",
-          "texto": "O dragão Glaurung desce do norte com um exército de Orques. Na planície de Tumhalad, os Elfos são destruídos, e Orodreth morre.",
+          "texto": "O dragão Glaurung desce do norte com um exército de Orques. No campo de Tumhalad, os Elfos são destruídos, e Orodreth morre.",
           "foco": { "distancia": 52 },
           "pontos": [[-606, -440], [-620, -370], [-640, -300], [-664, -244], [-702, -212], [-718, -172]],
           "aproximado": true
@@ -736,7 +736,7 @@
       "descricao": "A última grande cidade dos Noldor é descoberta e destruída.",
       "foco": { "x": -620, "y": -240, "distancia": 85 },
       "duracao": 51,
-      "lugares": ["gondolin", "angband", "fozes-sirion"],
+      "lugares": ["gondolin", "angband", "fozes-sirion", "echoriath"],
       "ruinas": ["minas-tirith-sirion", "barad-eithel", "brithombar", "eglarest", "nargothrond", "menegroth"],
       "etapas": [
         {
@@ -862,7 +862,7 @@
       "foco": { "x": 600, "y": 370, "distancia": 125 },
       "duracao": 57,
       "lugares": ["ost-in-edhil", "orodruin", "barad-dur", "portao-negro", "moria"],
-      "ausentes": ["arnor", "gondor", "ithilien", "valfenda", "annuminas", "fornost", "topo-vento", "isengard", "minas-tirith", "osgiliath", "minas-morgul", "pelargir", "umbar", "dagorlad"],
+      "ausentes": ["arnor", "gondor", "ithilien", "valfenda", "annuminas", "fornost", "topo-vento", "isengard", "minas-tirith", "osgiliath", "minas-morgul", "pelargir", "umbar", "dagorlad", "torres-brancas"],
       "etapas": [
         {
           "tipo": "fogo", "x": 347, "y": 187, "raio": 5, "inicio": 2, "fim": 11, "ate": 46,
@@ -918,7 +918,7 @@
       "foco": { "x": 200, "y": 250, "distancia": 150 },
       "duracao": 69,
       "lugares": ["ost-in-edhil", "valfenda", "portos-cinzentos", "moria", "tharbad", "lond-daer"],
-      "ausentes": ["arnor", "gondor", "ithilien", "valfenda", "annuminas", "fornost", "topo-vento", "isengard", "minas-tirith", "osgiliath", "minas-morgul", "pelargir", "umbar", "dagorlad"],
+      "ausentes": ["arnor", "gondor", "ithilien", "valfenda", "annuminas", "fornost", "topo-vento", "isengard", "minas-tirith", "osgiliath", "minas-morgul", "pelargir", "umbar", "dagorlad", "torres-brancas"],
       "etapas": [
         {
           "tipo": "exercito", "povo": "sombra", "nome": "Sauron", "tamanho": 3, "inicio": 2, "fim": 12, "ate": 33,
@@ -1000,7 +1000,7 @@
       "foco": { "x": -1130, "y": 600, "distancia": 170 },
       "duracao": 83,
       "lugares": ["tirion", "avallone", "armenelos", "meneltarma", "andunie", "romenna", "portos-cinzentos", "pelargir", "noirinan"],
-      "ausentes": ["arnor", "gondor", "ithilien", "annuminas", "fornost", "topo-vento", "isengard", "minas-tirith", "osgiliath", "minas-morgul", "dagorlad"],
+      "ausentes": ["arnor", "gondor", "ithilien", "annuminas", "fornost", "topo-vento", "isengard", "minas-tirith", "osgiliath", "minas-morgul", "dagorlad", "torres-brancas"],
       "ruinas": ["ost-in-edhil"],
       "etapas": [
         {
@@ -1171,7 +1171,7 @@
       "foco": { "x": 610, "y": 270, "distancia": 130 },
       "duracao": 47,
       "lugares": ["osgiliath", "campos-lis", "valfenda"],
-      "ausentes": ["argonath", "amon-hen", "henneth-annun", "amon-din", "eilenach", "nardol", "erelas", "min-rimmon", "calenhad", "halifirien", "esgaroth", "condado", "angmar", "rhudaur", "vila-hobbits", "carn-dum", "edoras", "barad-dur", "dol-guldur", "thranduil", "erebor", "valle"],
+      "ausentes": ["argonath", "amon-hen", "henneth-annun", "amon-din", "eilenach", "nardol", "erelas", "min-rimmon", "calenhad", "halifirien", "esgaroth", "condado", "angmar", "rhudaur", "vila-hobbits", "carn-dum", "edoras", "barad-dur", "dol-guldur", "thranduil", "erebor", "valle", "rhosgobel", "framsburg"],
       "antigas": ["minas-tirith", "minas-morgul", "osgiliath", "annuminas", "fornost", "tharbad", "topo-vento", "isengard", "moria", "lorien"],
       "nomes": { "trevamata": "Verdemata, a Grande", "rohan": "Calenardhon", "helm": "Aglarond" },
       "etapas": [
@@ -1215,7 +1215,7 @@
       "foco": { "x": 60, "y": -150, "distancia": 120 },
       "duracao": 59,
       "lugares": ["fornost", "carn-dum", "portos-cinzentos", "valfenda"],
-      "ausentes": ["henneth-annun", "amon-din", "eilenach", "nardol", "erelas", "min-rimmon", "calenhad", "halifirien", "esgaroth", "edoras", "barad-dur", "erebor", "valle"],
+      "ausentes": ["henneth-annun", "amon-din", "eilenach", "nardol", "erelas", "min-rimmon", "calenhad", "halifirien", "esgaroth", "edoras", "barad-dur", "erebor", "valle", "framsburg"],
       "antigas": ["fornost", "minas-tirith", "minas-morgul", "tharbad", "isengard", "moria"],
       "nomes": { "rohan": "Calenardhon", "helm": "Aglarond" },
       "etapas": [
@@ -1453,7 +1453,7 @@
       "descricao": "Seis meses de viagem levam o Um Anel de um jardim no Condado até o fogo em que foi forjado.",
       "foco": { "x": 430, "y": 280, "distancia": 165, "inclinacao": 0.6 },
       "duracao": 92,
-      "lugares": ["vila-hobbits", "bri", "topo-vento", "valfenda", "moria", "caras-galadhon", "rauros", "portao-negro", "cirith-ungol", "orodruin", "argonath", "amon-hen", "henneth-annun"],
+      "lugares": ["vila-hobbits", "bri", "topo-vento", "valfenda", "moria", "caras-galadhon", "rauros", "portao-negro", "cirith-ungol", "orodruin", "argonath", "amon-hen", "henneth-annun", "colinas-tumulos", "caradhras"],
       "etapas": [
         {
           "tipo": "rota", "marca": "anel", "inicio": 3, "fim": 11,
@@ -1731,7 +1731,7 @@
           { "ate": "25/3", "segundos": 4 }
         ]
       },
-      "lugares": ["vila-hobbits", "bri", "topo-vento", "valfenda", "moria", "caras-galadhon", "edoras", "isengard", "helm", "minas-tirith", "pelargir", "erech", "portao-negro", "cirith-ungol", "orodruin", "argonath", "amon-hen", "henneth-annun", "templo-da-colina"],
+      "lugares": ["vila-hobbits", "bri", "topo-vento", "valfenda", "moria", "caras-galadhon", "edoras", "isengard", "helm", "minas-tirith", "pelargir", "erech", "portao-negro", "cirith-ungol", "orodruin", "argonath", "amon-hen", "henneth-annun", "templo-da-colina", "colinas-tumulos", "caradhras"],
       "viajantes": [
         {
           "nome": "Frodo e Sam",
