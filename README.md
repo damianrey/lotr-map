@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/imagens/icone.svg" width="120" height="120" alt="Ícone do Ithildin: a estrela de Fëanor em traços prateados, sob um arco">
+
 # Ithildin
 
 Mapa 3D interativo da Terra-média e de Aman, em relevo realista, dos Anos das Árvores à Terceira Era.
@@ -17,11 +19,11 @@ Mapa 3D interativo da Terra-média e de Aman, em relevo realista, dos Anos das �
 
 </div>
 
-> **In English:** an interactive 3D map of Middle-earth and Aman, from the Years of the Trees to the Third Age, with 23 animated events and a family tree of 890 characters. A free fan project. **[Open the map in English](https://damianrey.github.io/lotr-map/?lang=en)**.
+> **In English:** Ithildin is an interactive 3D map of Middle-earth and Aman, from the Years of the Trees to the Third Age, with 23 animated events and a family tree of 890 characters. A free fan project. **[Open the map in English](https://damianrey.github.io/lotr-map/?lang=en)**.
 
 Funciona direto no navegador, em computador e celular, sem instalar nada. É um projeto de fã, gratuito.
 
-O nome é o do metal élfico que só reflete a luz da lua e das estrelas. Com ele foram traçadas as Portas de Durin, que dão forma à abertura, aos painéis e à linha do tempo.
+O nome é o do metal élfico que só reflete a luz da lua e das estrelas. Com ele foram traçadas as Portas de Durin, que dão forma à abertura, aos painéis e à linha do tempo. O ícone é a estrela de Fëanor, que aparece nessas portas, sob um arco.
 
 ## O que há no mapa
 
@@ -216,4 +218,4 @@ HTML, CSS e JavaScript puros, em módulos, com o [Three.js](https://threejs.org/
 
 Projeto de fã, gratuito, sem vínculo com o Tolkien Estate, a Middle-earth Enterprises ou o LotrProject.
 
-A [licença MIT](LICENSE) cobre só o código deste repositório. Ela não vale para as Portas de Durin (`texturas/porta-*.svg`): o desenho é de J.R.R. Tolkien, e os direitos são de seus titulares. O Three.js tem licença MIT própria, em [vendor/LICENSE-three.txt](vendor/LICENSE-three.txt). A letra da interface é a [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans), sob a SIL Open Font License, em [vendor/LICENSE-alegreya-sans.txt](vendor/LICENSE-alegreya-sans.txt).
+A [licença MIT](LICENSE) cobre só o código deste repositório. Ela não vale para as Portas de Durin (`texturas/porta-*.svg`) nem para a estrela de Fëanor do ícone (`texturas/icone*` e `docs/imagens/icone.svg`): os desenhos seguem os de J.R.R. Tolkien, e os direitos são de seus titulares. O Three.js tem licença MIT própria, em [vendor/LICENSE-three.txt](vendor/LICENSE-three.txt). A letra da interface é a [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans), sob a SIL Open Font License, em [vendor/LICENSE-alegreya-sans.txt](vendor/LICENSE-alegreya-sans.txt).

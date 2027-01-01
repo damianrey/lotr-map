@@ -1,5 +1,2 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <circle cx="16" cy="16" r="15" fill="#efe3c4" stroke="#3b2a1a" stroke-width="2" />
-  <path d="M16 3l3.2 9.8L29 16l-9.8 3.2L16 29l-3.2-9.8L3 16l9.8-3.2z" fill="#3b2a1a" />
-  <path d="M16 3l3.2 9.8L16 16l-3.2-3.2z" fill="#9c2f35" />
-</svg>
+<!-- A estrela de Fëanor sob um arco das Portas de Durin. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M5 61V30A27 27 0 0 1 59 30V61Z" fill="#0b0e13" stroke="#eaf3fa" stroke-width="4"/><path fill="#eaf3fa" d="M32 11.5L35.83 30.18L54.5 34L35.83 37.83L32 56.5L28.18 37.83L9.5 34L28.18 30.18ZM34.25 27.25L46.4 19.6L38.75 31.75ZM38.75 36.25L46.4 48.4L34.25 40.75ZM29.75 40.75L17.6 48.4L25.25 36.25ZM25.25 31.75L17.6 19.6L29.75 27.25Z"/></svg>

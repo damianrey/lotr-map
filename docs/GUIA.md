@@ -244,6 +244,7 @@ O visual segue as Portas de Durin. Os desenhos são arquivos SVG, fáceis de tro
 
 - `texturas/porta-topo.svg` (384 × 300), `porta-meio.svg` (a parte que estica) e `porta-base.svg` (384 × 36) formam a porta do painel, quando há altura na janela. Com pouca altura, no celular e em "Caminhos da Guerra", o painel é um arco simples, feito em `css/estilo.css`.
 - A tela de abertura usa as mesmas três partes, sem a moldura reta (`#solta` no endereço da imagem). A luz acompanha o carregamento: até 70% são os arquivos que chegam, e o resto é a montagem do mapa (`acender`, em `js/main.js`).
+- `texturas/icone.svg` é o ícone da aba, e `texturas/icone-inicio.png` (180 × 180), o da tela inicial do celular.
 - `texturas/ornamentos.svg` guarda os ícones, os símbolos das eras, o arco, o caracol e a estrela do fio. Cada um é um `symbol` com `id`, e a cor vem do texto ao redor.
 
 O desenho da porta é adaptado do original de J.R.R. Tolkien: não é coberto pela licença MIT do código.

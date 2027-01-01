@@ -53,6 +53,7 @@ const ARQUIVOS = [
   'js/som.js',
   'js/terreno.js',
   'js/viagens.js',
+  'texturas/icone-inicio.png',
   'texturas/icone.svg',
   'texturas/mar.png',
   'texturas/ornamentos.svg',
