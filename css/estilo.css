@@ -1,4 +1,5 @@
-/* Mapa 3D das Eras: o mapa ocupa a tela toda e a interface fica nas margens. */
+/* Das Árvores ao Anel: o mapa ocupa a tela toda, e a interface é só texto sobre véus escuros nas bordas.
+   Embaixo passa o fio das eras, que escolhe a era e os eventos dela. */
 
 :root {
   color-scheme: light dark;
@@ -6,26 +7,57 @@
   --papel: #f7f5ee;
   --tinta: #24303a;
   --tinta-suave: #56636c;
-  --destaque: #b0412a;
-  --sombra: 0 1px 0 rgb(42 44 58 / 35%), 0 6px 18px rgb(42 44 58 / 18%);
-  /* Mantém o título legível sobre o mapa. */
-  --halo: 0 0 2px var(--fundo), 0 0 4px var(--fundo), 0 0 6px var(--fundo), 0 0 10px var(--fundo), 0 0 14px var(--fundo), 0 0 20px var(--fundo), 0 0 20px var(--fundo);
-  --letra: 'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', serif;
+  --destaque: #97301c;
+  --sombra: 0 8px 28px rgb(20 30 40 / 28%);
+  --halo: 0 0 2px var(--fundo), 0 0 6px var(--fundo), 0 0 12px var(--fundo), 0 0 20px var(--fundo);
+  --letra: Candara, Optima, 'Gill Sans', 'Gill Sans Nova', 'Trebuchet MS', Ubuntu, 'Noto Sans', sans-serif;
   --margem: clamp(12px, 2.4vw, 28px);
   /* Afasta a interface do recorte da câmera, com o celular deitado. */
   --margem-esquerda: max(var(--margem), env(safe-area-inset-left));
   --margem-direita: max(var(--margem), env(safe-area-inset-right));
+  --margem-topo: max(0.8rem, env(safe-area-inset-top));
+  --margem-base: max(0.6rem, env(safe-area-inset-bottom));
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fundo: #131d28;
-    --papel: #26313a;
-    --tinta: #e9dcb8;
-    --tinta-suave: #b3ab93;
-    --destaque: #e58a90;
-    --sombra: 0 1px 0 rgb(0 0 0 / 50%), 0 6px 18px rgb(0 0 0 / 40%);
+    --fundo: #0e1a24;
+    --papel: #182631;
+    --tinta: #f1f0ea;
+    --tinta-suave: #b9c1c4;
+    --destaque: #f0936c;
+    --sombra: 0 8px 28px rgb(0 0 0 / 45%);
   }
+}
+
+/* No mapa, a interface é escura nos dois temas: o relevo embaixo dela muda de cor o tempo todo.
+   O destaque é a cor da era mostrada, que js/interface.js escreve em data-era. */
+.pagina-mapa {
+  --noite: 14 26 36;
+  --fundo: rgb(var(--noite));
+  --papel: #14222d;
+  --tinta: #f4f3ee;
+  --tinta-suave: #c6cccd;
+  --era-0: #e2c565;
+  --era-1: #9cc4e8;
+  --era-2: #6fc7b2;
+  --era-3: #f0936c;
+  --destaque: var(--era-3);
+  --sombra: 0 8px 28px rgb(0 0 0 / 40%);
+  --halo: 0 1px 2px rgb(var(--noite) / 90%), 0 0 6px rgb(var(--noite) / 75%);
+  color-scheme: dark;
+}
+
+.pagina-mapa[data-era='0'] {
+  --destaque: var(--era-0);
+}
+
+.pagina-mapa[data-era='1'] {
+  --destaque: var(--era-1);
+}
+
+.pagina-mapa[data-era='2'] {
+  --destaque: var(--era-2);
 }
 
 * {
@@ -54,7 +86,13 @@ body {
   overflow: hidden;
   background: var(--fundo);
   color: var(--tinta);
-  font: 1rem/1.5 var(--letra);
+  font: 1.0625rem/1.45 var(--letra);
+}
+
+button,
+input,
+select {
+  font: inherit;
 }
 
 .mapa {
@@ -83,7 +121,7 @@ body {
   outline-offset: -3px;
 }
 
-/* Segundo anel, na cor do papel: o primeiro some sobre o mar escuro. */
+/* Segundo anel: o primeiro pode sumir sobre o mapa. */
 .mapa:has(canvas:focus-visible)::after {
   content: '';
   position: absolute;
@@ -98,60 +136,6 @@ body {
   pointer-events: none;
 }
 
-.cabecalho {
-  position: fixed;
-  top: max(var(--margem), env(safe-area-inset-top));
-  left: var(--margem-esquerda);
-  max-width: calc(100vw - var(--margem-esquerda) - var(--margem-direita));
-  z-index: 1; /* a lista de eventos abre por cima do rodapé */
-  display: grid;
-  gap: 0.8rem;
-  justify-items: start;
-  pointer-events: none;
-}
-
-.titulo {
-  margin: 0;
-  font-size: clamp(1.35rem, 1rem + 1.6vw, 2.1rem);
-  font-weight: 400;
-  line-height: 1.1;
-  text-shadow: var(--halo);
-}
-
-.topo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: 1rem;
-}
-
-/* No mapa, o título fica sobre papel: o relevo embaixo dele muda de cor o tempo todo. */
-body:not(.pagina-arvore) .topo {
-  padding: 0.25rem 0.9rem;
-  border: 1px solid var(--tinta);
-  border-radius: 3px;
-  background: var(--papel);
-  box-shadow: var(--sombra);
-  --halo: none;
-}
-
-.idioma,
-.para-arvore {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-block: -8px; /* área de toque maior, sem afastar o título dos botões */
-  color: inherit;
-  pointer-events: auto;
-  text-underline-offset: 0.2em;
-  text-shadow: var(--halo);
-}
-
-.idioma:hover,
-.para-arvore:hover {
-  color: var(--destaque);
-}
-
 .so-leitor {
   position: absolute;
   width: 1px;
@@ -161,101 +145,445 @@ body:not(.pagina-arvore) .topo {
   white-space: nowrap;
 }
 
-/* ---------- seletor de era ---------- */
+/* ---------- a interface do mapa: título em cima, painel à direita, fio das eras embaixo ---------- */
 
-.eras {
-  display: flex;
-  min-width: 0;
-  max-width: 100%;
-  margin: 0;
-  padding: 0;
-  background: var(--papel);
-  border: 1px solid var(--tinta);
-  border-radius: 3px;
-  box-shadow: var(--sombra);
+.hud {
+  position: fixed;
+  inset: var(--margem-topo) var(--margem-direita) var(--margem-base) var(--margem-esquerda);
+  display: grid;
+  grid-template:
+    'topo topo' auto
+    '. painel' minmax(0, 1fr)
+    'base base' auto / minmax(0, 1fr) 22rem;
+  row-gap: 0.5rem;
+  pointer-events: none;
+}
+
+.hud :is(a, button, summary, input, label, .painel, .eventos-menu, .ajuda-texto) {
   pointer-events: auto;
 }
 
-.eras label {
-  position: relative;
+/* Véus: escurecem o mapa só atrás do texto. */
+.hud::before,
+.hud::after {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: 9rem;
+  background: linear-gradient(rgb(var(--noite) / 86%), rgb(var(--noite) / 66%) 42%, transparent);
+  pointer-events: none;
+}
+
+.hud::after {
+  inset: auto 0 0;
+  height: 18.5rem;
+  background: linear-gradient(transparent, rgb(var(--noite) / 68%) 34%, rgb(var(--noite) / 88%) 60%, rgb(var(--noite) / 94%));
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  text-shadow: var(--halo);
+}
+
+.hud > .cabecalho {
+  grid-area: topo;
+  z-index: 3; /* os menus abrem por cima do painel */
+}
+
+.titulo {
+  margin: 0;
+  font-size: clamp(1.4rem, 1rem + 1.5vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+  text-shadow: var(--halo);
+}
+
+.escolhas {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Tudo o que se aperta no topo e embaixo é ícone e texto, sem caixa. */
+.escolhas > :is(a, label, button),
+.hud summary,
+.controles button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+  text-shadow: inherit;
   cursor: pointer;
 }
 
-.eras label + label {
-  border-left: 1px solid var(--tinta);
+.hud summary {
+  list-style: none;
 }
 
-.eras input {
+.hud summary::-webkit-details-marker {
+  display: none;
+}
+
+.escolhas > :is(a, label, button):hover,
+.hud summary:hover,
+.controles button:hover,
+.hud details[open] > summary {
+  color: var(--destaque);
+}
+
+.escolhas > :last-child {
+  margin-right: -0.7rem;
+}
+
+svg {
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:is(.escolhas, .controles, .passos, .reprodutor) svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+:is(.passos, .reprodutor) svg {
+  width: 18px;
+  height: 18px;
+  margin: auto;
+}
+
+/* ---------- criaturas e som: ligar e desligar ---------- */
+
+.criaturas {
+  position: relative;
+}
+
+.criaturas input {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   margin: 0;
   opacity: 0;
   cursor: pointer;
 }
 
-.eras span {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  justify-content: center;
-  padding: 0 0.9rem;
-  text-align: center;
+.criaturas:not(:has(:checked)) :is(svg, span),
+.som[aria-pressed='false'] :is(svg, span) {
+  opacity: 0.72;
 }
 
-.eras label:hover span {
-  color: var(--destaque);
+.criaturas:has(:checked) .risco,
+.som[aria-pressed='true'] .icone-desligado,
+.som[aria-pressed='false'] .icone-ligado {
+  display: none;
 }
 
-.eras input:checked + span {
-  background: var(--tinta);
-  color: var(--papel);
-}
-
-.eras input:focus-visible + span {
+.criaturas:has(input:focus-visible) {
   outline: 3px solid var(--destaque);
   outline-offset: 2px;
 }
 
-/* ---------- lista de eventos ---------- */
+/* ---------- o fio das eras ---------- */
 
-.escolhas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.rodape {
+  grid-area: base;
+  z-index: 2;
+  min-width: 0;
+  text-shadow: var(--halo);
 }
 
-.eventos {
+.eras {
   position: relative;
-  background: var(--papel);
-  border: 1px solid var(--tinta);
-  border-radius: 3px;
-  box-shadow: var(--sombra);
-  pointer-events: auto;
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-.eventos summary {
-  min-height: 44px;
-  padding: 0.6rem 0.9rem;
+.era {
+  --cor: var(--era-0);
+  --meio: 4.5rem; /* altura do fio dentro do trecho: em cima cabem três linhas */
+  position: relative;
+  flex: 0 1 7.4rem;
+  height: 8.7rem;
+}
+
+.era[data-era='1'] {
+  --cor: var(--era-1);
+}
+
+.era[data-era='2'] {
+  --cor: var(--era-2);
+}
+
+.era[data-era='3'] {
+  --cor: var(--era-3);
+}
+
+/* A era mostrada se estica e as outras encolhem. */
+.era:has(:checked) {
+  flex-grow: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .era {
+    transition: flex-grow 0.5s cubic-bezier(0.3, 0, 0.1, 1);
+  }
+}
+
+.era label {
+  position: absolute;
+  inset: 0;
+  color: var(--cor);
+  line-height: 1.25;
   cursor: pointer;
 }
 
-.eventos summary:hover {
-  color: var(--destaque);
+.era label::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--meio) - 2px);
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: var(--cor);
 }
 
-.eventos-menu {
+.era label:hover::before {
+  height: 6px;
+  margin-top: -1px;
+}
+
+.era input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.era .longo {
+  position: absolute;
+  top: calc(var(--meio) + 0.8rem);
+  left: 0;
+}
+
+.era .curto {
+  display: none;
+}
+
+.era:has(:checked) .longo {
+  top: auto;
+  bottom: calc(100% - var(--meio) + 0.8rem);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.era label:hover .longo {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.era:has(:checked) label {
+  pointer-events: none;
+}
+
+.era:has(:focus-visible) label {
+  outline: 3px solid var(--cor);
+  outline-offset: 3px;
+}
+
+/* Os eventos da era, na ordem da história. Os nomes se alternam embaixo e em cima do fio, para caberem. */
+.era ol {
+  position: absolute;
+  inset: 0;
+  display: none;
+  margin: 0;
+  padding: 0 1.6rem 0 5.4rem;
+  list-style: none;
+}
+
+.era:has(:checked) ol {
+  display: flex;
+}
+
+.era li {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.era li button {
+  position: absolute;
+  inset: calc(var(--meio) - 0.9rem) 0 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  text-shadow: inherit;
+  cursor: pointer;
+}
+
+.era li:nth-child(even) button {
+  inset: 0 0 calc(100% - var(--meio) - 0.9rem);
+}
+
+.era li button::before {
+  content: '';
+  position: absolute;
+  top: 0.9rem;
+  left: 50%;
+  width: 13px;
+  height: 13px;
+  background: rgb(var(--noite));
+  border: 2px solid var(--cor);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.era li:nth-child(even) button::before {
+  top: auto;
+  bottom: 0.9rem;
+  transform: translate(-50%, 50%) rotate(45deg);
+}
+
+.era li span {
+  position: absolute;
+  top: 1.75rem;
+  left: 50%;
+  width: max-content;
+  max-width: calc(200cqw - 0.9rem);
+  font-size: 0.96rem;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  transform: translateX(-50%);
+}
+
+.era li:nth-child(even) span {
+  top: auto;
+  bottom: 1.75rem;
+}
+
+.era small {
+  display: block;
+  color: var(--tinta-suave);
+  font-size: 0.88rem;
+}
+
+.era li button:hover {
+  z-index: 1;
+  color: var(--cor);
+}
+
+.era li button:is(:hover, [aria-current])::before {
+  background: var(--cor);
+}
+
+.era li button[aria-current]::before {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--cor) 38%, transparent);
+}
+
+.era li button[aria-current] {
+  color: var(--cor);
+}
+
+.era li button:focus-visible {
+  outline: none;
+}
+
+.era li button:focus-visible span {
+  outline: 3px solid var(--cor);
+  outline-offset: 2px;
+}
+
+.era li button:focus-visible::before {
+  background: var(--tinta);
+}
+
+.era ol[inert] {
+  opacity: 0.6;
+}
+
+/* ---------- embaixo do fio: ajuda, eventos e câmera ---------- */
+
+.botoes {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.botoes > details:first-child {
+  margin-left: -0.7rem;
+}
+
+.controles {
+  display: flex;
+  margin-left: auto;
+}
+
+.hud .controles {
+  margin-right: -0.7rem;
+}
+
+/* ---------- menus: busca e lista de eventos ---------- */
+
+.eventos,
+.ajuda {
+  position: relative;
+}
+
+.eventos summary {
+  cursor: pointer;
+}
+
+.eventos-menu,
+.hud .ajuda-texto {
   position: absolute;
   top: calc(100% + 6px);
-  left: -1px;
+  left: 0;
   width: max-content;
-  min-width: 100%;
   max-width: calc(100vw - 2 * var(--margem));
   max-height: calc(100dvh - var(--alto-cabecalho, 11rem));
   overflow-y: auto;
   background: var(--papel);
-  border: 1px solid var(--tinta);
-  border-radius: 3px;
+  border-radius: 4px;
   box-shadow: var(--sombra);
+  text-shadow: none;
+}
+
+.hud .busca .eventos-menu {
+  right: 0;
+  left: auto;
+}
+
+.hud :is(.para-cima .eventos-menu, .ajuda-texto) {
+  top: auto;
+  bottom: calc(100% + 6px);
+  max-height: calc(100dvh - 8rem);
 }
 
 .eventos-menu :is(ul, ol) {
@@ -269,10 +597,6 @@ body:not(.pagina-arvore) .topo {
   padding: 0.6rem 0.9rem;
 }
 
-.eventos-menu li + li {
-  border-top: 1px solid var(--tinta-suave);
-}
-
 .eventos-menu button {
   display: flex;
   justify-content: space-between;
@@ -284,7 +608,6 @@ body:not(.pagina-arvore) .topo {
   border: 0;
   background: none;
   color: inherit;
-  font: inherit;
   text-align: left;
   cursor: pointer;
 }
@@ -300,15 +623,13 @@ body:not(.pagina-arvore) .topo {
 
 .eventos-menu button span {
   white-space: nowrap;
-  font-size: 0.9rem;
-  opacity: 0.8;
+  font-size: 0.94rem;
+  opacity: 0.85;
 }
 
 .eventos-menu button:hover span {
   opacity: 1;
 }
-
-/* ---------- linha do tempo ---------- */
 
 /* Só a lista rola: o botão "Assistir tudo" fica sempre à vista. */
 #eventos-menu {
@@ -323,22 +644,7 @@ body:not(.pagina-arvore) .topo {
 }
 
 #eventos-lista {
-  --eixo: 1.25rem;
   overflow-y: auto;
-}
-
-/* O traço passa pelos pontos de cada evento da era. */
-#eventos-lista ol {
-  position: relative;
-}
-
-#eventos-lista ol::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 var(--eixo);
-  z-index: 1;
-  width: 1px;
-  background: var(--tinta-suave);
 }
 
 #eventos-lista header {
@@ -351,48 +657,21 @@ body:not(.pagina-arvore) .topo {
   gap: 1rem;
   min-height: 44px;
   background: var(--papel);
-  border-block: 1px solid var(--tinta);
 }
 
 #eventos-lista h3 {
   margin: 0;
   padding: 0.4rem 0.9rem;
-  font-size: 1.05rem;
+  color: var(--cor);
+  font-size: 1.2rem;
   font-weight: 400;
-}
-
-#eventos-lista li {
-  border: 0;
-}
-
-#eventos-lista li button {
-  position: relative;
-  padding-left: calc(var(--eixo) * 2);
-}
-
-#eventos-lista li button::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: var(--eixo);
-  z-index: 1;
-  width: 9px;
-  height: 9px;
-  background: var(--papel);
-  border: 1.5px solid currentcolor;
-  border-radius: 50%;
-  transform: translate(calc(-50% + 0.5px), -50%);
-}
-
-#eventos-lista li button[aria-current]::before {
-  background: var(--papel);
 }
 
 #eventos-lista header button {
   align-items: center;
   width: auto;
   color: var(--tinta-suave);
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
@@ -410,18 +689,6 @@ body:not(.pagina-arvore) .topo {
   gap: 0.5rem;
 }
 
-.busca summary::-webkit-details-marker {
-  display: none;
-}
-
-.busca svg,
-.copiar svg {
-  flex: none;
-  fill: none;
-  stroke-width: 1.8;
-  stroke-linejoin: round;
-}
-
 .busca .eventos-menu {
   width: min(24rem, calc(100vw - 2 * var(--margem)));
 }
@@ -432,14 +699,13 @@ body:not(.pagina-arvore) .topo {
   z-index: 1;
   display: block;
   width: 100%;
-  min-height: 46px;
+  min-height: 48px;
   padding: 0 0.9rem;
   border: 0;
-  border-bottom: 1px solid var(--tinta);
+  border-bottom: 2px solid var(--destaque);
   border-radius: 0;
   background: var(--papel);
   color: inherit;
-  font: inherit;
 }
 
 #busca-campo::placeholder {
@@ -465,7 +731,7 @@ body:not(.pagina-arvore) .topo {
 
 #busca-lista span {
   color: var(--tinta-suave);
-  font-size: 0.9rem;
+  font-size: 0.94rem;
 }
 
 #busca-lista li:hover {
@@ -478,127 +744,59 @@ body:not(.pagina-arvore) .topo {
   color: var(--papel);
 }
 
-/* ---------- criaturas e som: ligar e desligar ---------- */
+/* ---------- painel à direita: um evento ou um lugar ---------- */
 
-.criaturas,
-.som {
+.painel {
+  grid-area: painel;
+  position: relative;
+  z-index: 1;
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 46px;
-  padding: 0 0.9rem;
-  background: var(--papel);
-  border: 1px solid var(--tinta);
-  border-radius: 3px;
-  box-shadow: var(--sombra);
-  cursor: pointer;
-  pointer-events: auto;
+  flex-direction: column;
+  align-self: start;
+  max-height: 100%;
+  margin-inline: -0.8rem; /* os ícones das pontas passam um pouco da coluna do texto */
+  padding: clamp(0rem, 24vh - 7rem, 7rem) 0.8rem 0; /* com a janela baixa, a altura toda é do texto */
+  overflow: hidden auto;
+  isolation: isolate;
+  text-shadow: var(--halo);
 }
 
-.som {
-  color: inherit;
-  font: inherit;
-}
-
-.som[aria-pressed='true'] .icone-desligado,
-.som[aria-pressed='false'] .icone-ligado {
-  display: none;
-}
-
-.criaturas[hidden],
-.som[hidden] {
-  display: none;
-}
-
-.criaturas:hover,
-.som:hover {
-  color: var(--destaque);
-}
-
-.criaturas input {
-  width: 1.05rem;
-  height: 1.05rem;
-  margin: 0;
-  accent-color: var(--destaque);
-  cursor: pointer;
-}
-
-.criaturas:has(input:focus-visible) {
-  outline: 3px solid var(--destaque);
-  outline-offset: 2px;
-}
-
-.criaturas input:focus-visible {
-  outline: none;
-}
-
-/* ---------- rodapé: ajuda, reprodutor e câmera ---------- */
-
-.rodape {
+/* O véu do painel cobre a tela de cima a baixo e some na direção do mapa. */
+.painel::before {
+  content: '';
   position: fixed;
-  right: var(--margem-direita);
-  bottom: max(var(--margem), env(safe-area-inset-bottom));
-  left: var(--margem-esquerda);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 8px;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: calc(22rem + var(--margem-direita) + 9rem);
+  background: linear-gradient(to left, rgb(var(--noite) / 92%), rgb(var(--noite) / 88%) 66%, transparent);
   pointer-events: none;
 }
 
-.rodape > * {
-  pointer-events: auto;
+.painel > * {
+  flex: none;
 }
 
-.rodape > .reprodutor {
-  order: 1;
-}
-
-/* Tela larga: o reprodutor fica no centro, entre a ajuda e os botões. */
-@media (min-width: 52rem) {
-  .rodape:has(.reprodutor:not([hidden])) {
-    display: grid;
-    grid-template-columns: minmax(max-content, 1fr) minmax(0, 38rem) minmax(max-content, 1fr);
-    gap: 12px;
-  }
-
-  .rodape > .reprodutor {
-    order: 0;
-  }
-}
-
-/* ---------- reprodutor ---------- */
-
-.reprodutor {
-  flex: 1 1 100%;
-  width: 100%;
-  min-width: 0;
-  max-width: 38rem;
-  margin-inline: auto;
-  padding: 0.55rem 0.9rem 0.45rem;
-  background: var(--papel);
-  border: 1px solid var(--tinta);
-  border-radius: 3px;
-  box-shadow: var(--sombra);
+.com-viajantes.painel {
+  padding-top: 0;
 }
 
 .reprodutor header {
-  display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: start;
 }
 
 .reprodutor h2 {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.75rem;
   font-weight: 400;
-  line-height: 1.3;
+  line-height: 1.2;
+  overflow-wrap: break-word;
 }
 
 .reprodutor header span {
-  white-space: nowrap;
+  grid-area: 2 / 1 / auto / -1;
   color: var(--tinta-suave);
-  font-size: 0.94rem;
 }
 
 .reprodutor button {
@@ -606,10 +804,10 @@ body:not(.pagina-arvore) .topo {
   min-height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 3px;
+  border-radius: 4px;
   background: none;
   color: inherit;
-  font: inherit;
+  text-shadow: inherit;
   cursor: pointer;
 }
 
@@ -618,41 +816,33 @@ body:not(.pagina-arvore) .topo {
 }
 
 .reprodutor header button {
-  flex: none;
-  align-self: start;
-  margin-block: -0.5rem -0.6rem;
-}
-
-.reprodutor .copiar {
-  margin-left: auto;
+  margin-block: -0.2rem -0.4rem;
 }
 
 #evento-fechar,
 #ficha-fechar {
-  margin: -0.5rem -0.8rem -0.6rem -0.7rem;
+  margin-right: -0.8rem;
 }
 
 #evento-texto {
-  /* Altura fixa: o painel não muda de tamanho entre uma etapa e outra. */
-  min-height: 4.2em;
-  margin: 0.15rem 0 0;
-  font-size: 0.97rem;
-  line-height: 1.4;
+  /* Altura fixa: os botões não mudam de lugar entre uma etapa e outra. */
+  min-height: 8.7em;
+  margin: 0.7rem 0 0;
 }
 
 /* ---------- viajantes: uma linha para cada um, que também é um botão ---------- */
 
 .viajantes {
-  margin: 0.2rem -0.45rem 0;
+  margin-top: 0.6rem;
 }
 
 .reprodutor .viajantes button {
   position: relative;
   display: block;
   width: 100%;
-  min-height: 2.75rem;
-  padding: 0.1rem 0.45rem 0.1rem 1.6rem;
-  font-size: 0.95rem;
+  min-height: 3.3rem;
+  padding: 0.2rem 0.4rem 0.2rem 1.5rem;
+  font-size: 1rem;
   line-height: 1.3;
   text-align: left;
 }
@@ -661,8 +851,8 @@ body:not(.pagina-arvore) .topo {
 .viajantes button::before {
   content: '';
   position: absolute;
-  top: calc(50% - 0.4rem);
-  left: 0.5rem;
+  top: 0.5rem;
+  left: 0.3rem;
   width: 0.7rem;
   height: 0.7rem;
   background: var(--cor);
@@ -684,21 +874,159 @@ body:not(.pagina-arvore) .topo {
   outline-offset: -3px;
 }
 
-.dia path {
-  fill: none;
+/* ---------- o andamento do evento ---------- */
+
+.linha-do-tempo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.3rem;
 }
 
-.reprodutor .dia {
-  min-width: 2.4rem;
-  margin-right: -0.5rem;
-}
-
-.reprodutor #evento-dia-anterior {
-  margin-left: -0.7rem;
+#evento-tocar,
+#evento-dia-anterior {
+  margin-left: -0.8rem;
 }
 
 #evento-dia-anterior:not([hidden]) + #evento-tocar {
   margin-left: 0;
+}
+
+.icone-tocar {
+  fill: currentcolor;
+}
+
+.icone-pausar,
+.tocando .icone-tocar {
+  display: none;
+}
+
+.tocando .icone-pausar {
+  display: inline;
+  stroke-width: 3;
+  stroke-linecap: butt;
+}
+
+.barra {
+  --puxador: 20px;
+  position: relative;
+  flex: 1 0 100%;
+  order: -1;
+  min-width: 0;
+}
+
+.barra::before {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 2px) 0 auto;
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    var(--destaque) calc(var(--puxador) / 2 + var(--em, 0) * (100% - var(--puxador))),
+    color-mix(in srgb, var(--destaque) 42%, rgb(var(--noite))) 0
+  );
+}
+
+.barra input {
+  position: relative;
+  z-index: 1; /* a bolinha passa por cima dos losangos */
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+
+.barra input::-webkit-slider-runnable-track {
+  height: 4px;
+  background: none;
+}
+
+.barra input::-moz-range-track {
+  height: 4px;
+  background: none;
+}
+
+.barra input::-webkit-slider-thumb {
+  width: var(--puxador);
+  height: var(--puxador);
+  margin-top: calc(2px - var(--puxador) / 2);
+  appearance: none;
+  background: #fff;
+  border: 4px solid var(--destaque);
+  border-radius: 50%;
+}
+
+.barra input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--puxador);
+  height: var(--puxador);
+  background: #fff;
+  border: 4px solid var(--destaque);
+  border-radius: 50%;
+}
+
+.barra input:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: -6px;
+}
+
+/* Losangos no começo de cada etapa. */
+.marcos {
+  position: absolute;
+  inset: 50% calc(var(--puxador) / 2) auto;
+  pointer-events: none;
+}
+
+.marcos i {
+  position: absolute;
+  left: calc(var(--em) * 100%);
+  width: 10px;
+  height: 10px;
+  background: rgb(var(--noite));
+  border: 2px solid var(--destaque);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.marcos .passado {
+  background: var(--destaque);
+}
+
+.tempo {
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.reprodutor #evento-seguir {
+  margin-left: auto;
+  padding: 0 0.2rem;
+}
+
+#evento-seguir[aria-pressed='true'] {
+  text-decoration: underline;
+  text-decoration-color: var(--destaque);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.sequencia {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+#sequencia-rotulo {
+  min-width: 0;
+  color: var(--tinta-suave);
+  text-align: center;
+}
+
+.sequencia button:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 /* ---------- ficha de um lugar ---------- */
@@ -707,16 +1035,20 @@ body:not(.pagina-arvore) .topo {
   outline: none;
 }
 
-.ficha-corpo {
-  max-height: 34dvh;
-  margin-top: 0.15rem;
+.ficha > .ficha-corpo {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin: 0.7rem -0.7rem 0 0;
+  padding-right: 0.7rem; /* a barra de rolagem fica fora do texto */
   overflow-y: auto;
-  font-size: 0.97rem;
-  line-height: 1.4;
+}
+
+.ficha.painel {
+  overflow: visible;
 }
 
 .ficha-corpo p {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.6rem;
 }
 
 #ficha-texto {
@@ -725,58 +1057,58 @@ body:not(.pagina-arvore) .topo {
 
 .ficha-outras {
   color: var(--tinta-suave);
-  font-size: 0.9rem;
 }
 
 .ficha-eventos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 1rem;
+  margin-top: 0.8rem;
 }
 
 .ficha-eventos h3 {
   margin: 0;
   color: var(--tinta-suave);
-  font-size: 0.9rem;
+  font-size: inherit;
   font-weight: 400;
 }
 
-.ficha-eventos[hidden] {
-  display: none;
-}
-
 .ficha-eventos ul {
-  display: contents;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
 /* ---------- quem aparece no evento ---------- */
 
-.personagens {
-  border-top: 1px solid var(--tinta-suave);
-}
-
-.personagens summary {
+.hud .personagens summary {
+  justify-content: start;
   width: max-content;
-  min-height: 36px;
-  padding: 0.35rem 0.9rem 0.35rem 0;
-  font-size: 0.94rem;
-  cursor: pointer;
+  padding-inline: 0;
 }
 
-.personagens summary:hover {
-  color: var(--destaque);
+/* Uma seta própria: aponta para baixo e vira quando a lista abre. */
+.hud .personagens summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border: solid currentcolor;
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+}
+
+.hud .personagens[open] summary::after {
+  margin-top: 4px;
+  transform: rotate(-135deg);
 }
 
 .personagens ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1rem;
-  max-height: 24dvh;
+  gap: 0 1.1rem;
   margin: 0;
   padding: 0;
-  overflow-y: auto;
   list-style: none;
 }
 
@@ -792,7 +1124,6 @@ body:not(.pagina-arvore) .topo {
 }
 
 :is(.ficha-eventos, .personagens) li :is(a, button) {
-  font-size: 0.97rem;
   text-align: left;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -803,228 +1134,32 @@ body:not(.pagina-arvore) .topo {
   min-height: 36px;
 }
 
-.linha-do-tempo {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
+/* ---------- traço que liga a ficha ao lugar no mapa (js/interface.js) ---------- */
 
-#evento-tocar {
-  margin-left: -0.7rem;
-}
-
-.icone-tocar {
-  fill: currentcolor;
-  stroke-linejoin: round;
-}
-
-.icone-pausar,
-.tocando .icone-tocar {
-  display: none;
-}
-
-.tocando .icone-pausar {
-  display: inline;
-  stroke-width: 3.4;
-  stroke-linecap: butt;
-}
-
-.barra {
-  --puxador: 18px;
-  position: relative;
-  flex: 1;
-  min-width: 0;
-}
-
-.barra input {
-  display: block;
+.ligacao {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
   width: 100%;
-  height: 44px;
-  margin: 0;
-  appearance: none;
-  background: none;
-  cursor: pointer;
-}
-
-.barra input::-webkit-slider-runnable-track {
-  height: 4px;
-  background: linear-gradient(
-    to right,
-    var(--destaque) calc(var(--puxador) / 2 + var(--em, 0) * (100% - var(--puxador))),
-    var(--tinta-suave) 0
-  );
-  border-radius: 2px;
-}
-
-.barra input::-moz-range-track {
-  height: 4px;
-  background: var(--tinta-suave);
-  border-radius: 2px;
-}
-
-.barra input::-moz-range-progress {
-  height: 4px;
-  background: var(--destaque);
-  border-radius: 2px;
-}
-
-.barra input::-webkit-slider-thumb {
-  width: var(--puxador);
-  height: var(--puxador);
-  margin-top: -7px;
-  appearance: none;
-  background: var(--papel);
-  border: 4px solid var(--destaque);
-  border-radius: 50%;
-}
-
-.barra input::-moz-range-thumb {
-  box-sizing: border-box;
-  width: var(--puxador);
-  height: var(--puxador);
-  background: var(--papel);
-  border: 4px solid var(--destaque);
-  border-radius: 50%;
-}
-
-.barra input:focus-visible {
-  outline: 3px solid var(--destaque);
-  outline-offset: -6px;
-}
-
-/* Riscos no começo de cada etapa. */
-.marcos {
-  position: absolute;
-  inset: calc(50% + 7px) calc(var(--puxador) / 2) auto;
-  height: 5px;
+  height: 100%;
+  color: var(--destaque);
   pointer-events: none;
 }
 
-.marcos i {
-  position: absolute;
-  left: calc(var(--em) * 100%);
-  width: 1px;
-  height: 100%;
-  background: var(--tinta-suave);
+.ligacao path {
+  stroke-width: 1.6;
 }
 
-.tempo {
-  color: var(--tinta-suave);
-  font-size: 0.9rem;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.sequencia {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  border-top: 1px solid var(--tinta-suave);
-}
-
-.sequencia[hidden] {
-  display: none;
-}
-
-#sequencia-rotulo {
-  min-width: 0;
-  color: var(--tinta-suave);
-  font-size: 0.94rem;
-  text-align: center;
-}
-
-.sequencia button:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
-.reprodutor #evento-seguir {
-  margin-right: -0.4rem;
-  padding: 0 0.4rem;
-}
-
-#evento-seguir[aria-pressed='true'] {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
-}
-
-/* ---------- controles da câmera ---------- */
-
-.controles {
-  margin-left: auto;
-  display: flex;
-  align-items: stretch;
-  background: var(--papel);
-  border: 1px solid var(--tinta);
-  border-radius: 3px;
-  box-shadow: var(--sombra);
-}
-
-.controles button {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 0.9rem;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.controles button + button {
-  border-left: 1px solid var(--tinta);
-}
-
-.controles button:hover {
-  color: var(--destaque);
-}
-
-.busca svg,
-.som svg,
-.controles svg,
-.passos svg,
-.reprodutor svg {
-  display: block;
-  width: 18px;
-  height: 18px;
-  margin: auto;
-  stroke: currentcolor;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.passos svg {
-  fill: none;
-  stroke-width: 1.8;
-  stroke-linejoin: round;
+.ligacao circle {
+  fill: currentcolor;
+  stroke: rgb(var(--noite));
+  stroke-width: 1;
 }
 
 /* ---------- ajuda ---------- */
 
-.ajuda {
-  justify-self: start;
-  max-width: min(23rem, calc(100vw - 2 * var(--margem)));
-  background: var(--papel);
-  border: 1px solid var(--tinta);
-  border-radius: 3px;
-  box-shadow: var(--sombra);
-}
-
-.ajuda summary {
-  min-height: 44px;
-  padding: 0.6rem 0.9rem;
-  cursor: pointer;
-}
-
-.ajuda summary:hover {
-  color: var(--destaque);
-}
-
-.ajuda-texto {
-  max-height: calc(100dvh - var(--alto-cabecalho, 11rem) - 8.5rem);
-  overflow-y: auto;
+.hud .ajuda-texto {
+  width: min(24rem, calc(100vw - 2 * var(--margem)));
 }
 
 /* Mostra só as instruções que servem para o aparelho. */
@@ -1044,11 +1179,10 @@ body:not(.pagina-arvore) .topo {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   margin-bottom: 0.6rem;
-  border-block: 1px solid var(--tinta-suave);
 }
 
 .passos button {
-  min-height: 44px;
+  min-height: 48px;
   padding: 0;
   border: 0;
   background: none;
@@ -1066,7 +1200,7 @@ body:not(.pagina-arvore) .topo {
   gap: 0.35rem 0.9rem;
   margin: 0;
   padding: 0.2rem 0.9rem 0.9rem;
-  font-size: 0.94rem;
+  font-size: 1rem;
 }
 
 .ajuda dt {
@@ -1086,8 +1220,9 @@ summary:focus-visible {
 
 /* Dentro de áreas com rolagem, o contorno de fora seria cortado. */
 .eventos-menu button:focus-visible,
-.passos button:focus-visible {
-  outline-offset: -4px;
+.passos button:focus-visible,
+.painel :is(a, button, summary):focus-visible {
+  outline-offset: -3px;
 }
 
 .eventos-menu button[aria-current]:focus-visible {
@@ -1100,287 +1235,247 @@ summary:focus-visible {
   position: fixed;
   top: 50%;
   left: 50%;
+  z-index: 4;
   width: max-content;
   max-width: min(32rem, calc(100vw - 2 * var(--margem)));
   margin: 0;
-  padding: 0.8rem 1.1rem;
+  padding: 0.8rem 1.2rem;
   transform: translate(-50%, -50%);
   background: var(--papel);
-  border: 1px solid var(--tinta);
-  border-radius: 3px;
+  border-radius: 4px;
   box-shadow: var(--sombra);
 }
 
-/* ---------- telas pequenas ---------- */
-
-@media (max-width: 34rem) {
-  .topo:has(.para-arvore) {
-    column-gap: 0.8rem;
+/* Janela baixa: os botões do evento precisam caber sem rolar. */
+@media (max-height: 46rem) {
+  .reprodutor h2 {
+    font-size: 1.5rem;
   }
 
-  .eras span,
-  .controles button,
-  .ajuda summary {
-    padding-inline: 0.6rem;
-  }
-
-  .eras span {
-    font-size: 0.94rem;
-  }
-
-  .eventos summary,
-  .criaturas,
-  .som {
-    padding-inline: 0.6rem;
-    font-size: 0.94rem;
-  }
-
-  .som {
-    min-width: 44px;
+  .reprodutor .viajantes button {
+    min-height: 2.9rem;
+    font-size: 0.96rem;
   }
 
   #evento-texto {
-    min-height: 7em;
-  }
-
-  /* A barra ganha a largura toda; "Acompanhar" aparece quando a câmera se solta do evento. */
-  #evento-seguir[aria-pressed='true']:not(:focus) {
-    display: none;
+    min-height: 7.3em;
   }
 }
 
-/* Tela média ou celular em pé: os menus abrem alinhados à barra, para não passar da borda direita. */
-@media (max-width: 62rem) and (min-height: 30.01rem), (max-width: 35.99rem) {
-  .escolhas {
-    position: relative;
+/* ---------- sem largura para os nomes dos eventos entre as eras: eles ganham uma faixa própria, que rola de lado ---------- */
+
+@media (max-width: 71.99rem) {
+  .hud::after {
+    height: 21.5rem;
   }
 
-  .eventos {
-    position: static;
-  }
-
-  .eventos-menu {
-    left: 0;
-    min-width: 0;
-  }
-}
-
-/* Sem largura para todos em uma linha: o som fica só com o ícone. */
-@media (max-width: 65rem) {
-  .som span {
-    display: none;
-  }
-}
-
-/* Celular, em pé ou deitado: a lupa também fica sem o texto. */
-@media (max-width: 34rem), (max-height: 30rem) and (min-width: 36rem) {
-  .busca summary span {
-    display: none;
-  }
-}
-
-/* Nas mesmas telas, a data completa dos viajantes fica embaixo do título, e a barra ocupa o lugar da contagem de dias. */
-@media (max-width: 34rem), (max-height: 30rem) and (min-width: 36rem) {
-  .com-viajantes header {
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    gap: 0;
-  }
-
-  .com-viajantes #evento-data {
-    grid-area: 2 / 1 / auto / -1;
-  }
-
-  .com-viajantes .tempo,
-  .com-viajantes:has(.viajantes [aria-pressed='true']) #evento-seguir {
-    display: none;
-  }
-}
-
-/* Celular com a letra muito ampliada: as eras ocupam duas linhas. */
-@media (max-width: 19.5rem) {
   .eras {
-    flex-wrap: wrap;
+    padding-top: 8.3rem;
   }
 
-  .eras label {
-    flex: 1 0 auto;
-  }
-}
-
-/* Com um evento aberto, a ajuda encolhe; se nem assim couber, o rodapé rola em vez de sair da tela. */
-@media (max-width: 35.99rem) {
-  .rodape:has(.ajuda[open]):has(.reprodutor:not([hidden])) {
-    max-height: calc(100dvh - var(--alto-cabecalho, 11rem));
-    overflow-y: auto;
-    pointer-events: auto;
+  .era {
+    --meio: 4.4rem;
+    position: static;
+    flex: 1 1 0;
+    height: auto;
   }
 
-  .rodape:has(.reprodutor:not([hidden])) .ajuda-texto {
-    max-height: max(8rem, calc(100dvh - var(--alto-cabecalho, 11rem) - 23rem));
+  .era:has(:checked) {
+    flex-grow: 1.35;
   }
-}
 
-@media (max-width: 22rem) {
-  /* O idioma vira uma sigla, para a árvore caber ao lado do título. */
-  .topo:has(.para-arvore) .idioma span {
+  .era label {
+    position: relative;
+    inset: auto;
+    display: block;
+    min-height: 44px;
+    padding-top: 0.75rem;
+  }
+
+  .era label::before {
+    top: 3px;
+  }
+
+  .era :is(.longo, .curto),
+  .era:has(:checked) .longo {
+    position: static;
+    font-size: 1rem;
+  }
+
+  .era:has(:checked) :is(.longo, .curto) {
+    font-size: 1.25rem;
+    line-height: 1.1;
+  }
+
+  .era ol {
+    --bordas: 2rem;
+    inset: 0 calc(-1 * var(--margem-direita)) auto calc(-1 * var(--margem-esquerda));
+    height: 8.1rem;
+    padding: 0 var(--bordas);
+    overflow: auto hidden;
+    scrollbar-width: none;
+    /* As pontas esmaecem: há mais eventos para os lados. */
+    mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+  }
+
+  .era li {
+    flex: 1 0 6.4rem;
+  }
+
+  .era li::before {
+    content: '';
     position: absolute;
-    clip-path: inset(50%);
+    top: calc(var(--meio) - 1px);
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--cor);
   }
 
-  .topo:has(.para-arvore) .idioma::after {
-    content: attr(data-curto);
-    content: attr(data-curto) / '';
+  /* Nas pontas, o nome não pode passar da faixa que rola. */
+  .era li:is(:first-child, :last-child) {
+    flex-basis: 8.4rem;
   }
 
-  .escolhas {
-    gap: 8px 5px;
-  }
-
-  .eras span,
-  .eventos summary,
-  .criaturas,
-  .som {
-    padding-inline: 0.35rem;
+  .era li:is(:first-child, :last-child) span {
+    max-width: calc(100cqw + 2.4rem);
   }
 }
 
-/* Celular deitado: título e botões em uma linha, evento à esquerda e mapa à direita.
-   A mesma condição está em PAINEL_LATERAL, em js/main.js. */
-@media (max-height: 30rem) and (min-width: 36rem) {
-  :root {
-    --margem: 12px;
-    --alto-cabecalho: 5rem;
+/* Janela pequena: com o painel aberto, a altura da faixa de eventos vai para ele. */
+@media (max-width: 71.99rem) and (max-height: 43rem) {
+  .hud:has(.painel:not([hidden])) .eras {
+    padding-top: 0;
   }
 
-  .cabecalho {
-    display: flex;
-    align-items: center;
-  }
-
-  .titulo {
-    font-size: 1.2rem;
-  }
-
-  /* O idioma e a árvore ficam juntos embaixo do título. */
-  .topo:has(.para-arvore) {
-    column-gap: 0.8rem;
-    max-width: 11rem;
-  }
-
-  .escolhas {
-    flex-wrap: nowrap;
-  }
-
-  /* Se faltar largura, só as eras encolhem, em duas linhas. */
-  .escolhas > :not(.eras) {
-    flex: none;
-  }
-
-  .eras span,
-  .eventos summary,
-  .criaturas,
-  .som {
-    padding-inline: 0.6rem;
-    font-size: 0.94rem;
-  }
-
-  .eventos-menu {
-    right: -1px;
-    left: auto;
-  }
-
-  .rodape,
-  .rodape:has(.reprodutor:not([hidden])) {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 8px;
-  }
-
-  .rodape > .reprodutor {
-    order: -1;
-    flex: 0 1 20rem;
-    margin: 0;
-  }
-
-  .rodape > .ajuda {
-    margin-left: auto;
-  }
-
-  .rodape > .controles {
-    margin-left: 0;
-  }
-
-  .ajuda-texto {
-    max-height: calc(100dvh - var(--alto-cabecalho) - 4rem);
-  }
-
-  .viajantes {
-    max-height: calc(100dvh - 15.9rem);
-    overflow-y: auto;
-  }
-
-  #evento-texto {
-    min-height: min(7em, 100dvh - 14.9rem);
-    max-height: calc(100dvh - 14.9rem);
-    overflow-y: auto;
-  }
-
-  .reprodutor:has(.sequencia:not([hidden])) #evento-texto {
-    min-height: min(4.2em, 100dvh - 17.8rem);
-    max-height: calc(100dvh - 17.8rem);
-  }
-
-  /* Sem altura para os dois, os nomes tomam o lugar do texto. */
-  .reprodutor:has(.personagens[open]) :is(#evento-texto, .viajantes) {
+  .hud:has(.painel:not([hidden])) .era ol {
     display: none;
+  }
+}
+
+/* ---------- tela estreita em pé: o painel sobe de baixo, no lugar dos eventos da era ---------- */
+
+/* O contrário desta condição está em PAINEL_LATERAL, em js/main.js. */
+@media (max-width: 51.99rem) and (min-height: 30.01rem), (max-width: 35.99rem) {
+  .hud {
+    grid-template:
+      'topo' auto
+      '.' minmax(0, 1fr)
+      'painel' auto
+      'base' auto / minmax(0, 1fr);
+  }
+
+  .painel {
+    max-height: none;
+    padding-block: 0;
+    overflow: visible;
+  }
+
+  .painel::before {
+    position: absolute;
+    inset: -4.5rem calc(-1 * var(--margem-direita)) -12rem calc(-1 * var(--margem-esquerda)); /* até embaixo do fio das eras */
+    width: auto;
+    background: linear-gradient(transparent, rgb(var(--noite) / 82%) 4.5rem, rgb(var(--noite) / 90%));
+  }
+
+  .ficha > .ficha-corpo {
+    max-height: 30dvh;
   }
 
   .personagens ul {
-    max-height: calc(100dvh - 15.6rem);
+    max-height: 20dvh;
+    overflow-y: auto;
   }
 
-  .reprodutor:has(.sequencia:not([hidden])) .personagens ul {
-    max-height: calc(100dvh - 18.5rem);
+  #evento-texto {
+    min-height: 5.8em;
+    margin-top: 0.4rem;
   }
 
-  #evento-seguir[aria-pressed='true']:not(:focus) {
+  .reprodutor .viajantes button {
+    min-height: 3rem;
+  }
+
+  .hud:has(.painel:not([hidden])) .eras {
+    padding-top: 0;
+  }
+
+  .hud:has(.painel:not([hidden])) .era ol {
+    display: none;
+  }
+
+  .hud:has(.painel:not([hidden]))::after {
     display: none;
   }
 }
 
-/* Deitado e estreito: sem espaço para o título na mesma linha. */
-@media (max-height: 30rem) and (min-width: 36rem) and (max-width: 52rem) {
-  .cabecalho,
-  .escolhas {
-    gap: 5px;
+/* Os menus se alinham à borda, e não ao botão, para não sair da tela. */
+@media (max-width: 62rem) {
+  .hud :is(.cabecalho, .botoes) {
+    position: relative;
   }
 
-  .eras span,
-  .eventos summary,
-  .criaturas,
-  .som {
-    padding-inline: 0.4rem;
-  }
-
-  .titulo {
-    position: absolute;
-    clip-path: inset(50%);
-  }
-
-  .topo:has(.para-arvore) {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .topo:has(.para-arvore) a {
-    min-height: 24px;
-    margin: 0;
+  .hud .busca {
+    position: static;
   }
 }
 
-/* Nas telas baixas e estreitas, o idioma vira uma sigla. */
-@media (max-height: 30rem) and (max-width: 52rem) {
+/* ---------- celular em pé: título em uma linha e ícones em outra ---------- */
+
+@media (max-width: 35.99rem) {
+  .cabecalho {
+    flex-wrap: wrap;
+  }
+
+  .hud .titulo {
+    flex: 1 0 100%;
+    font-size: 1.5rem;
+  }
+
+  .hud .escolhas {
+    flex: 1;
+    justify-content: space-between;
+    gap: 0;
+    margin-inline: -0.7rem;
+  }
+
+  .hud .escolhas > :last-child {
+    margin-right: 0;
+  }
+
+  /* Só a árvore e o idioma ficam com o nome. */
+  .escolhas :is(.busca summary, .criaturas, .som) span {
+    display: none;
+  }
+
+  .hud .busca .eventos-menu {
+    left: 0;
+  }
+
+  .hud .botoes > details {
+    position: static;
+  }
+
+  .era .longo {
+    position: absolute !important;
+    clip-path: inset(50%);
+  }
+
+  .era .curto {
+    display: block;
+  }
+
+  .controles [data-acao='mapa-todo'] span {
+    display: none;
+  }
+
+  .hud .controles button {
+    padding-inline: 0.4rem;
+  }
+}
+
+/* Tela muito pequena, ou página muito ampliada. */
+@media (max-width: 22rem) {
   .idioma span {
     position: absolute;
     clip-path: inset(50%);
@@ -1390,86 +1485,220 @@ summary:focus-visible {
     content: attr(data-curto);
     content: attr(data-curto) / '';
   }
+
+  .era .curto {
+    font-size: 0.94rem;
+  }
+
+  .hud :is(.escolhas > a, summary) {
+    padding-inline: 0.5rem;
+  }
 }
 
-/* Tela muito pequena, ou página muito ampliada: o rodapé rola em vez de cobrir o topo. */
-@media (max-height: 30rem) and (max-width: 35.99rem) {
-  /* Sem o título, o idioma fica depois dos botões, e não em uma linha só dele. */
-  .cabecalho {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+/* ---------- pouca altura: só uma linha em cima e uma embaixo; os eventos ficam no menu ---------- */
+
+@media (max-height: 30rem) {
+  .hud {
+    row-gap: 0.2rem;
   }
 
-  .escolhas {
-    display: contents;
+  .hud::before {
+    height: 5.5rem;
   }
 
-  .topo {
-    order: 1;
-    padding-inline: 0.4rem;
-  }
-
-  .idioma,
-  .para-arvore {
-    margin-block: 0;
-  }
-
-  @media (max-width: 22rem) {
-    .cabecalho {
-      gap: 8px 4px;
-    }
-
-    .topo {
-      padding: 0;
-      font-size: 0.85rem;
-    }
-  }
-
-  :root {
-    --alto-cabecalho: 8.5rem;
-  }
-
-  @media (max-width: 22rem) {
-    :root {
-      --alto-cabecalho: 11rem; /* o idioma e a árvore ocupam mais uma linha */
-    }
+  .hud::after {
+    height: 7rem;
   }
 
   .titulo {
-    position: absolute;
+    font-size: 1.35rem;
+  }
+
+  .hud .rodape {
+    position: relative;
+    display: flex;
+    align-items: end;
+    gap: 0.25rem;
+  }
+
+  .botoes {
+    display: contents;
+  }
+
+  .hud .eras {
+    flex: 1;
+    order: 1;
+    padding-top: 0;
+  }
+
+  .hud .controles {
+    order: 2;
+    margin-left: 0;
+  }
+
+  .era {
+    position: static;
+    flex: 1 1 0;
+    height: auto;
+  }
+
+  .era label {
+    position: relative;
+    inset: auto;
+    display: block;
+    min-height: 40px;
+    padding-top: 0.7rem;
+  }
+
+  .era label::before {
+    top: 3px;
+  }
+
+  .hud .era ol {
+    display: none;
+  }
+
+  .era .longo {
+    position: absolute !important;
     clip-path: inset(50%);
   }
 
-  .rodape {
-    max-height: calc(100dvh - var(--alto-cabecalho));
-    overflow-y: auto;
-    pointer-events: auto;
+  .era .curto {
+    display: block;
   }
 
-  .rodape > .reprodutor {
-    order: -1;
+  .controles [data-acao='mapa-todo'] span {
+    display: none;
   }
 
-  .ajuda-texto {
-    max-height: none;
+  .painel {
+    padding-top: 0;
+  }
+
+  .hud .painel {
+    grid-template-columns: none;
+  }
+
+  .hud .painel h2 {
+    font-size: 1.35rem;
   }
 
   #evento-texto {
     min-height: 0;
+    margin-top: 0.3rem;
+  }
+
+  .hud :is(.para-cima .eventos-menu, .ajuda-texto) {
+    max-height: calc(100dvh - 4.5rem);
+  }
+
+  .hud .busca .eventos-menu {
+    max-height: calc(100dvh - 4.5rem);
   }
 }
 
-/* Cores forçadas pelo sistema (alto contraste): fundos somem, então o estado vira contorno. */
+/* Celular deitado: painel mais estreito. */
+@media (max-height: 30rem) and (min-width: 36rem) {
+  .hud {
+    grid-template-columns: minmax(0, 1fr) clamp(15rem, 42vw, 21rem);
+  }
+
+  .painel::before {
+    width: calc(clamp(15rem, 42vw, 21rem) + var(--margem-direita) + 5rem);
+  }
+
+  .escolhas :is(.busca summary, .criaturas, .som) span {
+    display: none;
+  }
+}
+
+/* Baixa e estreita ao mesmo tempo: o painel cobre o mapa e rola. */
+@media (max-height: 30rem) and (max-width: 35.99rem) {
+  .hud .titulo {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .hud {
+    grid-template: 'topo' auto 'painel' minmax(0, 1fr) 'base' auto / minmax(0, 1fr);
+  }
+
+  .hud:has(.painel:not([hidden]))::after {
+    display: block;
+    height: 8rem;
+  }
+
+  .hud .painel {
+    align-self: end;
+    max-height: 100%;
+    padding: 0.5rem 0.9rem;
+    overflow-y: auto;
+    background: rgb(var(--noite) / 92%);
+  }
+
+  .hud .painel::before {
+    display: none;
+  }
+
+  .ficha > .ficha-corpo {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .hud .rodape {
+    flex-wrap: wrap;
+  }
+
+  .hud :is(.para-cima .eventos-menu, .ajuda-texto) {
+    max-height: calc(100dvh - 8rem);
+  }
+
+  .hud .eras {
+    flex: 1 0 100%;
+    order: -1;
+  }
+
+  .hud .controles {
+    margin-left: auto;
+  }
+}
+
+/* Cores forçadas pelo sistema (alto contraste): os véus somem, então o texto ganha fundo e o estado vira contorno. */
 @media (forced-colors: active) {
-  .eras input:checked + span,
-  .eventos-menu button[aria-current] {
+  .titulo,
+  .escolhas,
+  .rodape,
+  .painel {
+    background: Canvas;
+  }
+
+  .hud::before,
+  .hud::after,
+  .painel::before {
+    display: none;
+  }
+
+  .era label::before,
+  .era li::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .era:has(:checked) label::before,
+  .era li button[aria-current]::before,
+  .marcos .passado {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .eventos-menu button[aria-current],
+  #busca-lista li[aria-selected='true'] {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
   }
 
-  .barra input::-webkit-slider-runnable-track {
+  .barra::before {
     forced-color-adjust: none;
     background: CanvasText;
   }
@@ -1480,17 +1709,7 @@ summary:focus-visible {
     border-color: Highlight;
   }
 
-  .barra input::-moz-range-track,
-  .barra input::-moz-range-progress {
-    forced-color-adjust: none;
-    background: CanvasText;
-  }
-
   .eventos-menu button[aria-current]:focus-visible {
     outline-color: HighlightText;
-  }
-
-  .marcos i {
-    background: CanvasText;
   }
 }

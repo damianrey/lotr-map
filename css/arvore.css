@@ -35,32 +35,109 @@
   cursor: pointer;
 }
 
-/* As caixas somem aos poucos atrás do título. */
+/* As caixas somem aos poucos atrás do título e dos botões. */
 .pagina-arvore .mapa::before {
   content: '';
   position: absolute;
   inset: 0 0 auto;
-  height: 6rem;
+  height: 9.5rem;
   pointer-events: none;
-  background: linear-gradient(var(--fundo) 45%, transparent);
+  background: linear-gradient(var(--fundo) 68%, transparent);
 }
 
-.ir-ao-mapa {
+.pagina-arvore .cabecalho {
+  position: fixed;
+  top: var(--margem-topo);
+  left: var(--margem-esquerda);
+  z-index: 1; /* os menus abrem por cima do rodapé */
+  display: block;
+  max-width: calc(100vw - var(--margem-esquerda) - var(--margem-direita));
+  pointer-events: none;
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.2rem;
+}
+
+.pagina-arvore .idioma {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -6px;
+  color: inherit;
+  pointer-events: auto;
+  text-underline-offset: 0.2em;
+}
+
+.pagina-arvore .idioma:hover {
+  color: var(--destaque);
+}
+
+.pagina-arvore .escolhas {
+  flex-wrap: wrap;
+  margin-left: -0.7rem;
+}
+
+.pagina-arvore .escolhas > :last-child {
+  margin-right: 0;
+}
+
+.pagina-arvore :is(.ir-ao-mapa, .eventos summary, .ajuda summary) {
   display: flex;
   align-items: center;
-  min-height: 46px;
-  padding: 0 0.9rem;
-  background: var(--papel);
-  border: 1px solid var(--tinta);
-  border-radius: 3px;
-  box-shadow: var(--sombra);
-  color: inherit;
-  text-decoration: none;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.7rem;
+  border-radius: 4px;
+  list-style: none;
+  cursor: pointer;
   pointer-events: auto;
 }
 
-.ir-ao-mapa:hover {
+.pagina-arvore summary::-webkit-details-marker {
+  display: none;
+}
+
+.pagina-arvore .eventos-menu {
+  pointer-events: auto;
+}
+
+.pagina-arvore :is(.ir-ao-mapa, .eventos summary, .ajuda summary):hover,
+.pagina-arvore .eventos[open] > summary {
   color: var(--destaque);
+}
+
+/* Embaixo não há véu: os botões ficam sobre papel, por causa das caixas da árvore. */
+.pagina-arvore .rodape {
+  position: fixed;
+  right: var(--margem-direita);
+  bottom: max(var(--margem), env(safe-area-inset-bottom));
+  left: var(--margem-esquerda);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  pointer-events: none;
+  text-shadow: none;
+}
+
+.pagina-arvore .rodape > * {
+  background: var(--papel);
+  border-radius: 4px;
+  box-shadow: var(--sombra);
+  pointer-events: auto;
+}
+
+.pagina-arvore .ajuda {
+  max-width: min(23rem, calc(100vw - 2 * var(--margem)));
+}
+
+.pagina-arvore .ajuda-texto {
+  max-height: calc(100dvh - var(--alto-cabecalho, 11rem) - 8.5rem);
+  overflow-y: auto;
 }
 
 /* Os botões ficam à esquerda: a direita é do cartão. */
@@ -86,7 +163,10 @@
   flex-direction: column;
   width: 23rem;
   max-height: calc(100dvh - 2 * var(--margem));
-  padding-bottom: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--papel);
+  border-radius: 4px;
+  box-shadow: var(--sombra);
 }
 
 .cartao header {
@@ -100,13 +180,14 @@
 }
 
 #cartao-fechar {
-  margin: -0.5rem -0.8rem -0.6rem -0.7rem;
+  margin-right: -0.8rem;
 }
 
 .cartao .ficha-corpo {
   flex: 0 1 auto;
   min-height: 0;
   max-height: none;
+  overflow-y: auto;
   margin-inline: -0.9rem;
   padding-inline: 0.9rem;
 }
@@ -198,7 +279,7 @@
   margin: 0.6rem 0 0;
   padding: 0.45rem 0.7rem;
   border: 1px solid var(--tinta-suave);
-  border-radius: 3px;
+  border-radius: 4px;
   font-size: 0.94rem;
 }
 
@@ -209,6 +290,17 @@
 /* Em tela pequena o cartão alcança os botões: o painel aberto fica por cima dele. */
 .pagina-arvore .cabecalho:has(.eventos[open]) {
   z-index: 2;
+}
+
+/* Em tela média ou celular em pé, os menus abrem alinhados à barra, para não passar da borda direita. */
+@media (max-width: 62rem) and (min-height: 30.01rem), (max-width: 35.99rem) {
+  .pagina-arvore .escolhas {
+    position: relative;
+  }
+
+  .pagina-arvore .eventos {
+    position: static;
+  }
 }
 
 /* ---------- celular ---------- */
@@ -245,23 +337,12 @@
 /* Sem as setas, os cinco botões cabem em uma linha. */
 @media (max-width: 34rem) {
   .pagina-arvore .escolhas {
-    gap: 6px;
+    gap: 0;
+    margin-left: -0.5rem;
   }
 
-  .ir-ao-mapa,
-  .pagina-arvore .eventos summary {
-    padding-inline: 0.55rem;
-    font-size: 0.94rem;
-  }
-
-  .pagina-arvore .eventos summary {
-    display: flex;
-    align-items: center;
-    list-style: none;
-  }
-
-  .pagina-arvore .eventos summary::-webkit-details-marker {
-    display: none;
+  .pagina-arvore :is(.ir-ao-mapa, .eventos summary) {
+    padding-inline: 0.5rem;
   }
 }
 
@@ -273,7 +354,7 @@
   /* Os botões ficam à esquerda, ao contrário do mapa: só a lista, o último, abre para a esquerda. */
   .pagina-arvore .eventos:not(.lista) .eventos-menu {
     right: auto;
-    left: -1px;
+    left: 0;
   }
 }
 
@@ -297,7 +378,7 @@
   margin-left: 0.25rem;
   padding-inline: 0.35rem;
   background: var(--destaque);
-  border-radius: 3px;
+  border-radius: 4px;
   color: var(--papel);
   font-size: 0.9rem;
   text-align: center;
@@ -320,7 +401,7 @@
   gap: 0.5rem;
   padding-inline: 0.7rem;
   border: 1px solid var(--tinta-suave);
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 .opcoes button[aria-pressed='true'] {
@@ -346,7 +427,7 @@
   padding: 0 0.5rem;
   background: var(--papel);
   border: 1px solid var(--tinta-suave);
-  border-radius: 3px;
+  border-radius: 4px;
   color: inherit;
   font: inherit;
 }
@@ -492,8 +573,7 @@
   bottom: max(var(--margem), env(safe-area-inset-bottom));
   width: 13rem;
   background: var(--papel);
-  border: 1px solid var(--tinta);
-  border-radius: 3px;
+  border-radius: 4px;
   box-shadow: var(--sombra);
   cursor: pointer;
   touch-action: none;

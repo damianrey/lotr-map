@@ -46,7 +46,7 @@ const TEMAS = {
       serra: '#f3d6b2',
       mata: '#d3e8b9',
       agua: '#d2ebe4',
-      escolhido: '#ff9aa2',
+      escolhido: '#ffd987',
       halo: 'rgb(27 22 17 / 86%)',
       haloAgua: 'rgb(16 38 48 / 86%)',
     },
@@ -157,6 +157,7 @@ export function listarLugares(lugares, era, criaturas = []) {
 export function ligarEras(eraInicial, aoMudar) {
   const eras = document.getElementById('eras');
   const marcar = (era) => {
+    document.body.dataset.era = era; // a cor da interface, no CSS
     eras.querySelector(`input[value="${era}"]`).checked = true;
   };
   marcar(eraInicial);
@@ -210,7 +211,7 @@ export function ligarPainelDoEvento(reprodutor, aoTrocar) {
     viajantes.hidden = !diario;
     for (const botao of dias) botao.hidden = !diario;
     viajantes.replaceChildren(...(evento.viajantes ?? []).map(criarViajante));
-    // Riscos na barra: o começo de cada etapa ou de cada mês.
+    // Losangos na barra: o começo de cada etapa ou de cada mês.
     const inicios = diario
       ? diario.meses.map(diario.tempoDe)
       : evento.etapas.filter((etapa) => etapa.texto).map(({ inicio }) => inicio);
@@ -218,6 +219,7 @@ export function ligarPainelDoEvento(reprodutor, aoTrocar) {
       ...inicios.map((inicio) => {
         const marco = document.createElement('i');
         marco.style.setProperty('--em', inicio / evento.duracao);
+        marco.dataset.inicio = inicio;
         return marco;
       }),
     );
@@ -281,7 +283,8 @@ export function ligarPainelDoEvento(reprodutor, aoTrocar) {
     if (tocar.getAttribute('aria-label') !== rotulo) tocar.setAttribute('aria-label', rotulo);
     tocar.classList.toggle('tocando', estado.tocando);
     barra.value = estado.tempo;
-    barra.style.setProperty('--em', estado.tempo / evento.duracao);
+    barra.parentElement.style.setProperty('--em', estado.tempo / evento.duracao);
+    for (const marco of marcos.children) marco.classList.toggle('passado', Number(marco.dataset.inicio) <= estado.tempo);
     const { curto, longo } = evento.diario
       ? escreverDia(estado)
       : { curto: `${relogio(estado.tempo)} / ${relogio(evento.duracao)}`, longo: t('{n} de {total}', { n: relogio(estado.tempo), total: relogio(evento.duracao) }) };
@@ -316,6 +319,45 @@ export function ligarPainelDoEvento(reprodutor, aoTrocar) {
   });
 
   return { abrir };
+}
+
+/* ---------- traço entre a ficha e o lugar ---------- */
+
+const INCLINACAO_DO_TRACO = 0.45; // quanto o trecho inclinado anda de lado para cada pixel de altura
+
+/**
+ * O traço que sai do lugar e chega ao título da ficha. `medir` guarda onde a ficha está, ou null quando ela
+ * não fica ao lado do mapa; `ligar` recebe o ponto do lugar na tela, a cada quadro, ou null.
+ */
+export function criarLigacao() {
+  const desenho = document.getElementById('ligacao');
+  const [traco, ponta] = desenho.children;
+  let chegada = null;
+  let anterior = '';
+  return {
+    medir(painel) {
+      if (!painel) {
+        chegada = null;
+        return;
+      }
+      const titulo = painel.querySelector('h2').getBoundingClientRect();
+      chegada = { x: titulo.left - 12, y: titulo.top + Math.min(titulo.height, 40) / 2 };
+    },
+
+    ligar(ponto) {
+      const livre = chegada && ponto && ponto.x < chegada.x - 24;
+      const { x, y } = livre ? ponto : {};
+      const cotovelo = livre && Math.min(x + Math.abs(y - chegada.y) * INCLINACAO_DO_TRACO, chegada.x - 16);
+      const novo = livre ? `M${x.toFixed(1)} ${y.toFixed(1)}L${cotovelo.toFixed(1)} ${chegada.y}H${chegada.x}` : '';
+      if (novo === anterior) return;
+      anterior = novo;
+      desenho.toggleAttribute('hidden', !novo);
+      if (!novo) return;
+      traco.setAttribute('d', novo);
+      ponta.setAttribute('cx', x);
+      ponta.setAttribute('cy', y);
+    },
+  };
 }
 
 /* ---------- nomes dos lugares ---------- */
@@ -378,6 +420,7 @@ export function criarNomes(tela, lugares, terreno, construcoes, camera, moviment
   let apelidos = {}; // nomes que os lugares têm na época do evento, por id
   let escolhido = null; // id do lugar da ficha aberta
   let naTela = []; // etiquetas escritas no último quadro
+  let cabem = new Set(); // etiquetas de lugares à vista no último quadro, mesmo sem nome escrito
   const ladosMarcas = new Map(); // lado em que cada marca de evento teve o nome escrito
   let ultimo = 0;
 
@@ -661,6 +704,16 @@ export function criarNomes(tela, lugares, terreno, construcoes, camera, moviment
       return (naTela.find(alcanca(0)) ?? naTela.find(alcanca(9)))?.lugar;
     },
 
+    /** Ponto da tela em que está um lugar: a construção, a marca ou o nome da área. null se ele não estiver à vista. */
+    pontoDe(id) {
+      const etiqueta = etiquetas.find(({ lugar }) => lugar.id === id);
+      if (!etiqueta || !cabem.has(etiqueta)) return null;
+      const { tipo, maquete, corpo, caixa: nome, x, y } = etiqueta;
+      if (maquete) return { x: (corpo.x0 + corpo.x1) / 2, y: (corpo.y0 + corpo.y1) / 2 };
+      if (tipo.marca && tipo.marca !== 'nenhuma') return { x, y };
+      return naTela.includes(etiqueta) ? { x: (nome.x0 + nome.x1) / 2, y: nome.y0 - 2 } : null;
+    },
+
     /** Dá prioridade aos lugares dados, em qualquer zoom. O da ficha aberta também muda de cor. */
     destacar(ids = [], daFicha = null) {
       destacados = new Set(ids);
@@ -720,7 +773,7 @@ export function criarNomes(tela, lugares, terreno, construcoes, camera, moviment
       const visiveis = [];
       let escritas = null;
       // Todos são projetados antes: um nome precisa saber onde estão também as maquetes menos importantes.
-      const cabem = new Set(etiquetas.filter(projetar));
+      cabem = new Set(etiquetas.filter(projetar));
       const maquetes = etiquetas.filter((etiqueta) => etiqueta.maquete);
       for (const etiqueta of maquetes) etiqueta.corpo = corpoDaMaquete(etiqueta);
       for (const etiqueta of etiquetas) {

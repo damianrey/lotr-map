@@ -1,4 +1,4 @@
-// Linha do tempo: a lista de eventos de todas as eras e o modo de assistir em sequência.
+// O fio das eras: os eventos da era mostrada, a lista de todos eles e o modo de assistir em sequência.
 
 import { fecharComEsc, NOMES_DAS_ERAS } from './comum.js';
 import { t } from './idioma.js';
@@ -25,13 +25,15 @@ export const emOrdem = (eventos) => [...eventos].sort((a, b) => a.era - b.era);
 const emSequencia = (evento) => !evento.calendario;
 
 /**
- * Monta o menu "Eventos". `aoEscolher(evento)` abre um só; `aoAssistir(evento)` começa a
+ * Põe os eventos no fio das eras e no menu "Eventos". `aoEscolher(evento)` abre um só; `aoAssistir(evento)` começa a
  * sequência por ele. Devolve { marcar, mostrarEra, esperar }.
  */
 export function ligarLinha(eventos, { aoEscolher, aoAssistir }) {
   const menu = document.getElementById('eventos');
   const lista = document.getElementById('eventos-lista');
   const partes = new Map(); // era → parte dela na lista
+  const fio = document.getElementById('eras');
+  const trechos = [...fio.querySelectorAll('ol')]; // um por era, na ordem delas
 
   const escolher = (acao, evento) => () => {
     menu.open = false;
@@ -57,6 +59,7 @@ export function ligarLinha(eventos, { aoEscolher, aoAssistir }) {
     const titulo = criar('h3', nome);
     titulo.id = `eventos-era-${era}`;
     parte.setAttribute('aria-labelledby', titulo.id);
+    parte.style.setProperty('--cor', `var(--era-${era})`);
     topo.append(titulo);
     // A primeira parte já tem o botão "Assistir tudo".
     const primeira = daEra.find(emSequencia);
@@ -64,6 +67,16 @@ export function ligarLinha(eventos, { aoEscolher, aoAssistir }) {
       const assistir = criarBotao(t('Assistir daqui'), escolher(aoAssistir, primeira));
       assistir.setAttribute('aria-label', t('Assistir daqui em sequência: {nome}', { nome }));
       topo.append(assistir);
+    }
+    for (const evento of daEra) {
+      const item = criar('li');
+      const botao = criarBotao('', escolher(aoEscolher, evento));
+      const rotulo = criar('span', evento.titulo);
+      rotulo.append(criar('small', evento.data));
+      botao.append(rotulo);
+      botao.dataset.id = evento.id;
+      item.append(botao);
+      trechos[era].append(item);
     }
     const itens = criar('ol');
     for (const evento of daEra) {
@@ -78,6 +91,11 @@ export function ligarLinha(eventos, { aoEscolher, aoAssistir }) {
     lista.append(parte);
     partes.set(era, parte);
   });
+
+  // Em tela estreita, os eventos da era rolam de lado também com a roda do mouse.
+  for (const trecho of trechos) {
+    trecho.addEventListener('wheel', ({ deltaX, deltaY }) => (trecho.scrollLeft += deltaX ? 0 : deltaY), { passive: true });
+  }
 
   let eraAtual = 0;
   menu.addEventListener('toggle', () => {
@@ -101,9 +119,15 @@ export function ligarLinha(eventos, { aoEscolher, aoAssistir }) {
   return {
     /** Destaca o evento aberto, ou nenhum. */
     marcar(evento) {
-      for (const botao of lista.querySelectorAll('[data-id]')) {
-        if (botao.dataset.id === evento?.id) botao.setAttribute('aria-current', 'true');
-        else botao.removeAttribute('aria-current');
+      for (const botao of [lista, fio].flatMap((parte) => [...parte.querySelectorAll('[data-id]')])) {
+        if (botao.dataset.id !== evento?.id) {
+          botao.removeAttribute('aria-current');
+          continue;
+        }
+        botao.setAttribute('aria-current', 'true');
+        // Em tela estreita, os eventos da era rolam de lado.
+        const trecho = botao.closest('#eras ol');
+        if (trecho) trecho.scrollLeft = botao.parentElement.offsetLeft - (trecho.clientWidth - botao.clientWidth) / 2;
       }
     },
 
@@ -111,9 +135,10 @@ export function ligarLinha(eventos, { aoEscolher, aoAssistir }) {
       eraAtual = era;
     },
 
-    /** Trava a lista enquanto a era escolhida ainda está sendo baixada. */
+    /** Trava os eventos enquanto a era escolhida ainda está sendo baixada. */
     esperar(sim) {
       menu.inert = sim;
+      for (const trecho of trechos) trecho.inert = sim;
     },
   };
 }

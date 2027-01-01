@@ -1,6 +1,10 @@
 {
   "interface": {
-    "Mapa 3D das Eras": "3D Map of the Ages",
+    "Das Árvores ao Anel": "From the Trees to the Ring",
+    "Árvores": "Trees",
+    "Primeira": "First",
+    "Segunda": "Second",
+    "Terceira": "Third",
     "Mapa 3D interativo da Terra-média e de Aman, dos Anos das Árvores à Terceira Era. Projeto de fã, gratuito.": "Interactive 3D map of Middle-earth and Aman, from the Years of the Trees to the Third Age. A free fan project.",
     "Era mostrada no mapa": "Age shown on the map",
     "Anos das Árvores": "Years of the Trees",

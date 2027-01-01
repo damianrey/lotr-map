@@ -10,6 +10,7 @@ import { noite } from './materiais.js';
 import { conferirEvento, criarReprodutor } from './animacoes.js';
 import {
   acompanharTema,
+  criarLigacao,
   criarNomes,
   esconderAviso,
   ligarControles,
@@ -33,7 +34,7 @@ const RESPIRO = 10; // pixels entre o mapa e a interface
 const ABERTURA_DA_ERA = 2.6; // segundos com o nome da era na tela, quando a sequência muda de era
 const DURACAO_TROCA = 1.5; // segundos para uma terra afundar ou se erguer
 const FALTOU_MAPA = 'Não foi possível baixar o mapa dessa era. Verifique a conexão e escolha a era de novo.';
-const PAINEL_LATERAL = matchMedia('(max-height: 30rem) and (min-width: 36rem)'); // celular deitado, como no CSS
+const PAINEL_LATERAL = matchMedia('(min-width: 52rem), (max-height: 30rem) and (min-width: 36rem)'); // como no CSS
 
 const proximoQuadro = () => new Promise((pronto) => requestAnimationFrame(pronto));
 
@@ -299,30 +300,34 @@ async function iniciar() {
     precisaDesenhar = true;
   });
 
-  const [cabecalho, controles, painelEvento, painelFicha, ajuda, menuEventos, menuBusca] = [
+  const [cabecalho, titulo, escolhas, rodape, painelEvento, painelFicha, ajuda, menuEventos, menuBusca] = [
     'cabecalho',
-    'controles',
+    'titulo',
+    'escolhas',
+    'rodape',
     'reprodutor',
     'ficha',
     'ajuda',
     'eventos-menu',
     'busca-menu',
   ].map((id) => document.getElementById(id));
+  const textoDaAjuda = ajuda.lastElementChild;
+  const ligacao = criarLigacao();
   // Avisa a câmera e os nomes de quanto da tela a interface ocupa.
   const medirInterface = () => {
     const { clientWidth: largura, clientHeight: altura } = recipiente;
     if (!largura || !altura) return;
-    // Com o celular deitado, o evento ou a ficha fica à esquerda e o mapa usa o resto da largura.
+    // Em tela larga ou com o celular deitado, o evento ou a ficha fica à direita e o mapa usa o resto da largura.
     const painel = [painelEvento, painelFicha].find((p) => !p.hidden);
     const aoLado = PAINEL_LATERAL.matches && painel;
-    const embaixo = aoLado || !painel ? [controles] : [controles, painel];
-    const base = Math.min(...embaixo.map((p) => p.getBoundingClientRect().top));
+    const base = (aoLado || !painel ? rodape : painel).getBoundingClientRect().top;
     camera.redimensionar(largura, altura, {
       topo: Math.min(cabecalho.getBoundingClientRect().bottom + RESPIRO, altura * 0.3),
       base: Math.min(altura - base + RESPIRO, altura * 0.42),
-      esquerda: aoLado ? painel.getBoundingClientRect().right : 0,
+      direita: aoLado ? largura - painel.getBoundingClientRect().left + RESPIRO : 0,
     });
-    nomes.definirObstaculos([cabecalho, controles, painelEvento, painelFicha, ajuda, menuEventos, menuBusca]);
+    nomes.definirObstaculos([titulo, escolhas, rodape, painelEvento, painelFicha, textoDaAjuda, menuEventos, menuBusca]);
+    ligacao.medir(aoLado && painel === painelFicha ? painelFicha : null);
     precisaDesenhar = true;
   };
 
@@ -520,8 +525,8 @@ async function iniciar() {
   };
   new ResizeObserver(redimensionar).observe(recipiente);
   const observadorPaineis = new ResizeObserver(medirInterface);
-  for (const painel of [cabecalho, painelEvento, painelFicha, ajuda, menuEventos, menuBusca]) observadorPaineis.observe(painel);
-  for (const id of ['eventos', 'busca']) document.getElementById(id).addEventListener('toggle', medirInterface);
+  for (const painel of [cabecalho, rodape, painelEvento, painelFicha, textoDaAjuda, menuEventos, menuBusca]) observadorPaineis.observe(painel);
+  for (const id of ['ajuda', 'eventos', 'busca']) document.getElementById(id).addEventListener('toggle', medirInterface);
   // Trocar de monitor pode mudar a densidade sem mudar o tamanho da janela.
   const vigiarDensidade = () =>
     matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => (redimensionar(), vigiarDensidade()), { once: true });
@@ -573,7 +578,10 @@ async function iniciar() {
       renderizador.render(cena, camera.camera);
     }
     if (!cameraMudou && !relevoMudou && !eventoMudou) criaturas.adiantar();
-    if (cenaMudou || nomesSurgindo) nomesSurgindo = nomes.desenhar(agora, marcas, marcasCriaturas);
+    if (cenaMudou || nomesSurgindo) {
+      nomesSurgindo = nomes.desenhar(agora, marcas, marcasCriaturas);
+      ligacao.ligar(ficha.lugar ? nomes.pontoDe(ficha.lugar.id) : null);
+    }
   });
 
   if (!inteira) setTimeout(() => mostrarAviso(FALTOU_MAPA, 8));

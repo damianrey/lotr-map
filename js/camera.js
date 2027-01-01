@@ -56,8 +56,9 @@ export function criarCamera(elemento, terreno, movimentoReduzido) {
   const tela = { largura: 1, altura: 1 };
   let transicao = null;
   let seguimento = null; // vista de um evento que a câmera acompanha
-  let livre = { meio: 0, metade: 1, esquerda: 0 }; // área sem interface: faixa vertical de -1 a 1, e parte da largura ocupada à esquerda
-  let desvio = 0; // quanto a imagem está deslocada para a direita, para sair de trás de um painel lateral
+  // Área sem interface: faixa vertical de -1 a 1, e parte da largura tomada por um painel, negativa se ele fica à direita.
+  let livre = { meio: 0, metade: 1, lado: 0 };
+  let desvio = 0; // quanto a imagem está deslocada para sair de trás do painel; negativo, para a esquerda
   let vistaInteira = true; // enquanto for verdade, redimensionar reenquadra o mapa
 
   function medirMapa() {
@@ -112,8 +113,8 @@ export function criarCamera(elemento, terreno, movimentoReduzido) {
       giro: 0,
     };
     const sonda = camera.clone();
-    deslocarImagem(sonda, livre.esquerda);
-    const larguraLivre = 1 - livre.esquerda;
+    deslocarImagem(sonda, livre.lado);
+    const larguraLivre = 1 - Math.abs(livre.lado);
     const medir = (distancia) => {
       sonda.position
         .setFromSpherical(esfera.set(distancia, pose.inclinacao, pose.giro))
@@ -123,7 +124,7 @@ export function criarCamera(elemento, terreno, movimentoReduzido) {
       const pontos = cantos.map(([a, b]) => vetor.set(a, 0, b).project(sonda).clone());
       const ys = pontos.map((p) => p.y);
       return {
-        largura: Math.max(...pontos.map((p) => Math.abs(p.x - livre.esquerda))),
+        largura: Math.max(...pontos.map((p) => Math.abs(p.x - livre.lado))),
         meio: (Math.max(...ys) + Math.min(...ys)) / 2,
         altura: (Math.max(...ys) - Math.min(...ys)) / 2,
       };
@@ -195,7 +196,7 @@ export function criarCamera(elemento, terreno, movimentoReduzido) {
     const alvo = terreno.paraCena(x, y);
     // Em tela estreita ou com pouca altura livre, afasta para caber o mesmo trecho do mapa.
     const longe = Math.min(
-      distancia * limitar(Math.max(1 / (camera.aspect * (1 - livre.esquerda)), FAIXA_CONFORTAVEL / livre.metade), 1, 2.2),
+      distancia * limitar(Math.max(1 / (camera.aspect * (1 - Math.abs(livre.lado))), FAIXA_CONFORTAVEL / livre.metade), 1, 2.2),
       controles.maxDistance,
     );
     return centrar({ alvo, distancia: longe, inclinacao, giro });
@@ -337,9 +338,9 @@ export function criarCamera(elemento, terreno, movimentoReduzido) {
 
     /** Avança um quadro. Devolve true se a câmera mudou e a cena precisa ser redesenhada. */
     atualizar(agora, dt) {
-      const falta = livre.esquerda - desvio;
+      const falta = livre.lado - desvio;
       if (falta) {
-        desvio = movimentoReduzido.matches || Math.abs(falta) < 0.002 ? livre.esquerda : desvio + falta * Math.min(1, dt * 5);
+        desvio = movimentoReduzido.matches || Math.abs(falta) < 0.002 ? livre.lado : desvio + falta * Math.min(1, dt * 5);
         deslocarImagem(camera, desvio);
       }
       if (transicao) avancarTransicao(agora);
@@ -358,9 +359,9 @@ export function criarCamera(elemento, terreno, movimentoReduzido) {
       return mudou;
     },
 
-    /** `topo`, `base` e `esquerda`: pixels ocupados pela interface, que as vistas evitam. */
-    redimensionar(largura, altura, { topo = 0, base = 0, esquerda = 0 } = {}) {
-      livre = { meio: (base - topo) / altura, metade: 1 - (topo + base) / altura, esquerda: esquerda / largura };
+    /** `topo`, `base` e `direita`: pixels ocupados pela interface, que as vistas evitam. */
+    redimensionar(largura, altura, { topo = 0, base = 0, direita = 0 } = {}) {
+      livre = { meio: (base - topo) / altura, metade: 1 - (topo + base) / altura, lado: -direita / largura };
       Object.assign(tela, { largura, altura });
       camera.aspect = largura / altura;
       deslocarImagem(camera, desvio);

@@ -1,6 +1,6 @@
 <div align="center">
 
-# Mapa 3D das Eras
+# Das Árvores ao Anel
 
 Mapa 3D interativo da Terra-média e de Aman, em relevo realista, dos Anos das Árvores à Terceira Era.
 
@@ -11,7 +11,7 @@ Mapa 3D interativo da Terra-média e de Aman, em relevo realista, dos Anos das �
 <a href="https://damianrey.github.io/lotr-map/">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/mapa-escuro.jpg">
-<img src="docs/imagens/mapa-claro.jpg" alt="O mapa da Terceira Era em relevo realista, com o seletor de eras e os botões de busca, eventos, criaturas e som">
+<img src="docs/imagens/mapa-claro.jpg" alt="O mapa da Terceira Era em relevo realista, com o fio das quatro eras embaixo, os eventos da Terceira Era como losangos, e busca, criaturas, som e árvore no alto">
 </picture>
 </a>
 

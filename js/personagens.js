@@ -55,7 +55,9 @@ export function criarPersonagens(carregarJson) {
     botao.type = 'button';
     botao.addEventListener('click', () => {
       lista.replaceChildren(...itens);
-      itens[PRIMEIROS].firstElementChild.focus({ preventScroll: true });
+      const novo = itens[PRIMEIROS].firstElementChild;
+      novo.focus({ preventScroll: true });
+      novo.scrollIntoView({ block: 'nearest' }); // a lista trocada volta ao começo
     });
     const item = elemento('li');
     item.append(botao);

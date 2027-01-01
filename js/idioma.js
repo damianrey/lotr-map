@@ -15,7 +15,7 @@ export const idiomaAtual = () => idioma;
  * `secoes` escolhe as partes do arquivo que valem para t(); sem elas, valem todas.
  * Devolve o arquivo inteiro, ou null em português.
  */
-export async function prepararIdioma(carregar, { arquivo = 'dados/ingles.json', secoes = null, titulo = 'Mapa 3D das Eras' } = {}) {
+export async function prepararIdioma(carregar, { arquivo = 'dados/ingles.json', secoes = null, titulo = 'Das Árvores ao Anel' } = {}) {
   let ingles = null;
   if (idioma === 'en') {
     try {
