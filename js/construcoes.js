@@ -16,10 +16,20 @@ const LUMES = {
   gondolin: ELFICA, tirion: ELFICA, alqualonde: ELFICA, avallone: ELFICA, 'portos-cinzentos': ELFICA, 'porto-elfico': ELFICA, 'cidade-elfica': ELFICA, ilmarin: ELFICA,
 };
 // Sepulturas, santuários e marcos: ali ninguém acende luz.
-const SEM_LUME = new Set(['ruina', 'meneltarma', 'noirinan', 'haudh-en-ndengin', 'colinas-tumulos', 'azanulbizar', 'argonath', 'ezellohar', 'ivrin', 'cuivienen', 'tarn-aeluin', 'topo-vento']);
+const SEM_LUME = new Set(['ruina', 'meneltarma', 'noirinan', 'haudh-en-ndengin', 'colinas-tumulos', 'azanulbizar', 'argonath', 'ezellohar', 'ivrin', 'cuivienen', 'tarn-aeluin']);
 
-// Estas brilham mais: a pedra é escura ou a luz é dela mesma.
-const LUME_FORTE = { 'minas-morgul': 2.6, 'barad-dur': 1.8, 'cirith-ungol': 1.8 };
+// Ajustes de quem sumiria no escuro: a pedra é negra, a casa fica sob as árvores ou entre rochas.
+const BRILHOS = {
+  'minas-morgul': { forca: 2.6 },
+  'barad-dur': { forca: 2.8, subida: 26, clarao: 0.5 },
+  'cirith-ungol': { forca: 2.4, subida: 16, clarao: 0.6 },
+  angband: { forca: 2, subida: 9, clarao: 0.65 },
+  valfenda: { forca: 1.5, subida: 7, clarao: 0.7 },
+  rhosgobel: { forca: 1.6, subida: 11, clarao: 0.9 },
+  nogrod: { forca: 1.5, subida: 9, clarao: 0.9 },
+  erebor: { forca: 1.5, subida: 11, clarao: 0.8 },
+  eldalonde: { forca: 1.3, subida: 8, clarao: 0.9 },
+};
 
 /* ---------- ferramentas de maquete ---------- */
 
@@ -3202,8 +3212,9 @@ export function criarConstrucoes(lugares, terreno, movimentoReduzido, simples = 
     corpo.computeBoundingBox();
     corpo.computeBoundingSphere();
     const { min, max } = corpo.boundingBox;
-    const lume = ruina || SEM_LUME.has(modelo) ? null : (LUMES[modelo] ?? LUMES.comum);
-    const material = criarMaterialDeObra(mapearAlturas(corpo, simples ? 64 : 160), 1 / ESCALA, { simples, lume, forca: LUME_FORTE[modelo] });
+    const vazia = ruina || SEM_LUME.has(modelo) || (modelo === 'topo-vento' && era === 3); // Amon Sûl caiu na Terceira Era
+    const lume = vazia ? null : (LUMES[modelo] ?? LUMES.comum);
+    const material = criarMaterialDeObra(mapearAlturas(corpo, simples ? 64 : 160), 1 / ESCALA, { simples, lume, ...BRILHOS[modelo] });
     const pronta = { corpo, luz, material, raio: m.raio ? m.raio * ESCALA : Math.max(max.x, max.z, -min.x, -min.z) * 0.8, altura: max.y };
     prontas.set(chave, pronta);
     return pronta;

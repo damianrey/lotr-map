@@ -259,15 +259,19 @@ const ILUMINAR = /* glsl */ `
   }
 `;
 
-// À noite, janelas acesas e o clarão de tochas ao pé das paredes.
+// À noite, janelas acesas e o clarão das tochas, que sobe pelas paredes e alcança a rocha e as árvores em volta.
+// Onde ninguém mora, só o luar na pedra.
 const ACENDER = /* glsl */ `
   if (noite > 0.0) {
     bool habitada = vTipo > 0.5 && vTipo < 4.5;
-    float pe = exp(-max(q.y - alturaDoChao, 0.0) / 5.0);
+    float altura = max(q.y - alturaDoChao, 0.0);
+    float pe = exp(-altura / subida);
     float pocas = 0.35 + 0.95 * smoothstep(0.35, 0.7, grumo(vec3(q.xz * 0.22, 2.0)));
     float face = deitada ? 0.55 : 1.0;
     if (habitada || vTipo > 8.5) outgoingLight += noite * lume * (diffuseColor.rgb * 0.5 + 0.02) * (0.16 + 0.62 * pe * pocas) * face;
-    if (!deitada && (vTipo > 0.5 && vTipo < 1.5 || vTipo > 3.5 && vTipo < 4.5)) {
+    else if (vTipo > 4.5 && vTipo < 6.5) outgoingLight += noite * lume * (diffuseColor.rgb * 0.5 + 0.015) * clarao * exp(-altura / (subida * 3.0)) * pocas;
+    if (vTipo < 6.5 || vTipo > 8.5) outgoingLight += noite * luar * (vTipo > 4.5 && vTipo < 5.5 ? 0.6 : 1.0) * vec3(0.55, 0.66, 0.95) * (diffuseColor.rgb * 0.5 + 0.02) * (0.4 + 0.6 * max(v.y, 0.0));
+    if (luar < 0.5 && !deitada && (vTipo > 0.5 && vTipo < 1.5 || vTipo > 3.5 && vTipo < 4.5)) {
       vec2 vao = vec2(plano.x / 2.7, q.y / 3.1);
       float acesa = step(0.86, sorte(vec3(floor(vao), floor((abs(v.x) > abs(v.z) ? q.x : q.z) / 6.0))));
       vec2 d = abs(fract(vao) - 0.5) * vec2(2.7, 3.1);
@@ -279,12 +283,13 @@ const ACENDER = /* glsl */ `
   }
 `;
 
-/** Material de uma maquete. `porMedida`: quantas medidas de maquete cabem em uma unidade da cena. `lume`: cor das luzes à noite, ou null. */
-export function criarMaterialDeObra({ textura, alcance, casa }, porMedida, { simples, lume, forca = 1 }) {
+/** Material de uma maquete. `porMedida`: quantas medidas de maquete cabem em uma unidade da cena. `lume`: cor das luzes à noite, ou null.
+ * `forca`: quanto elas brilham. `subida`: até que altura o clarão alcança. `clarao`: quanto ilumina rocha e árvores em volta. */
+export function criarMaterialDeObra({ textura, alcance, casa }, porMedida, { simples, lume, forca = 1, subida = 5, clarao = 0.5 }) {
   const material = new THREE.MeshLambertMaterial({ vertexColors: true });
   material.defines = { POR_MEDIDA: porMedida.toFixed(4), CONTORNO: '1.0', ABRIGOS: simples ? 4 : 8, PASSOS: simples ? 6 : 14 };
   material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, { alturas: { value: textura }, alcance: { value: alcance }, casa: { value: casa }, noite: lume ? noite : { value: 0 }, lume: { value: new THREE.Color(lume ?? '#000000').multiplyScalar(forca) } });
+    Object.assign(shader.uniforms, { alturas: { value: textura }, alcance: { value: alcance }, casa: { value: casa }, noite, subida: { value: subida }, clarao: { value: clarao }, luar: { value: lume ? 0 : 1 }, lume: { value: new THREE.Color(lume ?? '#000000').multiplyScalar(forca) } });
     shader.vertexShader = trocar(shader.vertexShader, [
       ['#include <common>', `#include <common>
         attribute float tipo;
@@ -309,6 +314,9 @@ export function criarMaterialDeObra({ textura, alcance, casa }, porMedida, { sim
         uniform float casa; // largura de uma casa da grade de alturas
         uniform float noite;
         uniform vec3 lume;
+        uniform float subida;
+        uniform float clarao;
+        uniform float luar;
         const float alturaDoChao = 1.0;
         float alturaEm(vec2 p) {
           return texture2D(alturas, p / (2.0 * alcance) + 0.5).r;
