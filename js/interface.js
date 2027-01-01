@@ -156,14 +156,57 @@ export function listarLugares(lugares, era, criaturas = []) {
 
 export function ligarEras(eraInicial, aoMudar) {
   const eras = document.getElementById('eras');
+  const nomeRecolhido = document.getElementById('recolher-era');
   const marcar = (era) => {
     document.body.dataset.era = era; // a cor da interface, no CSS
-    eras.querySelector(`input[value="${era}"]`).checked = true;
+    const opcao = eras.querySelector(`input[value="${era}"]`);
+    opcao.checked = true;
+    nomeRecolhido.textContent = opcao.parentElement.querySelector('.longo').textContent;
   };
   marcar(eraInicial);
   eras.addEventListener('change', (evento) => aoMudar(Number(evento.target.value)));
   eras.hidden = false;
   return { marcar };
+}
+
+/**
+ * No celular em pé, a aba sobre a linha do tempo a recolhe e mostra de novo. A escolha vale também na próxima visita.
+ * Devolve { comPainel }: com um evento ou uma ficha na tela, ela se recolhe sozinha e, ao fechar, volta como estava.
+ */
+export function ligarRecolher() {
+  const CHAVE = 'mapa-das-eras-recolhida';
+  const botao = document.getElementById('recolher');
+  let escolha = false;
+  let painel = false;
+  const recolher = (recolhida) => {
+    botao.parentElement.classList.toggle('recolhido', recolhida);
+    botao.setAttribute('aria-expanded', !recolhida);
+  };
+  try {
+    escolha = localStorage.getItem(CHAVE) === 'sim';
+  } catch {
+    // Navegador com armazenamento bloqueado: começa aberta.
+  }
+  recolher(escolha);
+  botao.addEventListener('click', () => {
+    const recolhida = botao.getAttribute('aria-expanded') === 'true';
+    recolher(recolhida);
+    if (painel) return; // vale só enquanto o painel estiver aberto
+    escolha = recolhida;
+    try {
+      localStorage.setItem(CHAVE, recolhida ? 'sim' : 'nao');
+    } catch {
+      // Sem armazenamento, a escolha vale só para esta visita.
+    }
+  });
+  botao.hidden = false;
+  return {
+    comPainel(aberto) {
+      if (aberto === painel) return;
+      painel = aberto;
+      recolher(painel || escolha);
+    },
+  };
 }
 
 /* ---------- eventos: lista e reprodutor ---------- */

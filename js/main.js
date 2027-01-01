@@ -19,6 +19,7 @@ import {
   ligarEras,
   ligarLinks,
   ligarPainelDoEvento,
+  ligarRecolher,
   ligarSom,
   listarLugares,
   mostrarAviso,
@@ -318,17 +319,19 @@ async function iniciar() {
   ].map((id) => document.getElementById(id));
   const textoDaAjuda = ajuda.lastElementChild;
   const ligacao = criarLigacao();
+  const linhaDoTempo = ligarRecolher();
   // Avisa a câmera e os nomes de quanto da tela a interface ocupa.
   const medirInterface = () => {
     const { clientWidth: largura, clientHeight: altura } = recipiente;
     if (!largura || !altura) return;
     // Em tela larga ou com o celular deitado, o evento ou a ficha fica à direita e o mapa usa o resto da largura.
     const painel = [painelEvento, painelFicha].find((p) => !p.hidden);
+    linhaDoTempo.comPainel(Boolean(painel));
     const aoLado = PAINEL_LATERAL.matches && painel;
     const base = (aoLado || !painel ? rodape : painel).getBoundingClientRect().top;
     camera.redimensionar(largura, altura, {
       topo: Math.min(cabecalho.getBoundingClientRect().bottom + RESPIRO, altura * 0.3),
-      base: Math.min(altura - base + RESPIRO, altura * 0.42),
+      base: Math.min(altura - base + RESPIRO, altura * (painel && !aoLado ? 0.66 : 0.42)), // o painel de baixo cobre mais da metade do celular
       direita: aoLado ? largura - painel.getBoundingClientRect().left + RESPIRO : 0,
     });
     nomes.definirObstaculos([titulo, escolhas, rodape, painelEvento, painelFicha, textoDaAjuda, menuEventos, menuBusca]);

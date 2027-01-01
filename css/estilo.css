@@ -351,6 +351,11 @@ svg {
   text-shadow: var(--halo);
 }
 
+/* A aba que recolhe a linha do tempo só aparece no celular em pé. */
+.recolher {
+  display: none;
+}
+
 /* Uma linha só atravessa as eras: sobe em arco sobre cada era fechada e segue reta na que o mapa mostra. */
 .eras {
   display: flex;
@@ -1896,6 +1901,90 @@ summary:focus-visible {
   .hud .controles button:has(svg) {
     width: 46px;
     padding: 0;
+  }
+}
+
+/* Celular em pé: uma aba sobre a linha do tempo a recolhe, e o mapa fica com o espaço. */
+@media (max-width: 35.99rem) and (min-height: 30.01rem) {
+  .recolher {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 4.5rem;
+    height: 28px;
+    margin: 0 auto -1px;
+    padding: 0;
+    background: rgb(var(--noite));
+    border: 1.1px solid var(--traco);
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+    color: var(--traco);
+    cursor: pointer;
+  }
+
+  /* O toque vale um pouco acima da aba. */
+  .recolher::before {
+    content: '';
+    position: absolute;
+    inset: -16px -1rem 0;
+  }
+
+  .hud:has(.painel:not([hidden])) .recolher::before {
+    content: none;
+  }
+
+  .recolher::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    margin-top: -5px;
+    border: solid currentcolor;
+    border-width: 0 1.6px 1.6px 0;
+    transform: rotate(45deg);
+  }
+
+  #recolher-era {
+    display: none;
+  }
+
+  .recolhido .eras {
+    display: none;
+  }
+
+  /* Recolhida, a aba vira um botão como os outros, com o nome da era. */
+  .recolhido .recolher {
+    width: max-content;
+    height: 36px;
+    margin-bottom: 10px;
+    padding: 0 1.2rem;
+    border: 1.4px solid var(--traco);
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 0 5px rgb(234 243 250 / 30%);
+  }
+
+  .recolhido .recolher::after {
+    margin-top: 5px;
+    transform: rotate(-135deg);
+  }
+
+  .recolhido #recolher-era {
+    display: block;
+    color: var(--destaque);
+    font: 1.05rem/1 var(--letra-titulo);
+  }
+
+  .hud:has(.recolhido)::after {
+    height: 11rem;
+  }
+}
+
+/* Celular baixo, com um evento e a linha do tempo abertos juntos: o texto do evento cede a altura. */
+@media (max-width: 35.99rem) and (min-height: 30.01rem) and (max-height: 38rem) {
+  .hud:has(.rodape:not(.recolhido)) .painel > .evento-corpo {
+    max-height: calc(44dvh - 3rem);
   }
 }
 

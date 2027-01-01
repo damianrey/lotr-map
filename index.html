@@ -221,6 +221,10 @@
 
       <!-- O fio das eras: cada trecho é uma era, e as estrelas da era mostrada são os eventos dela (js/linha.js). -->
       <div class="rodape" id="rodape">
+        <button type="button" class="recolher" id="recolher" aria-controls="eras" aria-expanded="true" hidden>
+          <span class="so-leitor">Linha do tempo</span>
+          <span id="recolher-era"></span>
+        </button>
         <fieldset class="eras" id="eras" hidden>
           <legend class="so-leitor">Era mostrada no mapa</legend>
           <div class="era" data-era="0">
