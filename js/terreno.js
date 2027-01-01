@@ -18,6 +18,7 @@ import {
   geometriaDaArvore,
   INCLINACAO_MAXIMA,
 } from './aparencia.js';
+import { criarEncostas, pisoDoQuadrado } from './encostas.js';
 import { t } from './idioma.js';
 
 export const MILHAS_POR_UNIDADE = 10;
@@ -32,6 +33,8 @@ const PROFUNDIDADE_AFUNDAR = 16; // o suficiente para cobrir o pico mais alto
 const RITMO_AFUNDAR = 1.8; // > 1: começa devagar, para se ver a água avançar pelas planícies
 
 /* ---------- utilidades ---------- */
+
+const PARTES_DA_ENCOSTA = 3; // divisões de cada quadrado da malha nas montanhas
 
 const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
 const suave = (v) => {
@@ -549,10 +552,28 @@ function permitirVeu(material) {
 
 /* ---------- rosa dos ventos, com a barra de escala ---------- */
 
+/** Linha que sai de (x, y) na direção `angulo` e se enrola `giro` radianos em `comprimento`. */
+function caracol(ctx, x, y, angulo, giro, comprimento, aperto) {
+  const PASSOS = 32;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  for (let i = 1; i <= PASSOS; i++) {
+    const parte = i / PASSOS;
+    const direcao = angulo + giro * parte ** aperto;
+    const passo = (comprimento / PASSOS) * (1.35 - 0.7 * parte);
+    x += Math.cos(direcao) * passo;
+    y += Math.sin(direcao) * passo;
+    ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+}
+
+// Com os traços das Portas de Durin: linhas claras e finas, caracóis e a estrela de muitas pontas.
 function criarRosa(paraCena) {
-  const n = 512;
-  const altura = 690; // a barra fica embaixo da rosa
+  const n = 1024;
+  const altura = 1380; // a barra fica embaixo da rosa
   const lado = 24; // unidades da cena
+  const volta = Math.PI * 2;
   const tela = document.createElement('canvas');
   tela.width = n;
   tela.height = altura;
@@ -562,46 +583,92 @@ function criarRosa(paraCena) {
     ctx.clearRect(0, 0, n, altura);
     ctx.save();
     ctx.translate(n / 2, n / 2);
-    ctx.strokeStyle = cores.rosaCheia;
-    ctx.lineWidth = 3;
-    for (const r of [96, 150, 158]) {
+    ctx.scale(2, 2);
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = ctx.fillStyle = cores.rosa;
+    ctx.shadowColor = cores.rosaBrilho;
+    ctx.shadowBlur = 9;
+    const aro = (raio, largura) => {
+      ctx.lineWidth = largura;
       ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.arc(0, 0, raio, 0, volta);
       ctx.stroke();
-    }
-    // Cada ponta tem uma metade cheia e outra clara.
-    const ponta = (angulo, comprimento, largura, cor) => {
-      ctx.save();
-      ctx.rotate(angulo);
-      for (const lado of [-1, 1]) {
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(lado * largura, -largura);
-        ctx.lineTo(0, -comprimento);
-        ctx.closePath();
-        ctx.fillStyle = lado < 0 ? cor : cores.rosaClara;
-        ctx.fill();
-        ctx.stroke();
-      }
-      ctx.restore();
     };
-    for (let i = 0; i < 4; i++) ponta(Math.PI / 4 + (i * Math.PI) / 2, 128, 22, cores.rosaCheia);
-    for (let i = 0; i < 4; i++) ponta((i * Math.PI) / 2, 186, 30, i === 0 ? cores.destaque : cores.rosaCheia);
-    ctx.fillStyle = cores.rosaCheia;
-    ctx.font = '600 46px "Palatino Linotype", Palatino, "Book Antiqua", serif';
+    const emVolta = (vezes, desenhar) => {
+      for (let i = 0; i < vezes; i++) {
+        ctx.save();
+        ctx.rotate((i * volta) / vezes);
+        desenhar(i);
+        ctx.restore();
+      }
+    };
+    const estrelinha = (x, y, raio, largura) => {
+      ctx.lineWidth = largura;
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        const r = i % 2 ? raio * 0.8 : raio;
+        const [dx, dy] = [Math.cos((i * volta) / 8) * r, Math.sin((i * volta) / 8) * r];
+        ctx.moveTo(x - dx, y - dy);
+        ctx.lineTo(x + dx, y + dy);
+      }
+      ctx.stroke();
+    };
+
+    aro(190, 3);
+    aro(146, 2.6);
+    ctx.lineWidth = 2.2;
+    emVolta(24, (i) => i % 6 && caracol(ctx, 0, -190, 0, -6.98, 24, 0.95));
+    ctx.lineWidth = 2.4;
+    emVolta(4, () => {
+      caracol(ctx, 2, -190, -1.22, 8.2, 46, 1.5);
+      caracol(ctx, -2, -190, -1.92, -8.2, 46, 1.5);
+    });
+    emVolta(12, (i) => i % 3 && estrelinha(0, -168, 8, 2));
+
+    // A estrela: oito pontas longas, oito curtas e um vinco em cada ponta longa.
+    const R = 138;
+    const em = (fracao, raio) => [Math.sin(fracao * volta) * raio, -Math.cos(fracao * volta) * raio];
+    ctx.lineWidth = 2.8;
+    ctx.lineJoin = 'miter';
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const ponta = i % 2 ? R * 0.78 : R;
+      for (const [passo, raio] of [[0, ponta], [1.15, R * 0.44], [2, R * 0.62], [2.85, R * 0.44]]) ctx.lineTo(...em((i * 4 + passo) / 32, raio));
+    }
+    ctx.closePath();
+    ctx.stroke();
+    ctx.lineWidth = 1.8;
+    emVolta(8, (i) => {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -R * (i % 2 ? 0.5 : 0.82));
+      ctx.stroke();
+    });
+    // O norte é a ponta cheia.
+    ctx.beginPath();
+    ctx.moveTo(0, -R);
+    ctx.lineTo(R * 0.1, -R * 0.42);
+    ctx.lineTo(0, 0);
+    ctx.lineTo(-R * 0.1, -R * 0.42);
+    ctx.closePath();
+    ctx.fill();
+
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    [['N', 0, -218], ['L', 218, 0], ['S', 0, 220], ['O', -218, 0]].forEach(([letra, x, y]) => ctx.fillText(t(letra), x, y));
-    const cem = ((100 / MILHAS_POR_UNIDADE) * n) / lado; // pixels em 100 milhas
-    ctx.lineWidth = 9;
+    ctx.font = '36px "Palatino Linotype", Palatino, "Book Antiqua", serif';
+    [['N', 0, -167], ['L', 167, 0], ['S', 0, 167], ['O', -167, 0]].forEach(([letra, x, y]) => ctx.fillText(t(letra), x, y + 2));
+
+    const cem = ((100 / MILHAS_POR_UNIDADE) * 512) / lado; // pixels em 100 milhas
+    ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(-cem / 2, 262);
-    ctx.lineTo(-cem / 2, 280);
-    ctx.lineTo(cem / 2, 280);
-    ctx.lineTo(cem / 2, 262);
+    ctx.moveTo(-cem / 2, 266);
+    ctx.lineTo(cem / 2, 266);
     ctx.stroke();
-    ctx.font = 'italic 84px "Palatino Linotype", Palatino, "Book Antiqua", serif';
-    ctx.fillText(t('100 milhas'), 0, 338);
+    caracol(ctx, cem / 2, 266, 0, -6.98, 34, 0.9);
+    caracol(ctx, -cem / 2, 266, Math.PI, 6.98, 34, 0.9);
+    for (const x of [-0.25, 0, 0.25]) estrelinha(x * cem, 266, x ? 6 : 9, 2);
+    ctx.font = 'italic 52px "Palatino Linotype", Palatino, "Book Antiqua", serif';
+    ctx.fillText(t('100 milhas'), 0, 312);
     ctx.restore();
   }
 
@@ -613,7 +680,7 @@ function criarRosa(paraCena) {
     new THREE.MeshLambertMaterial({ map: textura, transparent: true, depthWrite: false }),
   );
   malha.rotation.x = -Math.PI / 2;
-  const p = paraCena(90, 1010);
+  const p = paraCena(40, 1095);
   malha.position.set(p.x, 0.03, p.z);
   malha.renderOrder = 1;
   return { malha, textura, pintar };
@@ -684,33 +751,66 @@ async function criarBloco({ limites, celula, semente, dados, larguraCarta, ...co
     camada.nevados = marcarNeve(camada, grade);
     camada.dentroDeLago = marcarLagos(camada, grade);
     camada.submersao = 1; // 0 = emersa, 1 = no fundo do mar
-    // Vértices que esta camada pode mover: os que ela ergue acima do fundo.
-    camada.regiao = new Uint32Array(grade.total);
-    let quantos = 0;
-    for (let k = 0; k < grade.total; k++) if (camada.alturas[k] > FUNDO_MINIMO) camada.regiao[quantos++] = k;
-    camada.regiao = camada.regiao.slice(0, quantos);
     camadas.push(camada);
+  }
+
+  // Diagonal alternada ao acaso, para os triângulos não formarem listras.
+  const desce = (c, l) => acaso2(c, l, semente) > 0.5;
+  await respirar();
+  const encostas = await criarEncostas(grade, camadas, {
+    respirar,
+    partes: PARTES_DA_ENCOSTA,
+    medida: grade.dx / MILHAS_POR_UNIDADE,
+    fundo: FUNDO_MINIMO,
+    desce,
+    ruido,
+    semente,
+  });
+  const total = encostas.fim; // vértices da malha regular mais os das encostas
+  for (const camada of camadas) {
+    // Vértices que esta camada pode mover: os que ela ergue acima do fundo.
+    const regiao = new Uint32Array(total);
+    let quantos = 0;
+    for (let k = 0; k < total; k++) if (camada.alturas[k] > FUNDO_MINIMO) regiao[quantos++] = k;
+    camada.regiao = regiao.slice(0, quantos);
+  }
+
+  // Altura em um ponto qualquer, na malha regular ou na das encostas.
+  function pisoDe(campo, x, y) {
+    const u = limitar((x - limites.oeste) / grade.dx, 0, grade.colunas - 1.0001);
+    const v = limitar((y - limites.norte) / grade.dy, 0, grade.linhas - 1.0001);
+    const c = Math.floor(u);
+    const l = Math.floor(v);
+    const i = l * grade.colunas + c;
+    if (encostas.dividido(i)) return encostas.pisoEm(campo, c, l, u - c, v - l);
+    return pisoDoQuadrado(campo[i], campo[i + 1], campo[i + grade.colunas], campo[i + grade.colunas + 1], u - c, v - l, desce(c, l));
   }
 
   // A floresta usa o solo mais alto entre a própria camada e o continente.
   for (const [i, camada] of camadas.entries()) {
     await respirar();
     const solo = (x, y) =>
-      Math.max(grade.amostrar(camada.alturas, x, y), grade.amostrar(camadas[0].alturas, x, y));
+      Math.max(pisoDe(camada.alturas, x, y), pisoDe(camadas[0].alturas, x, y));
     camada.arvores = semearFlorestas(camada, grade, materialDaMata, comum, solo, semente + 50 + i);
     camada.distancia = camada.rio = null; // já cumpriram o papel
   }
   await respirar();
 
   /* malha do relevo */
-  const vertices = new Float32Array(grade.total * 3);
-  const relevo = new Int16Array(grade.total * 4); // ver criarMaterialDoSolo
-  const alturas = new Float32Array(grade.total).fill(NaN); // NaN: ainda não calculada
+  const vertices = new Float32Array(total * 3);
+  const relevo = new Int16Array(total * 4); // ver criarMaterialDoSolo
+  const alturas = new Float32Array(total).fill(NaN); // NaN: ainda não calculada
+  const donas = new Uint8Array(total).fill(255); // número da camada que aparece em cada vértice
+  const refazer = new Uint8Array(total); // vértices com a inclinação a recalcular
   const [dx, dz] = [grade.dx / MILHAS_POR_UNIDADE, grade.dy / MILHAS_POR_UNIDADE];
   for (let i = 0; i < grade.total; i++) {
     const c = i % grade.colunas;
     vertices[i * 3] = canto.x + c * dx;
     vertices[i * 3 + 2] = canto.z + ((i - c) / grade.colunas) * dz;
+  }
+  for (const [i, c, l] of encostas.novos()) {
+    vertices[i * 3] = canto.x + c * dx;
+    vertices[i * 3 + 2] = canto.z + l * dz;
   }
   const posicao = new THREE.BufferAttribute(vertices, 3);
   const atributoRelevo = new THREE.BufferAttribute(relevo, 4, true);
@@ -727,33 +827,26 @@ async function criarBloco({ limites, celula, semente, dados, larguraCarta, ...co
     simples,
   );
 
-  // Diagonal alternada ao acaso, para os triângulos não formarem listras.
-  const desce = (c, l) => acaso2(c, l, semente) > 0.5;
   const pedacos = [];
   const reflexos = [];
   const chao = new THREE.Group();
   for (const [l0, l1] of repartir(grade.linhas - 1)) {
     for (const [c0, c1] of repartir(grade.colunas - 1)) {
-      const indices = new Uint32Array((l1 - l0) * (c1 - c0) * 6); // dois triângulos por quadrado
-      let q = 0;
+      const indices = [];
       for (let l = l0; l < l1; l++) {
         for (let c = c0; c < c1; c++) {
-          const a = l * grade.colunas + c;
+          if (encostas.triangular(c, l, indices)) continue;
+          const a = l * grade.colunas + c; // dois triângulos por quadrado
           const b = a + 1;
           const d = a + grade.colunas;
           const e = d + 1;
-          const caindo = desce(c, l);
-          indices[q++] = a;
-          indices[q++] = d;
-          indices[q++] = caindo ? b : e;
-          indices[q++] = caindo ? b : a;
-          indices[q++] = caindo ? d : e;
-          indices[q++] = caindo ? e : b;
+          if (desce(c, l)) indices.push(a, d, b, b, d, e);
+          else indices.push(a, d, e, a, e, b);
         }
       }
       // Os pedaços dividem os mesmos vértices; só os triângulos são de cada um.
       const geometria = new THREE.BufferGeometry();
-      geometria.setIndex(new THREE.BufferAttribute(indices, 1));
+      geometria.setIndex(new THREE.BufferAttribute(Uint32Array.from(indices), 1));
       geometria.setAttribute('position', posicao);
       geometria.setAttribute('relevo', atributoRelevo);
       const meio = new THREE.Vector3(canto.x + ((c0 + c1) / 2) * dx, 0, canto.z + ((l0 + l1) / 2) * dz);
@@ -783,17 +876,7 @@ async function criarBloco({ limites, celula, semente, dados, larguraCarta, ...co
   }
 
   // Altura exata do triângulo desenhado em um ponto.
-  function pisoEm(x, y) {
-    const u = limitar((x - limites.oeste) / grade.dx, 0, grade.colunas - 1.0001);
-    const v = limitar((y - limites.norte) / grade.dy, 0, grade.linhas - 1.0001);
-    const c = Math.floor(u);
-    const l = Math.floor(v);
-    const [s, p] = [u - c, v - l]; // posição dentro do quadrado: para leste e para o sul
-    const i = l * grade.colunas + c;
-    const [a, b, d, e] = [alturas[i], alturas[i + 1], alturas[i + grade.colunas], alturas[i + grade.colunas + 1]];
-    if (desce(c, l)) return s + p <= 1 ? a + s * (b - a) + p * (d - a) : e + (1 - s) * (d - e) + (1 - p) * (b - e);
-    return p >= s ? a + p * (d - a) + s * (e - d) : a + s * (b - a) + p * (e - b);
-  }
+  const pisoEm = (x, y) => pisoDe(alturas, x, y);
 
   /* mar */
   const dadosProfundidade = new Uint8Array(grade.total);
@@ -851,51 +934,94 @@ async function criarBloco({ limites, celula, semente, dados, larguraCarta, ...co
       return;
     }
     const ativas = camadas.filter((c) => c.submersao < 1);
+    const campos = ativas.map((c) => c.alturas);
+    const numeros = ativas.map((c) => camadas.indexOf(c));
     const fundos = ativas.map((c) => (c.some === 'veu' ? 0 : c.submersao * PROFUNDIDADE_AFUNDAR));
     const comLagos = ativas.filter((c) => c.dentroDeLago);
     const regiao = movida?.regiao;
-    const quantos = regiao ? regiao.length : grade.total;
+    const quantos = regiao ? regiao.length : total;
+    // Enquanto uma terra desce por igual, a inclinação dela é a mesma: só muda nos vértices que passam de uma
+    // camada a outra. No começo e no fim, todas são refeitas.
+    const todas = !movida || movida.submersao === 0 || movida.submersao === 1;
+    refazer.fill(todas ? 1 : 0);
+    // Primeiro e último vértices alterados, na malha regular e nas encostas: só esses trechos vão para a placa de vídeo.
+    const [naMalha, nasEncostas] = [[total, -1], [total, -1]];
+    const trechos = [naMalha, nasEncostas];
+    const regular = grade.total;
     for (let n = 0; n < quantos; n++) {
       const i = regiao ? regiao[n] : n;
       let h = FUNDO_MINIMO;
-      let gelo = false;
-      let luz = 204;
-      for (let k = 0; k < ativas.length; k++) {
-        const altura = ativas[k].alturas[i] - fundos[k];
+      let dona = -1;
+      for (let k = 0; k < campos.length; k++) {
+        const altura = campos[k][i] - fundos[k];
         if (altura > h) {
           h = altura;
-          gelo = ativas[k].gelo || ativas[k].nevados?.[i];
-          luz = ativas[k].luz[i];
+          dona = k;
         }
       }
       // O lago de uma camada também corta a terra das outras. Se ela afunda, a terra volta aos poucos.
-      for (const c of comLagos) {
-        if (c.dentroDeLago[i]) h = Math.min(h, c.alturas[i] + c.submersao * PROFUNDIDADE_AFUNDAR);
+      for (let k = 0; k < comLagos.length; k++) {
+        const c = comLagos[k];
+        if (!c.dentroDeLago[i]) continue;
+        h = Math.min(h, c.alturas[i] + c.submersao * PROFUNDIDADE_AFUNDAR);
+        refazer[i] = 1;
       }
       h = Math.fround(h);
       if (h === alturas[i]) continue;
+      const trecho = i < regular ? naMalha : nasEncostas;
+      if (i < trecho[0]) trecho[0] = i;
+      if (i > trecho[1]) trecho[1] = i;
       alturas[i] = h;
       vertices[i * 3 + 1] = h;
-      gravarProfundidade(i, h);
-      relevo[i * 4 + 2] = luz * 128;
-      relevo[i * 4 + 3] = gelo ? 32767 : 0;
+      if (i < regular) gravarProfundidade(i, h);
+      const numero = dona < 0 ? 255 : numeros[dona];
+      if (donas[i] === numero && !todas) continue;
+      const camada = ativas[dona];
+      donas[i] = numero;
+      refazer[i] = 1;
+      relevo[i * 4 + 2] = (camada ? camada.luz[i] : 204) * 128;
+      relevo[i * 4 + 3] = camada && (camada.gelo || camada.nevados?.[i]) ? 32767 : 0;
     }
     // Com todas as alturas prontas, a inclinação de cada ponto sai dos vizinhos.
-    const { colunas, total } = grade;
-    const [kx, kz] = [32767 / INCLINACAO_MAXIMA / (2 * dx), 32767 / INCLINACAO_MAXIMA / (2 * dz)];
+    const { colunas } = grade;
+    const kx = 32767 / INCLINACAO_MAXIMA / (2 * dx);
+    const kz = 32767 / INCLINACAO_MAXIMA / (2 * dz);
     for (let n = 0; n < quantos; n++) {
       const i = regiao ? regiao[n] : n;
+      if (i >= grade.total) break;
+      if (!refazer[i]) continue;
       const c = i % colunas;
-      const [oeste, leste] = [alturas[c ? i - 1 : i], alturas[c < colunas - 1 ? i + 1 : i]];
-      const [norte, sul] = [alturas[i >= colunas ? i - colunas : i], alturas[i + colunas < total ? i + colunas : i]];
-      relevo[i * 4] = limitar((leste - oeste) * kx, -32767, 32767);
-      relevo[i * 4 + 1] = limitar((sul - norte) * kz, -32767, 32767);
+      const aOeste = alturas[c ? i - 1 : i];
+      const aLeste = alturas[c < colunas - 1 ? i + 1 : i];
+      const aoNorte = alturas[i >= colunas ? i - colunas : i];
+      const aoSul = alturas[i + colunas < grade.total ? i + colunas : i];
+      relevo[i * 4] = limitar((aLeste - aOeste) * kx, -32767, 32767);
+      relevo[i * 4 + 1] = limitar((aoSul - aoNorte) * kz, -32767, 32767);
+    }
+    // Nas encostas, os vizinhos estão mais perto.
+    const { nos, vizinhos, partes } = encostas;
+    for (let n = 0; n < nos.length; n++) {
+      const i = nos[n];
+      if (!refazer[i]) continue;
+      const o = vizinhos[n * 4];
+      const e = vizinhos[n * 4 + 1];
+      const t = vizinhos[n * 4 + 2];
+      const b = vizinhos[n * 4 + 3];
+      const vaosX = (o !== i) + (e !== i);
+      const vaosZ = (t !== i) + (b !== i);
+      relevo[i * 4] = limitar((alturas[e] - alturas[o]) * kx * ((2 * partes) / vaosX), -32767, 32767);
+      relevo[i * 4 + 1] = limitar((alturas[b] - alturas[t]) * kz * ((2 * partes) / vaosZ), -32767, 32767);
+    }
+    for (const [meio, i] of encostas.passagens) {
+      if (!refazer[meio]) continue;
+      for (let k = 0; k < 2; k++) relevo[meio * 4 + k] = (relevo[i * 4 + k] + relevo[(i + 1) * 4 + k] + relevo[(i + colunas) * 4 + k] + relevo[(i + colunas + 1) * 4 + k]) / 4;
     }
     if (veu !== veuGravado) gravarVeu();
     for (const atributo of [posicao, atributoRelevo]) {
-      const { itemSize: partes } = atributo;
-      if (regiao) atributo.addUpdateRange(regiao[0] * partes, (regiao.at(-1) - regiao[0] + 1) * partes);
-      else atributo.addUpdateRange(0, atributo.array.length);
+      const { itemSize: medidas } = atributo;
+      for (const [primeiro, ultimo] of todas && atributo === atributoRelevo ? [[0, total - 1]] : trechos) {
+        if (ultimo >= primeiro) atributo.addUpdateRange(primeiro * medidas, (ultimo - primeiro + 1) * medidas);
+      }
       atributo.needsUpdate = true;
     }
     texturaProfundidade.needsUpdate = true;
@@ -949,7 +1075,7 @@ async function criarBloco({ limites, celula, semente, dados, larguraCarta, ...co
     definirVizinhos,
     definirCores,
     solo: pisoEm,
-    alturaDaCamada: (camada, x, y) => grade.amostrar(camada.alturas, x, y),
+    alturaDaCamada: (camada, x, y) => pisoDe(camada.alturas, x, y),
     get veu() {
       return veu;
     },

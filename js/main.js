@@ -1,6 +1,7 @@
 // Ponto de entrada: monta a cena e liga terreno, câmera e interface.
 
 import * as THREE from 'three';
+import { abrirPortas, acender } from './abertura.js';
 import { conferirCriatura, criarCriaturas } from './criaturas.js';
 import { prepararIdioma, t, traduzirDados, traduzirLugares } from './idioma.js';
 import { criarTerreno, ERAS, respirar } from './terreno.js';
@@ -201,6 +202,7 @@ async function iniciar() {
       return { criaturas: [] };
     }),
   ]);
+  acender(0.75);
   traduzirLugares(lugares);
   traduzirDados(eventos);
   traduzirDados(bestiario);
@@ -228,6 +230,7 @@ async function iniciar() {
     simples: aparelhoSimples,
     anisotropia: Math.min(8, renderizador.capabilities.getMaxAnisotropy()),
   });
+  acender(0.85);
   const pedido = lerEndereco(lugares, eventos);
   const inteira = await terreno.prepararEra(pedido.era);
   const era = inteira ? pedido.era : ERA_INICIAL; // a inicial não depende de blocos extras
@@ -257,6 +260,7 @@ async function iniciar() {
   const nomes = criarNomes(telaNomes, lugares, terreno, construcoes, camera.camera, movimentoReduzido);
   nomes.definirEra(era);
 
+  acender(0.9);
   await respirar();
 
   // Um evento com erro no JSON fica fora da lista, sem derrubar os outros.
@@ -282,6 +286,7 @@ async function iniciar() {
     preparar,
   });
 
+  acender(0.95);
   await respirar();
 
   // O mapa muda de tamanho com a era.
@@ -539,10 +544,10 @@ async function iniciar() {
   const conferirRitmo = vigiarRitmo(renderizador, () => {
     precisaDesenhar = true;
   });
-  // Compila os shaders sem travar a página; o aviso de carregamento fica até o fim.
+  // Compila os shaders sem travar a página; as portas da abertura ficam fechadas até o fim.
   construcoes.atualizar(0); // cria as primeiras maquetes, para o material delas entrar na conta
   await renderizador.compileAsync(cena, camera.camera);
-  const QUADROS_POR_SOMBRA = aparelhoSimples ? 3 : 1; // refazer a sombra a cada quadro pesa no celular
+  const QUADROS_POR_SOMBRA = aparelhoSimples ? 3 : 2; // enquanto uma terra afunda, refazer a sombra a cada quadro pesa
   let sombraVelha = 0; // quadros desde que o relevo mudou sem a sombra acompanhar
   let nomesSurgindo = false;
   let marcas = [];
@@ -584,6 +589,7 @@ async function iniciar() {
     }
   });
 
+  await abrirPortas(); // o evento ou o lugar do endereço começa com o mapa já à vista
   if (!inteira) setTimeout(() => mostrarAviso(FALTOU_MAPA, 8));
   else if (eventosValidos.includes(pedido.evento)) abrirEvento(pedido.evento);
   else if (pedido.lugar) visitarLugar(pedido.lugar);

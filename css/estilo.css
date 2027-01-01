@@ -1,5 +1,22 @@
-/* Das Árvores ao Anel: o mapa ocupa a tela toda, e a interface é só texto sobre véus escuros nas bordas.
-   Embaixo passa o fio das eras, que escolhe a era e os eventos dela. */
+/* Ithildin: o mapa ocupa a tela toda, e a interface segue as Portas de Durin: linhas claras e finas sobre o escuro.
+   Embaixo passa o fio das eras, que escolhe a era e os eventos dela. Os desenhos ficam em texturas/. */
+
+/* Alegreya Sans, só com as letras ocidentais. O tamanho é ajustado para render tanto quanto a Candara, a reserva no Windows. */
+@font-face {
+  font-family: 'Alegreya Sans';
+  src: url('../vendor/alegreya-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 106%;
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  src: url('../vendor/alegreya-sans-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 106%;
+}
 
 :root {
   color-scheme: light dark;
@@ -10,7 +27,10 @@
   --destaque: #97301c;
   --sombra: 0 8px 28px rgb(20 30 40 / 28%);
   --halo: 0 0 2px var(--fundo), 0 0 6px var(--fundo), 0 0 12px var(--fundo), 0 0 20px var(--fundo);
-  --letra: Candara, Optima, 'Gill Sans', 'Gill Sans Nova', 'Trebuchet MS', Ubuntu, 'Noto Sans', sans-serif;
+  --letra: 'Alegreya Sans', Candara, Optima, 'Gill Sans', 'Gill Sans Nova', 'Trebuchet MS', Ubuntu, 'Noto Sans', sans-serif;
+  --letra-titulo: 'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', serif;
+  --traco: var(--tinta); /* molduras e ornamentos */
+  --painel: var(--papel); /* fundo do painel e dos botões em arco */
   --margem: clamp(12px, 2.4vw, 28px);
   /* Afasta a interface do recorte da câmera, com o celular deitado. */
   --margem-esquerda: max(var(--margem), env(safe-area-inset-left));
@@ -33,9 +53,13 @@
 /* No mapa, a interface é escura nos dois temas: o relevo embaixo dela muda de cor o tempo todo.
    O destaque é a cor da era mostrada, que js/interface.js escreve em data-era. */
 .pagina-mapa {
-  --noite: 14 26 36;
+  --noite: 11 14 19;
   --fundo: rgb(var(--noite));
-  --papel: #14222d;
+  --papel: #0d1117;
+  --traco: #eaf3fa;
+  --painel: rgb(var(--noite));
+  --miolo: rgb(var(--noite)); /* dentro das estrelas, para o fio não atravessar */
+  --brilho: drop-shadow(0 0 2.5px rgb(234 243 250 / 50%));
   --tinta: #f4f3ee;
   --tinta-suave: #c6cccd;
   --era-0: #e2c565;
@@ -170,14 +194,14 @@ select {
   position: fixed;
   inset: 0 0 auto;
   height: 9rem;
-  background: linear-gradient(rgb(var(--noite) / 86%), rgb(var(--noite) / 66%) 42%, transparent);
+  background: linear-gradient(rgb(var(--noite) / 88%), rgb(var(--noite) / 60%) 45%, transparent);
   pointer-events: none;
 }
 
 .hud::after {
   inset: auto 0 0;
-  height: 18.5rem;
-  background: linear-gradient(transparent, rgb(var(--noite) / 68%) 34%, rgb(var(--noite) / 88%) 60%, rgb(var(--noite) / 94%));
+  height: 20rem;
+  background: linear-gradient(transparent, rgb(var(--noite) / 78%) 30%, rgb(var(--noite) / 95%) 62%);
 }
 
 .cabecalho {
@@ -195,7 +219,8 @@ select {
 
 .titulo {
   margin: 0;
-  font-size: clamp(1.4rem, 1rem + 1.5vw, 2.1rem);
+  font-family: var(--letra-titulo);
+  font-size: clamp(1.4rem, 1rem + 1.3vw, 2rem);
   font-weight: 400;
   line-height: 1.15;
   text-shadow: var(--halo);
@@ -207,9 +232,9 @@ select {
   gap: 0.25rem;
 }
 
-/* Tudo o que se aperta no topo e embaixo é ícone e texto, sem caixa. */
+/* O que se aperta no topo é ícone e texto, sem caixa. */
 .escolhas > :is(a, label, button),
-.hud summary,
+:is(.hud, .ajuda) summary,
 .controles button {
   display: inline-flex;
   align-items: center;
@@ -236,9 +261,10 @@ select {
 }
 
 .escolhas > :is(a, label, button):hover,
-.hud summary:hover,
+:is(.hud, .ajuda) summary:hover,
 .controles button:hover,
-.hud details[open] > summary {
+.hud details[open] > summary,
+.ajuda[open] > summary {
   color: var(--destaque);
 }
 
@@ -255,16 +281,34 @@ svg {
   stroke-linejoin: round;
 }
 
-:is(.escolhas, .controles, .passos, .reprodutor) svg {
+:is(.escolhas, .controles, .passos, .reprodutor) svg,
+:is(.hud, .ajuda) summary svg {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 25px;
+  height: 25px;
 }
 
 :is(.passos, .reprodutor) svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   margin: auto;
+}
+
+/* Botões em forma de arco, com uma linha só. */
+:is(.botoes > details, .pagina-arvore .ajuda) > summary,
+.controles button {
+  position: relative;
+  min-height: 46px;
+  padding: 0 1.15rem;
+  background: var(--painel);
+  border: 1.4px solid var(--traco);
+  border-radius: 23px 23px 0 0;
+  box-shadow: 0 0 5px rgb(234 243 250 / 30%);
+}
+
+.controles button:has(svg:only-child) {
+  width: 48px;
+  padding: 0;
 }
 
 /* ---------- criaturas e som: ligar e desligar ---------- */
@@ -289,8 +333,7 @@ svg {
 }
 
 .criaturas:has(:checked) .risco,
-.som[aria-pressed='true'] .icone-desligado,
-.som[aria-pressed='false'] .icone-ligado {
+.som[aria-pressed='true'] .risco {
   display: none;
 }
 
@@ -308,22 +351,25 @@ svg {
   text-shadow: var(--halo);
 }
 
+/* Uma linha só atravessa as eras: sobe em arco sobre cada era fechada e segue reta na que o mapa mostra. */
 .eras {
-  position: relative;
   display: flex;
-  gap: 4px;
   min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
+  margin: 0 calc(-0.5 * var(--margem)) 10px;
+  padding: 12px calc(0.5 * var(--margem)) 10px;
+  background: rgb(var(--noite));
+  border: 1.1px solid var(--traco);
+  box-shadow: 0 0 5px rgb(234 243 250 / 30%);
 }
 
 .era {
   --cor: var(--era-0);
-  --meio: 4.5rem; /* altura do fio dentro do trecho: em cima cabem três linhas */
+  --meio: 4.9rem; /* altura do fio dentro do trecho: em cima cabem três linhas */
+  --escala: 1; /* do arco e do emblema */
+  --ponta: 16px; /* onde o fio começa, no caracol */
   position: relative;
-  flex: 0 1 7.4rem;
-  height: 8.7rem;
+  flex: 0 1 9.9rem;
+  height: 9rem;
 }
 
 .era[data-era='1'] {
@@ -338,6 +384,17 @@ svg {
   --cor: var(--era-3);
 }
 
+/* Com os eventos mais juntos, alguns nomes ocupam três linhas. */
+@media (min-width: 72rem) and (max-width: 82rem) {
+  .era {
+    height: 10.4rem;
+  }
+
+  .era ol li span {
+    font-size: 0.9rem;
+  }
+}
+
 /* A era mostrada se estica e as outras encolhem. */
 .era:has(:checked) {
   flex-grow: 1;
@@ -350,6 +407,9 @@ svg {
 }
 
 .era label {
+  --vao: calc(51px * var(--escala)); /* o arco toma este tanto da reta, de cada lado do meio */
+  --inicio: -10px;
+  --fim: -10px;
   position: absolute;
   inset: 0;
   color: var(--cor);
@@ -357,19 +417,105 @@ svg {
   cursor: pointer;
 }
 
-.era label::before {
-  content: '';
+.era label svg {
   position: absolute;
-  top: calc(var(--meio) - 2px);
-  right: 0;
-  left: 0;
-  height: 4px;
-  background: var(--cor);
+  pointer-events: none;
 }
 
-.era label:hover::before {
-  height: 6px;
-  margin-top: -1px;
+.era:first-of-type label {
+  --inicio: var(--ponta);
+}
+
+.era:last-of-type label {
+  --fim: var(--ponta);
+}
+
+.era:has(:checked) label {
+  --vao: 0px;
+}
+
+.era:has(:checked) .arco {
+  display: none;
+}
+
+/* A reta passa 10px de cada lado e só é cortada depois do brilho, que assim não falha entre uma era e outra.
+   O corte é por overflow, exato no pixel; com clip-path, ficava uma marca na divisa. */
+.tracos {
+  --esq: 0px; /* folga nas pontas do fio, onde não há vizinho */
+  --dir: 0px;
+  position: absolute;
+  inset: 0 calc(-1 * var(--dir)) 0 calc(-1 * var(--esq));
+  overflow-x: clip;
+  overflow-y: visible;
+  color: var(--traco);
+  pointer-events: none;
+}
+
+.era:first-of-type .tracos {
+  --esq: 10px;
+}
+
+.era:last-of-type .tracos {
+  --dir: 10px;
+}
+
+.tracos > span {
+  position: absolute;
+  inset: 0 var(--dir) 0 var(--esq);
+  filter: var(--brilho);
+}
+
+/* A máscara abre o vão do arco e, nas pontas, para no caracol. */
+.era .reta {
+  left: -10px;
+  width: calc(100% + 20px);
+  stroke-width: calc(1.35px * var(--escala));
+  mask-image: linear-gradient(
+    90deg,
+    transparent calc(10px + var(--inicio)),
+    #000 0 calc(50% - var(--vao)),
+    transparent 0 calc(50% + var(--vao)),
+    #000 0 calc(100% - 10px - var(--fim)),
+    transparent 0
+  );
+}
+
+/* Os três têm a mesma altura e posição: arredondados igual, os traços se encontram sem degrau. */
+.tracos svg {
+  top: calc(var(--meio) - 84px * var(--escala));
+  height: calc(94px * var(--escala));
+}
+
+.era .arco {
+  left: calc(50% - 60px * var(--escala));
+  width: calc(120px * var(--escala));
+}
+
+.era .caracol {
+  left: calc(var(--ponta) - 13px * var(--escala));
+  width: calc(22px * var(--escala));
+}
+
+.era:last-of-type .caracol {
+  right: calc(var(--ponta) - 13px * var(--escala));
+  left: auto;
+  transform: scaleX(-1);
+}
+
+.era .emblema {
+  top: calc(var(--meio) - 54.4px * var(--escala));
+  left: calc(50% - 26px * var(--escala));
+  width: calc(52px * var(--escala));
+  height: calc(52px * var(--escala));
+}
+
+.era:has(:checked) .emblema {
+  top: calc(var(--meio) - 71px * var(--escala));
+  left: 1.6rem;
+}
+
+.era label:hover .arco {
+  color: var(--cor);
 }
 
 .era input {
@@ -385,7 +531,9 @@ svg {
 .era .longo {
   position: absolute;
   top: calc(var(--meio) + 0.8rem);
+  right: 0;
   left: 0;
+  text-align: center;
 }
 
 .era .curto {
@@ -393,9 +541,10 @@ svg {
 }
 
 .era:has(:checked) .longo {
-  top: auto;
-  bottom: calc(100% - var(--meio) + 0.8rem);
-  font-size: 1.6rem;
+  right: auto;
+  left: 1.6rem;
+  font-family: var(--letra-titulo);
+  font-size: 1.2rem;
   line-height: 1.1;
   white-space: nowrap;
 }
@@ -412,7 +561,7 @@ svg {
 
 .era:has(:focus-visible) label {
   outline: 3px solid var(--cor);
-  outline-offset: 3px;
+  outline-offset: -2px;
 }
 
 /* Os eventos da era, na ordem da história. Os nomes se alternam embaixo e em cima do fio, para caberem. */
@@ -421,12 +570,17 @@ svg {
   inset: 0;
   display: none;
   margin: 0;
-  padding: 0 1.6rem 0 5.4rem;
+  padding: 0 2.2rem 0 9.8rem;
   list-style: none;
 }
 
 .era:has(:checked) ol {
   display: flex;
+}
+
+/* O nome desta é mais comprido. */
+.era[data-era='0'] ol {
+  padding-left: 13rem;
 }
 
 .era li {
@@ -452,22 +606,21 @@ svg {
   inset: 0 0 calc(100% - var(--meio) - 0.9rem);
 }
 
-.era li button::before {
-  content: '';
+.era li svg {
   position: absolute;
   top: 0.9rem;
   left: 50%;
-  width: 13px;
-  height: 13px;
-  background: rgb(var(--noite));
-  border: 2px solid var(--cor);
-  transform: translate(-50%, -50%) rotate(45deg);
+  width: 27px;
+  height: 27px;
+  color: var(--traco);
+  transform: translate(-50%, -50%);
+  filter: var(--brilho);
 }
 
-.era li:nth-child(even) button::before {
+.era li:nth-child(even) svg {
   top: auto;
   bottom: 0.9rem;
-  transform: translate(-50%, 50%) rotate(45deg);
+  transform: translate(-50%, 50%);
 }
 
 .era li span {
@@ -499,12 +652,13 @@ svg {
   color: var(--cor);
 }
 
-.era li button:is(:hover, [aria-current])::before {
-  background: var(--cor);
+.era li button:is(:hover, [aria-current]) svg {
+  color: var(--cor);
 }
 
-.era li button[aria-current]::before {
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--cor) 38%, transparent);
+.era li button[aria-current] svg {
+  width: 36px;
+  height: 36px;
 }
 
 .era li button[aria-current] {
@@ -520,10 +674,6 @@ svg {
   outline-offset: 2px;
 }
 
-.era li button:focus-visible::before {
-  background: var(--tinta);
-}
-
 .era ol[inert] {
   opacity: 0.6;
 }
@@ -533,11 +683,7 @@ svg {
 .botoes {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
-}
-
-.botoes > details:first-child {
-  margin-left: -0.7rem;
+  gap: 0.9rem;
 }
 
 .controles {
@@ -545,8 +691,10 @@ svg {
   margin-left: auto;
 }
 
-.hud .controles {
-  margin-right: -0.7rem;
+.hud .controles,
+.pagina-arvore .rodape,
+.pagina-arvore .controles {
+  gap: 0.8rem;
 }
 
 /* ---------- menus: busca e lista de eventos ---------- */
@@ -570,7 +718,7 @@ svg {
   max-height: calc(100dvh - var(--alto-cabecalho, 11rem));
   overflow-y: auto;
   background: var(--papel);
-  border-radius: 4px;
+  border: 1px solid var(--traco);
   box-shadow: var(--sombra);
   text-shadow: none;
 }
@@ -663,7 +811,8 @@ svg {
   margin: 0;
   padding: 0.4rem 0.9rem;
   color: var(--cor);
-  font-size: 1.2rem;
+  font-family: var(--letra-titulo);
+  font-size: 1.15rem;
   font-weight: 400;
 }
 
@@ -746,6 +895,7 @@ svg {
 
 /* ---------- painel à direita: um evento ou um lugar ---------- */
 
+/* O painel é um arco de duas linhas. Com altura na janela, vira a porta inteira (mais embaixo). */
 .painel {
   grid-area: painel;
   position: relative;
@@ -754,21 +904,22 @@ svg {
   flex-direction: column;
   align-self: start;
   max-height: 100%;
-  margin-inline: -0.8rem; /* os ícones das pontas passam um pouco da coluna do texto */
-  padding: clamp(0rem, 24vh - 7rem, 7rem) 0.8rem 0; /* com a janela baixa, a altura toda é do texto */
-  overflow: hidden auto;
-  isolation: isolate;
-  text-shadow: var(--halo);
+  margin-inline: calc(-0.5 * var(--margem));
+  padding: 0.9rem 1.5rem 0.5rem;
+  background: var(--painel);
+  border: 1.4px solid var(--traco);
+  border-radius: 26px 26px 0 0;
+  box-shadow: 0 0 5px rgb(234 243 250 / 30%);
 }
 
-/* O véu do painel cobre a tela de cima a baixo e some na direção do mapa. */
-.painel::before {
+.painel::before,
+.cartao::before {
   content: '';
-  position: fixed;
-  inset: 0 0 0 auto;
-  z-index: -1;
-  width: calc(22rem + var(--margem-direita) + 9rem);
-  background: linear-gradient(to left, rgb(var(--noite) / 92%), rgb(var(--noite) / 88%) 66%, transparent);
+  position: absolute;
+  inset: 4px 4px 0;
+  border: 1.1px solid var(--traco);
+  border-bottom: 0;
+  border-radius: 21px 21px 0 0;
   pointer-events: none;
 }
 
@@ -776,8 +927,17 @@ svg {
   flex: none;
 }
 
-.com-viajantes.painel {
-  padding-top: 0;
+/* Só o corpo rola: o título e os botões do alto ficam sempre à vista. */
+.painel > :is(.evento-corpo, .ficha-corpo) {
+  position: relative;
+  flex: 0 1 auto;
+  min-height: 0;
+  /* A barra de rolagem fica fora do texto, e o contorno dos botões da borda não é cortado. */
+  margin-inline: -0.8rem -0.7rem;
+  padding-inline: 0.8rem 0.7rem;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(234 243 250 / 50%) transparent;
 }
 
 .reprodutor header {
@@ -788,7 +948,8 @@ svg {
 
 .reprodutor h2 {
   margin: 0;
-  font-size: 1.75rem;
+  font-family: var(--letra-titulo);
+  font-size: 1.5rem;
   font-weight: 400;
   line-height: 1.2;
   overflow-wrap: break-word;
@@ -797,6 +958,8 @@ svg {
 .reprodutor header span {
   grid-area: 2 / 1 / auto / -1;
   color: var(--tinta-suave);
+  font-family: var(--letra-titulo);
+  font-style: italic;
 }
 
 .reprodutor button {
@@ -832,13 +995,29 @@ svg {
 
 /* ---------- viajantes: uma linha para cada um, que também é um botão ---------- */
 
-.viajantes {
+.evento-corpo {
+  display: flex;
+  flex-direction: column;
+}
+
+.evento-corpo > * {
+  flex: none;
+}
+
+/* Com pouco espaço, são eles que rolam: a barra e os botões ficam à vista. */
+.evento-corpo > .viajantes {
+  flex: 0 1 auto;
+  min-height: 7rem;
   margin-top: 0.6rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(234 243 250 / 50%) transparent;
 }
 
 .reprodutor .viajantes button {
   position: relative;
-  display: block;
+  display: flex;
+  align-items: flex-start; /* um relato de uma linha só fica ao lado da bolinha */
   width: 100%;
   min-height: 3.3rem;
   padding: 0.2rem 0.4rem 0.2rem 1.5rem;
@@ -918,18 +1097,14 @@ svg {
 .barra::before {
   content: '';
   position: absolute;
-  inset: calc(50% - 2px) 0 auto;
-  height: 4px;
-  background: linear-gradient(
-    to right,
-    var(--destaque) calc(var(--puxador) / 2 + var(--em, 0) * (100% - var(--puxador))),
-    color-mix(in srgb, var(--destaque) 42%, rgb(var(--noite))) 0
-  );
+  inset: calc(50% - 1px) 0 auto;
+  height: 2px;
+  background: linear-gradient(to right, var(--destaque) calc(var(--puxador) / 2 + var(--em, 0) * (100% - var(--puxador))), var(--traco) 0);
 }
 
 .barra input {
   position: relative;
-  z-index: 1; /* a bolinha passa por cima dos losangos */
+  z-index: 1; /* a bolinha passa por cima das estrelas */
   display: block;
   width: 100%;
   height: 44px;
@@ -954,8 +1129,8 @@ svg {
   height: var(--puxador);
   margin-top: calc(2px - var(--puxador) / 2);
   appearance: none;
-  background: #fff;
-  border: 4px solid var(--destaque);
+  background: radial-gradient(circle, var(--destaque) 0 4px, rgb(var(--noite)) 4.6px);
+  border: 1.5px solid var(--traco);
   border-radius: 50%;
 }
 
@@ -963,8 +1138,8 @@ svg {
   box-sizing: border-box;
   width: var(--puxador);
   height: var(--puxador);
-  background: #fff;
-  border: 4px solid var(--destaque);
+  background: radial-gradient(circle, var(--destaque) 0 4px, rgb(var(--noite)) 4.6px);
+  border: 1.5px solid var(--traco);
   border-radius: 50%;
 }
 
@@ -973,25 +1148,31 @@ svg {
   outline-offset: -6px;
 }
 
-/* Losangos no começo de cada etapa. */
+/* Uma estrela no começo de cada etapa. A primeira ficaria embaixo da bolinha. */
 .marcos {
   position: absolute;
   inset: 50% calc(var(--puxador) / 2) auto;
+  color: var(--traco);
   pointer-events: none;
 }
 
 .marcos i {
   position: absolute;
   left: calc(var(--em) * 100%);
-  width: 10px;
-  height: 10px;
-  background: rgb(var(--noite));
-  border: 2px solid var(--destaque);
-  transform: translate(-50%, -50%) rotate(45deg);
+  transform: translate(-50%, -50%);
+}
+
+.marcos i:first-child {
+  visibility: hidden;
+}
+
+.marcos svg {
+  width: 15px;
+  height: 15px;
 }
 
 .marcos .passado {
-  background: var(--destaque);
+  color: var(--destaque);
 }
 
 .tempo {
@@ -1035,16 +1216,8 @@ svg {
   outline: none;
 }
 
-.ficha > .ficha-corpo {
-  flex: 0 1 auto;
-  min-height: 0;
-  margin: 0.7rem -0.7rem 0 0;
-  padding-right: 0.7rem; /* a barra de rolagem fica fora do texto */
-  overflow-y: auto;
-}
-
-.ficha.painel {
-  overflow: visible;
+.painel > .ficha-corpo {
+  margin-top: 0.7rem;
 }
 
 .ficha-corpo p {
@@ -1066,7 +1239,9 @@ svg {
 .ficha-eventos h3 {
   margin: 0;
   color: var(--tinta-suave);
+  font-family: var(--letra-titulo);
   font-size: inherit;
+  font-style: italic;
   font-weight: 400;
 }
 
@@ -1134,6 +1309,82 @@ svg {
   min-height: 36px;
 }
 
+/* ---------- a porta inteira, quando há altura para ela ---------- */
+
+/* O alto e o pé da porta têm tamanho fixo; só o trecho reto das colunas estica.
+   Os três relatos de "Caminhos da Guerra" não cabem entre as colunas: esse evento fica com o arco simples. */
+@media (min-width: 72rem) and (min-height: 48rem), (min-width: 52rem) and (min-height: 56rem) {
+  .hud {
+    grid-template-columns: minmax(0, 1fr) calc(384px - 0.5 * var(--margem));
+  }
+
+  .hud .painel:not(.com-viajantes) {
+    width: 384px;
+    min-height: 420px;
+    margin-inline: 0;
+    padding: 180px 72px 38px;
+    background: none;
+    isolation: isolate;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .hud .painel:not(.com-viajantes)::before {
+    inset: 0;
+    z-index: -1;
+    padding: 299px 0 35px;
+    background:
+      url('../texturas/porta-topo.svg') top / 384px 300px no-repeat,
+      url('../texturas/porta-base.svg') bottom / 384px 36px no-repeat,
+      url('../texturas/porta-meio.svg') center / 100% 100% no-repeat content-box;
+    border: 0;
+    border-radius: 0;
+    filter: var(--brilho);
+  }
+
+  /* O título fica entre as copas das árvores, e os botões, nos cantos de cima. */
+  .hud .painel:not(.com-viajantes) header {
+    display: block;
+    min-height: 64px; /* o corpo começa abaixo das folhas */
+    margin: 0 40px 10px;
+    text-align: center;
+  }
+
+  .hud .painel:not(.com-viajantes) h2 {
+    font-size: 1.15rem;
+  }
+
+  .hud .painel:not(.com-viajantes) header button {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    margin: 0 !important;
+  }
+
+  .hud .painel:not(.com-viajantes) header .copiar {
+    right: auto;
+    left: 7px;
+  }
+
+  .hud .painel:not(.com-viajantes) > :is(.evento-corpo, .ficha-corpo) {
+    margin: 0 -4px 0 -0.8rem;
+    padding-right: 8px;
+  }
+
+  .hud .painel:not(.com-viajantes) #evento-texto {
+    min-height: 7.25em;
+    margin-top: 0;
+  }
+}
+
+/* Com mais altura, cabe o texto mais comprido: os botões não mudam de lugar entre uma etapa e outra. */
+@media (min-width: 52rem) and (min-height: 58rem) {
+  .hud .painel:not(.com-viajantes) #evento-texto {
+    min-height: 10.2em;
+  }
+}
+
 /* ---------- traço que liga a ficha ao lugar no mapa (js/interface.js) ---------- */
 
 .ligacao {
@@ -1142,17 +1393,16 @@ svg {
   z-index: 1;
   width: 100%;
   height: 100%;
-  color: var(--destaque);
+  color: var(--traco);
   pointer-events: none;
 }
 
 .ligacao path {
-  stroke-width: 1.6;
+  stroke-width: 1.2;
 }
 
 .ligacao circle {
-  fill: currentcolor;
-  stroke: rgb(var(--noite));
+  fill: var(--destaque);
   stroke-width: 1;
 }
 
@@ -1229,6 +1479,141 @@ summary:focus-visible {
   outline-color: var(--papel);
 }
 
+/* ---------- abertura: as Portas de Durin se acendem enquanto o mapa carrega (js/abertura.js) ---------- */
+
+/* Parte já acesa, de 0 a 1. Registrada, a luz cresce aos poucos em vez de saltar. */
+@property --luz {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  --abertura-largura: min(560px, 88vw, (100dvh - 11rem) * 0.96);
+  --abertura-topo: calc((100dvh - var(--abertura-largura) / 0.96) / 2 - 3rem);
+  --abertura-pe: calc(var(--abertura-topo) + var(--abertura-largura) / 0.96);
+}
+
+/* De 24 em 24 pixels, as três partes do desenho se encaixam sem degrau. */
+@supports (width: round(down, 1px, 1px)) {
+  :root {
+    --abertura-largura: round(down, min(560px, 88vw, (100dvh - 11rem) * 0.96), 24px);
+  }
+}
+
+.abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  background: rgb(var(--noite));
+  perspective: 130vw;
+  transition: --luz 2.5s cubic-bezier(0.1, 0.6, 0.3, 1);
+  forced-color-adjust: none;
+}
+
+.abertura.acesa {
+  transition: --luz 0.45s ease-out;
+}
+
+/* Cada folha é metade da tela, com metade do desenho. */
+.folha {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 50% 0 0);
+  background: rgb(var(--noite));
+  transform-origin: 0 50%;
+}
+
+.folha + .folha {
+  clip-path: inset(0 0 0 50%);
+  transform-origin: 100% 50%;
+}
+
+.porta {
+  position: absolute;
+  top: var(--abertura-topo);
+  left: calc(50% - var(--abertura-largura) / 2);
+  width: var(--abertura-largura);
+  aspect-ratio: 384 / 400;
+}
+
+/* Os desenhos são os do painel, em proporção; "#solta" tira a moldura reta deles. */
+.porta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    url('../texturas/porta-topo.svg#solta') top / 100% 75% no-repeat,
+    url('../texturas/porta-base.svg#solta') bottom / 100% 9% no-repeat,
+    url('../texturas/porta-meio.svg#solta') 0 89.3% / 100% 16.2% no-repeat;
+}
+
+/* A sombra sobre o desenho recua a partir da estrela. */
+.porta::after {
+  --raio: calc(var(--abertura-largura) * (0.04 + 0.8 * var(--luz)));
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 41%,
+    transparent var(--raio),
+    rgb(var(--noite) / 88%) calc(var(--raio) + var(--abertura-largura) * 0.14)
+  );
+}
+
+.abertura-nome {
+  position: absolute;
+  top: calc(var(--abertura-pe) + 0.9rem);
+  right: 0;
+  left: 0;
+  margin: 0;
+  color: var(--tinta);
+  font-family: var(--letra-titulo);
+  font-size: clamp(1.4rem, 1rem + 1.3vw, 1.9rem);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.abertura.aberta {
+  background: none;
+  pointer-events: none;
+}
+
+.abertura.aberta .folha {
+  opacity: 0;
+  transform: rotateY(86deg);
+  transition:
+    transform 1.25s cubic-bezier(0.5, 0, 0.3, 1),
+    opacity 0.45s 0.8s;
+}
+
+.abertura.aberta .folha + .folha {
+  transform: rotateY(-86deg);
+}
+
+.abertura.aberta .abertura-nome {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* Sem movimento, o desenho todo clareia e depois some. */
+@media (prefers-reduced-motion: reduce) {
+  .porta::before {
+    opacity: calc(0.15 + 0.85 * var(--luz));
+  }
+
+  .porta::after {
+    display: none;
+  }
+
+  .abertura.aberta .folha,
+  .abertura.aberta .folha + .folha {
+    transform: none;
+    transition: opacity 0.5s;
+  }
+}
+
 /* ---------- avisos ---------- */
 
 .aviso {
@@ -1242,8 +1627,24 @@ summary:focus-visible {
   padding: 0.8rem 1.2rem;
   transform: translate(-50%, -50%);
   background: var(--papel);
-  border-radius: 4px;
+  border: 1px solid var(--traco);
   box-shadow: var(--sombra);
+}
+
+/* Com as portas fechadas, o aviso é a linha embaixo do nome. */
+.abertura:not(.aberta) ~ .aviso,
+.abertura:not(.aberta) ~ noscript .aviso {
+  top: calc(var(--abertura-pe) + 3.3rem);
+  padding: 0;
+  transform: translateX(-50%);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--tinta-suave);
+  font-family: var(--letra-titulo);
+  font-style: italic;
+  text-align: center;
+  forced-color-adjust: none;
 }
 
 /* Janela baixa: os botões do evento precisam caber sem rolar. */
@@ -1266,15 +1667,17 @@ summary:focus-visible {
 
 @media (max-width: 71.99rem) {
   .hud::after {
-    height: 21.5rem;
+    height: 25rem;
   }
 
   .eras {
-    padding-top: 8.3rem;
+    position: relative;
+    padding-top: 8.4rem;
   }
 
   .era {
     --meio: 4.4rem;
+    --escala: 0.66;
     position: static;
     flex: 1 1 0;
     height: auto;
@@ -1285,37 +1688,41 @@ summary:focus-visible {
   }
 
   .era label {
+    --meio: 3.6rem;
     position: relative;
     inset: auto;
     display: block;
     min-height: 44px;
-    padding-top: 0.75rem;
+    padding-top: calc(var(--meio) + 0.6rem);
+    text-align: center;
   }
 
-  .era label::before {
-    top: 3px;
+  .era:has(:checked) .emblema {
+    top: calc(var(--meio) - 64px * var(--escala));
+    left: calc(50% - 26px * var(--escala));
   }
 
   .era :is(.longo, .curto),
   .era:has(:checked) .longo {
     position: static;
     font-size: 1rem;
+    line-height: 1.25;
   }
 
   .era:has(:checked) :is(.longo, .curto) {
-    font-size: 1.25rem;
-    line-height: 1.1;
+    font-family: var(--letra-titulo);
   }
 
-  .era ol {
-    --bordas: 2rem;
-    inset: 0 calc(-1 * var(--margem-direita)) auto calc(-1 * var(--margem-esquerda));
+  .era ol,
+  .era[data-era='0'] ol {
+    --bordas: 1rem;
+    inset: 0 0 auto;
     height: 8.1rem;
     padding: 0 var(--bordas);
     overflow: auto hidden;
     scrollbar-width: none;
     /* As pontas esmaecem: há mais eventos para os lados. */
-    mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent);
   }
 
   .era li {
@@ -1325,11 +1732,13 @@ summary:focus-visible {
   .era li::before {
     content: '';
     position: absolute;
-    top: calc(var(--meio) - 1px);
+    top: calc(var(--meio) - 3.5px);
     right: 0;
     left: 0;
-    height: 2px;
-    background: var(--cor);
+    box-sizing: border-box;
+    height: 7px;
+    border: solid var(--traco);
+    border-width: 1.2px 0;
   }
 
   /* Nas pontas, o nome não pode passar da faixa que rola. */
@@ -1337,15 +1746,20 @@ summary:focus-visible {
     flex-basis: 8.4rem;
   }
 
+  /* A Grande Jornada, com o nome numa linha só: em duas, a data não cabe. */
+  .era[data-era='0'] li:first-child {
+    flex-basis: 11rem;
+  }
+
   .era li:is(:first-child, :last-child) span {
-    max-width: calc(100cqw + 2.4rem);
+    max-width: calc(100cqw + 1rem);
   }
 }
 
 /* Janela pequena: com o painel aberto, a altura da faixa de eventos vai para ele. */
 @media (max-width: 71.99rem) and (max-height: 43rem) {
   .hud:has(.painel:not([hidden])) .eras {
-    padding-top: 0;
+    padding-top: 12px;
   }
 
   .hud:has(.painel:not([hidden])) .era ol {
@@ -1367,24 +1781,14 @@ summary:focus-visible {
 
   .painel {
     max-height: none;
-    padding-block: 0;
-    overflow: visible;
   }
 
-  .painel::before {
-    position: absolute;
-    inset: -4.5rem calc(-1 * var(--margem-direita)) -12rem calc(-1 * var(--margem-esquerda)); /* até embaixo do fio das eras */
-    width: auto;
-    background: linear-gradient(transparent, rgb(var(--noite) / 82%) 4.5rem, rgb(var(--noite) / 90%));
-  }
-
-  .ficha > .ficha-corpo {
+  .painel > .ficha-corpo {
     max-height: 30dvh;
   }
 
-  .personagens ul {
-    max-height: 20dvh;
-    overflow-y: auto;
+  .painel > .evento-corpo {
+    max-height: 44dvh;
   }
 
   #evento-texto {
@@ -1397,14 +1801,10 @@ summary:focus-visible {
   }
 
   .hud:has(.painel:not([hidden])) .eras {
-    padding-top: 0;
+    padding-top: 12px;
   }
 
   .hud:has(.painel:not([hidden])) .era ol {
-    display: none;
-  }
-
-  .hud:has(.painel:not([hidden]))::after {
     display: none;
   }
 }
@@ -1456,6 +1856,16 @@ summary:focus-visible {
     position: static;
   }
 
+  .era {
+    --escala: 0.55;
+    --ponta: 7px;
+  }
+
+  .era label {
+    --meio: 3rem;
+    padding-top: calc(var(--meio) + 0.4rem);
+  }
+
   .era .longo {
     position: absolute !important;
     clip-path: inset(50%);
@@ -1465,17 +1875,49 @@ summary:focus-visible {
     display: block;
   }
 
+  .botoes,
+  .hud .controles {
+    gap: 0.6rem;
+  }
+
+  /* Aqui os nomes bastam: com os desenhos, os cinco botões não cabem em uma linha. */
+  .hud .botoes > details > summary {
+    padding-inline: 0.9rem;
+  }
+
+  .botoes > details > summary svg {
+    display: none;
+  }
+
   .controles [data-acao='mapa-todo'] span {
     display: none;
   }
 
-  .hud .controles button {
-    padding-inline: 0.4rem;
+  .hud .controles button:has(svg) {
+    width: 46px;
+    padding: 0;
   }
 }
 
 /* Tela muito pequena, ou página muito ampliada. */
 @media (max-width: 22rem) {
+  .botoes,
+  .hud .controles {
+    gap: 0.4rem;
+  }
+
+  .hud .botoes > details > summary {
+    padding-inline: 0.45rem;
+  }
+
+  .hud .controles button:has(svg) {
+    width: 44px;
+  }
+
+  .era {
+    --ponta: 2px;
+  }
+
   .idioma span {
     position: absolute;
     clip-path: inset(50%);
@@ -1492,6 +1934,30 @@ summary:focus-visible {
 
   .hud :is(.escolhas > a, summary) {
     padding-inline: 0.5rem;
+  }
+}
+
+/* ---------- janela pequena: o fio fica reto, sem arcos nem emblemas ---------- */
+
+@media (max-width: 71.99rem) and (max-height: 43rem), (max-height: 30rem) {
+  .era {
+    --escala: 0.7;
+    --ponta: 0px;
+  }
+
+  .era label {
+    --meio: 5px;
+    --vao: 0px;
+    min-height: 40px;
+    padding-top: 0.9rem;
+  }
+
+  .era label svg:not(.reta) {
+    display: none;
+  }
+
+  .hud .era:has(:checked) .tracos {
+    color: var(--cor);
   }
 }
 
@@ -1528,7 +1994,8 @@ summary:focus-visible {
   .hud .eras {
     flex: 1;
     order: 1;
-    padding-top: 0;
+    margin: 0;
+    padding-block: 6px 0;
   }
 
   .hud .controles {
@@ -1546,12 +2013,7 @@ summary:focus-visible {
     position: relative;
     inset: auto;
     display: block;
-    min-height: 40px;
-    padding-top: 0.7rem;
-  }
-
-  .era label::before {
-    top: 3px;
+    text-align: center;
   }
 
   .hud .era ol {
@@ -1572,15 +2034,15 @@ summary:focus-visible {
   }
 
   .painel {
-    padding-top: 0;
-  }
-
-  .hud .painel {
-    grid-template-columns: none;
+    padding: 0.6rem 1.1rem 0.3rem;
   }
 
   .hud .painel h2 {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
+  }
+
+  .evento-corpo > .viajantes {
+    min-height: 3.4rem;
   }
 
   #evento-texto {
@@ -1603,10 +2065,6 @@ summary:focus-visible {
     grid-template-columns: minmax(0, 1fr) clamp(15rem, 42vw, 21rem);
   }
 
-  .painel::before {
-    width: calc(clamp(15rem, 42vw, 21rem) + var(--margem-direita) + 5rem);
-  }
-
   .escolhas :is(.busca summary, .criaturas, .som) span {
     display: none;
   }
@@ -1623,26 +2081,13 @@ summary:focus-visible {
     grid-template: 'topo' auto 'painel' minmax(0, 1fr) 'base' auto / minmax(0, 1fr);
   }
 
-  .hud:has(.painel:not([hidden]))::after {
-    display: block;
-    height: 8rem;
-  }
-
   .hud .painel {
     align-self: end;
     max-height: 100%;
-    padding: 0.5rem 0.9rem;
-    overflow-y: auto;
-    background: rgb(var(--noite) / 92%);
   }
 
-  .hud .painel::before {
-    display: none;
-  }
-
-  .ficha > .ficha-corpo {
+  .painel > :is(.evento-corpo, .ficha-corpo) {
     max-height: none;
-    overflow: visible;
   }
 
   .hud .rodape {
@@ -1667,8 +2112,7 @@ summary:focus-visible {
 @media (forced-colors: active) {
   .titulo,
   .escolhas,
-  .rodape,
-  .painel {
+  .pagina-mapa .rodape {
     background: Canvas;
   }
 
@@ -1678,17 +2122,26 @@ summary:focus-visible {
     display: none;
   }
 
-  .era label::before,
-  .era li::before {
-    forced-color-adjust: none;
-    background: CanvasText;
+  /* Sem a porta, cujas cores não mudam com as do sistema. */
+  .hud .painel,
+  .hud .painel:not(.com-viajantes) {
+    min-height: 0;
+    padding-top: 1rem;
+    background: Canvas;
+    border: 1px solid CanvasText;
   }
 
-  .era:has(:checked) label::before,
-  .era li button[aria-current]::before,
+  .era li::before {
+    border-color: CanvasText;
+  }
+
+  .tracos {
+    color: CanvasText;
+  }
+
+  .era li button[aria-current] svg,
   .marcos .passado {
-    forced-color-adjust: none;
-    background: Highlight;
+    color: Highlight;
   }
 
   .eventos-menu button[aria-current],

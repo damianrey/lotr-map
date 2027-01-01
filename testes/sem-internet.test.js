@@ -11,6 +11,14 @@ test('a cópia para uso sem internet tem todos os arquivos das duas páginas', (
   assert.deepEqual(['arvore.html', ...doSite].filter((caminho) => !guardados.includes(caminho)), []);
 });
 
+test('a cópia tem os desenhos que as páginas mostram', () => {
+  const usados = ['index.html', 'arvore.html', 'css/estilo.css', 'css/arvore.css', 'js/comum.js', 'js/aparencia.js', 'js/terreno.js']
+    .flatMap((arquivo) => readFileSync(new URL(arquivo, raiz), 'utf8').match(/texturas\/[\w-]+\.\w+/g) ?? [])
+    .filter((caminho) => !caminho.endsWith('previa.jpg')); // só aparece quando alguém compartilha o link
+  assert.ok(usados.length > 0);
+  assert.deepEqual([...new Set(usados)].filter((caminho) => !guardados.includes(caminho)), []);
+});
+
 test('a cópia não pede arquivo que não existe, o que faria a instalação falhar', () => {
   assert.deepEqual(guardados.filter((caminho) => !existsSync(new URL(caminho, raiz))), []);
 });

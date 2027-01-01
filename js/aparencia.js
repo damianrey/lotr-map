@@ -119,11 +119,13 @@ const PINTAR_SOLO = /* glsl */ `
   vec2 detalhe = vec2(0.0);
   float erosao = 0.0;
   float ladeira = alto * smoothstep(0.08, 0.5, length(subida));
+  float talude = alto * smoothstep(0.7, 1.9, length(subida));
   if (ladeira > 0.01) {
     float finura = 1.15;
     float fundo = 0.17;
     for (int i = 0; i < GROTAS; i++) {
       float visivel = 1.0 - smoothstep(0.22, 0.75, ponto * finura);
+      if (i > 0) visivel *= 1.0 - 0.85 * talude; // vistas de cima, as menores esticariam na encosta íngreme
       if (visivel <= 0.0) break;
       vec2 g = subida + detalhe;
       vec3 e = grota(lugar * finura, vec2(-g.y, g.x) / max(length(g), 0.001));
@@ -140,6 +142,24 @@ const PINTAR_SOLO = /* glsl */ `
   float largo = ruido(lugar * 0.16).r;
   float medio = ruido(lugar * 0.8 + 9.0).r;
   float fino = ruido(lugar * 4.3 + 3.0).r;
+
+  // Na encosta íngreme, o desenho vem dos lados, e não de cima: assim ele não estica.
+  vec3 face = normalize(vec3(-subida.x, 1.0, -subida.y));
+  vec3 lados = pow(abs(face), vec3(5.0));
+  lados /= lados.x + lados.y + lados.z;
+  vec3 rumoGrande, rumoMedio, rumoFino;
+  vec3 torto = vMundo + (medio - 0.5) * 0.5;
+  vec4 blocos = ruidoDosLados(torto * vec3(0.95, 0.62, 0.95), lados, rumoGrande);
+  vec4 lascas = ruidoDosLados(torto * 2.9 + 17.0, lados, rumoMedio);
+  vec4 graos = ruidoDosLados(vMundo * 8.5 + 5.0, lados, rumoFino);
+  // Dobrar o ruído ao meio dá quinas, como as de pedra partida.
+  vec3 dobra = vec3(blocos.r, lascas.r, graos.r) * 2.0 - 1.0;
+  vec3 quina = dobra / sqrt(dobra * dobra + 0.004);
+  float fenda = 1.0 - abs(dobra.x) * 1.5 - abs(dobra.y) * 0.9; // 1 no fundo das rachaduras
+  vec3 lasca = (quina.x * rumoGrande * 0.75 + quina.y * rumoMedio * 0.66 + quina.z * rumoFino * 0.46) * talude;
+  float veio = ruido(vec2(altura * 2.1 + blocos.g * 1.6, blocos.r * 0.7)).r; // camadas deitadas, tortas
+  medio = mix(medio, blocos.g * 0.5 + lascas.g * 0.5, talude);
+  fino = mix(fino, graos.r * 0.6 + lascas.r * 0.4, talude);
 
   // A cor da região diz o clima: seco, gelado, de cinzas ou de pedra vermelha.
   vec2 desvio = (vec2(ruido(lugar * 0.3 + 21.0).r, ruido(lugar * 0.3 + 5.0).g) - 0.5) * 0.06; // fronteiras irregulares
@@ -163,6 +183,9 @@ const PINTAR_SOLO = /* glsl */ `
   float ingreme = 1.0 - 1.0 / sqrt(1.0 + dot(subida + detalhe, subida + detalhe));
   vec3 rocha = mix(vec3(0.085, 0.078, 0.070), vec3(0.235, 0.215, 0.190), clamp(0.5 + erosao * 2.6 + (fino - 0.5) * 0.8, 0.0, 1.0));
   rocha = mix(rocha, rocha * vec3(0.80, 0.84, 0.92), smoothstep(0.4, 0.6, largo)) * (0.72 + 0.5 * medio);
+  // Fendas escuras e quinas claras: é o que dá forma à pedra também na sombra.
+  float vulto = clamp(dot(lasca, vec3(0.30, -0.62, -0.42)), -0.75, 0.9);
+  rocha *= 1.0 + talude * (0.85 * vulto + 0.35 * (abs(dobra.y) - 0.25) + 0.5 * (abs(dobra.z) - 0.25) + 0.45 * (veio - 0.5) - 0.40 * smoothstep(0.55, 1.0, fenda));
   rocha = mix(rocha, rocha * vec3(1.9, 0.72, 0.42), rubro);
   rocha = mix(rocha, vec3(0.062, 0.052, 0.050) + 0.085 * fino + max(erosao, 0.0) * 0.34, cinzas);
   float pedra = smoothstep(0.15, 0.36, ingreme + (fino - 0.5) * 0.22 + max(altura - 2.0, 0.0) * 0.09) * smoothstep(0.55, 1.5, altura + medio - 0.5);
@@ -171,7 +194,7 @@ const PINTAR_SOLO = /* glsl */ `
 
   vec3 solo = mix(campo, mix(encosta, rocha, pedra), smoothstep(0.3, 0.9, altura));
   solo = mix(solo, mix(vec3(0.090, 0.073, 0.064), vec3(0.205, 0.162, 0.128), medio) * (0.7 + 0.7 * fino), cinzas * (1.0 - pedra * 0.7));
-  float neve = smoothstep(3.3, 4.5, altura + (medio - 0.5) * 2.0 - ingreme * 2.2 - erosao * 2.0) * (1.0 - cinzas) * (1.0 - seco);
+  float neve = smoothstep(3.3, 4.5, altura + (medio - 0.5) * 2.0 - ingreme * 2.2 - erosao * 2.0 - talude * (fenda * 1.1 + (fino - 0.5) * 2.0)) * (1.0 - cinzas) * (1.0 - seco);
   neve = max(neve, smoothstep(0.30, 0.85, frio + (largo - 0.5) * 1.6 + (medio - 0.5) * 1.1) * smoothstep(0.0, 0.2, frio));
   solo = mix(solo, vec3(0.80, 0.85, 0.93), neve);
 
@@ -192,6 +215,15 @@ const PINTAR_SOLO = /* glsl */ `
   solo = mix(solo, vec3(0.80, 0.86, 0.95) * (0.8 + 0.3 * medio), smoothstep(0.35, 0.65, vGelo));
   diffuseColor.rgb = solo;
 `;
+
+// O filtro de sombra do Three.js sorteia o giro a cada pixel, e a borda sai pontilhada. Aqui são mais
+// amostras, sempre as mesmas: a borda sai lisa.
+const SOMBRA_LISA = THREE.ShaderChunk.shadowmap_pars_fragment.replace(
+  /float phi = interleavedGradientNoise[^;]*;\s*shadow = \([\s\S]*?\) \* 0\.2;/,
+  `shadow = 0.0;
+  for (int i = 0; i < 12; i++) shadow += texture(shadowMap, vec3(shadowCoord.xy + vogelDiskSample(i, 12, 0.4) * radius, shadowCoord.z));
+  shadow /= 12.0;`,
+);
 
 /**
  * Material do solo. `uniformes`: ruidos, grao, temGrao, regioes, rios, limites e bloco.
@@ -246,6 +278,17 @@ export function criarMaterialDoSolo(uniformes, simples) {
           q += dot(q, q.yzx + 33.33);
           return fract((q.xx + q.yz) * q.zy);
         }
+        // O ruído visto de três lados, com a força de cada um em "peso". "rumo": para onde ele sobe.
+        vec4 ruidoDosLados(vec3 p, vec3 peso, out vec3 rumo) {
+          vec4 a = ruido(p.zy);
+          vec4 b = ruido(p.xz);
+          vec4 c = ruido(p.xy);
+          vec2 i = inclinacaoDoRuido(a) * peso.x;
+          vec2 j = inclinacaoDoRuido(b) * peso.y;
+          vec2 k = inclinacaoDoRuido(c) * peso.z;
+          rumo = vec3(j.x + k.x, i.y + k.y, i.x + j.y);
+          return a * peso.x + b * peso.y + c * peso.z;
+        }
         // Ondas atravessadas à queda, embaralhadas de célula em célula. x: altura; yz: inclinação.
         vec3 grota(vec2 p, vec2 lado) {
           vec2 celula = floor(p);
@@ -265,12 +308,15 @@ export function criarMaterialDoSolo(uniformes, simples) {
           return soma / total;
         }`,
       ],
+      ...(simples ? [] : [['#include <shadowmap_pars_fragment>', SOMBRA_LISA]]),
       ['#include <color_fragment>', PINTAR_SOLO],
       [
         '#include <normal_fragment_begin>',
         `#include <normal_fragment_begin>
         vec2 queda = subida + detalhe;
-        normal = normalize((viewMatrix * vec4(-queda.x, 1.0, -queda.y, 0.0)).xyz);`,
+        vec3 deFora = normalize(vec3(-queda.x, 1.0, -queda.y));
+        lasca *= 1.0 - 0.6 * neve;
+        normal = normalize((viewMatrix * vec4(deFora - lasca + dot(lasca, deFora) * deFora, 0.0)).xyz);`,
       ],
       ['#include <fog_fragment>', APLICAR_NEVOA],
     ]);

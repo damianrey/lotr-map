@@ -122,7 +122,7 @@ function ligarBusca({ pessoas }, nota, aoEscolher) {
 async function iniciar() {
   const [dados, ingles] = await Promise.all([
     carregarJson('dados/personagens.json'),
-    prepararIdioma(carregarJson, { arquivo: EM_INGLES, secoes: ['interface'], titulo: 'Árvore das Eras' }),
+    prepararIdioma(carregarJson, { arquivo: EM_INGLES, secoes: ['interface'], titulo: 'Árvore das Eras', nome: 'Árvore das Eras' }),
   ]);
   const arvore = lerPersonagens(ingles ? traduzir(dados, ingles) : dados);
   const disposicao = dispor(arvore);

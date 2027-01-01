@@ -85,7 +85,7 @@
   margin-right: 0;
 }
 
-.pagina-arvore :is(.ir-ao-mapa, .eventos summary, .ajuda summary) {
+.pagina-arvore :is(.ir-ao-mapa, .eventos summary) {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -95,6 +95,11 @@
   list-style: none;
   cursor: pointer;
   pointer-events: auto;
+}
+
+.pagina-arvore .ajuda summary {
+  width: max-content;
+  list-style: none;
 }
 
 .pagina-arvore summary::-webkit-details-marker {
@@ -110,7 +115,6 @@
   color: var(--destaque);
 }
 
-/* Embaixo não há véu: os botões ficam sobre papel, por causa das caixas da árvore. */
 .pagina-arvore .rodape {
   position: fixed;
   right: var(--margem-direita);
@@ -119,23 +123,33 @@
   display: flex;
   flex-wrap: wrap;
   align-items: end;
-  gap: 8px;
   pointer-events: none;
   text-shadow: none;
 }
 
-.pagina-arvore .rodape > * {
-  background: var(--papel);
-  border-radius: 4px;
-  box-shadow: var(--sombra);
+.pagina-arvore .rodape :is(button, summary, .ajuda-texto) {
   pointer-events: auto;
 }
 
-.pagina-arvore .ajuda {
+/* Sobre a árvore clara, o brilho dos traços vira uma sombra. */
+:is(.cartao, .miniatura),
+.pagina-arvore .rodape :is(button, summary) {
+  box-shadow: 0 2px 8px rgb(20 30 40 / 22%);
+}
+
+.pagina-arvore .ajuda-texto {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: max-content;
+  background: var(--papel);
+  border: 1px solid var(--traco);
+  box-shadow: var(--sombra);
   max-width: min(23rem, calc(100vw - 2 * var(--margem)));
 }
 
 .pagina-arvore .ajuda-texto {
+  padding-top: 0.6rem;
   max-height: calc(100dvh - var(--alto-cabecalho, 11rem) - 8.5rem);
   overflow-y: auto;
 }
@@ -163,10 +177,10 @@
   flex-direction: column;
   width: 23rem;
   max-height: calc(100dvh - 2 * var(--margem));
-  padding: 0.7rem 0.9rem;
+  padding: 0.9rem 1.4rem 0.6rem;
   background: var(--papel);
-  border-radius: 4px;
-  box-shadow: var(--sombra);
+  border: 1.4px solid var(--traco);
+  border-radius: 26px 26px 0 0;
 }
 
 .cartao header {
@@ -188,6 +202,7 @@
   min-height: 0;
   max-height: none;
   overflow-y: auto;
+  scrollbar-width: thin;
   margin-inline: -0.9rem;
   padding-inline: 0.9rem;
 }
@@ -204,7 +219,10 @@
 
 .cartao h3 {
   margin: 0.6rem 0 0.1rem;
+  color: var(--tinta-suave);
+  font-family: var(--letra-titulo);
   font-size: 1.05rem;
+  font-style: italic;
   font-weight: 400;
 }
 
@@ -279,7 +297,6 @@
   margin: 0.6rem 0 0;
   padding: 0.45rem 0.7rem;
   border: 1px solid var(--tinta-suave);
-  border-radius: 4px;
   font-size: 0.94rem;
 }
 
@@ -334,8 +351,12 @@
   }
 }
 
-/* Sem as setas, os cinco botões cabem em uma linha. */
+/* Só com os nomes, os botões cabem em uma linha. */
 @media (max-width: 34rem) {
+  .pagina-arvore :is(.ir-ao-mapa, .ajuda summary, .controles button:has(span)) svg {
+    display: none;
+  }
+
   .pagina-arvore .escolhas {
     gap: 0;
     margin-left: -0.5rem;
@@ -364,7 +385,9 @@
   margin: 0;
   padding: 0.6rem 0.9rem 0.2rem;
   color: var(--tinta-suave);
-  font-size: 0.94rem;
+  font-family: var(--letra-titulo);
+  font-size: 1rem;
+  font-style: italic;
   font-weight: 400;
 }
 
@@ -553,7 +576,8 @@
   background: var(--papel);
   border-bottom: 1px solid var(--tinta-suave);
   color: var(--tinta);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
+  font-style: normal;
 }
 
 .lista .eventos-menu button {
@@ -573,8 +597,7 @@
   bottom: max(var(--margem), env(safe-area-inset-bottom));
   width: 13rem;
   background: var(--papel);
-  border-radius: 4px;
-  box-shadow: var(--sombra);
+  border: 1.4px solid var(--traco);
   cursor: pointer;
   touch-action: none;
 }

@@ -1,6 +1,6 @@
 // O fio das eras: os eventos da era mostrada, a lista de todos eles e o modo de assistir em sequência.
 
-import { fecharComEsc, NOMES_DAS_ERAS } from './comum.js';
+import { fecharComEsc, NOMES_DAS_ERAS, ornamento } from './comum.js';
 import { t } from './idioma.js';
 
 const PAUSA = 4; // segundos entre o fim de um evento e o começo do seguinte
@@ -73,7 +73,7 @@ export function ligarLinha(eventos, { aoEscolher, aoAssistir }) {
       const botao = criarBotao('', escolher(aoEscolher, evento));
       const rotulo = criar('span', evento.titulo);
       rotulo.append(criar('small', evento.data));
-      botao.append(rotulo);
+      botao.append(ornamento('estrela'), rotulo);
       botao.dataset.id = evento.id;
       item.append(botao);
       trechos[era].append(item);

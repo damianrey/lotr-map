@@ -19,6 +19,7 @@ Um item com erro fica fora do mapa, sem derrubar o resto, e o console do navegad
 | --- | --- |
 | `js/main.js` | Carga e laço de desenho |
 | `js/terreno.js` | Formas do mapa: relevo, mar, rios e florestas |
+| `js/encostas.js` | Malha mais fina das montanhas, com as quinas da rocha |
 | `js/aparencia.js` | Aparência do solo, da água e das matas: cores, grotas, ondas e névoa |
 | `js/efeitos.js` | Fogo, clarões, fumaça e poeira dos eventos |
 | `js/construcoes.js` | Maquetes dos lugares e cor das luzes de cada um à noite (`LUMES`) |
@@ -31,6 +32,7 @@ Um item com erro fica fora do mapa, sem derrubar o resto, e o console do navegad
 | `js/interface.js` | Menus, reprodutor e nomes |
 | `js/busca.js` | Busca e ficha dos lugares |
 | `js/linha.js` | Linha do tempo e sequência de eventos |
+| `js/abertura.js` | Tela de abertura, com as portas que se acendem |
 | `js/rotas.js` | Caminhos, linhas e marcas das rotas |
 | `js/viagens.js` | Calendário e viajantes dia a dia |
 | `js/som.js` | Som ambiente |
@@ -45,7 +47,7 @@ Um item com erro fica fora do mapa, sem derrubar o resto, e o console do navegad
 | `testes/` | Testes automáticos |
 | `sw.js` | Cópia do site para uso sem internet |
 | `dados/` | Lugares, fichas, eventos, criaturas, personagens, relevo e textos em inglês, em JSON |
-| `vendor/` | Three.js 0.188.0 |
+| `vendor/` | Three.js 0.188.0 e a letra Alegreya Sans |
 
 ## Eventos
 
@@ -228,13 +230,23 @@ Se o arquivo tiver erro, o site abre em português, e o console diz onde está o
 
 Tudo é desenhado a partir de `dados/relevo.json`, em milhas contadas da Vila-dos-Hobbits (x para leste, y para o sul). Itens com `"aproximado": true` não têm posição confirmada nos mapas oficiais.
 
-`celula` é o detalhe da malha, em milhas: menor deixa as montanhas mais recortadas e o mapa mais pesado. `celulaSimples` vale para celulares.
+`celula` é o detalhe da malha, em milhas: menor deixa as montanhas mais recortadas e o mapa mais pesado. `celulaSimples` vale para celulares. Nas montanhas, cada quadrado da malha é dividido de novo: veja `PARTES_DA_ENCOSTA`, em `js/terreno.js`.
 
 `passos` abre passagens nas serras, para tropas e rotas não escalarem os cumes: `pontos` é a linha da passagem. São opcionais `largura` (milhas de cada lado; o normal é 13) e `fundo` (parte da altura da serra que sobra no meio; o normal é 0.3).
 
 Nas `regioes`, a `cor` diz também o clima. Tons de areia ressecam o chão, os quase pretos o cobrem de cinzas e escurecem as pedras, os quase brancos trazem neve, e os vermelhos dão pedra vermelha.
 
 As texturas `texturas/terra.png` (grão do chão) e `texturas/mar.png` são originais e podem ser trocadas por qualquer imagem que se repita sem emendas.
+
+## Desenhos da interface
+
+O visual segue as Portas de Durin. Os desenhos são arquivos SVG, fáceis de trocar:
+
+- `texturas/porta-topo.svg` (384 × 300), `porta-meio.svg` (a parte que estica) e `porta-base.svg` (384 × 36) formam a porta do painel, quando há altura na janela. Com pouca altura, no celular e em "Caminhos da Guerra", o painel é um arco simples, feito em `css/estilo.css`.
+- A tela de abertura usa as mesmas três partes, sem a moldura reta (`#solta` no endereço da imagem). A luz acompanha o carregamento: até 70% são os arquivos que chegam, e o resto é a montagem do mapa (`acender`, em `js/main.js`).
+- `texturas/ornamentos.svg` guarda os ícones, os símbolos das eras, o arco, o caracol e a estrela do fio. Cada um é um `symbol` com `id`, e a cor vem do texto ao redor.
+
+O desenho da porta é adaptado do original de J.R.R. Tolkien: não é coberto pela licença MIT do código.
 
 ## Blocos do mapa
 

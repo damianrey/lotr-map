@@ -31,6 +31,7 @@
     <meta name="theme-color" content="#cbd6cf" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#131d24" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="texturas/icone.svg" type="image/svg+xml" />
+    <link rel="preload" href="vendor/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/estilo.css" />
     <link rel="stylesheet" href="css/arvore.css" />
     <link rel="modulepreload" href="js/cartao.js" />
@@ -43,6 +44,7 @@
     <link rel="modulepreload" href="js/miniatura.js" />
     <link rel="modulepreload" href="js/parentesco.js" />
     <link rel="modulepreload" href="js/quadro.js" />
+    <link rel="preload" href="texturas/ornamentos.svg" as="image" type="image/svg+xml" />
     <link rel="preload" href="dados/personagens.json" as="fetch" crossorigin />
     <script type="module" src="js/arvore.js"></script>
   </head>
@@ -58,10 +60,10 @@
         <a class="idioma" id="idioma" href="?lang=en" lang="en" hreflang="en" data-curto="EN"><span>English</span></a>
       </div>
       <div class="escolhas">
-        <a class="ir-ao-mapa" id="mapa" href="./">Mapa</a>
+        <a class="ir-ao-mapa" id="mapa" href="./"><svg aria-hidden="true"><use href="texturas/ornamentos.svg#icone-mapa" /></svg><span>Mapa</span></a>
         <details class="eventos busca" id="busca" hidden>
           <summary aria-label="Buscar personagem">
-            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12 12l4 4M13 7.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" /></svg>
+            <svg aria-hidden="true"><use href="texturas/ornamentos.svg#icone-lupa" /></svg>
             <span>Buscar</span>
           </summary>
           <div class="eventos-menu" id="busca-menu">
@@ -164,10 +166,10 @@
       <header>
         <h2 id="cartao-nome" tabindex="-1"></h2>
         <button type="button" class="copiar" aria-label="Copiar link do personagem">
-          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7.5 10.5l3-3M8 5.5l1.6-1.6a3.2 3.2 0 0 1 4.5 4.5L12.5 10M10 12.5l-1.6 1.6a3.2 3.2 0 0 1-4.5-4.5L5.5 8" /></svg>
+          <svg aria-hidden="true"><use href="texturas/ornamentos.svg#icone-elo" /></svg>
         </button>
         <button type="button" id="cartao-fechar" aria-label="Fechar cartão">
-          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" /></svg>
+          <svg aria-hidden="true"><use href="texturas/ornamentos.svg#icone-fechar" /></svg>
         </button>
       </header>
       <div class="ficha-corpo" id="cartao-corpo"></div>
@@ -178,15 +180,15 @@
     <footer class="rodape" id="rodape">
       <div class="controles" id="controles" role="group" aria-label="Zoom" hidden>
         <button type="button" data-acao="afastar" aria-label="Afastar">
-          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12" /></svg>
+          <svg aria-hidden="true"><use href="texturas/ornamentos.svg#icone-menos" /></svg>
         </button>
         <button type="button" data-acao="aproximar" aria-label="Aproximar">
-          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M9 3v12" /></svg>
+          <svg aria-hidden="true"><use href="texturas/ornamentos.svg#icone-mais" /></svg>
         </button>
-        <button type="button" data-acao="inteira">Árvore inteira</button>
+        <button type="button" data-acao="inteira"><svg aria-hidden="true"><use href="texturas/ornamentos.svg#icone-arvore" /></svg><span>Árvore inteira</span></button>
       </div>
       <details class="ajuda" id="ajuda">
-        <summary>Ajuda</summary>
+        <summary><svg aria-hidden="true"><use href="texturas/ornamentos.svg#icone-ajuda" /></svg><span>Ajuda</span></summary>
         <div class="ajuda-texto">
           <dl>
             <dt>Mover</dt>

@@ -15,7 +15,7 @@ export const idiomaAtual = () => idioma;
  * `secoes` escolhe as partes do arquivo que valem para t(); sem elas, valem todas.
  * Devolve o arquivo inteiro, ou null em português.
  */
-export async function prepararIdioma(carregar, { arquivo = 'dados/ingles.json', secoes = null, titulo = 'Das Árvores ao Anel' } = {}) {
+export async function prepararIdioma(carregar, { arquivo = 'dados/ingles.json', secoes = null, titulo = 'Ithildin: mapa das eras de Tolkien', nome = 'Ithildin' } = {}) {
   let ingles = null;
   if (idioma === 'en') {
     try {
@@ -24,7 +24,8 @@ export async function prepararIdioma(carregar, { arquivo = 'dados/ingles.json', 
     } catch (erro) {
       console.error(erro);
       idioma = document.documentElement.lang = 'pt-BR';
-      document.title = document.getElementById('titulo').textContent = titulo; // o index.html já tinha traduzido
+      document.title = titulo; // o script do HTML já tinha traduzido
+      document.getElementById('titulo').textContent = nome;
     }
   }
   if (idioma === 'en') traduzirPagina();

@@ -1,6 +1,6 @@
 <div align="center">
 
-# Das Árvores ao Anel
+# Ithildin
 
 Mapa 3D interativo da Terra-média e de Aman, em relevo realista, dos Anos das Árvores à Terceira Era.
 
@@ -11,7 +11,7 @@ Mapa 3D interativo da Terra-média e de Aman, em relevo realista, dos Anos das �
 <a href="https://damianrey.github.io/lotr-map/">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/mapa-escuro.jpg">
-<img src="docs/imagens/mapa-claro.jpg" alt="O mapa da Terceira Era em relevo realista, com o fio das quatro eras embaixo, os eventos da Terceira Era como losangos, e busca, criaturas, som e árvore no alto">
+<img src="docs/imagens/mapa-claro.jpg" alt="O mapa da Terceira Era em relevo realista, com o fio das quatro eras embaixo, os ícones das eras sob arcos, os eventos da Terceira Era como estrelas, e busca, criaturas, som e árvore no alto">
 </picture>
 </a>
 
@@ -20,6 +20,8 @@ Mapa 3D interativo da Terra-média e de Aman, em relevo realista, dos Anos das �
 > **In English:** an interactive 3D map of Middle-earth and Aman, from the Years of the Trees to the Third Age, with 23 animated events and a family tree of 890 characters. A free fan project. **[Open the map in English](https://damianrey.github.io/lotr-map/?lang=en)**.
 
 Funciona direto no navegador, em computador e celular, sem instalar nada. É um projeto de fã, gratuito.
+
+O nome é o do metal élfico que só reflete a luz da lua e das estrelas. Com ele foram traçadas as Portas de Durin, que dão forma à abertura, aos painéis e à linha do tempo.
 
 ## O que há no mapa
 
@@ -205,7 +207,7 @@ HTML, CSS e JavaScript puros, em módulos, com o [Three.js](https://threejs.org/
 ## Fontes e fidelidade
 
 - Os mapas publicados nos livros de Tolkien são a fonte principal para costas, montanhas, rios e distâncias. O [LotrProject](https://lotrproject.com/map/) serviu de referência de recursos.
-- Tudo foi redesenhado. Não há imagens, texturas, modelos, dados nem trechos copiados dessas fontes.
+- O mapa foi todo redesenhado. Não há imagens, texturas, modelos, dados nem trechos copiados dessas fontes. A exceção é o desenho das Portas de Durin na interface, adaptado do de J.R.R. Tolkien em *O Senhor dos Anéis*.
 - Posições sem confirmação nos mapas oficiais têm `"aproximado": true` nos dados, e a ficha do lugar avisa. É o caso de Aman inteira, de que Tolkien não deixou mapa detalhado; o Grande Mar está encurtado.
 - As construções seguem as descrições dos livros e, onde o texto não detalha, ilustrações conhecidas e os filmes. Elas e as criaturas são bem maiores que a escala do mapa.
 - Os parentescos da árvore foram conferidos nos quatro livros, e cada vínculo guarda sua fonte nos dados. Quando os livros divergem, valem primeiro *O Senhor dos Anéis* e *O Hobbit*, depois *O Silmarillion* e *Contos Inacabados*. As datas de Andwise, Anson, Hamson e Rosamunda seguem enciclopédias na internet, porque a edição usada não as traz ou traz outras. Os textos são próprios.
@@ -214,4 +216,4 @@ HTML, CSS e JavaScript puros, em módulos, com o [Three.js](https://threejs.org/
 
 Projeto de fã, gratuito, sem vínculo com o Tolkien Estate, a Middle-earth Enterprises ou o LotrProject.
 
-A [licença MIT](LICENSE) cobre só o código deste repositório. O Three.js tem licença MIT própria, em [vendor/LICENSE-three.txt](vendor/LICENSE-three.txt).
+A [licença MIT](LICENSE) cobre só o código deste repositório. Ela não vale para as Portas de Durin (`texturas/porta-*.svg`): o desenho é de J.R.R. Tolkien, e os direitos são de seus titulares. O Three.js tem licença MIT própria, em [vendor/LICENSE-three.txt](vendor/LICENSE-three.txt). A letra da interface é a [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans), sob a SIL Open Font License, em [vendor/LICENSE-alegreya-sans.txt](vendor/LICENSE-alegreya-sans.txt).

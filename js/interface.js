@@ -1,7 +1,7 @@
 // Interface: avisos, seletor de era, eventos, nomes dos lugares, botões da câmera e cores de cada tema.
 
 import * as THREE from 'three';
-import { fecharComEsc } from './comum.js';
+import { fecharComEsc, ornamento } from './comum.js';
 import { idiomaAtual, t } from './idioma.js';
 
 // O resto do mapa pede estas partes comuns por aqui.
@@ -15,8 +15,8 @@ const TEMAS = {
     marFundo: '#123f58',
     destaque: '#b0412a',
     haloRota: '#fbf3dc',
-    rosaCheia: '#eaf4f0',
-    rosaClara: '#2b6e8c',
+    rosa: '#eaf3fa',
+    rosaBrilho: '#cfeaff',
     sol: { cor: '#ffdcae', forca: 5.2 },
     ceu: { alto: '#b9d3ee', baixo: '#6b6047', forca: 1.7 },
     nomes: {
@@ -37,8 +37,8 @@ const TEMAS = {
     marFundo: '#123f58',
     destaque: '#e8747e',
     haloRota: '#1b1611',
-    rosaCheia: '#d6e6da',
-    rosaClara: '#1d3a49',
+    rosa: '#eaf3fa',
+    rosaBrilho: '#cfeaff',
     sol: { cor: '#b9cbea', forca: 3.7 },
     ceu: { alto: '#86a2cb', baixo: '#3f4046', forca: 1.8 },
     nomes: {
@@ -168,6 +168,7 @@ export function ligarEras(eraInicial, aoMudar) {
 
 /* ---------- eventos: lista e reprodutor ---------- */
 
+const ENTRE_ESTRELAS = 0.055; // distância mínima entre duas estrelas da barra, em parte do comprimento
 const PASSO_TECLADO = 2; // segundos por toque nas setas da barra
 
 const relogio = (segundos) => {
@@ -211,15 +212,22 @@ export function ligarPainelDoEvento(reprodutor, aoTrocar) {
     viajantes.hidden = !diario;
     for (const botao of dias) botao.hidden = !diario;
     viajantes.replaceChildren(...(evento.viajantes ?? []).map(criarViajante));
-    // Losangos na barra: o começo de cada etapa ou de cada mês.
+    // Estrelas na barra: o começo de cada etapa ou de cada mês.
     const inicios = diario
       ? diario.meses.map(diario.tempoDe)
       : evento.etapas.filter((etapa) => etapa.texto).map(({ inicio }) => inicio);
+    const visiveis = [];
+    for (const inicio of inicios) {
+      // Muito perto da anterior, a estrela ficaria por cima dela.
+      if (visiveis.length && inicio - visiveis.at(-1) < ENTRE_ESTRELAS * evento.duracao) continue;
+      visiveis.push(inicio);
+    }
     marcos.replaceChildren(
-      ...inicios.map((inicio) => {
+      ...visiveis.map((inicio) => {
         const marco = document.createElement('i');
         marco.style.setProperty('--em', inicio / evento.duracao);
         marco.dataset.inicio = inicio;
+        marco.append(ornamento('estrela'));
         return marco;
       }),
     );
@@ -233,7 +241,9 @@ export function ligarPainelDoEvento(reprodutor, aoTrocar) {
     const titulo = document.createElement('strong');
     titulo.textContent = nome;
     const relato = document.createElement('span');
-    botao.append(titulo, relato);
+    const linha = document.createElement('span');
+    linha.append(titulo, relato);
+    botao.append(linha);
     botao.addEventListener('click', () => reprodutor.acompanharViajante(i));
     return botao;
   }
@@ -246,7 +256,7 @@ export function ligarPainelDoEvento(reprodutor, aoTrocar) {
     if (data.textContent !== nome) data.textContent = nome;
     relatos.forEach(({ texto: novo }, i) => {
       const botao = viajantes.children[i];
-      const relato = botao.lastChild;
+      const relato = botao.firstChild.lastChild;
       if (relato.textContent !== novo) relato.textContent = novo;
       const seguido = String(seguindo && alvo === i);
       if (botao.getAttribute('aria-pressed') !== seguido) botao.setAttribute('aria-pressed', seguido);
@@ -296,6 +306,9 @@ export function ligarPainelDoEvento(reprodutor, aoTrocar) {
   };
 
   tocar.addEventListener('click', () => reprodutor.alternar());
+  // A lista de personagens abre embaixo: rola até ela quando o painel não tem altura.
+  const personagens = id('personagens');
+  personagens.addEventListener('toggle', () => personagens.open && personagens.scrollIntoView({ block: 'nearest' }));
   barra.addEventListener('input', () => reprodutor.irPara(Number(barra.value)));
   barra.addEventListener('keydown', (evento) => {
     const sentido = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[evento.key];
@@ -326,7 +339,7 @@ export function ligarPainelDoEvento(reprodutor, aoTrocar) {
 const INCLINACAO_DO_TRACO = 0.45; // quanto o trecho inclinado anda de lado para cada pixel de altura
 
 /**
- * O traço que sai do lugar e chega ao título da ficha. `medir` guarda onde a ficha está, ou null quando ela
+ * O traço que sai do lugar e chega à ficha, na altura do título. `medir` guarda onde a ficha está, ou null quando ela
  * não fica ao lado do mapa; `ligar` recebe o ponto do lugar na tela, a cada quadro, ou null.
  */
 export function criarLigacao() {
@@ -341,7 +354,7 @@ export function criarLigacao() {
         return;
       }
       const titulo = painel.querySelector('h2').getBoundingClientRect();
-      chegada = { x: titulo.left - 12, y: titulo.top + Math.min(titulo.height, 40) / 2 };
+      chegada = { x: Math.min(titulo.left - 12, painel.getBoundingClientRect().left), y: titulo.top + Math.min(titulo.height, 40) / 2 };
     },
 
     ligar(ponto) {

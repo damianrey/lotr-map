@@ -181,7 +181,7 @@ export function criarQuadro(tela, arvore, disposicao, { aoEscolher, aoDesenhar, 
     const estilo = getComputedStyle(document.documentElement);
     const cor = (nome) => estilo.getPropertyValue(nome).trim();
     const povos = Object.fromEntries([...new Set(caixas.map(({ pessoa }) => pessoa.povo?.[0]))].map((povo) => [povo, cor(`--povo-${povo}`) || cor('--tinta-suave')]));
-    return { fundo: cor('--fundo'), papel: cor('--papel'), tinta: cor('--tinta'), suave: cor('--tinta-suave'), destaque: cor('--destaque'), letra: cor('--letra'), povos };
+    return { fundo: cor('--fundo'), papel: cor('--papel'), tinta: cor('--tinta'), suave: cor('--tinta-suave'), destaque: cor('--destaque'), letra: cor('--letra'), letraDoTitulo: cor('--letra-titulo'), povos };
   }
 
   function quadro(agora) {
@@ -229,7 +229,7 @@ export function criarQuadro(tela, arvore, disposicao, { aoEscolher, aoDesenhar, 
         escreverNaCaixa(caixa);
       }
       contexto.globalAlpha = 1;
-      contexto.font = `${LETRA_DO_TITULO}px ${cores.letra}`;
+      contexto.font = `${LETRA_DO_TITULO}px ${cores.letraDoTitulo}`;
       for (const { nome, x, y, largura: l } of titulos) escreverComHalo(nome, x + l / 2, y + CAIXA.altura / 2, cores.tinta, 8);
     } else {
       const nomes = escolherNomes(visiveis);
@@ -433,6 +433,7 @@ export function criarQuadro(tela, arvore, disposicao, { aoEscolher, aoDesenhar, 
     contexto.textBaseline = 'middle';
   }
   medir();
+  document.fonts.addEventListener('loadingdone', pedirDesenho); // a letra pode chegar depois do primeiro desenho
   new ResizeObserver(() => {
     medir();
     mostrar(vista);

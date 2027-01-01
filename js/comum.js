@@ -10,6 +10,15 @@ export const elemento = (nome, texto) => {
   return novo;
 };
 
+/** Um desenho de texturas/ornamentos.svg. */
+export function ornamento(nome) {
+  const [desenho, uso] = ['svg', 'use'].map((parte) => document.createElementNS('http://www.w3.org/2000/svg', parte));
+  desenho.setAttribute('aria-hidden', 'true');
+  uso.setAttribute('href', `texturas/ornamentos.svg#${nome}`);
+  desenho.append(uso);
+  return desenho;
+}
+
 /** Para chamar só depois de a página abrir, para não disputar a conexão com ela. */
 export function guardarParaUsoSemInternet() {
   navigator.serviceWorker?.register('sw.js').catch((erro) => console.warn('O site não ficará guardado para uso sem internet.', erro));
