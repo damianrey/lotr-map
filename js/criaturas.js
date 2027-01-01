@@ -5,7 +5,8 @@
 import * as THREE from 'three';
 import { naTela, pisar, pixelEm, tracarVoo } from './rotas.js';
 import { acaso, juntar } from './construcoes.js';
-import { bola, cavalo, deLobo, FIGURAS_MARCHA, FIGURAS_VOO, haste, perna, viva } from './figuras.js';
+import { criarMaterialDePele } from './materiais.js';
+import { bola, cavalo, deLobo, FIGURAS_MARCHA, FIGURAS_VOO, fundir, haste, perna, viva } from './figuras.js';
 import { ERAS, limitesDaEra, MILHAS_POR_UNIDADE } from './terreno.js';
 
 const { smoothstep } = THREE.MathUtils;
@@ -27,6 +28,7 @@ const RITMO_PARADAS = 0.45; // quantas vezes quem faz "paradas" anda e para (rad
 
 const deVoo = (nome, planar) => ({
   raio: FIGURAS_VOO[nome].raio,
+  pele: FIGURAS_VOO[nome].pele,
   voa: true,
   planar,
   cadencia: FIGURAS_VOO[nome].bater,
@@ -46,6 +48,7 @@ const MODELOS = {
   orome: FIGURAS_MARCHA.orome,
 
   ent: {
+    pele: 'casca',
     ereto: true,
     raio: 13,
     cadencia: 2.2,
@@ -99,7 +102,7 @@ const MODELOS = {
         return { geometria: juntar(pecas), pivo: [0, 0, 0], eixo: 'y', fase, amplitude: 0.13 };
       };
       return {
-        corpo: juntar([
+        corpo: fundir([
           bola(6, [0, 7, -8], [1, 0.9, 1.25], corpo),
           bola(3.5, [0, 5.5, 2], [1, 0.8, 1.2], pelo),
           haste([-1, 4.6, 5.4], [-1.2, 1.8, 7.4], 0.6, 0.15, '#8a7a6a'),
@@ -112,6 +115,7 @@ const MODELOS = {
   },
 
   mumak: {
+    pele: 'couro',
     raio: 18,
     cadencia: 3,
     criar() {
@@ -125,7 +129,7 @@ const MODELOS = {
         haste([lado * 4.2, y - 4, 15 + l * 0.6], [lado * 3.8, y - 2.4, 15 + l], 0.7, 0.15, marfim),
       ];
       return {
-        corpo: juntar([
+        corpo: fundir([
           bola(8, [0, 16, 0], [0.88, 0.92, 1.35], pele),
           bola(5, [0, 20, 12], [0.9, 1.05, 0.95], pele),
           haste([0, 18, 15.6], [0, 10, 18.6], 1.9, 1.3, sombra),
@@ -147,7 +151,7 @@ const MODELOS = {
     salto: 1.5,
     criar() {
       const { pecas, partes } = cavalo({ pelo: '#ded9cd', sombra: '#b9b2a4', crina: '#f7f4ea' });
-      return { corpo: juntar(pecas), partes };
+      return { corpo: fundir(pecas), partes };
     },
   },
 
@@ -159,6 +163,7 @@ const MODELOS = {
   glaurung: FIGURAS_MARCHA.glaurung,
 
   trol: {
+    pele: 'couro',
     ereto: true,
     raio: 13,
     cadencia: 2.4,
@@ -177,7 +182,7 @@ const MODELOS = {
         ...extras,
       ]);
       return {
-        corpo: juntar([
+        corpo: fundir([
           bola(5.6, [0, 13.4, 0.4], [1.05, 0.95, 0.95], pele),
           bola(6, [0, 19, 0.6], [1.15, 0.85, 0.85], pele),
           [new THREE.CylinderGeometry(5.4, 6.2, 5, 11).translate(0, 9.8, 0.2), pano],
@@ -205,6 +210,7 @@ const MODELOS = {
 
   // Sombra e chama: corpo escuro, fendas em brasa, espada de fogo, chicote e asas de sombra.
   balrog: {
+    pele: 'couro',
     raio: 17,
     perfil: 1.15,
     cadencia: 2.4,
@@ -230,7 +236,7 @@ const MODELOS = {
         ]);
       };
       return {
-        corpo: juntar([
+        corpo: fundir([
           haste([-2.6, 11, 0], [-3.2, 5.4, 1.6], 2.6, 1.8, sombra, 9),
           haste([-3.2, 5.4, 1.6], [-3.2, 0, 0], 1.8, 1.5, sombra, 9),
           haste([2.6, 11, 0], [3.2, 5.4, 1.6], 2.6, 1.8, sombra, 9),
@@ -286,6 +292,7 @@ const MODELOS = {
 
   // Só os tentáculos saem da água.
   vigia: {
+    pele: 'couro',
     raio: 11,
     perfil: 0.7,
     aumento: 1.2,
@@ -450,7 +457,11 @@ function criarClarao() {
 /** Cria as criaturas de criaturas.json. `preparar` recebe cada modelo novo, para compilar os materiais dele. */
 export function criarCriaturas(lista, terreno, camera, movimentoReduzido, preparar) {
   const grupo = new THREE.Group();
-  const tinta = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide });
+  const tintas = new Map(); // um material para cada pele
+  const tintaDe = (pele) => {
+    if (!tintas.has(pele)) tintas.set(pele, criarMaterialDePele(pele, { doisLados: true }));
+    return tintas.get(pele);
+  };
   const tintaSombra = new THREE.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: 0.26, depthWrite: false });
   const tintaBrasa = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide });
   const texturaClarao = criarClarao();
@@ -485,6 +496,7 @@ export function criarCriaturas(lista, terreno, camera, movimentoReduzido, prepar
   function moldar(criatura) {
     const { modelo, dados } = criatura;
     const { corpo, brasas, partes = [], gomos } = modelo.criar();
+    const tinta = tintaDe(modelo.pele ?? 'pelo');
     criatura.objeto = new THREE.Group();
     criatura.objeto.name = dados.id;
     criatura.figuras = Array.from({ length: dados.quantos ?? 1 }, () => {

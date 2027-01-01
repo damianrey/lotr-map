@@ -4,20 +4,20 @@
 
 Mapa 3D interativo da Terra-média e de Aman, dos Anos das Árvores à Terceira Era.
 
-**[Abrir o mapa](https://damianrey.github.io/lotr-map/)**
+**[Abrir o mapa](https://damianrey.github.io/lotr-map/)** · **[Abrir a árvore genealógica](https://damianrey.github.io/lotr-map/arvore.html)**
 
-[O que há no mapa](#o-que-há-no-mapa) · [Eventos](#eventos) · [Controles](#controles) · [Rodar localmente](#rodar-localmente) · [Adicionar um evento](#adicionar-um-evento) · [Guia de edição](docs/GUIA.md)
+[O que há no mapa](#o-que-há-no-mapa) · [Eventos](#eventos) · [Árvore genealógica](#árvore-genealógica) · [Controles](#controles) · [Rodar localmente](#rodar-localmente) · [Adicionar um evento](#adicionar-um-evento) · [Guia de edição](docs/GUIA.md)
 
 <a href="https://damianrey.github.io/lotr-map/">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/mapa-escuro.jpg">
-<img src="docs/imagens/mapa-claro.jpg" alt="O mapa da Terceira Era visto de cima, em estilo de cartografia antiga, com o seletor de eras e os botões de busca, eventos, criaturas e som">
+<img src="docs/imagens/mapa-claro.jpg" alt="O mapa da Terceira Era em relevo realista, com o seletor de eras e os botões de busca, eventos, criaturas e som">
 </picture>
 </a>
 
 </div>
 
-> **In English:** an interactive 3D map of Middle-earth and Aman, from the Years of the Trees to the Third Age, with 23 animated events. A free fan project. **[Open the map in English](https://damianrey.github.io/lotr-map/?lang=en)**.
+> **In English:** an interactive 3D map of Middle-earth and Aman, from the Years of the Trees to the Third Age, with 23 animated events and a family tree of 890 characters. A free fan project. **[Open the map in English](https://damianrey.github.io/lotr-map/?lang=en)**.
 
 Funciona direto no navegador, em computador e celular, sem instalar nada. É um projeto de fã, gratuito.
 
@@ -28,6 +28,7 @@ Funciona direto no navegador, em computador e celular, sem instalar nada. É um 
 - **Caminhos da Guerra do Anel**, que compara dia a dia onde estavam Frodo e Sam, Aragorn e Gandalf.
 - **230 lugares**, com busca e uma ficha curta sobre cada um.
 - **21 criaturas** em suas regiões, das Águias de Manwë a Smaug.
+- **Árvore genealógica** com 890 personagens, ligada aos lugares e aos eventos do mapa.
 - **Português e inglês**, temas claro e escuro, som ambiente opcional e uso sem internet depois da primeira visita.
 
 <table>
@@ -72,12 +73,29 @@ Funciona direto no navegador, em computador e celular, sem instalar nada. É um 
 
 <a href="https://damianrey.github.io/lotr-map/?evento=caminhos-da-guerra"><img src="docs/imagens/caminhos-da-guerra.jpg" alt="Gondor e Mordor em 12 de março de 3019: Frodo e Sam em Cirith Ungol, Aragorn a caminho de Pelargir e Gandalf em Minas Tirith, com o relato do dia de cada um"></a>
 
+## Árvore genealógica
+
+<a href="https://damianrey.github.io/lotr-map/arvore.html?p=elrond">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/imagens/arvore-escura.jpg">
+<img src="docs/imagens/arvore-clara.jpg" alt="A árvore com Elrond escolhido: os antepassados e descendentes acesos, o resto apagado, e um cartão com quem ele é, seus feitos, parentes e lugares">
+</picture>
+</a>
+
+[A árvore](https://damianrey.github.io/lotr-map/arvore.html) reúne 890 personagens de *O Silmarillion*, *O Hobbit*, *O Senhor dos Anéis* e *Contos Inacabados*: Ainur, Elfos, Homens, Hobbits, Anãos, Ents, Orques, dragões e animais com nome.
+
+- **Escolher alguém** acende seus antepassados, descendentes, cônjuges e irmãos e abre um cartão com quem é, seus feitos e os livros em que aparece.
+- **Destacar** acende um povo, uma era, uma casa ou só os governantes. A **lista** traz todos em ordem alfabética.
+- **Ida e volta com o mapa:** o cartão leva aos lugares e eventos, e as fichas do mapa mostram os personagens de cada um.
+- **Dúvidas à vista:** gerações sem nome, parentesco incerto e versões diferentes entre os livros têm marca própria, explicada na legenda.
+
 ## No celular
 
 <div align="center">
-<img src="docs/imagens/celular-mapa.jpg" width="31%" alt="Mapa da Segunda Era em um celular, com Aman, Númenor e a Terra-média">
-<img src="docs/imagens/celular-evento.jpg" width="31%" alt="Evento Abismo de Helm em um celular, com a legenda e a barra de tempo">
-<img src="docs/imagens/celular-ficha.jpg" width="31%" alt="Ficha de Valfenda em um celular, com os eventos ligados ao lugar">
+<img src="docs/imagens/celular-mapa.jpg" width="24%" alt="Mapa da Segunda Era em um celular, com Aman, Númenor e a Terra-média">
+<img src="docs/imagens/celular-evento.jpg" width="24%" alt="Evento Abismo de Helm em um celular, com a legenda e a barra de tempo">
+<img src="docs/imagens/celular-ficha.jpg" width="24%" alt="Ficha de Valfenda em um celular, com os eventos e personagens ligados ao lugar">
+<img src="docs/imagens/celular-arvore.jpg" width="24%" alt="Éowyn na árvore genealógica em um celular, com o cartão embaixo">
 </div>
 
 ## Controles
@@ -93,16 +111,16 @@ Funciona direto no navegador, em computador e celular, sem instalar nada. É um 
 
 Na barra do evento, as setas avançam e voltam 2 segundos. Esc fecha os menus. Em **Ajuda**, há botões que substituem os gestos.
 
-O endereço acompanha o que está aberto e pode ser compartilhado: `?era=1&lugar=gondolin`, `?evento=queda-de-numenor`. Com `lang=en` ou `lang=pt`, abre em um idioma certo; sem isso, vale a última escolha ou o idioma do navegador.
+O endereço acompanha o que está aberto e pode ser compartilhado: `?era=1&lugar=gondolin`, `?evento=queda-de-numenor`, `arvore.html?p=arwen`. Com `lang=en` ou `lang=pt`, abre em um idioma certo; sem isso, vale a última escolha ou o idioma do navegador.
 
 <details>
 <summary><strong>Acessibilidade, som, desempenho e uso sem internet</strong></summary>
 
-- **Teclado e leitor de tela:** tudo funciona pelo teclado. Os nomes do mapa também estão em uma lista para leitores de tela, e a legenda de cada etapa é anunciada.
+- **Teclado e leitor de tela:** tudo funciona pelo teclado. Na árvore, a busca e a lista dão acesso a todos os personagens. Os nomes do mapa também estão em uma lista para leitores de tela, e a legenda de cada etapa é anunciada.
 - **Movimento reduzido:** com `prefers-reduced-motion`, os eventos não começam sozinhos, a não ser em sequência, e a câmera e as criaturas não se movem por conta própria. O alto contraste do sistema é respeitado.
 - **Som:** vento, mar, folhas e pássaros, conforme o lugar para onde a câmera olha. É gerado por código, sem música nem arquivos de áudio, e a página sempre abre em silêncio.
 - **Desempenho:** o mapa só é redesenhado quando algo muda. Desligar as criaturas poupa bateria.
-- **Sem internet:** na primeira visita, o navegador guarda o site inteiro, cerca de 3 MB. Ele pode apagar a cópia se precisar de espaço.
+- **Sem internet:** na primeira visita, o navegador guarda o site inteiro, cerca de 4 MB, com o mapa e a árvore. Ele pode apagar a cópia se precisar de espaço.
 
 </details>
 
@@ -151,7 +169,7 @@ Basta um item novo em `dados/eventos.json`. Ele entra sozinho na linha do tempo:
 
 As posições são em milhas, contadas da Vila-dos-Hobbits: `x` para leste, `y` para o sul. O tempo é em segundos. Além de `rota`, há exércitos, navios, voos, fogo, sombra, erupções, ondas, terras que afundam e cidades que se erguem.
 
-O **[guia de edição](docs/GUIA.md)** explica todos os campos e como mudar lugares, fichas, construções, criaturas, relevo e traduções.
+O **[guia de edição](docs/GUIA.md)** explica todos os campos e como mudar lugares, fichas, construções, criaturas, [personagens](docs/GUIA.md#personagens), relevo e traduções.
 
 ## Como é feito
 
@@ -163,6 +181,7 @@ HTML, CSS e JavaScript puros, em módulos, com o [Three.js](https://threejs.org/
 - Tudo foi redesenhado. Não há imagens, texturas, modelos, dados nem trechos copiados dessas fontes.
 - Posições sem confirmação nos mapas oficiais têm `"aproximado": true` nos dados, e a ficha do lugar avisa. É o caso de Aman inteira, de que Tolkien não deixou mapa detalhado; o Grande Mar está encurtado.
 - As construções seguem as descrições dos livros e, onde o texto não detalha, ilustrações conhecidas e os filmes. Elas e as criaturas são bem maiores que a escala do mapa.
+- Os parentescos da árvore foram conferidos nos quatro livros, e cada vínculo guarda sua fonte nos dados. Quando os livros divergem, valem primeiro *O Senhor dos Anéis* e *O Hobbit*, depois *O Silmarillion* e *Contos Inacabados*. As datas de Andwise, Anson, Hamson e Rosamunda seguem enciclopédias na internet, porque a edição usada não as traz ou traz outras. Os textos são próprios.
 
 ## Aviso e licença
 

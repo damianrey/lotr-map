@@ -1,0 +1,528 @@
+/* Árvore das Eras: o que ela tem de diferente do mapa. As cores, a letra e os painéis vêm de estilo.css. */
+
+:root {
+  /* A faixa de cada caixa. Todas têm contraste de 3:1 ou mais com o papel. */
+  --povo-elfo: #2f6b5e;
+  --povo-meio-elfo: #6a4a8c;
+  --povo-homem: #9a5a1f;
+  --povo-hobbit: #6d7414;
+  --povo-anao: #55504a;
+  --povo-ainu: #2f5f9a;
+  --povo-ent: #3f6b1f;
+  --povo-orque: #8c2f1f;
+  --povo-monstro: #94305f;
+  --povo-animal: #7a5a3a;
+  --povo-outro: #1f6a7a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --povo-elfo: #6fb8a5;
+    --povo-meio-elfo: #b79ad8;
+    --povo-homem: #d79a5b;
+    --povo-hobbit: #c3c65a;
+    --povo-anao: #cfcbc4;
+    --povo-ainu: #86b4e8;
+    --povo-ent: #93cf62;
+    --povo-orque: #ee8a72;
+    --povo-monstro: #ea8fbd;
+    --povo-animal: #c9a987;
+    --povo-outro: #6fc6da;
+  }
+}
+
+.pagina-arvore .mapa canvas.sobre-pessoa {
+  cursor: pointer;
+}
+
+/* As caixas somem aos poucos atrás do título. */
+.pagina-arvore .mapa::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6rem;
+  pointer-events: none;
+  background: linear-gradient(var(--fundo) 45%, transparent);
+}
+
+.ir-ao-mapa {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 0.9rem;
+  background: var(--papel);
+  border: 1px solid var(--tinta);
+  border-radius: 3px;
+  box-shadow: var(--sombra);
+  color: inherit;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.ir-ao-mapa:hover {
+  color: var(--destaque);
+}
+
+/* Os botões ficam à esquerda: a direita é do cartão. */
+.pagina-arvore .controles {
+  margin-left: 0;
+}
+
+.pagina-arvore .ajuda-texto > p {
+  margin: 0;
+  padding: 0 0.9rem 0.9rem;
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+}
+
+/* ---------- cartão ---------- */
+
+.cartao {
+  position: fixed;
+  top: max(var(--margem), env(safe-area-inset-top));
+  right: var(--margem-direita);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 23rem;
+  max-height: calc(100dvh - 2 * var(--margem));
+  padding-bottom: 0.7rem;
+}
+
+.cartao header {
+  flex: none;
+}
+
+.cartao h2 {
+  min-width: 0;
+  font-size: 1.45rem;
+  overflow-wrap: anywhere;
+}
+
+#cartao-fechar {
+  margin: -0.5rem -0.8rem -0.6rem -0.7rem;
+}
+
+.cartao .ficha-corpo {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: none;
+  margin-inline: -0.9rem;
+  padding-inline: 0.9rem;
+}
+
+.cartao .cartao-povo {
+  margin-bottom: 0.5rem;
+  color: var(--tinta-suave);
+}
+
+.cartao .cartao-texto {
+  margin-bottom: 0.6rem;
+  font-size: 1.02rem;
+}
+
+.cartao h3 {
+  margin: 0.6rem 0 0.1rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+.cartao ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cartao .cartao-feitos {
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.cartao .cartao-feitos li {
+  margin-bottom: 0.3rem;
+}
+
+.cartao .cartao-feitos a {
+  padding-block: 0.2rem; /* mais fácil de acertar com o dedo */
+  white-space: nowrap;
+}
+
+.cartao dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0 0.9rem;
+  margin: 0.5rem 0 0;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--tinta-suave);
+}
+
+.cartao dt,
+.cartao dd {
+  margin: 0;
+  padding-block: 0.35rem;
+}
+
+.cartao dt {
+  max-width: 7.5rem;
+  color: var(--tinta-suave);
+}
+
+.cartao dd ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-block: -0.35rem;
+}
+
+.cartao dd :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-width: 24px;
+  min-height: 36px;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.cartao a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.cartao a:hover {
+  color: var(--destaque);
+}
+
+.cartao .cartao-divergencia {
+  margin: 0.6rem 0 0;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--tinta-suave);
+  border-radius: 3px;
+  font-size: 0.94rem;
+}
+
+.cartao :is(a, button):focus-visible {
+  outline-offset: -2px;
+}
+
+/* Em tela pequena o cartão alcança os botões: o painel aberto fica por cima dele. */
+.pagina-arvore .cabecalho:has(.eventos[open]) {
+  z-index: 2;
+}
+
+/* ---------- celular ---------- */
+
+/* Em pé, o cartão sobe da parte de baixo, acima dos botões. A mesma condição está em CARTAO_EMBAIXO, em js/arvore.js. */
+@media (max-width: 44rem) and (min-height: 30.01rem) {
+  .cartao {
+    top: auto;
+    right: var(--margem-direita);
+    bottom: calc(max(var(--margem), env(safe-area-inset-bottom)) + 52px);
+    left: var(--margem-esquerda);
+    width: auto;
+    max-width: none;
+    max-height: 44dvh;
+  }
+
+  .cartao dd :is(a, button) {
+    min-height: 44px;
+  }
+
+  .cartao dt {
+    padding-block: 0.6rem;
+  }
+
+  .cartao dd {
+    padding-block: 0.6rem;
+  }
+
+  .cartao dd ul {
+    margin-block: -0.6rem;
+  }
+}
+
+/* Sem as setas, os cinco botões cabem em uma linha. */
+@media (max-width: 34rem) {
+  .pagina-arvore .escolhas {
+    gap: 6px;
+  }
+
+  .ir-ao-mapa,
+  .pagina-arvore .eventos summary {
+    padding-inline: 0.55rem;
+    font-size: 0.94rem;
+  }
+
+  .pagina-arvore .eventos summary {
+    display: flex;
+    align-items: center;
+    list-style: none;
+  }
+
+  .pagina-arvore .eventos summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@media (max-height: 30rem) {
+  .cartao {
+    width: clamp(15rem, 46vw, 20rem);
+  }
+
+  /* Os botões ficam à esquerda, ao contrário do mapa: só a lista, o último, abre para a esquerda. */
+  .pagina-arvore .eventos:not(.lista) .eventos-menu {
+    right: auto;
+    left: -1px;
+  }
+}
+
+/* ---------- destacar e legenda ---------- */
+
+.pagina-arvore .eventos-menu h2 {
+  margin: 0;
+  padding: 0.6rem 0.9rem 0.2rem;
+  color: var(--tinta-suave);
+  font-size: 0.94rem;
+  font-weight: 400;
+}
+
+.destacar .eventos-menu {
+  width: min(22rem, calc(100vw - 2 * var(--margem)));
+}
+
+#destacar-total {
+  display: inline-block;
+  min-width: 1.6rem;
+  margin-left: 0.25rem;
+  padding-inline: 0.35rem;
+  background: var(--destaque);
+  border-radius: 3px;
+  color: var(--papel);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 0.1rem 0.9rem 0.3rem;
+}
+
+.opcoes.uma {
+  grid-template-columns: 1fr;
+  padding-top: 0.6rem;
+}
+
+.opcoes button,
+#destacar-limpar {
+  gap: 0.5rem;
+  padding-inline: 0.7rem;
+  border: 1px solid var(--tinta-suave);
+  border-radius: 3px;
+}
+
+.opcoes button[aria-pressed='true'] {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--papel);
+}
+
+.opcoes button[aria-pressed='true']:focus-visible {
+  outline-color: var(--papel);
+}
+
+.opcoes button:disabled {
+  color: var(--tinta-suave);
+  cursor: default;
+  opacity: 0.6;
+}
+
+#destacar-casa,
+#lista-povo {
+  display: block;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  background: var(--papel);
+  border: 1px solid var(--tinta-suave);
+  border-radius: 3px;
+  color: inherit;
+  font: inherit;
+}
+
+#destacar-casa:focus-visible,
+#lista-povo:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: -1px;
+}
+
+#destacar-casa {
+  width: calc(100% - 1.8rem);
+  margin: 0.1rem 0.9rem 0;
+}
+
+.destacar-fim {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  margin-top: 0.4rem;
+  padding-right: 0.9rem;
+  background: var(--papel);
+  border-top: 1px solid var(--tinta-suave);
+}
+
+#destacar-limpar {
+  flex: none;
+  width: auto;
+}
+
+.legenda .eventos-menu {
+  width: min(23rem, calc(100vw - 2 * var(--margem)));
+  padding-bottom: 0.6rem;
+}
+
+.legenda .eventos-menu:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: -3px;
+}
+
+.legenda li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.2rem 0.9rem;
+}
+
+.legenda .eventos-menu li + li {
+  border: 0;
+}
+
+.legenda svg {
+  flex: none;
+  width: 60px;
+  height: 30px;
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 1.5;
+  stroke-linecap: butt;
+}
+
+.legenda svg .caixa {
+  stroke-width: 1;
+}
+
+.legenda svg .dentro {
+  stroke-width: 1;
+}
+
+.legenda svg .faixa {
+  stroke: none;
+}
+
+.legenda svg .cheio,
+.legenda svg .escolhida {
+  fill: var(--tinta);
+  stroke: none;
+}
+
+.legenda svg .forte {
+  stroke: var(--destaque);
+  stroke-width: 3;
+}
+
+.legenda svg .suave {
+  stroke: var(--destaque);
+  stroke-width: 1.5;
+}
+
+/* ---------- lista ---------- */
+
+.lista .eventos-menu {
+  width: min(24rem, calc(100vw - 2 * var(--margem)));
+  scroll-padding-top: 6.5rem; /* o filtro e a letra ficam por cima dos nomes */
+}
+
+.lista-filtro {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  height: 60px;
+  padding: 0 0.9rem;
+  background: var(--papel);
+  border-bottom: 1px solid var(--tinta);
+}
+
+#lista-povo {
+  flex: 1;
+  min-width: 0;
+}
+
+.pagina-arvore .lista h2 {
+  position: sticky;
+  top: 60px;
+  z-index: 1;
+  padding-block: 0.35rem;
+  background: var(--papel);
+  border-bottom: 1px solid var(--tinta-suave);
+  color: var(--tinta);
+  font-size: 1.05rem;
+}
+
+.lista .eventos-menu button {
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.lista .eventos-menu button span {
+  white-space: normal;
+}
+
+/* ---------- miniatura ---------- */
+
+.miniatura {
+  position: fixed;
+  right: var(--margem-direita);
+  bottom: max(var(--margem), env(safe-area-inset-bottom));
+  width: 13rem;
+  background: var(--papel);
+  border: 1px solid var(--tinta);
+  border-radius: 3px;
+  box-shadow: var(--sombra);
+  cursor: pointer;
+  touch-action: none;
+}
+
+/* Ao lado do cartão, que ocupa a direita. */
+.cartao:not([hidden]) ~ .miniatura {
+  right: calc(var(--margem-direita) + 23rem + 8px);
+}
+
+@media (max-width: 44rem), (max-height: 30rem) {
+  .miniatura {
+    display: none;
+  }
+}
+
+/* Com pouca altura, o resumo do painel rola junto, para sobrar lugar para as opções. */
+@media (max-height: 30rem) {
+  .destacar-fim {
+    position: static;
+  }
+
+  .legenda .eventos-menu {
+    width: min(21rem, 100vw - 17rem);
+  }
+
+  @media (max-width: 35.99rem) {
+    .legenda .eventos-menu {
+      width: min(21rem, 100vw - 2 * var(--margem));
+    }
+  }
+}

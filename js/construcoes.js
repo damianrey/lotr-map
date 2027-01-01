@@ -1,8 +1,25 @@
-// Construções dos lugares: maquetes low-poly feitas só de formas simples.
+// Construções dos lugares: maquetes feitas só de formas simples.
 // Desenho próprio, a partir das descrições dos livros. Medidas em centésimos de
 // unidade da cena; x = leste, y = altura, z = sul. O chão da maquete é y = 0.
 
 import * as THREE from 'three';
+import { criarMaterialDeObra, mapearAlturas, tipoDaCor, tipoDaPeca, tipoDeTelhado, TIPOS } from './materiais.js';
+
+// Cor das luzes de cada lugar à noite. Minas Morgul brilha com luz pálida, que nada ilumina;
+// nas fortalezas do Inimigo, a luz é de forja; nas cidades dos Elfos, de lampiões claros.
+const ELFICA = '#cfe0ff';
+const FORJA = '#ff5a1c';
+const LUMES = {
+  comum: '#ffbe58',
+  'minas-morgul': '#7ff0c0',
+  'barad-dur': FORJA, angband: FORJA, utumno: FORJA, 'cirith-ungol': FORJA, 'dol-guldur': '#8fd07a', 'carn-dum': FORJA, 'portao-negro': FORJA, 'fortaleza-sombria': FORJA,
+  gondolin: ELFICA, tirion: ELFICA, alqualonde: ELFICA, avallone: ELFICA, 'portos-cinzentos': ELFICA, 'porto-elfico': ELFICA, 'cidade-elfica': ELFICA, ilmarin: ELFICA,
+};
+// Sepulturas, santuários e marcos: ali ninguém acende luz.
+const SEM_LUME = new Set(['ruina', 'meneltarma', 'noirinan', 'haudh-en-ndengin', 'colinas-tumulos', 'azanulbizar', 'argonath', 'ezellohar', 'ivrin', 'cuivienen', 'tarn-aeluin', 'topo-vento']);
+
+// Estas brilham mais: a pedra é escura ou a luz é dela mesma.
+const LUME_FORTE = { 'minas-morgul': 2.6, 'barad-dur': 1.8, 'cirith-ungol': 1.8 };
 
 /* ---------- ferramentas de maquete ---------- */
 
@@ -19,24 +36,34 @@ export function facetar(geometria) {
   return solta;
 }
 
-/** Junta peças [geometria, cor] em uma geometria só. As curvas ficam lisas, e o resto, com faces planas. */
+/**
+ * Junta peças [geometria, cor] em uma geometria só. As curvas ficam lisas, e o resto, com faces planas.
+ * Um terceiro item, o nome do material em TIPOS, vira o atributo "tipo".
+ */
 export function juntar(pecas) {
   let total = 0;
-  const soltas = pecas.map(([geometria, tinta]) => {
+  const comTipo = pecas.some(([, , tipo]) => tipo);
+  const soltas = pecas.map(([geometria, tinta, tipo]) => {
     const solta = geometria.index ? geometria.toNonIndexed() : geometria;
     if (solta !== geometria) geometria.dispose();
     if (!solta.attributes.normal) solta.computeVertexNormals();
     total += solta.attributes.position.count;
-    return [solta, new THREE.Color(tinta)];
+    return [solta, new THREE.Color(tinta), TIPOS[tipo]];
   });
   const posicoes = new Float32Array(total * 3);
   const normais = new Float32Array(total * 3);
   const cores = new Float32Array(total * 3);
+  const tipos = new Uint8Array(comTipo ? total : 0);
   let i = 0;
-  for (const [solta, { r, g, b }] of soltas) {
+  for (const [solta, { r, g, b }, tipo] of soltas) {
     posicoes.set(solta.attributes.position.array, i);
     normais.set(solta.attributes.normal.array, i);
     const fim = i + solta.attributes.position.count * 3;
+    if (comTipo) tipos.fill(tipo, i / 3, fim / 3);
+    if (solta.attributes.color) {
+      cores.set(solta.attributes.color.array, i); // já veio pintada
+      i = fim;
+    }
     for (; i < fim; i += 3) {
       cores[i] = r;
       cores[i + 1] = g;
@@ -48,14 +75,15 @@ export function juntar(pecas) {
   junta.setAttribute('position', new THREE.BufferAttribute(posicoes, 3));
   junta.setAttribute('normal', new THREE.BufferAttribute(normais, 3));
   junta.setAttribute('color', new THREE.BufferAttribute(cores, 3));
+  if (comTipo) junta.setAttribute('tipo', new THREE.BufferAttribute(tipos, 1));
   return junta;
 }
 
 const COR = {
   branco: '#f3eee0', marfim: '#e4dac3', cinza: '#a8a092', cinzaEscuro: '#6f6a64', negro: '#2c2a2e', negroClaro: '#47434a',
   azul: '#5b7c9b', azulClaro: '#8fb0c4', ardosia: '#66727c', telha: '#a65f3c', palha: '#c9a04c', ouro: '#e3b23c',
-  madeira: '#7d5735', madeiraEscura: '#4e3622', verde: '#6f8c42', verdeEscuro: '#48653a', relva: '#a59f58', terra: '#a58d63', saia: '#9c8a5e',
-  rocha: '#9a8b74', rochaEscura: '#5a5048', agua: '#6aa9b5', espuma: '#e6f2f0', folhaOuro: '#e2b64a', prata: '#d5d6d0',
+  madeira: '#7d5735', madeiraEscura: '#4e3622', verde: '#6f8c42', verdeEscuro: '#48653a', relva: '#a59f58', terra: '#a58d63', saia: '#6f685b',
+  rocha: '#837b70', rochaEscura: '#5a5048', agua: '#4f93a8', espuma: '#e6f2f0', folhaOuro: '#e2b64a', prata: '#d5d6d0',
 };
 
 const JANELA = '#4f463e';
@@ -93,27 +121,34 @@ function ondula(x, y, z, semente) {
 
 function criarMaquete(simples) {
   // Lados de uma peça redonda. Com quatro ou menos, a forma é mesmo quadrada.
-  const voltas = (lados) => (lados <= 4 ? lados : Math.min(48, Math.max(simples ? 8 : 12, Math.round(lados * (simples ? 1.3 : 1.8)))));
+  const voltas = (lados) => (lados <= 4 ? lados : Math.min(simples ? 32 : 64, Math.max(simples ? 8 : 16, Math.round(lados * (simples ? 1.3 : 2.4)))));
   // As torres negras de pedra continuam facetadas.
   const talhada = (lados, cor) => lados <= 4 || (lados <= 6 && cor === COR.negro);
   const pecas = [];
   const luzes = [];
   let semente = 1;
   const sorteio = () => acaso(semente++, 21);
-  const por = (geometria, cor) => pecas.push([geometria, cor]);
+  const por = (geometria, cor, tipo = tipoDaPeca(geometria, cor)) => pecas.push([geometria, cor, tipo]);
+  // Cones e cúpulas coloridos são telhados; os verdes são copas.
+  const deCobertura = (cor) => {
+    const tipo = tipoDaCor(cor);
+    return { liso: 'telha', madeira: 'telha', chao: 'folha' }[tipo] ?? tipo;
+  };
 
   // Copa de árvore com gomos.
   function copa(raio) {
-    const g = new THREE.IcosahedronGeometry(raio, 1);
-    const p = g.attributes.position;
+    const g = new THREE.IcosahedronGeometry(raio, simples ? 1 : 2);
+    const { position: p, normal } = g.attributes;
     const s = semente++;
-    const f = 2.2 / raio;
+    const f = (simples ? 2.2 : 3) / raio;
     for (let i = 0; i < p.count; i++) {
       const [px, py, pz] = [p.getX(i), p.getY(i), p.getZ(i)];
       const d = 1 + (ondula(px * f + 9, py * f + 9, pz * f + 9, s) - 0.5) * 0.5;
       p.setXYZ(i, px * d, py * d, pz * d);
+      normal.setXYZ(i, px / raio, py / raio, pz / raio); // de esfera: a luz passa macia pela copa
     }
-    return facetar(g);
+    g.userData.tipo = 'folha';
+    return g;
   }
 
   const m = {
@@ -135,16 +170,16 @@ function criarMaquete(simples) {
     cone(x, y, z, raio, h, cor, lados = 8) {
       const reta = talhada(lados, cor);
       const g = new THREE.ConeGeometry(raio, h, reta ? lados : voltas(lados));
-      por((reta ? facetar(g) : g).translate(x, y + h / 2, z), cor);
+      por((reta ? facetar(g) : g).translate(x, y + h / 2, z), cor, deCobertura(cor));
     },
     cupula(x, y, z, raio, cor, achatar = 1) {
-      por(new THREE.SphereGeometry(raio, voltas(10), simples ? 5 : 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, achatar, 1).translate(x, y, z), cor);
+      por(new THREE.SphereGeometry(raio, voltas(10), simples ? 5 : 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, achatar, 1).translate(x, y, z), cor, deCobertura(cor));
     },
     // Telhado de duas águas, com a cumeeira no sentido do comprimento.
     telhado(x, y, z, l, h, p, cor, giro = 0) {
       const perfil = new THREE.Shape([[-p / 2, 0], [p / 2, 0], [0, h]].map((c) => new THREE.Vector2(...c)));
       const g = new THREE.ExtrudeGeometry(perfil, { depth: l, bevelEnabled: false });
-      por(g.translate(0, 0, -l / 2).rotateY(Math.PI / 2 - giro * GRAU).translate(x, y, z), cor);
+      por(g.translate(0, 0, -l / 2).rotateY(Math.PI / 2 - giro * GRAU).translate(x, y, z), cor, tipoDeTelhado(cor));
     },
     casa(x, y, z, l, h, p, parede, telha, giro = 0) {
       m.caixa(x, y - 3, z, l, h + 3, p, parede, giro);
@@ -174,7 +209,14 @@ function criarMaquete(simples) {
     torre(x, y, z, raio, h, cor, corTopo) {
       m.cilindro(x, y - 4, z, raio * 1.12, raio, h + 4, cor);
       m.cilindro(x, y + h, z, raio * 1.25, raio * 1.25, raio * 0.5, cor);
-      if (!simples) m.cilindro(x, y + h * 0.62, z, raio * 1.12, raio * 1.12, raio * 0.18, cor);
+      if (!simples) {
+        m.cilindro(x, y + h * 0.62, z, raio * 1.12, raio * 1.12, raio * 0.18, cor);
+        m.cilindro(x, y - 4, z, raio * 1.34, raio * 1.14, h * 0.12 + 4, cor); // pé em talude
+        for (let i = 0; i < 10; i++) { // mísulas sob o topo
+          const a = i * 36 * GRAU;
+          m.caixa(x + Math.cos(a) * raio * 1.08, y + h - raio * 0.3, z + Math.sin(a) * raio * 1.08, raio * 0.3, raio * 0.3, raio * 0.2, cor, i * 36);
+        }
+      }
       if (corTopo) {
         m.cone(x, y + h + raio * 0.5, z, raio * 1.32, raio * 2.8, corTopo);
         if (!simples) m.cone(x, y + h + raio * 3.1, z, raio * 0.1, raio * 0.9, corTopo, 5);
@@ -204,6 +246,11 @@ function criarMaquete(simples) {
       const giro = Math.atan2(z2 - z1, x2 - x1) / GRAU;
       m.caixa((x1 + x2) / 2, y, (z1 + z2) / 2, l + espessura * 0.6, h, espessura, cor, giro);
       if (!ameias) return;
+      if (!simples) {
+        // Pé mais largo e cordão de pedra sob as ameias.
+        m.caixa((x1 + x2) / 2, y, (z1 + z2) / 2, l + espessura * 0.9, h * 0.16, espessura * 1.4, cor, giro);
+        m.caixa((x1 + x2) / 2, y + h * 0.88, (z1 + z2) / 2, l + espessura * 0.8, h * 0.07, espessura * 1.28, cor, giro);
+      }
       const n = Math.max(1, Math.round(l / (espessura * 2)));
       for (let i = 0; i < n; i++) {
         const t = (i + 0.5) / n;
@@ -233,16 +280,27 @@ function criarMaquete(simples) {
         m.caixa(x1 + (x2 - x1) * t, y - 14, z1 + (z2 - z1) * t, largura * 0.35, 14, largura * 0.9, cor, giro);
       }
     },
-    // Chão da maquete: um platô baixo que desce até dentro do relevo.
+    // Chão da maquete: um platô baixo, de borda irregular, que mergulha no relevo.
+    // Por baixo, a rocha só aparece onde o terreno desce.
     base(raio, cor, altura = 1.5, lados = 18, achatar = 1) {
-      const g = new THREE.CylinderGeometry(raio, raio * 1.12, altura + FUNDACAO, voltas(lados));
       m.raio ||= raio;
-      por(g.translate(0, (altura - FUNDACAO) / 2 - 0.2, 0).scale(1, 1, achatar), COR.saia);
-      por(new THREE.CylinderGeometry(raio * 0.985, raio, 0.3, voltas(lados)).translate(0, altura - 0.15, 0).scale(1, 1, achatar), cor);
+      const g = new THREE.CylinderGeometry(raio, raio * 1.12, FUNDACAO, voltas(lados));
+      por(g.translate(0, -FUNDACAO / 2 - 0.8, 0).scale(1, 1, achatar), COR.saia, 'rocha');
+      const chao = new THREE.RingGeometry(0, raio * 1.05, voltas(lados * 1.6), simples ? 8 : 18).rotateX(-Math.PI / 2);
+      const p = chao.attributes.position;
+      const s = semente++;
+      for (let k = 0; k < p.count; k++) {
+        const [px, pz] = [p.getX(k), p.getZ(k)];
+        const r = Math.hypot(px, pz) / raio;
+        const recorte = (ondula(px * 0.11 + 9, 1, pz * 0.11 + 9, s) - 0.5) * 0.16;
+        p.setY(k, altura - (altura + 1.6) * THREE.MathUtils.smoothstep(r + recorte, 0.9, 1.03));
+      }
+      chao.computeVertexNormals();
+      por(chao.scale(1, 1, achatar), cor, 'chao');
     },
     // `frente` é o z até onde a rocha avança: deixa livre a fachada encostada nela.
     rochedo(x, y, z, raio, h, cor, topo = 0.35, lados = 8, frente = Infinity) {
-      const g = new THREE.CylinderGeometry(raio * topo, raio, h, voltas(lados), simples ? 4 : 7);
+      const g = new THREE.CylinderGeometry(raio * topo, raio, h, voltas(lados), simples ? 4 : 14);
       const p = g.attributes.position;
       const s = semente++;
       const grosso = 1.7 / raio; // tamanho dos blocos
@@ -254,13 +312,13 @@ function criarMaquete(simples) {
         const d = 1 + bloco * 0.6 + lasca * 0.24;
         p.setXYZ(i, px * d, py > h * 0.49 ? py + (bloco + lasca * 0.6) * h * 0.4 * (1 - topo) : py, Math.min(pz * d, frente - z));
       }
-      por(facetar(g).translate(x, y + h / 2, z), cor);
+      por(facetar(g).translate(x, y + h / 2, z), cor, 'rocha');
     },
     arvore(x, y, z, h, cor = COR.verde, conifera = false) {
       m.cilindro(x, y - 2, z, h * 0.06, h * 0.04, h * 0.45 + 2, COR.madeira, 5);
       if (conifera) {
         for (let i = 0; i < 3; i++) m.cone(x, y + h * (0.2 + i * 0.22), z, h * (0.25 - i * 0.06), h * 0.42, cor, 6);
-      } else por(copa(h * 0.32).scale(1, 1.1, 1).rotateY(x + z).translate(x, y + h * 0.66, z), cor);
+      } else por(copa(h * 0.32).scale(1, 1.1, 1).rotateY(x + z).translate(x, y + h * 0.66, z), cor, 'folha');
     },
     // Faixa de água, cortada na borda da base para não sobrar sobre o mapa.
     agua(x, y, z, l, p, giro = 0, cor = COR.agua) {
@@ -269,17 +327,17 @@ function criarMaquete(simples) {
       if (m.raio) faixa = cortarNoDisco(faixa, m.raio * 0.97);
       if (faixa.length < 3) return;
       const forma = new THREE.Shape(faixa.map(([a, b]) => new THREE.Vector2(a, -b)));
-      por(new THREE.ExtrudeGeometry(forma, { depth: 0.5, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, y, 0), cor);
+      por(new THREE.ExtrudeGeometry(forma, { depth: 0.5, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, y, 0), cor, 'agua');
     },
     cascata(x, y, z, l, h, giro = 0) {
-      m.caixa(x, y, z, l, h, 1, COR.espuma, giro);
-      por(new THREE.IcosahedronGeometry(l * 0.55, 1).scale(1, 0.45, 1).translate(x, y, z), COR.espuma);
+      por(new THREE.BoxGeometry(l, h, 1).translate(0, h / 2, 0).rotateY(-giro * GRAU).translate(x, y, z), COR.espuma, 'agua');
+      por(new THREE.IcosahedronGeometry(l * 0.55, 1).scale(1, 0.45, 1).translate(x, y, z), COR.espuma, 'liso');
     },
     navio(x, z, t, giro, vela, casco = COR.madeira) {
       const g = new THREE.CylinderGeometry(t * 0.34, t * 0.16, t * 0.35, voltas(8)).scale(1, 1, 2.7).translate(0, t * 0.12, 0);
-      por(g.rotateY(Math.PI / 2 - giro * GRAU).translate(x, 0, z), casco);
+      por(g.rotateY(Math.PI / 2 - giro * GRAU).translate(x, 0, z), casco, 'madeira');
       m.cilindro(x, 0, z, t * 0.04, t * 0.03, t * 1.5, COR.madeiraEscura, 5);
-      m.caixa(x, t * 0.5, z, t * 0.08, t * 0.85, t * 1.05, vela, giro);
+      por(new THREE.BoxGeometry(t * 0.08, t * 0.85, t * 1.05).translate(0, t * 0.425, 0).rotateY(-giro * GRAU).translate(x, t * 0.5, z), vela, 'liso');
       const f = giro * GRAU;
       m.cone(x + Math.cos(f) * t * 0.85, t * 0.2, z + Math.sin(f) * t * 0.85, t * 0.1, t * 0.7, casco, 5);
     },
@@ -528,7 +586,7 @@ const MODELOS = {
     m.rochedo(64, -20, 14, 26, 38, rocha, 0.4);
     m.rochedo(-66, -20, 16, 24, 32, rocha, 0.4);
     // Terraço da casa, sobre o rio.
-    m.rochedo(4, -10, -14, 42, 24, '#a99a80', 0.86, 12);
+    m.rochedo(4, -10, -14, 42, 24, '#8d8578', 0.86, 12);
     m.cascata(-32, 2, -22, 5, 34, 20);
     m.cascata(-24, 2, -18, 3, 26, 20);
     m.cascata(40, 2, -14, 5, 32, -30);
@@ -3112,9 +3170,9 @@ export const sitiosDe = (lugares) =>
   lugares
     .filter((lugar) => lugar.construcao)
     .map((lugar) => {
-      const { modelo, tamanho, desvio, planicie, nivel } = lerConstrucao(lugar);
+      const { modelo, tamanho, desvio, planicie, nivel, encoberto } = lerConstrucao(lugar);
       const raio = planicie ?? (NO_CUME.has(modelo) ? RAIO_CUME : RAIO_SITIO) * tamanho;
-      return { x: lugar.x + desvio[0], y: lugar.y + desvio[1], raio, nivel, eras: lugar.eras };
+      return { x: lugar.x + desvio[0], y: lugar.y + desvio[1], raio, nivel, encoberto, eras: lugar.eras };
     });
 
 /**
@@ -3123,9 +3181,8 @@ export const sitiosDe = (lugares) =>
  */
 export function criarConstrucoes(lugares, terreno, movimentoReduzido, simples = false) {
   const grupo = new THREE.Group();
-  const material = new THREE.MeshLambertMaterial({ vertexColors: true });
   const materialLuz = new THREE.MeshBasicMaterial({ vertexColors: true });
-  const prontas = new Map(); // modelo + era + ruína → { corpo, luz, raio, altura }
+  const prontas = new Map(); // modelo + era + ruína → { corpo, luz, material, raio, altura }
   const obras = new Map(); // id do lugar + variante → obra
   const desabadas = new Map(); // id do lugar → quanto desabou, de 0 a 1
   const arruinadas = new Set(); // lugares que um evento pôs em ruínas
@@ -3140,12 +3197,14 @@ export function criarConstrucoes(lugares, terreno, movimentoReduzido, simples = 
     if (prontas.has(chave)) return prontas.get(chave);
     const m = criarMaquete(simples);
     MODELOS[modelo](m, { era, ruina });
-    const corpo = juntar(m.pecas).scale(ESCALA, ESCALA, ESCALA);
+    const corpo = juntar(m.pecas.map(([geometria, cor, tipo = tipoDaPeca(geometria, cor)]) => [geometria, cor, tipo])).scale(ESCALA, ESCALA, ESCALA);
     const luz = m.luzes.length ? juntar(m.luzes).scale(ESCALA, ESCALA, ESCALA) : null;
     corpo.computeBoundingBox();
     corpo.computeBoundingSphere();
     const { min, max } = corpo.boundingBox;
-    const pronta = { corpo, luz, raio: m.raio ? m.raio * ESCALA : Math.max(max.x, max.z, -min.x, -min.z) * 0.8, altura: max.y };
+    const lume = ruina || SEM_LUME.has(modelo) ? null : (LUMES[modelo] ?? LUMES.comum);
+    const material = criarMaterialDeObra(mapearAlturas(corpo, simples ? 64 : 160), 1 / ESCALA, { simples, lume, forca: LUME_FORTE[modelo] });
+    const pronta = { corpo, luz, material, raio: m.raio ? m.raio * ESCALA : Math.max(max.x, max.z, -min.x, -min.z) * 0.8, altura: max.y };
     prontas.set(chave, pronta);
     return pronta;
   }
@@ -3164,7 +3223,7 @@ export function criarConstrucoes(lugares, terreno, movimentoReduzido, simples = 
     }
     const chave = `${lugar.id} ${nome} ${era} ${ruina}`;
     if (obras.has(chave)) return obras.get(chave);
-    const { corpo, luz, raio, altura } = fabricar(nome, era, ruina);
+    const { corpo, luz, material, raio, altura } = fabricar(nome, era, ruina);
     const objeto = new THREE.Group();
     objeto.add(new THREE.Mesh(corpo, material));
     if (luz) objeto.add(new THREE.Mesh(luz, materialLuz));

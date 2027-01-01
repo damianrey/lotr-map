@@ -1,0 +1,3325 @@
+{
+  "interface": {
+    "Destacar": "Highlight",
+    "Povo": "People",
+    "Era em que viveu": "Age they lived in",
+    "Casa": "House",
+    "Todas": "All",
+    "Só governantes": "Rulers only",
+    "Limpar": "Clear",
+    "Combine um de cada tipo.": "Combine one of each kind.",
+    "{quantos} de {total} personagens acesos": "{quantos} of {total} characters lit",
+    "Elfos": "Elves",
+    "Meio-Elfos": "Half-elven",
+    "Homens": "Men",
+    "Ainur": "Ainur",
+    "Anos das Árvores": "Years of the Trees",
+    "Primeira Era": "First Age",
+    "Segunda Era": "Second Age",
+    "Terceira Era": "Third Age",
+    "Título": "Title",
+    "Legenda": "Legend",
+    "Casamento": "Marriage",
+    "Pais e filhos": "Parents and children",
+    "Gerações sem nome nos livros": "Generations not named in the books",
+    "Irmãos de pais desconhecidos": "Siblings whose parents are unknown",
+    "Parentesco incerto": "Uncertain kinship",
+    "Marcas": "Marks",
+    "Governante": "Ruler",
+    "Personagem de maior destaque": "One of the most notable characters",
+    "Os livros trazem outra versão; ela está no cartão": "The books give another version; it is on the card",
+    "Cor da faixa": "Stripe colour",
+    "Ao escolher alguém": "When you choose someone",
+    "Pessoa escolhida": "Chosen person",
+    "Antepassados e descendentes": "Ancestors and descendants",
+    "Cônjuges e irmãos": "Spouses and siblings",
+    "Árvore das Eras": "Tree of the Ages",
+    "Árvore genealógica dos personagens de Tolkien, com quem são, seus feitos e os lugares deles no mapa. Projeto de fã, gratuito.": "Family tree of Tolkien’s characters: who they are, what they did and where they appear on the map. A free fan project.",
+    "Mapa": "Map",
+    "Buscar": "Search",
+    "Buscar personagem": "Search for a character",
+    "Nome do personagem": "Character name",
+    "Resultados": "Results",
+    "Nenhum personagem com esse nome.": "No character by that name.",
+    "Copiar link do personagem": "Copy link to this character",
+    "Fechar cartão": "Close card",
+    "Link copiado.": "Link copied.",
+    "Copie o endereço na barra do navegador.": "Copy the address from the browser bar.",
+    "Zoom": "Zoom",
+    "Afastar": "Zoom out",
+    "Aproximar": "Zoom in",
+    "Árvore inteira": "Whole tree",
+    "Ajuda": "Help",
+    "Mover": "Move",
+    "Arraste ou use as setas": "Drag or use the arrow keys",
+    "Arraste com um dedo": "Drag with one finger",
+    "Role ou use + e −": "Scroll or use + and −",
+    "Faça pinça": "Pinch",
+    "Escolher": "Choose",
+    "Clique em um nome para acender antepassados, descendentes, cônjuges e irmãos": "Click a name to light up ancestors, descendants, spouses and siblings",
+    "Linhas": "Lines",
+    "Projeto de fã, sem vínculo com o Tolkien Estate, a Middle-earth Enterprises ou o LotrProject.": "A fan project, not affiliated with the Tolkien Estate, Middle-earth Enterprises or LotrProject.",
+    "Montando a árvore…": "Building the tree…",
+    "Não foi possível montar a árvore. Recarregue a página.": "The tree could not be built. Reload the page.",
+    "Elfo": "Elf",
+    "Elfa": "Elf",
+    "Do povo dos Elfos": "Elf",
+    "Meio-Elfo": "Half-elven",
+    "Meio-Elfa": "Half-elven",
+    "Do povo dos Meio-Elfos": "Half-elven",
+    "Homem": "Man",
+    "Mulher": "Woman",
+    "Do povo dos Homens": "Of the race of Men",
+    "Maia": "Maia",
+    "Feitos": "Deeds",
+    "Ver no mapa": "See on the map",
+    "Outros nomes": "Other names",
+    "Nascimento": "Born",
+    "Morte": "Died",
+    "Filho de": "Son of",
+    "Filha de": "Daughter of",
+    "Pais": "Parents",
+    "filho de {nome}": "son of {nome}",
+    "filha de {nome}": "daughter of {nome}",
+    "de {nome}": "child of {nome}",
+    "Descende de": "Descended from",
+    "Criado por": "Raised by",
+    "Criada por": "Raised by",
+    "Criação": "Raised by",
+    "Cônjuge": "Spouse",
+    "Cônjuges": "Spouses",
+    "Irmãos": "Siblings",
+    "Filhos": "Children",
+    "Descendentes": "Descendants",
+    "Outros parentes": "Other kin",
+    "Eventos no mapa": "Events on the map",
+    "Lugares no mapa": "Places on the map",
+    "Fonte": "Source",
+    "O Silmarillion": "The Silmarillion",
+    "O Senhor dos Anéis": "The Lord of the Rings",
+    "O Hobbit": "The Hobbit",
+    "Contos Inacabados": "Unfinished Tales",
+    "Alto Rei dos Noldor": "High King of the Noldor",
+    "Rei dos Noldor em Aman": "King of the Noldor in Aman",
+    "Alto Rei dos Elfos": "High King of the Elves",
+    "Rei de Gondolin": "King of Gondolin",
+    "Rei de Nargothrond": "King of Nargothrond",
+    "Rei de Doriath": "King of Doriath",
+    "Rei de Alqualondë": "King of Alqualondë",
+    "Senhor dos Portos": "Lord of the Havens",
+    "Senhor de Valfenda": "Lord of Rivendell",
+    "Senhor de Eregion": "Lord of Eregion",
+    "Senhora de Lothlórien": "Lady of Lothlórien",
+    "Senhor de Lothlórien": "Lord of Lothlórien",
+    "Rei de Lórien": "King of Lórien",
+    "Rei dos Elfos de Trevamata": "King of the Elves of Mirkwood",
+    "Rei dos Nandor": "King of the Nandor",
+    "Chefe da Casa de Bëor": "Chief of the House of Bëor",
+    "Senhor de Dor-lómin": "Lord of Dor-lómin",
+    "Chefe do Povo de Haleth": "Chief of the People of Haleth",
+    "Chefe de Lestenses": "Chief of Easterlings",
+    "Senhor de Himring": "Lord of Himring",
+    "Rei de Númenor": "King of Númenor",
+    "Rainha de Númenor": "Queen of Númenor",
+    "Senhor de Andúnië": "Lord of Andúnië",
+    "Alto Rei de Arnor e Gondor": "High King of Arnor and Gondor",
+    "Rei de Arnor e Gondor": "King of Arnor and Gondor",
+    "Rei de Arnor": "King of Arnor",
+    "Rei de Arthedain": "King of Arthedain",
+    "Chefe dos Dúnedain": "Chieftain of the Dúnedain",
+    "Rei de Gondor": "King of Gondor",
+    "Regente de Gondor": "Steward of Gondor",
+    "Regente Governante de Gondor": "Ruling Steward of Gondor",
+    "Príncipe de Ithilien": "Prince of Ithilien",
+    "Senhor de Dol Amroth": "Lord of Dol Amroth",
+    "Príncipe de Dol Amroth": "Prince of Dol Amroth",
+    "Rei de Rhovanion": "King of Rhovanion",
+    "Senhor dos Éothéod": "Lord of the Éothéod",
+    "Rei de Rohan": "King of Rohan",
+    "Senhor de Valle": "Lord of Dale",
+    "Rei de Valle": "King of Dale",
+    "Rei de Angmar": "King of Angmar",
+    "Thain do Condado": "Thain of the Shire",
+    "Mestre da Terra-dos-Buques": "Master of Buckland",
+    "Prefeito do Condado": "Mayor of the Shire",
+    "Rei de Khazad-dûm": "King of Khazad-dûm",
+    "Rei sob a Montanha": "King under the Mountain",
+    "Rei do Povo de Durin": "King of Durin’s Folk",
+    "Senhor de Moria": "Lord of Moria",
+    "Senhor das Cavernas Cintilantes": "Lord of the Glittering Caves",
+    "Senhor de Belegost": "Lord of Belegost",
+    "Hobbits": "Hobbits",
+    "Anãos": "Dwarves",
+    "Hobbit": "Hobbit",
+    "Anão": "Dwarf",
+    "Anã": "Dwarf",
+    "Do povo dos Anãos": "Dwarf",
+    "Lista": "List",
+    "Todos os povos": "All peoples",
+    "Árvore genealógica. Use a busca ou a lista para escolher um personagem.": "Family tree. Use the search or the list to choose a character.",
+    "Rei de Arda": "King of Arda",
+    "Rainha dos Valar": "Queen of the Valar",
+    "Senhor de Angband": "Lord of Angband",
+    "Senhor de Isengard": "Lord of Isengard",
+    "Senhor de Mordor": "Lord of Mordor",
+    "Rei dos gobelins do Monte Gram": "King of the goblins of Mount Gram",
+    "Rei dos gobelins das Montanhas Nevoentas": "King of the goblins of the Misty Mountains",
+    "Rei das Águias": "King of the Eagles",
+    "Rei": "King",
+    "O Uno": "The One",
+    "Vala": "Vala",
+    "Valië": "Valië",
+    "Vala caído": "Fallen Vala",
+    "Maia, um dos Magos": "Maia, one of the Wizards",
+    "Balrog": "Balrog",
+    "Ent": "Ent",
+    "Entesposa": "Entwife",
+    "Orque": "Orc",
+    "Uruk-hai": "Uruk-hai",
+    "Trol": "Troll",
+    "Dragão": "Dragon",
+    "Aranha": "Spider",
+    "Espírito em forma de aranha": "Spirit in spider form",
+    "Lobisomem": "Werewolf",
+    "Lobo": "Wolf",
+    "Vampira": "Vampire",
+    "Águia": "Eagle",
+    "Corvo": "Raven",
+    "Cavalo": "Horse",
+    "Pônei": "Pony",
+    "Cão": "Dog",
+    "Ser de origem desconhecida": "Being of unknown origin",
+    "Filha do Rio": "River-woman’s daughter",
+    "Árvore": "Tree",
+    "Criatura desconhecida": "Unknown creature",
+    "Ents": "Ents",
+    "Orques e trols": "Orcs and Trolls",
+    "Dragões e monstros": "Dragons and monsters",
+    "Animais": "Animals",
+    "Outros seres": "Other beings",
+    "Criação de": "Created by",
+    "Ilúvatar e os Ainur que ele criou": "Ilúvatar and the Ainur he created"
+  },
+  "casas": {
+    "mahtan": "Family of Mahtan",
+    "finwe": "House of Finwë",
+    "elrond": "House of Elrond",
+    "elwe": "Family of Olwë and Thingol",
+    "beor": "House of Bëor",
+    "hador": "House of Hador",
+    "haleth": "People of Haleth",
+    "lestenses": "Easterlings",
+    "vanyar": "Vanyar",
+    "noldor": "Noldor of Tirion",
+    "nargothrond": "Nargothrond",
+    "gondolin": "Gondolin",
+    "doriath": "Doriath",
+    "falas": "Falas, Mithrim and Sirion",
+    "nandor": "Nandor",
+    "proscritos": "Túrin’s outlaws",
+    "verdemata": "Elves of Mirkwood",
+    "lorien": "Lothlórien",
+    "valfenda": "Rivendell, Lindon and Eriador",
+    "numenor": "Kings of Númenor",
+    "andunie": "Lords of Andúnië",
+    "povo-numenor": "People of Númenor",
+    "arnor": "Kings of Arnor and Arthedain",
+    "dunedain": "Dúnedain of the North",
+    "gondor": "Kings of Gondor",
+    "regentes": "Stewards of Gondor",
+    "dol-amroth": "Dol Amroth",
+    "gente-gondor": "People of Gondor",
+    "eotheod": "Northmen and Éothéod",
+    "eorl": "House of Eorl",
+    "gente-rohan": "People of Rohan",
+    "valle": "Dale and Lake-town",
+    "beornings": "Beornings",
+    "bri": "Men of Bree",
+    "druedain": "Drúedain",
+    "sombra": "Men in Sauron’s service",
+    "bolseiro": "Baggins of Hobbiton",
+    "bolger": "Bolgers of Budgeford",
+    "boffin": "Boffins of the Yale",
+    "tuk": "Tooks of Great Smials",
+    "brandebuque": "Brandybucks of Buckland",
+    "gamgi": "Gamgees, Cottons and Gardners",
+    "condado": "Other Hobbits of the Shire and Bree",
+    "grados": "Stoors of the Anduin",
+    "durin": "Durin’s Folk",
+    "moria": "Other Dwarves of Moria and Erebor",
+    "montanhas-azuis": "Dwarves of Nogrod and Belegost",
+    "anaos-miudos": "Petty-dwarves",
+    "valar": "Ilúvatar and the Valar",
+    "maiar": "Maiar of Valinor",
+    "magos": "The Wizards",
+    "maiar-caidos": "Maiar in Morgoth’s service",
+    "ents": "Ents of Fangorn",
+    "orques-montanhas": "Orcs of the mountains",
+    "orques-isengard": "Orcs of Isengard",
+    "orques-mordor": "Orcs of Mordor",
+    "trols": "Trolls of Rhudaur",
+    "dragoes": "Dragons of the North",
+    "aranhas": "Ungoliant and her brood",
+    "feras-angband": "Wolves and vampires of Angband",
+    "aguias": "Great Eagles",
+    "corvos": "Ravens of Erebor",
+    "cavalos-rohan": "Horses of Rohan",
+    "outros-cavalos": "Other horses and ponies",
+    "caes": "Dogs of Valinor and the Shire",
+    "floresta-velha": "Old Forest and Moria",
+    "povo-desconhecido": "Of a people the books do not name"
+  },
+  "personagens": {
+    "mahtan": {
+      "texto": "A smith of the Noldor, dear to Aulë. He taught Fëanor to work metal and stone, and later regretted it."
+    },
+    "nerdanel": {
+      "outros": ["the Wise"],
+      "texto": "More patient than Fëanor, she restrained him for a time. They parted when his deeds grew too harsh."
+    },
+    "finwe": {
+      "texto": "First king of the Noldor in Tirion. His second marriage divided his sons, and that rift weighed on his whole people.",
+      "feitos": [
+        "Saw Valinor as an ambassador and persuaded the Noldor to set out.",
+        "Followed Fëanor into banishment at Formenos.",
+        "Faced Morgoth alone and died before his own doors."
+      ]
+    },
+    "miriel": {
+      "outros": ["Serindë", "the Broideress"],
+      "texto": "A gifted needlewoman. Bearing Fëanor spent her strength, and she gave up her life in Aman, in the gardens of Lórien."
+    },
+    "indis": {
+      "texto": "A golden-haired Elf of the Vanyar. She married Finwë after Míriel’s death."
+    },
+    "feanor": {
+      "texto": "The most skilled craftsman of the Elves. His hold on the Silmarils made him break with the Valar and lead the Noldor into exile.",
+      "feitos": [
+        "Made the Silmarils from the light of the Two Trees.",
+        "Devised new letters from those of Rúmil.",
+        "Swore with his seven sons to pursue anyone who kept the jewels.",
+        "Took the ships of Alqualondë by force and burned them at Losgar.",
+        "Died of wounds dealt by Balrogs, soon after his return to Middle-earth."
+      ]
+    },
+    "fingolfin": {
+      "texto": "High King of the Noldor in Beleriand. He kept Angband under siege for nearly four hundred years.",
+      "feitos": [
+        "Crossed the ice of the Helcaraxë on foot after Fëanor forsook him.",
+        "Gave Dor-lómin to Hador and opened his lands to Men.",
+        "Challenged Morgoth to a duel and wounded him seven times before he died."
+      ]
+    },
+    "finarfin": {
+      "texto": "He turned back from the march of the Noldor, was pardoned by the Valar and ruled in Tirion. He led his people to the War of Wrath."
+    },
+    "maedhros": {
+      "outros": ["the Tall"],
+      "texto": "Fëanor’s eldest son and lord of Himring. He gave up the crown to Fingolfin to unite the Noldor, but never got free of the Oath.",
+      "feitos": [
+        "Survived being hung by the wrist from a cliff of Thangorodrim.",
+        "Brought together Elves, Men and Dwarves against Angband.",
+        "Seized a Silmaril, which burned him, and cast himself with it into the fire of the earth."
+      ]
+    },
+    "maglor": {
+      "texto": "A great singer among the Noldor. He took in Elrond and Elros after attacking their home. He threw the last Silmaril into the sea and wandered the shore."
+    },
+    "celegorm": {
+      "outros": ["the Fair"],
+      "texto": "A hunter, master of the hound Huan. With Curufin he turned Nargothrond against Finrod and held Lúthien captive. Dior killed him in Menegroth."
+    },
+    "caranthir": {
+      "outros": ["the Dark"],
+      "texto": "The harshest of the seven brothers. He ruled Thargelion, grew rich on the trade of the Dwarves and saved the Haladin from an Orc attack."
+    },
+    "curufin": {
+      "outros": ["the Crafty"],
+      "texto": "He inherited his father’s skill of hand. Driven from Nargothrond for betraying Finrod, he also lost his son, who disowned him. He died in Menegroth."
+    },
+    "amrod": {
+      "texto": "Twin of Amras. The two hunted in the southern woods of East Beleriand. He died in the attack on the Mouths of Sirion."
+    },
+    "amras": {
+      "texto": "Twin of Amrod, like him in face and temper. He died beside him at the Mouths of Sirion."
+    },
+    "celebrimbor": {
+      "texto": "He disowned his father and stayed in Nargothrond. In the Second Age he was the greatest craftsman of Eregion and trusted Annatar, who was Sauron.",
+      "feitos": [
+        "Made the Three Rings of the Elves by himself.",
+        "Hid the Three when he learned that Sauron had forged the One.",
+        "Died in the sack of Eregion without revealing where they were."
+      ],
+      "divergencia": "One version in Unfinished Tales makes him a craftsman of Gondolin, unrelated to Fëanor."
+    },
+    "fingon": {
+      "outros": ["the Valiant"],
+      "texto": "Fingolfin’s eldest son and High King after him. His friendship with Maedhros brought the rival houses of the Noldor closer again.",
+      "feitos": [
+        "Freed Maedhros from Thangorodrim with the help of the eagle Thorondor.",
+        "Drove back the dragon Glaurung with mounted archers.",
+        "Fell to Gothmog in the Nirnaeth Arnoediad."
+      ]
+    },
+    "turgon": {
+      "outros": ["the Wise", "the Hidden King"],
+      "texto": "Guided by Ulmo, he built Gondolin and kept it secret for centuries. When Ulmo warned him to leave, he chose to stay.",
+      "feitos": [
+        "Built Vinyamar and, later, the hidden city of Gondolin.",
+        "Left his refuge with ten thousand warriors to fight for Fingon.",
+        "Died in the fall of his tower, together with the city."
+      ]
+    },
+    "elenwe": {
+      "texto": "Wife of Turgon. She was lost in the ice of the Helcaraxë during the crossing of the Noldor."
+    },
+    "aredhel": {
+      "outros": ["Ar-Feiniel", "the White Lady of the Noldor"],
+      "texto": "She tired of Gondolin, left, and was lost in Nan Elmoth, where Eöl took her as his wife. She died by the spear he threw at their son."
+    },
+    "eol": {
+      "outros": ["the Dark Elf"],
+      "texto": "A solitary smith of Nan Elmoth, of Thingol’s kindred and a friend of the Dwarves. He followed his wife and son to Gondolin and was executed there."
+    },
+    "gil-galad": {
+      "texto": "Last High King of the Noldor in Middle-earth. Sent to the havens of the Falas while young, he ruled in Lindon in the Second Age.",
+      "feitos": [
+        "Distrusted Annatar and would not receive him in Lindon.",
+        "Sent Elrond to the aid of Eregion.",
+        "Led the Last Alliance with Elendil and died fighting Sauron."
+      ]
+    },
+    "idril": {
+      "outros": ["Celebrindal", "Silver-foot"],
+      "texto": "Turgon’s only daughter. She foresaw the ruin of Gondolin and married Tuor, in the second union of Elves and Men.",
+      "feitos": [
+        "Had the tunnel dug in secret by which the survivors escaped.",
+        "Led the refugees, with Tuor, to the Mouths of Sirion.",
+        "Sailed with Tuor into the West, and nothing more was heard of them."
+      ]
+    },
+    "maeglin": {
+      "texto": "A skilled miner and warrior, nephew of Turgon. He desired his cousin Idril, who did not love him.",
+      "feitos": [
+        "Fought beside Turgon in the Nirnaeth Arnoediad.",
+        "When captured, he told Morgoth where Gondolin lay.",
+        "Died when Tuor threw him from the walls."
+      ]
+    },
+    "finrod": {
+      "outros": ["Felagund", "Friend-of-Men"],
+      "texto": "Finarfin’s eldest son and king of Nargothrond. He was the first of the Noldor to meet Men and win their trust.",
+      "feitos": [
+        "Founded Minas Tirith on the Sirion, and Nargothrond.",
+        "Found the people of Bëor in Ossiriand and lived among them.",
+        "Duelled with Sauron in songs of power.",
+        "Died killing, unarmed, the wolf that was attacking Beren."
+      ]
+    },
+    "orodreth": {
+      "texto": "He held Minas Tirith on the Sirion until Sauron took it. King of Nargothrond after Finrod, he followed Túrin’s advice and died at Tumhalad."
+    },
+    "angrod": {
+      "texto": "With Aegnor he guarded the northern slopes of Dorthonion. It was he who told Thingol what had happened at Alqualondë."
+    },
+    "aegnor": {
+      "texto": "Lord, with Angrod, of the highlands facing Angband. Both died in the Dagor Bragollach."
+    },
+    "galadriel": {
+      "outros": ["Lady of Lórien", "Alatáriel"],
+      "texto": "Finarfin’s youngest child and the mightiest of the Noldor who stayed in Middle-earth. She ruled Lothlórien with Celeborn.",
+      "feitos": [
+        "Kept Nenya, one of the Three Rings, and protected Lórien with it.",
+        "Sheltered the Fellowship of the Ring and gave each of them a gift.",
+        "Refused the One Ring when Frodo offered it.",
+        "Threw down the walls of Dol Guldur at the end of the War of the Ring."
+      ],
+      "divergencia": "One version in Unfinished Tales has her leave Aman on her own, taking no part in the rebellion of the Noldor."
+    },
+    "finduilas": {
+      "texto": "Loved by Gwindor, she fell in love with Túrin. Taken in the sack of Nargothrond, she was killed by Orcs at the Crossings of Teiglin."
+    },
+    "elrond": {
+      "outros": ["Half-elven"],
+      "texto": "He chose to belong to the Elves. His house in Rivendell was a refuge for the wise and for travellers through two ages.",
+      "feitos": [
+        "Founded Rivendell during Sauron’s war on Eregion.",
+        "Was Gil-galad’s herald in the Last Alliance.",
+        "Kept Vilya, the mightiest of the Three Rings.",
+        "Led the Council that resolved to destroy the One Ring."
+      ]
+    },
+    "elros": {
+      "texto": "Elrond’s brother. He chose the fate of Men and was given a very long life, though a mortal one.",
+      "feitos": [
+        "Became the first King of Númenor.",
+        "Ruled for 410 years.",
+        "Founded the line of Kings that leads down to Aragorn."
+      ]
+    },
+    "celebrian": {
+      "texto": "Wife of Elrond. Wounded by Orcs in the Misty Mountains in T.A. 2509, she lost all joy and sailed into the West the next year."
+    },
+    "elladan": {
+      "texto": "With Elrohir he fought Orcs beside the Dúnedain, remembering what their mother suffered. He followed Aragorn on the Paths of the Dead."
+    },
+    "elrohir": {
+      "texto": "Born in the same year as Elladan and seldom parted from him. He brought Aragorn Elrond’s advice about the Paths of the Dead."
+    },
+    "arwen": {
+      "outros": ["Undómiel", "Evenstar"],
+      "texto": "Daughter of Elrond, compared to Lúthien for her beauty. She loved Aragorn and gave up the life of the Elves for him.",
+      "feitos": [
+        "Pledged herself to Aragorn on Cerin Amroth.",
+        "Made the banner he raised on the Pelennor Fields.",
+        "Gave Frodo her place on the voyage into the West."
+      ]
+    },
+    "olwe": {
+      "texto": "He led the Teleri to Aman when Elwë disappeared. King in Alqualondë, he refused Fëanor the ships of his people."
+    },
+    "thingol": {
+      "outros": ["Elwë Singollo", "Elu Thingol", "Greymantle"],
+      "texto": "King of the Grey-elves and lord of Doriath. When he met Melian in Nan Elmoth he stayed in Middle-earth and never went back to Aman.",
+      "feitos": [
+        "Saw Valinor as an ambassador, before the Great Journey.",
+        "Demanded a Silmaril in exchange for Lúthien’s hand.",
+        "Raised Túrin as if he were his own son.",
+        "Died in Menegroth, killed by Dwarves who coveted the Nauglamír."
+      ]
+    },
+    "elmo": {
+      "texto": "Younger brother of Elwë and Olwë. He stayed in Middle-earth out of love for Elwë."
+    },
+    "melian": {
+      "outros": ["the Maia"],
+      "texto": "A Maia who took the form of an Elf for love of Thingol. Her power ringed and hid Doriath until his death, when she went back to Aman."
+    },
+    "earwen": {
+      "texto": "A princess of Alqualondë. Through her, Finarfin’s children were kin to Thingol and could enter Doriath."
+    },
+    "luthien": {
+      "texto": "Daughter of an Elf and a Maia, of unequalled beauty. For love of Beren she chose a mortal life.",
+      "feitos": [
+        "Defeated Sauron with Huan’s help and freed Beren.",
+        "Sang Morgoth to sleep on his throne in Angband.",
+        "Moved Mandos to pity and brought Beren back from death."
+      ]
+    },
+    "dior": {
+      "outros": ["Eluchíl", "Aranel", "Thingol’s Heir"],
+      "texto": "He had the blood of Elves, Men and Maiar. He inherited the Silmaril and the throne of Doriath.",
+      "feitos": [
+        "Raised Doriath again after Thingol’s death.",
+        "Gave no answer to the sons of Fëanor, who demanded the Silmaril.",
+        "Killed Celegorm before he fell in Menegroth."
+      ]
+    },
+    "elured": {
+      "texto": "While still a boy he was left in the forest with his brother by Celegorm’s servants. How he died is unknown."
+    },
+    "elurin": {
+      "texto": "Left in the forest with Eluréd after the fall of Doriath. Maedhros searched for both and never found them."
+    },
+    "elwing": {
+      "texto": "She escaped the ruin of Doriath as a child, carrying the Silmaril, and lived among the refugees at the Mouths of Sirion.",
+      "feitos": [
+        "Threw herself into the sea with the Silmaril rather than give it up.",
+        "Turned into a bird by Ulmo, she flew to Eärendil’s ship.",
+        "Chose the fate of the Elves, and her husband followed her choice."
+      ]
+    },
+    "celeborn": {
+      "outros": ["Lord of Lórien", "Teleporno"],
+      "texto": "A prince of Doriath, kin to Thingol. He ruled Lothlórien with Galadriel and stayed in Middle-earth for a time after she left.",
+      "divergencia": "Another text in Unfinished Tales makes him an Elf of Alqualondë, a grandson of Olwë."
+    },
+    "nimloth": {
+      "texto": "An Elf of Doriath, kin to Celeborn. She died with Dior when the sons of Fëanor attacked Menegroth."
+    },
+    "beor": {
+      "outros": ["the Old", "Balan"],
+      "texto": "Leader of the first Men to enter Beleriand. He left his people to serve Finrod to the end of his life.",
+      "feitos": [
+        "Led his people over the Blue Mountains to Ossiriand.",
+        "Made Finrod the first friend of Men among the Noldor."
+      ]
+    },
+    "baran": {
+      "texto": "Bëor’s firstborn. He became chief of his people when his father left with Finrod."
+    },
+    "bereg": {
+      "texto": "Baran’s grandson. He distrusted the war of the Elves and led about a thousand people away from Estolad, to the south."
+    },
+    "boromir-ladros": {
+      "texto": "First lord of Ladros, the land in Dorthonion that the Noldor gave to the people of Bëor."
+    },
+    "bregolas": {
+      "texto": "Lord of the people of Bëor. He died in the Dagor Bragollach with a great part of his warriors."
+    },
+    "baragund": {
+      "texto": "Father of Morwen. He stayed in Dorthonion with his uncle Barahir and fought there until his death."
+    },
+    "belegund": {
+      "texto": "Baragund’s brother. He stayed in Dorthonion with Barahir while his daughter fled to Dor-lómin."
+    },
+    "bereth": {
+      "texto": "Ancestor of Erendis, who married Aldarion, King of Númenor."
+    },
+    "barahir": {
+      "texto": "He held out in Dorthonion with twelve companions when the rest of the land was already lost.",
+      "feitos": [
+        "Saved Finrod and received from him a ring and a promise of help.",
+        "Hunted by Sauron, he was betrayed and killed beside Tarn Aeluin."
+      ]
+    },
+    "emeldir": {
+      "outros": ["the Manhearted"],
+      "texto": "She would rather have stayed to fight, but she gathered and armed the women of Dorthonion and led them and the children over the mountains to Brethil."
+    },
+    "beren": {
+      "outros": ["Erchamion", "Camlost", "One-hand"],
+      "texto": "The last of Barahir’s band. He met Lúthien in Doriath and agreed to seek a Silmaril in order to marry her.",
+      "feitos": [
+        "Took a Silmaril from the iron crown in Angband.",
+        "Lost his hand, and the jewel in it, to the wolf Carcharoth.",
+        "Was the only mortal Man to return from death.",
+        "Defeated the Dwarves of Nogrod at Sarn Athrad."
+      ]
+    },
+    "morwen": {
+      "outros": ["Eledhwen", "Lady of Dor-lómin"],
+      "texto": "Proud and steadfast, she stayed in Dor-lómin under the Easterlings and sent Túrin to Doriath. She lost her children and died beside their gravestone."
+    },
+    "rian": {
+      "texto": "She married Huor two months before he went to war. She left Tuor with the Elves of Mithrim and died on the mound of those slain in the battle."
+    },
+    "gorlim": {
+      "outros": ["the Unhappy"],
+      "texto": "A companion of Barahir. Deceived by an image of his wife, he told Sauron where the band was hiding and was killed all the same."
+    },
+    "eilinel": {
+      "texto": "She vanished in the war in Dorthonion. She was already dead when Sauron used her image to deceive Gorlim."
+    },
+    "radhruin": {
+      "texto": "He held out with Barahir’s band in Dorthonion and died in the attack on their hiding place."
+    },
+    "dairuin": {
+      "texto": "He held out with Barahir’s band in Dorthonion and died in the attack on their hiding place."
+    },
+    "dagnir": {
+      "texto": "He held out with Barahir’s band in Dorthonion and died in the attack on their hiding place."
+    },
+    "ragnor": {
+      "texto": "He held out with Barahir’s band in Dorthonion and died in the attack on their hiding place."
+    },
+    "gildor-dorthonion": {
+      "texto": "He held out with Barahir’s band in Dorthonion and died in the attack on their hiding place."
+    },
+    "arthad": {
+      "texto": "He held out with Barahir’s band in Dorthonion and died in the attack on their hiding place."
+    },
+    "urthel": {
+      "texto": "He held out with Barahir’s band in Dorthonion and died in the attack on their hiding place."
+    },
+    "hathaldir": {
+      "outros": ["the Young"],
+      "texto": "He held out with Barahir’s band in Dorthonion and died in the attack on their hiding place."
+    },
+    "marach": {
+      "texto": "Leader of the third people of the Edain to reach Beleriand. The House of Hador descends from him."
+    },
+    "malach": {
+      "texto": "He lived for fourteen years in Hithlum, in Fingolfin’s house, and there was given the Elvish name Aradan."
+    },
+    "amlach": {
+      "texto": "Someone in his likeness stirred up Men against the Elves in Estolad. When he learned of the trick, he went to serve Maedhros against Morgoth."
+    },
+    "magor": {
+      "texto": "He led part of Marach’s people down the vale of Sirion to the south of the Ered Wethrin, where they lived for a time."
+    },
+    "hador": {
+      "outros": ["Lórindol", "Goldenhead"],
+      "texto": "He served Fingolfin from his youth and received from him the rule of Dor-lómin. He was the most powerful of the chiefs of the Edain.",
+      "feitos": [
+        "Gathered most of his people in Dor-lómin.",
+        "Died at the age of 66, covering Fingolfin’s retreat."
+      ]
+    },
+    "gloredhel": {
+      "texto": "She married Haldir of Brethil. She died of grief on learning that he had fallen in the Nirnaeth Arnoediad."
+    },
+    "galdor-hador": {
+      "outros": ["the Tall"],
+      "texto": "Lord of Dor-lómin after Hador. He was holding Eithel Sirion for Fingon when an arrow killed him."
+    },
+    "gundor": {
+      "texto": "Hador’s younger son. He died at his father’s side under the arrows of the Orcs."
+    },
+    "hurin": {
+      "outros": ["Thalion", "the Steadfast"],
+      "texto": "Lord of Dor-lómin and a great warrior. Taken by Morgoth, he was forced to watch the ruin of his children.",
+      "feitos": [
+        "Lived in Gondolin with his brother and kept the city’s secret.",
+        "Covered Turgon’s retreat until he stood alone and was captured.",
+        "Endured twenty-eight years of captivity without bowing to Morgoth."
+      ]
+    },
+    "huor": {
+      "texto": "Húrin’s younger brother. While still young he entered Gondolin with him, carried by the eagles.",
+      "feitos": [
+        "Foresaw that a hope would arise from his house and Turgon’s.",
+        "Died at Serech, covering Turgon’s retreat."
+      ]
+    },
+    "turin": {
+      "outros": ["Turambar", "Neithan", "Gorthol", "Agarwaen", "Mormegil", "the Black Sword"],
+      "texto": "Brave and rash, raised in Doriath. Under Morgoth’s curse he brought ruin on almost everyone who took him in.",
+      "feitos": [
+        "Killed Beleg, his closest friend, by mistake.",
+        "Led Nargothrond until the defeat at Tumhalad.",
+        "Married Nienor, neither of them knowing who the other was.",
+        "Killed the dragon Glaurung at Cabed-en-Aras."
+      ]
+    },
+    "lalaith": {
+      "texto": "Túrin’s beloved sister. She died at the age of three of a plague that came from Angband."
+    },
+    "nienor": {
+      "texto": "She lost her memory under Glaurung’s gaze and married Túrin without knowing he was her brother. When she remembered, she leapt into the Teiglin."
+    },
+    "tuor": {
+      "texto": "Raised by the Elves of Mithrim, he was a slave of the Easterlings for three years. Ulmo chose him to carry a warning to Turgon.",
+      "feitos": [
+        "Brought Ulmo’s message to Gondolin.",
+        "Married Idril, the king’s daughter.",
+        "Defeated Maeglin and led the survivors out of the city."
+      ]
+    },
+    "earendil": {
+      "outros": ["Half-elven", "the Mariner", "the Blessed"],
+      "texto": "Born in Gondolin, he sought the West to ask the Valar for help on behalf of Elves and Men.",
+      "feitos": [
+        "Reached Aman by the light of the Silmaril and was heard by the Valar.",
+        "Killed the dragon Ancalagon the Black.",
+        "Sails the sky with the jewel, which is seen as a star."
+      ]
+    },
+    "aerin": {
+      "texto": "Taken as a wife by Brodda, she helped Morwen in secret. His hall burned when Túrin fled, and it was said she set the fire."
+    },
+    "sador": {
+      "texto": "A lame servant of Húrin’s house and Túrin’s childhood friend. He met him again years later and died in the fight in Brodda’s hall."
+    },
+    "gethron": {
+      "texto": "He took Túrin, still a boy, from Dor-lómin to Doriath and went back to bring Morwen news."
+    },
+    "grithnir": {
+      "texto": "Gethron’s companion on the journey to Doriath. Already old, he fell ill and died in Doriath without returning home."
+    },
+    "ragnir": {
+      "texto": "He was blind, and served Morwen when Túrin left for Doriath."
+    },
+    "asgon": {
+      "texto": "A man of Dor-lómin who helped Túrin escape after Brodda’s death."
+    },
+    "dirhavel": {
+      "texto": "A poet who composed the long tale of the children of Húrin at the Mouths of Sirion. He died in the attack by the sons of Fëanor.",
+      "divergencia": "Only one version of the text says he belonged to the House of Hador."
+    },
+    "haldad": {
+      "texto": "He gathered the Haladin behind a stockade when Orcs attacked Thargelion. He died in a sortie against the siege."
+    },
+    "haleth": {
+      "outros": ["Lady Haleth"],
+      "texto": "She took command of the Haladin during a siege and was their chief until she died. The people came to bear her name.",
+      "feitos": [
+        "Held off the Orcs for seven days after her father and brother died.",
+        "Refused Caranthir’s protection to keep her people free.",
+        "Led the Haladin along the edge of Nan Dungortheb into the west."
+      ]
+    },
+    "haldar": {
+      "texto": "Haleth’s twin. He died trying to protect his father’s body."
+    },
+    "haldan": {
+      "texto": "Haleth’s nephew and chief of the people after her."
+    },
+    "halmir": {
+      "texto": "Lord of the Haladin. With Beleg he destroyed a legion of Orcs. He allied himself with Maedhros but died before the battle."
+    },
+    "haldir-brethil": {
+      "texto": "Lord of Brethil. He took his men to fight beside Fingon and died in the Nirnaeth Arnoediad."
+    },
+    "hareth": {
+      "texto": "By marrying Galdor she joined the Haladin to the House of Hador. She is the mother of Húrin and Huor."
+    },
+    "handir": {
+      "texto": "Lord of the Haladin after Haldir. He died in Brethil fighting the Orcs, in the year Nargothrond fell."
+    },
+    "brandir": {
+      "outros": ["the Lame"],
+      "texto": "Lord of Brethil, a healer, lame since boyhood. He loved Níniel. He died by Túrin’s sword after telling him who she was."
+    },
+    "hunthor": {
+      "texto": "He went with Túrin to the gorge where Glaurung would cross. A stone struck him and threw him into the river."
+    },
+    "dorlas": {
+      "texto": "He offered to face Glaurung with Túrin but shrank back at the river. Brandir killed him."
+    },
+    "larnach": {
+      "texto": "He lived in the woods south of the Teiglin. Túrin saved his daughter from two outlaws."
+    },
+    "glirhuin": {
+      "texto": "A harper and seer of Brethil. He sang that the grave of Túrin and Morwen would withstand even the sea, as came true at Tol Morwen."
+    },
+    "bor": {
+      "texto": "Chief of the Easterlings who served Maedhros and Maglor. He and his sons stayed loyal."
+    },
+    "borlad": {
+      "texto": "Loyal to Maedhros. With his brothers he killed Ulfast and Ulwarth in the Nirnaeth Arnoediad and died in the same battle."
+    },
+    "borlach": {
+      "texto": "Loyal to Maedhros. With his brothers he killed Ulfast and Ulwarth in the Nirnaeth Arnoediad and died in the same battle."
+    },
+    "borthand": {
+      "texto": "Loyal to Maedhros. With his brothers he killed Ulfast and Ulwarth in the Nirnaeth Arnoediad and died in the same battle."
+    },
+    "ulfang": {
+      "outros": ["the Black"],
+      "texto": "Chief of the Easterlings who swore loyalty to Caranthir while secretly serving Morgoth."
+    },
+    "ulfast": {
+      "texto": "He betrayed the sons of Fëanor in the Nirnaeth Arnoediad and was killed by the sons of Bór."
+    },
+    "ulwarth": {
+      "texto": "He betrayed the sons of Fëanor in the Nirnaeth Arnoediad and was killed by the sons of Bór."
+    },
+    "uldor": {
+      "outros": ["the Accursed"],
+      "texto": "He led the treachery that broke Maedhros’s attack in the Nirnaeth Arnoediad. Maglor killed him."
+    },
+    "brodda": {
+      "texto": "An Easterling who seized land and cattle from the people of Hador and made Aerin his wife. Túrin killed him in his own hall."
+    },
+    "lorgan": {
+      "texto": "Chief of the Easterlings of Hithlum. He enslaved Tuor and, when he escaped, put a price on his head."
+    },
+    "ingwe": {
+      "texto": "One of the three ambassadors who saw Valinor. He led the Vanyar at the head of the Great Journey and is held to be High King of all the Elves."
+    },
+    "elemmire": {
+      "texto": "Composed the Aldudénië, a lament for the death of the Two Trees that all the Eldar know."
+    },
+    "amarie": {
+      "texto": "Loved by Finrod. She did not go with him into exile, and so he never married in Middle-earth."
+    },
+    "rumil-tirion": {
+      "texto": "A loremaster who made the first signs for recording speech. Fëanor built on them to make his letters."
+    },
+    "gwindor": {
+      "texto": "He charged to the gates of Angband and was enslaved. He escaped, helped to rescue Túrin and brought him to Nargothrond. He died at Tumhalad."
+    },
+    "gelmir-guilin": {
+      "texto": "Captured in the Dagor Bragollach and blinded. He was killed before the Elves to provoke them, and his brother’s fury began the battle."
+    },
+    "edrahil": {
+      "texto": "Leader of the ten Elves who followed Finrod and Beren. He kept the crown of Nargothrond from being cast aside and died in Sauron’s dungeons."
+    },
+    "gelmir-angrod": {
+      "texto": "An Elf of Angrod’s people. With Arminas he showed Tuor the way out of Dor-lómin and brought a warning from Ulmo to Nargothrond."
+    },
+    "arminas": {
+      "texto": "Gelmir’s companion, of Angrod’s people. The warning they brought to Nargothrond went unheeded by Túrin and Orodreth."
+    },
+    "ecthelion": {
+      "outros": ["Lord of the Fountains"],
+      "texto": "One of Turgon’s captains and Warden of the Great Gate of Gondolin.",
+      "feitos": [
+        "With Glorfindel, guarded Turgon’s flanks in the retreat.",
+        "Killed Gothmog, Lord of Balrogs, and died with him."
+      ]
+    },
+    "glorfindel-gondolin": {
+      "texto": "Chief of the House of the Golden Flower, one of the noble houses of Gondolin.",
+      "feitos": [
+        "With Ecthelion, guarded Turgon’s flanks in the retreat.",
+        "Saved the fugitives by fighting a Balrog, and fell with it into the abyss."
+      ],
+      "divergencia": "The books used for this tree do not say whether he and Glorfindel of Rivendell are the same person."
+    },
+    "voronwe": {
+      "outros": ["the Steadfast"],
+      "texto": "A mariner sent into the West by Turgon, the only one to return from seven ships. He guided Tuor to Gondolin."
+    },
+    "elemmakil": {
+      "texto": "Captain of the guard at the outer gate of Gondolin. He met Tuor and Voronwë and led them onward."
+    },
+    "enerdhil": {
+      "texto": "A jeweller of Gondolin. He made the Elessar, a green stone that brought healing, and gave it to Idril."
+    },
+    "daeron": {
+      "outros": ["the Minstrel"],
+      "texto": "Thingol’s minstrel and maker of the runes. He loved Lúthien and told the king of her meetings with Beren. He vanished when she left."
+    },
+    "beleg": {
+      "outros": ["Cúthalion", "Strongbow"],
+      "texto": "Chief of the march-wardens of Doriath and a great archer. He left everything to go with Túrin.",
+      "feitos": [
+        "Hunted the wolf Carcharoth beside Beren and Thingol.",
+        "Fought in the Nirnaeth Arnoediad with the king’s leave.",
+        "Freed Túrin from the Orcs and died, by mistake, at his hand."
+      ]
+    },
+    "mablung": {
+      "outros": ["of the Heavy Hand"],
+      "texto": "Thingol’s chief captain. He took the Silmaril from Carcharoth’s belly and searched for Nienor for years. He was killed by Dwarves in Menegroth."
+    },
+    "saeros": {
+      "texto": "Thingol’s counsellor, one of the Nandor. He insulted Túrin, ambushed him, and died in a fall while running from him."
+    },
+    "nellas": {
+      "texto": "She lived in the forest and taught Túrin the ways and speech of Doriath. Her testimony cleared him of Saeros’s death."
+    },
+    "cirdan": {
+      "outros": ["the Shipwright"],
+      "texto": "Lord of the havens of the Falas and, later, of the Grey Havens. He built ships for the Elves from the days of the Great Journey.",
+      "feitos": [
+        "Sheltered on the Isle of Balar those who escaped the fall of the havens.",
+        "Gave Gandalf the Ring of Fire, Narya.",
+        "Helped to defeat the Witch-king of Angmar.",
+        "Made ready the ship that bore Frodo into the West."
+      ]
+    },
+    "annael": {
+      "texto": "A Grey-elf of Mithrim. He raised Tuor in the caves of Androth and escaped south with his people to Círdan."
+    },
+    "aerandir": {
+      "texto": "He sailed to Aman with Eärendil and two other mariners but was not allowed ashore."
+    },
+    "erellont": {
+      "texto": "He sailed to Aman with Eärendil and two other mariners but was not allowed ashore."
+    },
+    "falathar": {
+      "texto": "He sailed to Aman with Eärendil and two other mariners but was not allowed ashore."
+    },
+    "lenwe": {
+      "texto": "He gave up the Great Journey before the Misty Mountains and led many of the Teleri south along the Anduin."
+    },
+    "denethor-nandor": {
+      "texto": "He led the Green-elves to Ossiriand. He fought in the first of the battles of Beleriand and fell on Amon Ereb before Thingol could reach him."
+    },
+    "forweg": {
+      "texto": "First captain of the band. Túrin killed him while he was chasing a young woman, and took his place."
+    },
+    "androg": {
+      "texto": "An archer from Dor-lómin, hostile to Beleg and to Dwarves. He killed Khîm, son of Mîm, who cursed him for it."
+    },
+    "algund": {
+      "texto": "The oldest of the band, a survivor of the Nirnaeth Arnoediad. He urged the others to wait for Túrin’s return."
+    },
+    "ulrad": {
+      "texto": "He was with the band when Túrin met it in the woods. He grumbled at the newcomer but would not fight him."
+    },
+    "orleg": {
+      "texto": "He went with Túrin to spy on an army of Orcs and died under their arrows as he fled."
+    },
+    "oropher": {
+      "texto": "Sindarin king of the Silvan Elves of Greenwood. In the Last Alliance he attacked Mordor before Gil-galad’s signal and died."
+    },
+    "thranduil": {
+      "texto": "King of the Elves of Mirkwood. He imprisoned Thorin and the Dwarves but fought beside them before Erebor. He repelled the forces of Dol Guldur in 3019."
+    },
+    "legolas": {
+      "outros": ["Greenleaf"],
+      "texto": "He stood for the Elves in the Fellowship of the Ring. He became the inseparable friend of the dwarf Gimli.",
+      "feitos": [
+        "Shot down the winged mount of a Nazgûl with an arrow.",
+        "Fought at Helm’s Deep, counting foes against Gimli.",
+        "Followed Aragorn by the Paths of the Dead to the Pelennor.",
+        "Brought Elves from his homeland to live in Ithilien."
+      ]
+    },
+    "galion": {
+      "texto": "Thranduil’s butler. He fell asleep after too much wine, and Bilbo used the chance to free the Dwarves."
+    },
+    "amdir": {
+      "texto": "King of Lórien. He took his people to the Last Alliance and died in the battle of Dagorlad.",
+      "divergencia": "Another text in Unfinished Tales gives the king of Lórien who died at Dagorlad the name Malgalad."
+    },
+    "amroth": {
+      "texto": "King of Lórien after his father. He loved Nimrodel and leapt into the sea when a storm carried the ship off without her.",
+      "divergencia": "Another text in Unfinished Tales makes him the son of Galadriel and Celeborn."
+    },
+    "nimrodel": {
+      "outros": ["Lady of the White Grotto"],
+      "texto": "A Silvan Elf who lived by the waterfall that bears her name. She pledged herself to Amroth but was lost in the White Mountains."
+    },
+    "mithrellas": {
+      "texto": "A companion of Nimrodel. She married a lord of Belfalas, gave rise to the house of Dol Amroth and left one night without a word."
+    },
+    "haldir-lorien": {
+      "texto": "A warden of the borders of Lórien. He met the Fellowship of the Ring and guided it to Caras Galadhon."
+    },
+    "rumil-lorien": {
+      "texto": "Haldir’s brother and a warden of Lórien’s northern border. He helped the Fellowship to cross the Silverlode."
+    },
+    "orophin": {
+      "texto": "Haldir’s brother. He ran to warn his people when Orcs entered Lórien after the Fellowship."
+    },
+    "glorfindel-valfenda": {
+      "texto": "An Elf-lord of Elrond’s house, one of the few able to face the Nazgûl openly.",
+      "feitos": [
+        "Found Frodo wounded and set him on his horse, which bore him to Rivendell.",
+        "Put the Witch-king to flight and foretold that no man would kill him."
+      ],
+      "divergencia": "The books used for this tree do not say whether he and Glorfindel of Gondolin are the same person."
+    },
+    "erestor": {
+      "texto": "Elrond’s chief counsellor. At the Council he asked whether Tom Bombadil might not keep the Ring."
+    },
+    "lindir": {
+      "texto": "An Elf of Rivendell. He joked that he could not tell Bilbo’s verses from Aragorn’s."
+    },
+    "gildor-inglorion": {
+      "texto": "A High Elf of the House of Finrod. His company met Frodo in the Shire, and a Black Rider drew off. He sent word to Frodo’s friends."
+    },
+    "galdor-portos": {
+      "texto": "An Elf of the Grey Havens, sent by Círdan to the Council of Elrond."
+    },
+    "vardamir": {
+      "texto": "He preferred ancient lore to ruling. When the crown came to him in old age, he passed it at once to his son."
+    },
+    "tar-elendil": {
+      "texto": "He copied many books of lore in his own hand. In his day the ships of Númenor returned to Middle-earth."
+    },
+    "hallatan": {
+      "texto": "Lord of Hyarastorni, a land of flocks in the Mittalmar, and father of Hallacar."
+    },
+    "hallacar": {
+      "texto": "He posed as a shepherd to meet Ancalimë. They married, but lived in bitterness and apart."
+    },
+    "silmarien": {
+      "texto": "Eldest child of the fourth king. The law did not let a woman reign; from her came the Lords of Andúnië and, through them, Elendil.",
+      "divergencia": "Appendix B of The Lord of the Rings places her birth in S.A. 548."
+    },
+    "tar-meneldur": {
+      "texto": "A scholar of the stars, he built a tower in the north to watch them. He gave his son the crown on learning of the shadow growing in the east."
+    },
+    "soronto": {
+      "texto": "Aldarion’s nephew. He stood to inherit the crown if Ancalimë gave it up or never married."
+    },
+    "tar-aldarion": {
+      "outros": ["Anardil", "the Great Captain"],
+      "texto": "The mariner king. He loved the sea and the trees that became ships, and it cost him his marriage.",
+      "feitos": [
+        "Founded the Guild of Venturers, a company of seafarers.",
+        "Opened the haven of Vinyalondë, later Lond Daer, in Middle-earth.",
+        "Befriended Gil-galad and helped him against the rising shadow.",
+        "Changed the law so that a daughter could inherit the crown."
+      ]
+    },
+    "tar-ancalime": {
+      "texto": "The first woman to reign in Númenor. Raised by her mother far from court, she grew up proud and wary of men."
+    },
+    "tar-anarion": {
+      "texto": "His two eldest daughters refused the crown, out of fear and dislike of their grandmother Ancalimë."
+    },
+    "tar-telperien": {
+      "texto": "The second ruling queen. She would not marry, and the crown went to her nephew."
+    },
+    "tar-minastir": {
+      "texto": "He admired the Elves and spent his days in a high tower, gazing over the western sea.",
+      "feitos": [
+        "Sent the great fleet that came to Gil-galad’s aid.",
+        "Drove Sauron out of Eriador with that help."
+      ]
+    },
+    "tar-ciryatan": {
+      "texto": "He forced his father to hand over the crown. Under him Númenor began to extort wealth from Middle-earth."
+    },
+    "tar-atanamir": {
+      "outros": ["the Great", "the Unwilling"],
+      "texto": "The first king to speak openly against the ban of the Valar and to cling to life and crown to the very end.",
+      "divergencia": "Appendix B of The Lord of the Rings says he took the crown in 2251."
+    },
+    "tar-ancalimon": {
+      "texto": "In his reign the people split between the King’s Men and the Elf-friends, the Faithful."
+    },
+    "tar-telemmaite": {
+      "texto": "His name means “silver-handed”. He sought mithril without rest."
+    },
+    "tar-vanimelde": {
+      "texto": "The third ruling queen. She loved music and dancing and left power to her husband."
+    },
+    "herucalmo": {
+      "texto": "He ruled in his wife’s place. When she died he kept the crown that was due to their son, and many do not count him among the kings."
+    },
+    "tar-calmacil": {
+      "texto": "He conquered lands on the coast of Middle-earth and so earned Sauron’s hatred."
+    },
+    "tar-ardamin": {
+      "divergencia": "Missing from the list of kings in The Lord of the Rings, probably by oversight."
+    },
+    "ar-adunakhor": {
+      "texto": "The first to reign under a name in the tongue of Men. He banned the Elven languages."
+    },
+    "ar-gimilzor": {
+      "texto": "He persecuted the Faithful more than any king before him and forced them to live in the east of the island."
+    },
+    "inzilbeth": {
+      "texto": "She secretly followed the Faithful and passed that love on to her eldest son."
+    },
+    "tar-palantir": {
+      "texto": "He repented of the kings’ errors and gave the Faithful peace. He foresaw that the White Tree and the line of kings would perish together."
+    },
+    "gimilkhad": {
+      "texto": "Leader of the King’s Men, he opposed his brother Tar-Palantir as long as he lived."
+    },
+    "tar-miriel": {
+      "texto": "The crown was hers by right, but her cousin took it along with a forced marriage. The wave caught her as she climbed the Meneltarma."
+    },
+    "ar-pharazon": {
+      "outros": ["Tar-Calion", "the Golden"],
+      "texto": "The last and mightiest king of Númenor, undone by his fear of death and by Sauron’s counsel.",
+      "feitos": [
+        "Seized the crown from his cousin Míriel.",
+        "Landed at Umbar and took Sauron prisoner.",
+        "Attacked Aman with a vast fleet, which brought about the island’s end."
+      ]
+    },
+    "valandil-andunie": {
+      "texto": "First Lord of Andúnië and friend of his cousin Aldarion."
+    },
+    "earendur-andunie": {
+      "texto": "Fifteenth Lord of Andúnië, in the days when the kings were already persecuting the Faithful."
+    },
+    "lindorie": {
+      "texto": "Through her, sympathy for the Elves entered the royal house: she was the grandmother of Tar-Palantir."
+    },
+    "amandil": {
+      "texto": "Last Lord of Andúnië and leader of the Faithful. He had been Pharazôn’s friend in his youth.",
+      "feitos": [
+        "Told his son to ready ships for the Faithful at Rómenna.",
+        "Sailed west to beg pardon of the Valar and was never seen again."
+      ]
+    },
+    "veantur": {
+      "texto": "Captain of the king’s ships. He was the first Númenórean to return to Middle-earth and took his grandson Aldarion with him."
+    },
+    "almarian": {
+      "texto": "Queen, wife of Tar-Meneldur. She stood up for her son when his father grew weary of his voyages."
+    },
+    "beregar": {
+      "texto": "A man of the west of the island, descended from the House of Bëor."
+    },
+    "nuneth": {
+      "texto": "Mother of Erendis. She tried to temper her daughter’s pride."
+    },
+    "erendis": {
+      "texto": "She loved trees and feared the sea, which kept taking Aldarion from her. Tired of waiting, she went to live with her daughter among the flocks of Emerië."
+    },
+    "hatholdir": {
+      "texto": "Friend of Tar-Meneldur and father of Orchaldor."
+    },
+    "zamin": {
+      "texto": "An old countrywoman who served Erendis in Emerië and taught Ancalimë the ways of the place."
+    },
+    "ulbar": {
+      "texto": "A shepherd who turned sailor on Aldarion’s voyages, to his wife’s sorrow."
+    },
+    "ibal": {
+      "texto": "A boy of Emerië with whom Ancalimë played as a child."
+    },
+    "henderch": {
+      "texto": "A sailor from the western lands who served Aldarion."
+    },
+    "elendil": {
+      "outros": ["the Tall", "Voronda"],
+      "texto": "Leader of the Faithful who escaped the fall of Númenor. He reigned in the north and his sons in the south.",
+      "feitos": [
+        "Saved the Faithful in nine ships when the island sank.",
+        "Founded the realms of Arnor and Gondor.",
+        "Allied with Gil-galad and died in overthrowing Sauron."
+      ]
+    },
+    "isildur": {
+      "texto": "Elendil’s eldest son. He took the Ring from Sauron and would not destroy it.",
+      "feitos": [
+        "Saved a fruit of the White Tree before Sauron had it burned.",
+        "Cut the Ring from Sauron’s hand with what was left of Narsil.",
+        "Cursed the men of the mountains who broke their oath.",
+        "Lost the Ring and his life in an Orc attack."
+      ]
+    },
+    "elendur-isildur": {
+      "texto": "Isildur’s eldest son. He begged his father to flee with the Ring and stayed to die with his men."
+    },
+    "aratan": {
+      "texto": "Isildur’s second son. He died of wounds taken while trying to save his brother."
+    },
+    "ciryon": {
+      "texto": "Isildur’s third son, the first of the brothers to fall to the Orcs."
+    },
+    "valandil": {
+      "texto": "Isildur’s youngest son. He was a child in Rivendell when his father and brothers died."
+    },
+    "earendur-arnor": {
+      "texto": "Last king of an undivided Arnor. His three sons quarrelled, and the realm split into Arthedain, Cardolan and Rhudaur."
+    },
+    "amlaith": {
+      "outros": ["of Fornost"],
+      "texto": "Eärendur’s eldest son and first king of Arthedain."
+    },
+    "malvegil": {
+      "texto": "In his reign Angmar arose in the north, led by the Witch-king."
+    },
+    "argeleb-i": {
+      "texto": "He laid claim to all of old Arnor. He fortified the Weather Hills and fell in battle against Rhudaur and Angmar."
+    },
+    "arveleg-i": {
+      "texto": "He died when the forces of Angmar besieged and burned the tower on Weathertop."
+    },
+    "araphor": {
+      "texto": "Still very young, he defended Fornost with Círdan’s help."
+    },
+    "argeleb-ii": {
+      "texto": "He gave the Hobbits the land that became the Shire."
+    },
+    "araphant": {
+      "texto": "He spoke with Gondor again after centuries of silence, seeing that the two realms shared one enemy."
+    },
+    "arvedui": {
+      "outros": ["Last-king"],
+      "texto": "Last king of the north. He also claimed the crown of Gondor, in the name of his wife Fíriel, and was refused.",
+      "feitos": [
+        "Held out to the end when the Witch-king took Fornost.",
+        "Went down with a ship in the ice of Forochel, along with two palantíri."
+      ]
+    },
+    "aranarth": {
+      "texto": "Arvedui’s eldest son. With no realm left to rule, he was the first Chieftain of the Dúnedain."
+    },
+    "arahael": {
+      "texto": "Raised in Rivendell, as were all the heirs of the Chieftains after him."
+    },
+    "aragorn-i": {
+      "texto": "Killed by wolves, which have been a danger in Eriador ever since."
+    },
+    "arassuil": {
+      "texto": "In his day the Orcs of the Misty Mountains began to raid Eriador again."
+    },
+    "arador": {
+      "texto": "Aragorn’s grandfather. He was caught by trolls north of Rivendell."
+    },
+    "arathorn-ii": {
+      "texto": "Aragorn’s father. He died young, an arrow in his eye, while hunting Orcs with Elrond’s sons."
+    },
+    "dirhael": {
+      "texto": "Gilraen’s father. He opposed the match, foreseeing that Arathorn would not live long."
+    },
+    "ivorwen": {
+      "texto": "She foresaw that hope for their people would come of Gilraen’s marriage to Arathorn, and won her husband over."
+    },
+    "gilraen": {
+      "outros": ["the Fair"],
+      "texto": "Aragorn’s mother. Widowed early, she took the boy to Rivendell, where he grew up not knowing who he was."
+    },
+    "aragorn": {
+      "outros": ["Elessar", "Strider", "Estel", "Thorongil", "Telcontar", "Elfstone"],
+      "texto": "Isildur’s heir, raised by Elrond. He wandered for years as a Ranger before winning back the crown and reigning 120 years.",
+      "feitos": [
+        "Guided Frodo from Bree to Rivendell and the Company after Moria.",
+        "Fought in the defence of the Hornburg.",
+        "Led the Dead against the fleet of Umbar and saved Minas Tirith.",
+        "Drew Sauron’s eye to the Black Gate.",
+        "Reunited the realms of Arnor and Gondor."
+      ]
+    },
+    "eldarion": {
+      "texto": "Only son of Aragorn and Arwen. He received the crown from his father when Aragorn chose to die."
+    },
+    "halbarad": {
+      "texto": "A Ranger who brought thirty companions to Aragorn. He bore Arwen’s banner and died on the Pelennor."
+    },
+    "malbeth": {
+      "outros": ["the Seer"],
+      "texto": "He foresaw that Arvedui would be the last king and that Isildur’s heir would walk the Paths of the Dead."
+    },
+    "ohtar": {
+      "texto": "Isildur’s esquire. He fled the massacre at his command and brought the shards of Narsil to Rivendell."
+    },
+    "estelmo": {
+      "texto": "Elendur’s esquire. He survived, stunned, shielded by his lord’s body."
+    },
+    "anarion": {
+      "texto": "He ruled Gondor with his brother Isildur. He defended Osgiliath and died in the siege of the Dark Tower, struck by a stone."
+    },
+    "meneldil": {
+      "texto": "He was left to rule Gondor when his uncle Isildur went north."
+    },
+    "ostoher": {
+      "texto": "He rebuilt Minas Anor, where the kings came to spend the summer. In his day the Easterlings first attacked."
+    },
+    "romendacil-i": {
+      "texto": "He defeated the Easterlings and took the name “East-victor”. He died in another of their invasions."
+    },
+    "turambar-gondor": {
+      "texto": "He avenged his father and pushed Gondor’s borders further east."
+    },
+    "tarannon": {
+      "texto": "First of the Ship-kings and first king to die childless. He extended Gondor along the coasts."
+    },
+    "beruthiel": {
+      "texto": "A lonely queen who, it was said, spied on Gondor through her ten cats. The king sent her away in a ship."
+    },
+    "earnil-i": {
+      "texto": "He repaired Pelargir, conquered Umbar and soon after was lost with his fleet in a storm."
+    },
+    "ciryandil": {
+      "texto": "He died fighting the men of Harad, who were besieging Umbar."
+    },
+    "hyarmendacil-i": {
+      "texto": "He broke the siege of Umbar and subdued the kings of Harad. Under him Gondor reached the height of its power."
+    },
+    "atanatar-ii": {
+      "outros": ["Alcarin", "the Glorious"],
+      "texto": "He lived in luxury and neglected the watch on Mordor. Gondor’s decline began there."
+    },
+    "narmacil-i": {
+      "texto": "With neither children nor a taste for work, he left the government to his nephew Minalcar."
+    },
+    "romendacil-ii": {
+      "texto": "He governed as regent for his uncle and father for more than sixty years before taking the crown.",
+      "feitos": [
+        "Destroyed a great Easterling army near the Sea of Rhûn.",
+        "Had the pillars of the Argonath built.",
+        "Drew Gondor close to the Northmen, which later divided the realm."
+      ]
+    },
+    "valacar": {
+      "texto": "Sent as an envoy to the Northmen, he married their king’s daughter. Many in Gondor did not accept it."
+    },
+    "eldacar": {
+      "texto": "Deposed because his mother was a foreigner, he spent ten years in exile. He returned with an army and killed Castamir."
+    },
+    "castamir": {
+      "outros": ["the Usurper"],
+      "texto": "Captain of Ships who took Eldacar’s throne in the civil war. He was cruel and cared only for the fleets."
+    },
+    "ornendil": {
+      "texto": "Eldacar’s eldest son, captured and killed on Castamir’s orders."
+    },
+    "angamaite": {
+      "texto": "Castamir’s great-grandson. With Sangahyando he led the Corsairs who killed King Minardil."
+    },
+    "sangahyando": {
+      "texto": "Castamir’s great-grandson and one of the leaders of the Corsairs of Umbar."
+    },
+    "minardil": {
+      "texto": "Killed at Pelargir by the Corsairs of Umbar."
+    },
+    "telemnar": {
+      "texto": "He died of the plague with all his children, and the White Tree withered with him."
+    },
+    "tarondor": {
+      "texto": "His was the longest reign in Gondor. He planted a new White Tree and moved the court from Osgiliath to Minas Anor."
+    },
+    "telumehtar": {
+      "texto": "He retook Umbar and ended the last of Castamir’s descendants."
+    },
+    "narmacil-ii": {
+      "texto": "He fell in battle against the Wainriders, in the Battle of the Plains."
+    },
+    "calimehtar": {
+      "texto": "He defeated the Wainriders on Dagorlad and built the first White Tower."
+    },
+    "ondoher": {
+      "texto": "He died with both sons in the Wainriders’ invasion, leaving the crown without a direct heir."
+    },
+    "faramir-ondoher": {
+      "texto": "Ondoher’s younger son. He went to the battle in disguise, against orders, and died in it."
+    },
+    "firiel": {
+      "texto": "She married Arvedui of the northern realm. Through her Anárion’s line, too, reaches Aragorn."
+    },
+    "minohtar": {
+      "texto": "Son of a sister of Ondoher. He took command after the king’s death and fell covering the retreat."
+    },
+    "earnil-ii": {
+      "texto": "A general of the royal house who received the crown after the deaths of Ondoher and his sons.",
+      "feitos": [
+        "Destroyed the Wainriders in an attack on their camp.",
+        "Sent a fleet north against the Witch-king."
+      ]
+    },
+    "earnur": {
+      "texto": "The last king before the Stewards. A great warrior, but with little prudence.",
+      "feitos": [
+        "Led the army that defeated Angmar.",
+        "Took up the Witch-king’s challenge, rode into Minas Morgul and never returned."
+      ]
+    },
+    "hurin-emyn-arnen": {
+      "outros": ["of Emyn Arnen"],
+      "texto": "Steward to King Minardil. All later Stewards descend from him."
+    },
+    "pelendur": {
+      "texto": "He governed Gondor for a year after Ondoher’s death and had Arvedui’s claim refused."
+    },
+    "vorondil": {
+      "outros": ["the Hunter"],
+      "texto": "He hunted the great white oxen near the Sea of Rhûn. From one of their horns came the horn Boromir carried."
+    },
+    "mardil": {
+      "outros": ["Voronwë", "the Steadfast"],
+      "texto": "He restrained King Eärnur once, but not a second time. With the throne empty, he was the first Steward to rule."
+    },
+    "denethor-i": {
+      "texto": "At the end of his rule uruks first came out of Mordor and took Osgiliath.",
+      "divergencia": "The Lord of the Rings does not state his kinship to Dior. Notes published later make him the son of Dior’s sister."
+    },
+    "boromir-i": {
+      "texto": "He retook Ithilien from the uruks. Even the Witch-king feared him, but a Morgul wound shortened his life."
+    },
+    "cirion": {
+      "texto": "A cautious Steward in a time of invasions from every side.",
+      "feitos": [
+        "Sent to the Éothéod for help against the Balchoth.",
+        "Gave Eorl the land of Calenardhon, which became Rohan.",
+        "Swore an alliance with him over the secret tomb of Elendil."
+      ]
+    },
+    "hallas": {
+      "texto": "Cirion’s son. He devised the names Rohan and Rohirrim, used in Gondor."
+    },
+    "ecthelion-i": {
+      "texto": "He rebuilt the White Tower, which came to bear his name."
+    },
+    "egalmoth": {
+      "divergencia": "The Lord of the Rings does not state his kinship to Ecthelion I. Notes published later make him a grandson of Orodreth’s sister."
+    },
+    "beren-regente": {
+      "texto": "He faced three enemy fleets and the Long Winter. He gave Saruman the keys of Orthanc."
+    },
+    "beregond-regente": {
+      "texto": "Beren’s son. He beat back the invaders and was Gondor’s greatest captain since Boromir I."
+    },
+    "belecthor-ii": {
+      "texto": "When he died the White Tree withered, and no sapling could be found to replace it."
+    },
+    "turin-ii": {
+      "texto": "He built secret refuges in Ithilien, such as Henneth Annûn, and defeated the Haradrim at the river Poros."
+    },
+    "turgon-regente": {
+      "texto": "At the end of his rule Sauron openly declared himself in Mordor again, and Saruman took Isengard as his own."
+    },
+    "ecthelion-ii": {
+      "texto": "A wise man, he took worthy people from everywhere into his service, among them Aragorn under the name Thorongil."
+    },
+    "denethor": {
+      "texto": "The last Ruling Steward, proud and far-sighted. He used the palantír of the tower and lost hope.",
+      "feitos": [
+        "Prepared Gondor for war over thirty-five years.",
+        "Sent Faramir back to Osgiliath, in a hopeless defence.",
+        "Tried to burn Faramir alive and died on his own pyre."
+      ]
+    },
+    "boromir": {
+      "texto": "Denethor’s heir and one of the nine of the Company. He wanted to use the Ring to save Gondor.",
+      "feitos": [
+        "Defended Osgiliath and the last bridge over the Anduin.",
+        "Tried to take the Ring from Frodo on Amon Hen.",
+        "Repented and died defending Merry and Pippin."
+      ]
+    },
+    "faramir": {
+      "texto": "Boromir’s younger brother, captain of the Rangers of Ithilien. He fought well but did not love war.",
+      "feitos": [
+        "Met Frodo and refused the Ring.",
+        "Wounded in the retreat from Osgiliath, was saved from the pyre by Pippin.",
+        "Yielded his office to Aragorn, who made him Prince of Ithilien."
+      ]
+    },
+    "barahir-faramir": {
+      "texto": "Faramir’s grandson. He wrote the tale of Aragorn and Arwen."
+    },
+    "imrazor": {
+      "outros": ["the Númenórean"],
+      "texto": "A lord of Belfalas who sheltered and married Mithrellas, a lost Elf-maiden.",
+      "divergencia": "Another tradition says the princes had held their title since Elendil’s day."
+    },
+    "galador": {
+      "texto": "He began the line of the lords of Dol Amroth. He had Elven blood through his mother."
+    },
+    "adrahil-antigo": {
+      "texto": "He commanded men of Belfalas against the Wainriders in 1944. He is presumably an ancestor of Imrahil."
+    },
+    "imrahil": {
+      "texto": "Uncle of Boromir and Faramir. He came with seven hundred men to defend Minas Tirith.",
+      "feitos": [
+        "Rescued the wounded Faramir before the city gates.",
+        "Noticed that Éowyn, taken for dead, still breathed.",
+        "Ruled the city while Faramir lay ill."
+      ]
+    },
+    "finduilas-dol-amroth": {
+      "texto": "Mother of Boromir and Faramir. She faded in the city of stone, far from the sea, and died young."
+    },
+    "lothiriel": {
+      "texto": "Imrahil’s daughter. She married Éomer and became queen of Rohan."
+    },
+    "borondir": {
+      "outros": ["Udalraph", "the Stirrupless"],
+      "texto": "The only one of Cirion’s messengers to reach Eorl, after fifteen days of danger. He died on the Field of Celebrant."
+    },
+    "beregond": {
+      "texto": "A guard of the Citadel who befriended Pippin.",
+      "feitos": [
+        "Left his post and held off the servants who would have burned Faramir.",
+        "Pardoned by Aragorn, became captain of Faramir’s guard."
+      ]
+    },
+    "bergil": {
+      "texto": "A ten-year-old boy who showed Pippin the city and stayed there through the siege."
+    },
+    "ingold": {
+      "texto": "He led the guards on the Pelennor wall and let Gandalf and Pippin through."
+    },
+    "hirgon": {
+      "texto": "He brought the Red Arrow to Théoden, asking for help. He was killed on the way back."
+    },
+    "targon": {
+      "texto": "He kept the stores of Beregond’s company."
+    },
+    "ioreth": {
+      "texto": "The oldest of the healers of Minas Tirith. She recalled the old saying that the hands of a king can heal."
+    },
+    "hurin-chaves": {
+      "outros": ["of the Keys", "the Tall"],
+      "texto": "Warden of the Keys of Minas Tirith. He was left in charge of the city when the army marched to the Black Gate."
+    },
+    "forlong": {
+      "outros": ["the Fat"],
+      "texto": "The old lord of Lossarnach. He brought two hundred men and died fighting alone on foot."
+    },
+    "dervorin": {
+      "texto": "Son of the lord of Ringló Vale. He led three hundred men to Minas Tirith."
+    },
+    "duinhir": {
+      "texto": "Lord of the vale of Morthond. He brought five hundred bowmen and lost both his sons."
+    },
+    "duilin": {
+      "texto": "Trampled by mûmakil while attacking the beasts with his bowmen."
+    },
+    "derufin": {
+      "texto": "He died beside his brother Duilin, shooting at the mûmakil."
+    },
+    "golasgil": {
+      "texto": "Lord of Anfalas. He brought poorly armed hunters, herdsmen and villagers."
+    },
+    "hirluin": {
+      "outros": ["the Fair"],
+      "texto": "Lord of Pinnath Gelin, the green hills. He fell on the Pelennor."
+    },
+    "angbor": {
+      "texto": "Lord of Lamedon. He alone among his people waited for Aragorn when the Dead passed by."
+    },
+    "mablung-ithilien": {
+      "texto": "A Ranger of Ithilien. He guarded Frodo and Sam while his comrades ambushed the Southrons."
+    },
+    "damrod": {
+      "texto": "A Ranger of Ithilien, Mablung’s comrade."
+    },
+    "anborn": {
+      "texto": "A Ranger who spotted Gollum and had him in his sights when Frodo asked that he be spared."
+    },
+    "findegil": {
+      "texto": "The king’s writer. He made a copy of the Red Book early in the Fourth Age."
+    },
+    "vidugavia": {
+      "texto": "The most powerful prince of the Northmen, between Mirkwood and the River Running. He helped Gondor against the Easterlings."
+    },
+    "vidumavi": {
+      "texto": "The first queen of Gondor from another people. Her marriage to Valacar was the cause of the civil war."
+    },
+    "marhari": {
+      "texto": "Leader of the Northmen in the Battle of the Plains. He died covering the retreat."
+    },
+    "marhwini": {
+      "texto": "He led the survivors of his people to the Vales of Anduin, where the Éothéod began."
+    },
+    "forthwini": {
+      "texto": "He warned King Ondoher that the Wainriders were again preparing for war."
+    },
+    "frumgar": {
+      "texto": "He led the Éothéod to the far north of the Anduin after the fall of Angmar."
+    },
+    "fram": {
+      "texto": "He slew the dragon Scatha. He quarrelled with the Dwarves over the hoard and sent them only a necklace of the dragon’s teeth."
+    },
+    "leod": {
+      "texto": "A tamer of horses. He died when thrown by a white foal, which his son later tamed."
+    },
+    "eomund-eotheod": {
+      "texto": "He commanded the host of the Éothéod on the ride to Gondor’s aid."
+    },
+    "eorl": {
+      "outros": ["the Young"],
+      "texto": "Lord of the Éothéod at sixteen. He tamed Felaróf, the horse that had killed his father.",
+      "feitos": [
+        "Rode from the far north and won the battle on the Field of Celebrant.",
+        "Swore with Cirion the oath that bound Rohan and Gondor.",
+        "Became the first King of the Mark."
+      ]
+    },
+    "brego": {
+      "texto": "He built Meduseld, the golden-roofed hall. He died of grief for his son Baldor."
+    },
+    "baldor": {
+      "texto": "At a feast he vowed to walk the Paths of the Dead. He went in and never came back."
+    },
+    "aldor": {
+      "outros": ["the Old"],
+      "texto": "He reigned for seventy-five years. In his day the people grew and settled the valleys of the White Mountains."
+    },
+    "eofor": {
+      "texto": "Brego’s third son. Éomer’s father descends from him."
+    },
+    "deor": {
+      "texto": "In his day the Dunlendings seized the ring of Isengard, which stood empty."
+    },
+    "helm": {
+      "outros": ["Hammerhand"],
+      "texto": "A king of huge strength who fought unarmed. He held out in the gorge that now bears his name.",
+      "feitos": [
+        "Killed Freca with one blow, which brought war upon Rohan.",
+        "Defended the Hornburg through the Long Winter.",
+        "Went out alone by night against the enemy; he was found frozen, still standing."
+      ]
+    },
+    "haleth-helm": {
+      "texto": "Helm’s eldest son. He died defending the doors of Meduseld."
+    },
+    "hama-helm": {
+      "texto": "He went out from Helm’s Deep in search of food and was lost in the snow."
+    },
+    "hild": {
+      "texto": "Helm’s sister and mother of King Fréaláf."
+    },
+    "frealaf": {
+      "texto": "Helm’s nephew. He retook Edoras by surprise, killed Wulf and began the second line of kings."
+    },
+    "brytta": {
+      "texto": "Loved by his people for his generosity. He fought the Orcs fleeing from the north."
+    },
+    "walda": {
+      "texto": "He reigned only nine years. Orcs ambushed him on the mountain paths."
+    },
+    "folca": {
+      "texto": "He drove the last Orcs from Rohan. He died of wounds from a boar he was hunting."
+    },
+    "folcwine": {
+      "texto": "He won back the western lands as far as the Isen and sent his two sons to the aid of Gondor."
+    },
+    "folcred": {
+      "texto": "Fastred’s twin. The two died side by side, fighting for Gondor in Ithilien."
+    },
+    "fastred": {
+      "texto": "Folcred’s twin. They were buried together on the bank of the river Poros."
+    },
+    "fengel": {
+      "texto": "Greedy for food and gold, he was always at odds with his marshals and his children."
+    },
+    "thengel": {
+      "texto": "He lived in Gondor away from his father and came back unwillingly to be king. He ruled well."
+    },
+    "morwen-lossarnach": {
+      "outros": ["Steelsheen"],
+      "texto": "A noblewoman of Gondor who became queen of Rohan. Mother of Théoden and Théodwyn."
+    },
+    "theoden": {
+      "texto": "A king weakened by Gríma’s counsel, at Saruman’s bidding, until Gandalf roused him.",
+      "feitos": [
+        "Led the dawn charge that broke the siege at Helm’s Deep.",
+        "Refused Saruman’s words at Isengard.",
+        "Led the ride of Rohan to Minas Tirith and died in the battle."
+      ]
+    },
+    "elfhild": {
+      "texto": "Théoden’s wife. She died giving birth to Théodred."
+    },
+    "theodred": {
+      "texto": "Théoden’s only son and Second Marshal of the Mark. Saruman ordered his death at the Fords of Isen."
+    },
+    "theodwyn": {
+      "texto": "Théoden’s beloved sister. She fell ill and died soon after her husband, and the king raised her children."
+    },
+    "eomund": {
+      "texto": "Chief Marshal of the Mark. He chased Orcs with too few men and fell into an ambush."
+    },
+    "eomer": {
+      "texto": "Théoden’s nephew and Third Marshal. He defied Gríma to defend Rohan.",
+      "feitos": [
+        "Destroyed the Orcs who were carrying off Merry and Pippin.",
+        "Lent horses to Aragorn, against the law.",
+        "Took command on the Pelennor after the king’s death.",
+        "Renewed with Aragorn the alliance between Rohan and Gondor."
+      ]
+    },
+    "eowyn": {
+      "texto": "Théoden’s niece, bound to tend him while others fought. She went to war disguised as a man.",
+      "feitos": [
+        "Ruled the people of Rohan in the king’s absence.",
+        "Killed the Witch-king with Merry’s help.",
+        "Healed, gave up the sword for healing and married Faramir."
+      ]
+    },
+    "elfwine": {
+      "outros": ["the Fair"],
+      "texto": "Éomer’s son. He was said to look much like his grandfather Imrahil."
+    },
+    "freca": {
+      "texto": "A rich lord from the lands by the Adorn who claimed descent from King Fréawine. Helm killed him after an insult."
+    },
+    "wulf": {
+      "texto": "He avenged his father: he invaded Rohan with the Dunlendings and held Edoras for one winter."
+    },
+    "grima": {
+      "outros": ["Wormtongue"],
+      "texto": "Théoden’s counsellor, bought by Saruman, who had promised him Éowyn.",
+      "feitos": [
+        "Weakened Théoden with lies and had Éomer imprisoned.",
+        "Threw the palantír from Orthanc and unwittingly gave it to Gandalf.",
+        "Killed Saruman in the Shire and was killed at once."
+      ]
+    },
+    "hama": {
+      "texto": "Doorward of Meduseld. He let Gandalf in with his staff and died before the gates of the Hornburg."
+    },
+    "gamling": {
+      "outros": ["the Old"],
+      "texto": "He led the defenders of Helm’s Dike, most of them too old or too young."
+    },
+    "ceorl": {
+      "texto": "A rider who brought Théoden news of the defeat at the Fords of Isen."
+    },
+    "erkenbrand": {
+      "texto": "Lord of Westfold. He arrived at dawn with a thousand men on foot and cut off Saruman’s army."
+    },
+    "grimbold": {
+      "texto": "He defended the Fords of Isen and led one of the three wings of the ride. He died on the Pelennor."
+    },
+    "elfhelm": {
+      "texto": "A marshal who turned a blind eye to Merry and Dernhelm in his company. He was the first through the Pelennor wall."
+    },
+    "eothain": {
+      "texto": "One of Éomer’s riders, suspicious of Aragorn, Legolas and Gimli."
+    },
+    "garulf": {
+      "texto": "He died fighting the Orcs. His horse, Hasufel, was lent to Aragorn."
+    },
+    "dunhere": {
+      "texto": "Lord of Harrowdale and nephew of Erkenbrand. He fell on the Pelennor."
+    },
+    "deorwine": {
+      "texto": "Chief of the knights of the king’s house. He died near Théoden."
+    },
+    "guthlaf": {
+      "texto": "He bore Théoden’s banner."
+    },
+    "widfara": {
+      "texto": "A man of the Wold who felt the wind change before the battle."
+    },
+    "gleowine": {
+      "texto": "Théoden’s minstrel. He made the song for his burial and never made another."
+    },
+    "girion": {
+      "texto": "He ruled Dale when Smaug destroyed it. His wife and a child escaped down the river."
+    },
+    "bard": {
+      "outros": ["the Bowman"],
+      "texto": "A captain of archers in Lake-town, grim of face and sparing of words.",
+      "feitos": [
+        "Killed the dragon Smaug with his last arrow.",
+        "Fought in the Battle of Five Armies.",
+        "Rebuilt Dale and became its king."
+      ]
+    },
+    "brand": {
+      "texto": "He defended Dale and Erebor against Sauron’s Easterling allies. He died before the gate of the Mountain."
+    },
+    "bard-ii": {
+      "texto": "With Thorin III he broke the siege of the Mountain when news came of Sauron’s fall."
+    },
+    "mestre-de-esgaroth": {
+      "nome": "Master of Lake-town",
+      "texto": "A shrewd, greedy ruler whom the book never names. He ran off with the gold given to his people and starved."
+    },
+    "beorn": {
+      "texto": "A huge man who could turn into a bear and lived among animals, eating no meat.",
+      "feitos": [
+        "Sheltered Bilbo, Gandalf and the Dwarves from the Orcs hunting them.",
+        "Came as a bear and turned the Battle of Five Armies."
+      ]
+    },
+    "grimbeorn": {
+      "outros": ["the Old"],
+      "texto": "He ruled many sturdy men between the Mountains and Mirkwood at the time of the War of the Ring."
+    },
+    "cevado": {
+      "nome": "Barliman Butterbur",
+      "texto": "Keeper of the Prancing Pony inn. He forgot to send Gandalf’s letter to Frodo."
+    },
+    "bill-samambaia": {
+      "nome": "Bill Ferny",
+      "texto": "A spy in the pay of the Black Riders. He sold, at three times its worth, the pony Sam took to."
+    },
+    "harry-barba-de-bode": {
+      "nome": "Harry Goatleaf",
+      "texto": "Gatekeeper of Bree who went over to the ruffians."
+    },
+    "mat-urzal": {
+      "nome": "Mat Heathertoes"
+    },
+    "rowlie-macieira": {
+      "nome": "Rowlie Appledore"
+    },
+    "tom-espinheiro": {
+      "nome": "Tom Pickthorn"
+    },
+    "ghan-buri-ghan": {
+      "texto": "Headman of the ancient people of the Drúadan Forest, once hunted by the Rohirrim themselves.",
+      "feitos": [
+        "Showed Théoden a forgotten road to Minas Tirith.",
+        "Was granted the forest by Aragorn for ever."
+      ]
+    },
+    "aghan": {
+      "texto": "A healer and friend of Barach. He left a statue to guard Barach’s house and felt on his own feet the burns it suffered."
+    },
+    "barach": {
+      "texto": "A man of the forest whose house was saved from Orcs by the statue Aghan left behind."
+    },
+    "rei-bruxo": {
+      "nome": "Witch-king of Angmar",
+      "outros": ["Lord of the Nazgûl", "Morgul-lord"],
+      "texto": "Chief of the nine Men enslaved by Sauron’s Rings. The books never give his name.",
+      "feitos": [
+        "Founded Angmar and destroyed the realm of Arthedain.",
+        "Wounded Frodo on Weathertop.",
+        "Broke the gate of Minas Tirith and killed Théoden.",
+        "Was killed by Éowyn and Merry."
+      ]
+    },
+    "khamul": {
+      "outros": ["the Shadow of the East"],
+      "texto": "Second among the Ringwraiths and the only one whose name is known. It was he who came looking for Frodo in Hobbiton."
+    },
+    "boca-de-sauron": {
+      "nome": "Mouth of Sauron",
+      "texto": "Messenger of the Dark Tower, who had forgotten his own name. He showed the captains Frodo’s mail at the Black Gate."
+    },
+    "herumor": {
+      "texto": "A Númenórean who went over to Sauron and rose to power among the Haradrim."
+    },
+    "fuinur": {
+      "texto": "A renegade Númenórean who, like Herumor, became a lord among the Haradrim."
+    },
+    "balbo": {
+      "nome": "Balbo Baggins",
+      "texto": "The earliest Baggins in the family tree. Bilbo and Frodo both descend from him."
+    },
+    "mungo": {
+      "nome": "Mungo Baggins",
+      "texto": "Bilbo’s grandfather."
+    },
+    "laura-fossador": {
+      "nome": "Laura Grubb",
+      "texto": "Bilbo’s grandmother."
+    },
+    "violeta-bolseiro": {
+      "nome": "Pansy Baggins"
+    },
+    "ponto-i": {
+      "nome": "Ponto Baggins"
+    },
+    "largo": {
+      "nome": "Largo Baggins",
+      "texto": "Frodo’s great-grandfather."
+    },
+    "tanta-corneteiro": {
+      "nome": "Tanta Hornblower"
+    },
+    "lili-bolseiro": {
+      "nome": "Lily Baggins"
+    },
+    "togo-boncorpo": {
+      "nome": "Togo Goodbody"
+    },
+    "bungo": {
+      "nome": "Bungo Baggins",
+      "texto": "Bilbo’s father. He had the comfortable hole of Bag End dug for his wife, helped by the money she brought."
+    },
+    "belba": {
+      "nome": "Belba Baggins"
+    },
+    "longo": {
+      "nome": "Longo Baggins",
+      "texto": "Bilbo’s uncle. The Sackville-Bagginses came from his marriage."
+    },
+    "camelia-sacola": {
+      "nome": "Camellia Sackville"
+    },
+    "linda": {
+      "nome": "Linda Baggins"
+    },
+    "bodo": {
+      "nome": "Bodo Proudfoot"
+    },
+    "bingo": {
+      "nome": "Bingo Baggins"
+    },
+    "chica-rolico": {
+      "nome": "Chica Chubb"
+    },
+    "rosa-bolseiro": {
+      "nome": "Rosa Baggins",
+      "texto": "She married a son of the Old Took. She is Pippin’s great-grandmother."
+    },
+    "polo": {
+      "nome": "Polo Baggins"
+    },
+    "fosco": {
+      "nome": "Fosco Baggins",
+      "texto": "Frodo’s grandfather."
+    },
+    "bilbo": {
+      "nome": "Bilbo Baggins",
+      "texto": "The hobbit who left home with thirteen Dwarves and came back with a ring. He wrote his memoirs in Rivendell and, in 3021, sailed with the Ring-bearers.",
+      "feitos": [
+        "Found the One Ring in the dark and spared Gollum’s life.",
+        "Saved the Dwarves from the spiders and got them out of the Elvenking’s dungeons.",
+        "Spotted the gap in Smaug’s armour, the clue that guided Bard’s arrow.",
+        "Gave up the Arkenstone to try to prevent a war.",
+        "Let go of the One Ring of his own will, with Gandalf’s help."
+      ]
+    },
+    "otho": {
+      "nome": "Otho Sackville-Baggins",
+      "texto": "Bilbo’s cousin. He wanted to inherit Bag End, but Frodo’s adoption ended his hopes."
+    },
+    "odo": {
+      "nome": "Odo Proudfoot",
+      "texto": "A guest at Bilbo’s party who had his feet on the table and corrected his host on the plural of the family name."
+    },
+    "falco": {
+      "nome": "Falco Chubb-Baggins"
+    },
+    "posco": {
+      "nome": "Posco Baggins"
+    },
+    "goivita": {
+      "nome": "Gilly Brownlock"
+    },
+    "prisca": {
+      "nome": "Prisca Baggins"
+    },
+    "dora": {
+      "nome": "Dora Baggins",
+      "texto": "Frodo’s aunt. She spent over half a century sending letters of advice; Bilbo left her a waste-paper basket."
+    },
+    "drogo": {
+      "nome": "Drogo Baggins",
+      "texto": "Frodo’s father. He drowned with his wife while boating on the Brandywine."
+    },
+    "dudo": {
+      "nome": "Dudo Baggins"
+    },
+    "lotho": {
+      "nome": "Lotho Sackville-Baggins",
+      "outros": ["the Chief", "Pimple"],
+      "texto": "He bought up much of the Shire and brought in Saruman’s men, who ended up ruling him. Wormtongue killed him."
+    },
+    "olo": {
+      "nome": "Olo Proudfoot"
+    },
+    "sancho": {
+      "nome": "Sancho Proudfoot",
+      "texto": "After Bilbo’s party he began digging in the pantry of Bag End for gold. Frodo had to throw him out."
+    },
+    "papoula": {
+      "nome": "Poppy Chubb-Baggins"
+    },
+    "ponto-ii": {
+      "nome": "Ponto Baggins"
+    },
+    "porto": {
+      "nome": "Porto Baggins"
+    },
+    "peonia": {
+      "nome": "Peony Baggins"
+    },
+    "angelica": {
+      "nome": "Angelica Baggins",
+      "texto": "A vain young hobbit to whom Bilbo left a mirror."
+    },
+    "frodo": {
+      "nome": "Frodo Baggins",
+      "outros": ["the Ring-bearer", "Mr. Underhill"],
+      "texto": "Bilbo’s heir and the Ring-bearer. He came home with wounds the Shire could not heal and, in 3021, sailed into the West.",
+      "feitos": [
+        "Agreed, at the Council of Elrond, to take the One Ring to Mordor.",
+        "Took pity on Gollum, without whom the Ring would not have been destroyed.",
+        "Bore the Ring to the fire, where he could not let it go and lost a finger.",
+        "Kept prisoners from being killed when the Shire was freed.",
+        "Wrote most of the account of the War of the Ring."
+      ]
+    },
+    "margarida-bolseiro": {
+      "nome": "Daisy Baggins"
+    },
+    "mosco": {
+      "nome": "Mosco Burrows"
+    },
+    "moro": {
+      "nome": "Moro Burrows"
+    },
+    "mirta": {
+      "nome": "Myrtle Burrows"
+    },
+    "minto": {
+      "nome": "Minto Burrows"
+    },
+    "gundolfo": {
+      "nome": "Gundolpho Bolger",
+      "texto": "The earliest Bolger in the family tree."
+    },
+    "alfrida": {
+      "nome": "Alfrida of the Yale"
+    },
+    "cora-boncorpo": {
+      "nome": "Cora Goodbody"
+    },
+    "ametista": {
+      "nome": "Amethyst Hornblower"
+    },
+    "rubi-bolger": {
+      "nome": "Ruby Bolger",
+      "texto": "Frodo’s grandmother."
+    },
+    "nina-pesperto": {
+      "nome": "Nina Lightfoot"
+    },
+    "odovacar": {
+      "texto": "Father of Fredegar and Estella."
+    },
+    "fredegar": {
+      "outros": ["Fatty"],
+      "texto": "Frodo’s friend who stayed behind and raised the alarm when the Black Riders attacked the house. He led rebels against Lotho’s men and ended up in prison."
+    },
+    "estela": {
+      "nome": "Estella Bolger",
+      "texto": "Fredegar’s sister and Merry’s wife."
+    },
+    "buffo": {
+      "texto": "The earliest Boffin in the family tree."
+    },
+    "hera-bembom": {
+      "nome": "Ivy Goodenough"
+    },
+    "basso": {
+      "texto": "He is said to have gone to sea in 2795 of the Third Age."
+    },
+    "brifo": {
+      "nome": "Briffo Boffin",
+      "texto": "He left the Shire for Bree in 2810 of the Third Age."
+    },
+    "berila": {
+      "nome": "Berylla Boffin",
+      "texto": "With Balbo, she was ancestor to every branch of the Bagginses."
+    },
+    "otto": {
+      "outros": ["the Fat"]
+    },
+    "lavanda-fossador": {
+      "nome": "Lavender Grubb",
+      "texto": "Sister of Laura Grubb, Bilbo’s grandmother."
+    },
+    "safira-texugo": {
+      "nome": "Sapphira Brockhouse"
+    },
+    "druda-covas": {
+      "nome": "Druda Burrows"
+    },
+    "primula-boffin": {
+      "nome": "Primrose Boffin"
+    },
+    "blanco-justa-correia": {
+      "nome": "Blanco Bracegirdle"
+    },
+    "jasmina": {
+      "nome": "Jessamine Boffin"
+    },
+    "bruno": {
+      "nome": "Bruno Bracegirdle"
+    },
+    "lobelia": {
+      "nome": "Lobelia Bracegirdle",
+      "outros": ["Lobelia Sackville-Baggins"],
+      "texto": "She coveted Bag End all her life. In old age she stood up to Saruman’s men with an umbrella, was jailed, and left her money to hobbits made homeless."
+    },
+    "grifo": {
+      "nome": "Griffo Boffin"
+    },
+    "hugo-justa-correia": {
+      "nome": "Hugo Bracegirdle",
+      "texto": "He borrowed books and rarely gave them back. Bilbo left him an empty bookcase."
+    },
+    "hilda": {
+      "nome": "Hilda Bracegirdle"
+    },
+    "folco-boffin": {
+      "texto": "Frodo’s friend. He helped with the move to Crickhollow and went home before the departure."
+    },
+    "isumbras-i": {
+      "nome": "Isumbras I Took",
+      "texto": "Thirteenth Thain, in 2340, and the first from the Took family."
+    },
+    "isengrim-ii": {
+      "nome": "Isengrim II Took",
+      "texto": "He began the digging of Great Smials, the family home. In his day the first pipe-weed was planted."
+    },
+    "isumbras-iii": {
+      "nome": "Isumbras III Took"
+    },
+    "ferumbras-ii": {
+      "nome": "Ferumbras II Took"
+    },
+    "bandobras": {
+      "nome": "Bandobras Took",
+      "outros": ["Bullroarer"],
+      "texto": "A hobbit so tall that he could ride a horse. In 2747 he defeated the Orcs who invaded the north of the Shire.",
+      "divergencia": "The Hobbit calls him the Old Took’s great-grand-uncle; by the family tree he is his great-uncle."
+    },
+    "fortimbras-i": {
+      "nome": "Fortinbras I Took"
+    },
+    "gerontius": {
+      "nome": "Gerontius Took",
+      "outros": ["the Old Took"],
+      "texto": "He lived 130 years and had twelve children. A friend of Gandalf’s, he is Bilbo’s grandfather and an ancestor of Frodo, Merry and Pippin."
+    },
+    "adamanta": {
+      "nome": "Adamanta Chubb"
+    },
+    "isengrim-iii": {
+      "nome": "Isengrim III Took",
+      "texto": "He died childless, and the office of Thain passed to his brother Isumbras."
+    },
+    "hildigard": {
+      "nome": "Hildigard Took",
+      "texto": "He died young."
+    },
+    "isumbras-iv": {
+      "nome": "Isumbras IV Took"
+    },
+    "hildigrim": {
+      "nome": "Hildigrim Took",
+      "texto": "Pippin’s great-grandfather."
+    },
+    "isembold": {
+      "nome": "Isembold Took",
+      "texto": "He had many descendants, whom the books do not name."
+    },
+    "hildifons": {
+      "nome": "Hildifons Took",
+      "texto": "He set out on a journey and did not return."
+    },
+    "isembard": {
+      "nome": "Isembard Took"
+    },
+    "hildibrand": {
+      "nome": "Hildibrand Took"
+    },
+    "beladona": {
+      "nome": "Belladonna Took",
+      "texto": "Bilbo’s mother and one of the Old Took’s three famous daughters."
+    },
+    "donamira": {
+      "nome": "Donnamira Took"
+    },
+    "mirabela": {
+      "nome": "Mirabella Took",
+      "texto": "Grandmother of Frodo and great-grandmother of Merry."
+    },
+    "isengar": {
+      "nome": "Isengar Took",
+      "texto": "The Old Took’s youngest child. It was said that he went to sea as a young hobbit."
+    },
+    "fortimbras-ii": {
+      "nome": "Fortinbras II Took"
+    },
+    "adalgrim": {
+      "nome": "Adalgrim Took",
+      "texto": "Pippin’s grandfather."
+    },
+    "flambard": {
+      "nome": "Flambard Took"
+    },
+    "sigismond": {
+      "nome": "Sigismond Took"
+    },
+    "ferumbras-iii": {
+      "nome": "Ferumbras III Took",
+      "texto": "He never married. After him the office of Thain passed to Pippin’s father."
+    },
+    "paladin-ii": {
+      "nome": "Paladin II Took",
+      "texto": "Pippin’s father. He closed the Tooks’ land to Lotho’s men and called his people to arms."
+    },
+    "eglantina-ladeira": {
+      "nome": "Eglantine Banks",
+      "texto": "Pippin’s mother."
+    },
+    "esmeralda": {
+      "nome": "Esmeralda Took",
+      "texto": "Merry’s mother and Pippin’s aunt. She was at Bilbo’s farewell party."
+    },
+    "adelard": {
+      "nome": "Adelard Took",
+      "texto": "He used to walk off with Bilbo’s umbrellas; on leaving, Bilbo gave him one."
+    },
+    "rosamunda": {
+      "nome": "Rosamunda Took"
+    },
+    "ferdinand": {
+      "nome": "Ferdinand Took"
+    },
+    "perola": {
+      "nome": "Pearl Took",
+      "texto": "The eldest of Pippin’s three sisters."
+    },
+    "pimpinela": {
+      "nome": "Pimpernel Took",
+      "texto": "Pippin’s sister."
+    },
+    "pervinca": {
+      "nome": "Pervinca Took",
+      "texto": "Pippin’s sister."
+    },
+    "peregrin": {
+      "nome": "Peregrin Took",
+      "outros": ["Pippin", "Peregrin I"],
+      "texto": "The youngest of the Fellowship, curious and impulsive. He was Thain for fifty years and ended his life in Gondor, with Merry.",
+      "feitos": [
+        "Escaped the Orcs with Merry, and together they met Treebeard.",
+        "Offered his service to Denethor, in memory of Boromir.",
+        "Fetched Gandalf in time to save Faramir from the fire.",
+        "Killed a troll before the Black Gate.",
+        "Brought the Tooks to the battle that freed the Shire."
+      ]
+    },
+    "diamantina": {
+      "nome": "Diamond of Long Cleeve",
+      "texto": "Pippin’s wife."
+    },
+    "reginard": {
+      "nome": "Reginard Took"
+    },
+    "everard": {
+      "nome": "Everard Took",
+      "texto": "He danced on the table with Melilot Brandybuck in the middle of Bilbo’s speech."
+    },
+    "ferdibrand": {
+      "nome": "Ferdibrand Took"
+    },
+    "faramir-tuk": {
+      "nome": "Faramir I Took",
+      "texto": "Pippin’s son, named after the Steward of Gondor. He married a daughter of Sam."
+    },
+    "bucca": {
+      "nome": "Bucca of the Marish",
+      "texto": "The first Thain of the Shire, chosen in 1979. The Oldbucks, later Brandybucks, claimed descent from him."
+    },
+    "gorhendad": {
+      "nome": "Gorhendad Oldbuck",
+      "texto": "He crossed the Brandywine, began the digging of Brandy Hall and changed the family name to Brandybuck."
+    },
+    "gormadoc": {
+      "nome": "Gormadoc Brandybuck",
+      "outros": ["Deepdelver"]
+    },
+    "malva-teimao": {
+      "nome": "Malva Headstrong"
+    },
+    "madoc": {
+      "nome": "Madoc Brandybuck",
+      "outros": ["Proudneck"]
+    },
+    "hanna-valeouro": {
+      "nome": "Hanna Goldworthy"
+    },
+    "sadoc": {
+      "nome": "Sadoc Brandybuck"
+    },
+    "marroc": {
+      "nome": "Marroc Brandybuck",
+      "texto": "He had many descendants, whom the books do not name."
+    },
+    "marmadoc": {
+      "nome": "Marmadoc Brandybuck",
+      "outros": ["Masterful"]
+    },
+    "orgulas": {
+      "nome": "Orgulas Brandybuck"
+    },
+    "salvia": {
+      "nome": "Salvia Brandybuck"
+    },
+    "gorbadoc": {
+      "nome": "Gorbadoc Brandybuck",
+      "outros": ["Broadbelt"],
+      "texto": "Frodo’s grandfather. He kept a generous table and a crowd of relatives at Brandy Hall."
+    },
+    "gorbulas": {
+      "nome": "Gorbulas Brandybuck"
+    },
+    "rorimac": {
+      "nome": "Rorimac Brandybuck",
+      "outros": ["Goldfather", "Old Rory"],
+      "texto": "Merry’s grandfather. One of the few to find Bilbo’s vanishing suspicious, he was left a dozen bottles of wine by him."
+    },
+    "menegilda-oiro": {
+      "nome": "Menegilda Goold",
+      "texto": "Merry’s grandmother."
+    },
+    "amaranta": {
+      "nome": "Amaranth Brandybuck"
+    },
+    "saradas": {
+      "nome": "Saradas Brandybuck"
+    },
+    "dodinas": {
+      "nome": "Dodinas Brandybuck"
+    },
+    "asfodelia": {
+      "nome": "Asphodel Brandybuck"
+    },
+    "rufus-covas": {
+      "nome": "Rufus Burrows"
+    },
+    "dinodas": {
+      "nome": "Dinodas Brandybuck"
+    },
+    "primula-brandebuque": {
+      "nome": "Primula Brandybuck",
+      "texto": "Frodo’s mother and Gorbadoc’s youngest child. She drowned with her husband in the Brandywine."
+    },
+    "marmadas": {
+      "nome": "Marmadas Brandybuck"
+    },
+    "saradoc": {
+      "nome": "Saradoc Brandybuck",
+      "outros": ["Scattergold"],
+      "texto": "Merry’s father."
+    },
+    "merimac": {
+      "nome": "Merimac Brandybuck"
+    },
+    "seredic": {
+      "nome": "Seredic Brandybuck"
+    },
+    "milo": {
+      "nome": "Milo Burrows",
+      "texto": "He never answered letters, so Bilbo left him a gold pen and an ink-bottle."
+    },
+    "merimas": {
+      "nome": "Merimas Brandybuck"
+    },
+    "menta": {
+      "nome": "Mentha Brandybuck"
+    },
+    "melilota": {
+      "nome": "Melilot Brandybuck",
+      "texto": "She danced on the table with Everard Took at Bilbo’s party."
+    },
+    "meriadoc": {
+      "nome": "Meriadoc Brandybuck",
+      "outros": ["Merry", "the Magnificent", "Holdwine"],
+      "texto": "Frodo’s cousin, sensible and well informed, one of the Fellowship. He was Théoden’s esquire and ended his life in Gondor, with Pippin.",
+      "feitos": [
+        "Found out the secret of the Ring and rallied his friends to help Frodo.",
+        "Escaped the Orcs with Pippin, and together they met Treebeard.",
+        "Wounded the Witch-king and opened the way for Éowyn’s blow.",
+        "Led the hobbits who drove Saruman’s men out of the Shire."
+      ]
+    },
+    "berilac": {
+      "nome": "Berilac Brandybuck"
+    },
+    "doderic": {
+      "nome": "Doderic Brandybuck"
+    },
+    "ilberic": {
+      "nome": "Ilberic Brandybuck"
+    },
+    "celidonia": {
+      "nome": "Celandine Brandybuck"
+    },
+    "hamfast-galabas": {
+      "nome": "Hamfast of Gamwich",
+      "texto": "The name Gamgee comes from his village."
+    },
+    "wiseman": {
+      "nome": "Wiseman Gamwich",
+      "texto": "He moved to Tighfield."
+    },
+    "hob-gamigi": {
+      "nome": "Hob Gammidge",
+      "outros": ["the Roper", "Old Gammidgy"],
+      "texto": "A roper, like his son and grandson after him."
+    },
+    "holman-da-mao-verde": {
+      "nome": "Holman the greenhanded",
+      "texto": "Of Hobbiton. The Greenhands, a family of gardeners, begin with him."
+    },
+    "sorveira": {
+      "nome": "Rowan Greenhand"
+    },
+    "halfred-mao-verde": {
+      "nome": "Halfred Greenhand",
+      "texto": "A gardener, like his father and his son."
+    },
+    "erling": {
+      "nome": "Erling Greenhand"
+    },
+    "hending": {
+      "nome": "Hending Greenhand"
+    },
+    "rosa-mao-verde": {
+      "nome": "Rose Greenhand"
+    },
+    "cottar": {
+      "texto": "The Cotton family begins with him."
+    },
+    "hobson": {
+      "nome": "Hobson Gamgee",
+      "outros": ["Roper Gamgee"],
+      "texto": "Sam’s grandfather. He had a rope-walk at Tighfield."
+    },
+    "holman-mao-verde": {
+      "nome": "Holman Greenhand",
+      "texto": "Gardener of Bag End before the Gaffer, whom he taught the trade."
+    },
+    "holman-villa": {
+      "nome": "Holman Cotton",
+      "outros": ["Long Hom"],
+      "texto": "Of Bywater. Father of Farmer Tolman Cotton."
+    },
+    "andwise": {
+      "nome": "Andwise Roper",
+      "outros": ["Andy"],
+      "texto": "Sam’s uncle Andy, a roper at Tighfield. From him Sam got his liking for ropes and knots."
+    },
+    "hamfast": {
+      "nome": "Hamfast Gamgee",
+      "outros": ["the Gaffer", "Ham Gamgee"],
+      "texto": "Sam’s father and gardener of Bag End for forty years. He had an opinion on everything and a great name for potatoes."
+    },
+    "campanula-bonfilho": {
+      "nome": "Bell Goodchild",
+      "texto": "Sam’s mother."
+    },
+    "maiana-i": {
+      "nome": "May Gamgee"
+    },
+    "halfred-sobremonte": {
+      "nome": "Halfred of Overhill"
+    },
+    "tolman-pai": {
+      "nome": "Tolman Cotton",
+      "outros": ["Tom", "Farmer Cotton"],
+      "texto": "A farmer of Bywater. He sheltered Sam’s father and, with his sons, began the revolt against Saruman’s men."
+    },
+    "lili-castanho": {
+      "nome": "Lily Brown"
+    },
+    "wilcome-will": {
+      "nome": "Wilcome Cotton",
+      "outros": ["Will"]
+    },
+    "anson": {
+      "nome": "Anson Roper"
+    },
+    "hamson": {
+      "nome": "Hamson Gamgee",
+      "texto": "He went to work with his uncle the roper."
+    },
+    "halfred-gamgi": {
+      "nome": "Halfred Gamgee",
+      "texto": "He moved to the north of the Shire."
+    },
+    "margarida-gamgi": {
+      "nome": "Daisy Gamgee"
+    },
+    "maiana-ii": {
+      "nome": "May Gamgee"
+    },
+    "samwise": {
+      "nome": "Samwise Gamgee",
+      "outros": ["Sam"],
+      "texto": "Frodo’s gardener, and the friend who never left him. He was Mayor seven times and, widowed, sailed West in the year 61 of the Fourth Age.",
+      "feitos": [
+        "Wounded Shelob and put her to flight.",
+        "Kept the Ring safe and gave it back after rescuing Frodo from the tower.",
+        "Carried Frodo on his back up the slopes of Mount Doom.",
+        "Replanted the Shire with the earth Galadriel had given him."
+      ]
+    },
+    "calendula": {
+      "nome": "Marigold Gamgee",
+      "texto": "Sam’s youngest sister."
+    },
+    "halfast": {
+      "nome": "Halfast of Overhill",
+      "outros": ["Hal"],
+      "texto": "Sam’s cousin. He swore he had seen a man as big as a tree walking north of the Shire."
+    },
+    "tolman-filho": {
+      "nome": "Tolman Cotton",
+      "outros": ["Young Tom"],
+      "texto": "The farmer’s eldest son. He fought beside his father and married Sam’s sister."
+    },
+    "rosa-villa": {
+      "nome": "Rose Cotton",
+      "outros": ["Rosie"],
+      "texto": "She waited for Sam through the war and married him the following spring. They had thirteen children."
+    },
+    "wilcome-risonho": {
+      "nome": "Wilcome Cotton",
+      "outros": ["Jolly"]
+    },
+    "bowman": {
+      "nome": "Bowman Cotton",
+      "outros": ["Nick"]
+    },
+    "carl-villa": {
+      "nome": "Carl Cotton",
+      "outros": ["Nibs"]
+    },
+    "elanor": {
+      "nome": "Elanor Gamgee",
+      "outros": ["the Fair"],
+      "texto": "Sam’s first child, named after a flower of Lórien. She was a maid of honour to Queen Arwen and kept the Red Book."
+    },
+    "fastred-ilhaverde": {
+      "nome": "Fastred of Greenholm",
+      "texto": "The first Warden of Westmarch, the land King Elessar added to the Shire."
+    },
+    "frodo-jardineiro": {
+      "nome": "Frodo Gardner",
+      "texto": "Sam’s eldest son. With him the family takes the name Gardner."
+    },
+    "rosa-gamgi": {
+      "nome": "Rose Gamgee"
+    },
+    "merry-gamgi": {
+      "nome": "Merry Gamgee"
+    },
+    "pippin-gamgi": {
+      "nome": "Pippin Gamgee"
+    },
+    "cachinhos-douro": {
+      "nome": "Goldilocks Gamgee",
+      "texto": "She married Pippin’s son."
+    },
+    "hamfast-gamgi": {
+      "nome": "Hamfast Gamgee"
+    },
+    "margarida-filha": {
+      "nome": "Daisy Gamgee"
+    },
+    "primula-gamgi": {
+      "nome": "Primrose Gamgee"
+    },
+    "bilbo-gamgi": {
+      "nome": "Bilbo Gamgee"
+    },
+    "rubi-gamgi": {
+      "nome": "Ruby Gamgee"
+    },
+    "robin-gamgi": {
+      "nome": "Robin Gamgee"
+    },
+    "tolman-gamgi": {
+      "nome": "Tolman Gamgee",
+      "outros": ["Tom"],
+      "texto": "The youngest of Sam’s thirteen children."
+    },
+    "elfstan": {
+      "nome": "Elfstan Fairbairn",
+      "texto": "From him come the Fairbairns of the Towers, who preserved the Red Book."
+    },
+    "holfast": {
+      "nome": "Holfast Gardner"
+    },
+    "harding-da-colina": {
+      "nome": "Harding of the Hill"
+    },
+    "marcho": {
+      "texto": "With his brother Blanco he led the Hobbits from Bree across the Brandywine in 1601 and founded the Shire."
+    },
+    "blanco": {
+      "texto": "He founded the Shire with his brother Marcho. The Hobbits’ calendar counts the years from that crossing."
+    },
+    "tobold": {
+      "nome": "Tobold Hornblower",
+      "outros": ["Old Toby"],
+      "texto": "Of Longbottom. About 2670 he grew the first true pipe-weed in the Shire and never told where he had found it."
+    },
+    "noques": {
+      "nome": "Old Noakes",
+      "texto": "A regular at the Ivy Bush inn who thought the Brandybucks queer folk."
+    },
+    "doispe": {
+      "nome": "Daddy Twofoot",
+      "texto": "Next-door neighbour of Sam’s father."
+    },
+    "viuva-rumbo": {
+      "nome": "Widow Rumble",
+      "texto": "She looked after Sam’s father in his old age."
+    },
+    "ruivao": {
+      "nome": "Sandyman",
+      "texto": "The miller of Hobbiton, given to gossip and disliked by Sam’s father."
+    },
+    "ted-ruivao": {
+      "nome": "Ted Sandyman",
+      "texto": "The miller’s son. He mocked Sam’s tales and later worked gladly for Saruman’s men."
+    },
+    "will-pealvo": {
+      "nome": "Will Whitfoot",
+      "outros": ["Old Flourdumpling"],
+      "texto": "Mayor during the War of the Ring, famously fat. He went to complain to Lotho and spent months locked up."
+    },
+    "magote": {
+      "nome": "Farmer Maggot",
+      "texto": "A farmer of the Marish with fierce dogs and fine mushrooms. He stood up to a Black Rider and drove Frodo to the ferry."
+    },
+    "hob-guarda-cerca": {
+      "nome": "Hob Hayward",
+      "texto": "Guard at the Brandywine Bridge gate when Frodo and his friends returned."
+    },
+    "robin-covamiuda": {
+      "nome": "Robin Smallburrow",
+      "outros": ["Cock-robin"],
+      "texto": "A Shirriff and an acquaintance of Sam’s. He stayed in the job unwillingly under Lotho’s orders."
+    },
+    "nob": {
+      "texto": "A servant at the Prancing Pony. He found Merry lying senseless in the street and helped fool the Black Riders."
+    },
+    "willie-ladeira": {
+      "nome": "Willie Banks",
+      "texto": "Killed at Bree in the fight with the strangers, early in 3019."
+    },
+    "gollum": {
+      "outros": ["Sméagol"],
+      "texto": "His name was Sméagol. The One Ring gave him more than five centuries of life and wore him down until no other desire was left.",
+      "feitos": [
+        "Killed his friend Déagol to have the One Ring.",
+        "Gave Sauron, under torture, the names Baggins and Shire.",
+        "Guided Frodo and Sam to Mordor and betrayed them to Shelob.",
+        "Seized the Ring from Frodo and fell with it into the fire, destroying it."
+      ]
+    },
+    "deagol": {
+      "texto": "He found the One Ring on the river bed, about 2463, and was killed on the spot by his friend Sméagol."
+    },
+    "durin-i": {
+      "outros": ["the Deathless"],
+      "texto": "Eldest of the Seven Fathers of the Dwarves. He saw a crown of stars mirrored in the Mirrormere, founded Khazad-dûm there and lived almost to the end of the First Age."
+    },
+    "durin-iii": {
+      "texto": "King when the Rings of Power were forged. His folk said that he had his from the Elves themselves, not from Sauron."
+    },
+    "durin-vi": {
+      "texto": "In his day the Dwarves, digging for mithril, woke the Balrog, which killed him."
+    },
+    "nain-i": {
+      "texto": "The Balrog killed him a year after his father. The Dwarves then abandoned Khazad-dûm."
+    },
+    "thrain-i": {
+      "texto": "He founded the kingdom of Erebor in 1999 and found the Arkenstone there."
+    },
+    "thorin-i": {
+      "texto": "He left Erebor in 2210 and joined the rest of his people in the Grey Mountains."
+    },
+    "dain-i": {
+      "texto": "Killed by a dragon at the door of his hall, with his son Frór."
+    },
+    "borin": {
+      "texto": "He went back to Erebor with his nephew Thrór. Ancestor of Balin, Dwalin and Gimli."
+    },
+    "thror": {
+      "texto": "King of Erebor when Smaug took it. Old and poor, he walked alone into Moria and was killed by Azog, which drove the Dwarves to war."
+    },
+    "fror": {
+      "texto": "He died with his father in a dragon’s attack."
+    },
+    "gror": {
+      "texto": "He led part of the people to the Iron Hills."
+    },
+    "thrain-ii": {
+      "texto": "He lost an eye and a son in the war and then lived in exile in the Ered Luin. Sauron imprisoned him in Dol Guldur and took from him the last of the Seven Rings.",
+      "feitos": [
+        "Led the war on the Orcs to avenge his father, up to the victory at Azanulbizar.",
+        "Gave Gandalf the map and the key that made it possible to retake Erebor."
+      ]
+    },
+    "nain-gror": {
+      "texto": "He brought the troops that decided the Battle of Azanulbizar. Azog broke his neck before the gate of Moria."
+    },
+    "fundin": {
+      "texto": "Father of Balin and Dwalin. He died in the Battle of Azanulbizar."
+    },
+    "thorin-ii": {
+      "outros": ["Oakenshield"],
+      "texto": "Heir of Durin in exile. Proud, he nearly started a war over the treasure, but made peace with Bilbo before he died.",
+      "feitos": [
+        "Fought at Azanulbizar with an oak branch in place of a shield.",
+        "Led the journey that brought about Smaug’s death and the retaking of Erebor.",
+        "Broke out of the siege and charged Bolg’s guard, where he got his death wound."
+      ]
+    },
+    "frerin": {
+      "texto": "Thorin’s brother. He died young in the Battle of Azanulbizar."
+    },
+    "dis": {
+      "texto": "Thorin’s sister and mother of Fíli and Kíli. She is the only Dwarf-woman whose name the books record."
+    },
+    "dain-ii": {
+      "outros": ["Ironfoot"],
+      "texto": "Thorin’s cousin. He inherited the throne of Erebor and reigned wisely for almost eighty years.",
+      "feitos": [
+        "Killed Azog before Moria when only 32 years old.",
+        "Came to Thorin’s aid with five hundred warriors.",
+        "Sent word to Bilbo in Rivendell that Sauron was looking for him.",
+        "Died before the gate of Erebor, defending the body of King Brand."
+      ]
+    },
+    "balin": {
+      "texto": "Thorin’s companion, the look-out of the party and the one who grew fondest of Bilbo.",
+      "feitos": [
+        "Went part of the way down the tunnel with Bilbo when no one else would.",
+        "Reoccupied Moria in 2989, but an Orc killed him five years later."
+      ]
+    },
+    "dwalin": {
+      "texto": "Balin’s brother and the first Dwarf to knock on Bilbo’s door. He lived 340 years."
+    },
+    "oin": {
+      "texto": "Thorin’s companion. He went with Balin to Moria, where the creature in the lake killed him."
+    },
+    "gloin": {
+      "texto": "Thorin’s companion and Gimli’s father. He told the Council of Elrond of Mordor’s threats against Erebor."
+    },
+    "ori": {
+      "texto": "Thorin’s companion, with a fine hand. He went with Balin to Moria and wrote part of the colony’s book."
+    },
+    "nori": {
+      "texto": "Thorin’s companion on the journey to Erebor, where he stayed."
+    },
+    "dori": {
+      "texto": "Thorin’s companion, very strong. He carried Bilbo on his back in the flight through the Orcs’ tunnels."
+    },
+    "fili": {
+      "texto": "Thorin’s nephew. He died with his brother defending their uncle in the Battle of Five Armies.",
+      "divergencia": "The Hobbit calls him the youngest of the companions; by the Dwarves’ line of descent, Kíli is five years younger."
+    },
+    "kili": {
+      "texto": "Thorin’s nephew. He died beside his brother Fíli, defending their uncle."
+    },
+    "thorin-iii": {
+      "outros": ["Stonehelm"],
+      "texto": "He took the throne in wartime and, with Bard II, drove Sauron’s army from Erebor."
+    },
+    "gimli": {
+      "outros": ["Elf-friend"],
+      "texto": "The Dwarf of the Fellowship, devoted to Galadriel and a great friend of Legolas. It is said that he sailed West with him in the year 120 of the Fourth Age.",
+      "feitos": [
+        "With Aragorn and Legolas, hunted the Orcs who had taken Merry and Pippin.",
+        "Fought at Helm’s Deep and beat Legolas’s count by one Orc.",
+        "Walked the Paths of the Dead with Aragorn.",
+        "Founded a colony of Dwarves at Helm’s Deep."
+      ]
+    },
+    "durin-vii": {
+      "outros": ["the Last"],
+      "texto": "The last to bear the name of Durin."
+    },
+    "narvi": {
+      "texto": "A craftsman of Khazad-dûm and friend of Celebrimbor. He made the Doors of Durin, which open only at a word."
+    },
+    "nar": {
+      "texto": "Thrór’s only companion on the journey to Moria. He brought the Dwarves the news of his death."
+    },
+    "bofur": {
+      "texto": "Thorin’s companion and Bombur’s brother. His family came from Moria but was not of Durin’s line."
+    },
+    "bombur": {
+      "texto": "The fattest of Thorin’s companions. He fell into the enchanted stream in Mirkwood and slept for days."
+    },
+    "bifur": {
+      "texto": "Thorin’s companion and a cousin of Bofur and Bombur."
+    },
+    "floi": {
+      "texto": "Of Balin’s colony. Killed by an arrow on the way into Moria and buried near the Mirrormere."
+    },
+    "frar": {
+      "texto": "Of Balin’s colony. He died when the Orcs took the bridge of Moria."
+    },
+    "loni": {
+      "texto": "Of Balin’s colony. He died when the Orcs took the bridge of Moria."
+    },
+    "nali": {
+      "texto": "Of Balin’s colony. He died when the Orcs took the bridge of Moria."
+    },
+    "gamil-zirak": {
+      "outros": ["the Old"],
+      "texto": "Telchar’s master. Weapons of his making lay in King Thingol’s armouries."
+    },
+    "telchar": {
+      "texto": "The most famous smith of Nogrod.",
+      "feitos": [
+        "Forged Narsil, Elendil’s sword, remade for Aragorn as Andúril.",
+        "Made Angrist, the knife Beren used to cut a Silmaril from Morgoth’s crown.",
+        "Made the Dragon-helm, heirloom of the House of Hador, which Túrin wore."
+      ]
+    },
+    "azaghal": {
+      "texto": "He gave the Dragon-helm to Maedhros, who had saved his life.",
+      "feitos": [
+        "Held off Glaurung and saved Maedhros’s army from destruction.",
+        "Struck down, drove his knife into the dragon’s belly, and it fled wounded."
+      ]
+    },
+    "mim": {
+      "texto": "One of the last of his people, exiled and hunted by the Elves. He died in the ruins of Nargothrond, killed by Húrin.",
+      "feitos": [
+        "Sheltered Túrin and his outlaws in the hidden house on Amon Rûdh.",
+        "Led the Orcs to Amon Rûdh, betraying Túrin and his band."
+      ]
+    },
+    "ibun": {
+      "texto": "Mîm’s son. He was captured with him by the Orcs."
+    },
+    "khim": {
+      "texto": "Mîm’s son. He died from an arrow shot by Túrin’s outlaws, for which Túrin promised his father amends."
+    },
+    "iluvatar": {
+      "outros": ["Eru", "the One", "Father of All"],
+      "texto": "The One, maker of all. He made the Ainur from his thought and gave being to the world they sang.",
+      "feitos": [
+        "Set before the Ainur the theme of the Music from which the world came.",
+        "Gave life to the fathers of the Dwarves, whom Aulë had shaped.",
+        "Sank Númenor and put Aman beyond the reach of ships."
+      ]
+    },
+    "morgoth": {
+      "outros": ["Melkor", "Bauglir", "Belegurth", "the Enemy", "the Dark Lord"],
+      "texto": "Melkor, the mightiest of the Ainur, who wanted the world for himself. Fëanor gave him the name Morgoth.",
+      "feitos": [
+        "Brought discord into the Music of the Ainur.",
+        "Destroyed the Two Trees with the help of Ungoliant.",
+        "Killed Finwë and stole the Silmarils.",
+        "Crushed Elves and Men in the Battle of Unnumbered Tears.",
+        "Was defeated and thrust out of the world."
+      ]
+    },
+    "manwe": {
+      "outros": ["Súlimo", "the Elder King"],
+      "texto": "Lord of winds and birds, he rules Arda in the name of Ilúvatar. He governs from the height of Taniquetil, beside Varda.",
+      "feitos": [
+        "Freed Melkor after three ages in chains, for he could not understand evil.",
+        "Heard Eärendil’s plea and sent the host of Valinor against Morgoth.",
+        "Called the council that sent the Wizards to Middle-earth."
+      ]
+    },
+    "varda": {
+      "outros": ["Elbereth", "Elentári", "Tintallë", "Gilthoniel", "Lady of the Stars"],
+      "texto": "Lady of the Stars and the one most loved by the Elves, who call her Elbereth in their songs. Melkor feared her above all others.",
+      "feitos": [
+        "Kindled the stars under which the Elves awoke.",
+        "Hallowed the Silmarils against every unclean hand.",
+        "Set the courses of the Sun and the Moon."
+      ]
+    },
+    "ulmo": {
+      "outros": ["Lord of Waters", "King of the Sea"],
+      "texto": "Lord of all waters. He lives alone, seldom comes to council, and never forsook Elves and Men.",
+      "feitos": [
+        "Carried the Elves to Aman upon an island.",
+        "Showed Turgon the valley where he would build Gondolin.",
+        "Sent Tuor to warn Gondolin of its danger.",
+        "Saved Elwing from the sea and brought her to Eärendil."
+      ]
+    },
+    "aule": {
+      "outros": ["Mahal", "the Smith"],
+      "texto": "Smith of the Valar and master of every craft. The Noldor learned from him, and the Dwarves call him Mahal, the Maker.",
+      "feitos": [
+        "Shaped the seven fathers of the Dwarves, unwilling to wait for the Elves.",
+        "Forged the chain Angainor, which bound Melkor twice.",
+        "Made the vessels that carry the Sun and the Moon."
+      ]
+    },
+    "yavanna": {
+      "outros": ["Kementári", "Giver of Fruits"],
+      "texto": "Lady of all that grows, from moss to the tallest trees. She is the wife of Aulë.",
+      "feitos": [
+        "Sang the Two Trees of Valinor into being.",
+        "Asked for the shepherds of the trees, the Ents, to guard the woods.",
+        "Drew from the dead Trees the flower and fruit that became Moon and Sun."
+      ]
+    },
+    "vana": {
+      "outros": ["the Ever-young"],
+      "texto": "Wife of Oromë and younger sister of Yavanna. Flowers open and birds sing as she goes by."
+    },
+    "orome": {
+      "outros": ["Araw", "Béma", "Tauron", "Aldaron", "the Great Hunter"],
+      "texto": "Huntsman of the Valar, who chased the monsters of Melkor on his horse Nahar. The Men of the North call him Béma.",
+      "feitos": [
+        "Found the newly woken Elves beside Cuiviénen.",
+        "Led the Elves on their great march into the West."
+      ]
+    },
+    "nessa": {
+      "outros": ["the Dancer"],
+      "texto": "Sister of Oromë and wife of Tulkas. She outruns the deer that follow her and loves to dance."
+    },
+    "tulkas": {
+      "outros": ["Astaldo", "the Valiant"],
+      "texto": "The strongest of the Valar and the last to come into the world. He fights without weapons and laughs even in battle.",
+      "feitos": [
+        "Put Melkor to flight in the first war for the world.",
+        "Defeated Melkor in wrestling and bound him."
+      ]
+    },
+    "este": {
+      "outros": ["the Gentle"],
+      "texto": "Wife of Irmo. She heals wounds and weariness, and by day she sleeps on an island in the lake Lórellin."
+    },
+    "irmo": {
+      "outros": ["Lórien", "Master of Dreams"],
+      "texto": "Lord of dreams and visions. He is better known by the name of his gardens, Lórien."
+    },
+    "nienna": {
+      "outros": ["Lady of Pity"],
+      "texto": "Sister of Mandos and Irmo. She mourns the hurts of the world and teaches pity and hope; Gandalf learned from her."
+    },
+    "mandos": {
+      "outros": ["Námo", "Doomsman of the Valar"],
+      "texto": "His true name is Námo. He keeps the spirits of the dead and speaks the dooms of the Valar, forgetting nothing.",
+      "feitos": [
+        "Foretold to the rebel Noldor the doom that would follow them.",
+        "Was moved by Lúthien’s song, and Beren came back to life."
+      ]
+    },
+    "vaire": {
+      "outros": ["the Weaver"],
+      "texto": "Wife of Mandos. She weaves all that has ever happened into tapestries that line her husband’s halls."
+    },
+    "eonwe": {
+      "outros": ["Herald of Manwë"],
+      "texto": "Herald and banner-bearer of Manwë. In feats of arms no one in Arda surpasses him.",
+      "feitos": [
+        "Greeted Eärendil at the gates of Valinor.",
+        "Led the host of the West that brought Morgoth down.",
+        "Taught the Men who went to live in Númenor."
+      ]
+    },
+    "ilmare": {
+      "texto": "Handmaid of Varda, remembered among the greatest of the Maiar."
+    },
+    "osse": {
+      "outros": ["Gaerys"],
+      "texto": "Master of the coastal waves, fond of storms. He persuaded some of the Teleri to stay in the Falas and raised the isle of Númenor from the sea."
+    },
+    "uinen": {
+      "outros": ["Lady of the Seas"],
+      "texto": "Wife of Ossë and the only one who can calm him. The sailors of Númenor sought her protection."
+    },
+    "salmar": {
+      "texto": "He came into the world with Ulmo and made the great shell horns that Ulmo plays."
+    },
+    "arien": {
+      "texto": "A spirit of fire who looked after the gardens of Vána. The Valar chose her to guide the Sun."
+    },
+    "tilion": {
+      "texto": "A hunter of Oromë’s company who steers the Moon. He wanders from his course, drawn by the brightness of Arien."
+    },
+    "gandalf": {
+      "outros": ["Olórin", "Mithrandir", "Tharkûn", "Incánus", "the Grey", "the White", "Greyhame", "Stormcrow"],
+      "texto": "In Valinor he was Olórin, wisest of the Maiar. He walked Middle-earth for two thousand years without a home and kept Narya, the Ring of Fire.",
+      "feitos": [
+        "Set Bilbo and the Dwarves on the road to Erebor.",
+        "Found out that Bilbo’s ring was the One and guided the Company.",
+        "Defeated the Balrog of Moria, died, and was sent back.",
+        "Freed Théoden from Saruman’s influence.",
+        "Led the defence of Minas Tirith in the siege."
+      ]
+    },
+    "saruman": {
+      "outros": ["Curumo", "Curunír", "the White", "Sharkey"],
+      "texto": "Head of the Wizards and the most learned in ring-lore. By studying the Enemy so long, he came to want the One for himself.",
+      "feitos": [
+        "Held Gandalf captive on the top of Orthanc.",
+        "Raised the Uruk-hai of Isengard and sent them against Rohan.",
+        "Ruined the Shire and was killed there by Gríma."
+      ]
+    },
+    "radagast": {
+      "outros": ["Aiwendil", "the Brown"],
+      "texto": "A Wizard and friend of birds and beasts, sent at Yavanna’s wish. Unknowingly he drew Gandalf into Saruman’s trap."
+    },
+    "alatar": {
+      "outros": ["Blue Wizard"],
+      "texto": "One of the two Blue Wizards, chosen by Oromë. He went into the East with Saruman and never returned."
+    },
+    "pallando": {
+      "outros": ["Blue Wizard"],
+      "texto": "The other Blue Wizard, who went into the East with his friend Alatar. Nothing is known of his end."
+    },
+    "sauron": {
+      "outros": ["Gorthaur", "Annatar", "Artano", "Aulendil", "the Necromancer", "the Lord of the Rings", "the Dark Lord"],
+      "texto": "He was a Maia of Aulë before he served Morgoth. When his master fell, he tried to rule Middle-earth through the Rings of Power.",
+      "feitos": [
+        "Beat Finrod in a contest of song and lost to Huan and Lúthien.",
+        "Forged the One Ring in the fire of Mount Doom.",
+        "Led the last king of Númenor to attack Valinor.",
+        "Lost the Ring when Isildur cut it from his hand.",
+        "Was destroyed along with the Ring."
+      ]
+    },
+    "gothmog": {
+      "outros": ["Lord of Balrogs"],
+      "texto": "The greatest of the Balrogs, the spirits of fire who followed Morgoth, and captain of his armies.",
+      "feitos": [
+        "Gave Fëanor his death-wound.",
+        "Killed King Fingon and captured Húrin.",
+        "Died in Gondolin, in the same fight in which he killed Ecthelion."
+      ]
+    },
+    "balrog-moria": {
+      "nome": "Durin’s Bane",
+      "outros": ["Balrog of Moria"],
+      "texto": "A Balrog that escaped the fall of Morgoth and hid beneath the mountains. The books never give its name.",
+      "feitos": [
+        "Woken by the Dwarves in 1980, killed Durin VI and emptied Moria.",
+        "Fell into the abyss with Gandalf and was beaten on the mountain top."
+      ]
+    },
+    "barbarvore": {
+      "nome": "Treebeard",
+      "outros": ["Fangorn"],
+      "texto": "The oldest of the Ents and guardian of the forest that bears his name. He hurries only when he must.",
+      "feitos": [
+        "Took in Merry and Pippin in Fangorn.",
+        "Stirred the Ents to march and lay Isengard waste."
+      ]
+    },
+    "finglas": {
+      "outros": ["Leaflock"],
+      "texto": "One of the three oldest Ents. He grew so sleepy that he can hardly be told from a tree."
+    },
+    "fladrif": {
+      "outros": ["Skinbark"],
+      "texto": "One of the three oldest Ents. Wounded by Saruman’s Orcs, he went up to the high slopes and would not come down again."
+    },
+    "fimbrethil": {
+      "outros": ["Wandlimb"],
+      "texto": "Treebeard’s beloved. She vanished with all the Entwives when war burned their gardens, in what are now the Brown Lands."
+    },
+    "bregalad": {
+      "outros": ["Quickbeam"],
+      "texto": "A young Ent, hasty by the standards of his people. He lodged Merry and Pippin and nearly caught Saruman at Isengard."
+    },
+    "ossofaia": {
+      "nome": "Beechbone",
+      "texto": "A tall and handsome Ent, burned by Saruman’s fire in the attack on Isengard. His death enraged the others."
+    },
+    "azog": {
+      "texto": "Chief of the Orcs of Moria. His contempt for the Dwarves began a war of nine years.",
+      "feitos": [
+        "Killed King Thrór and branded his own name on the head.",
+        "Killed Náin before the gates of Moria.",
+        "Was killed by young Dáin, son of Náin."
+      ]
+    },
+    "bolg": {
+      "texto": "Son of Azog. He led Orcs and Wargs against Erebor in the Battle of Five Armies, where Beorn killed him."
+    },
+    "golfimbul": {
+      "texto": "Goblin king who invaded the Shire. Bandobras Took knocked off his head with a club, and so, they say, golf was born."
+    },
+    "grande-gobelim": {
+      "nome": "Great Goblin",
+      "texto": "He ruled the goblins beneath the pass of the Misty Mountains. He questioned Thorin and the Dwarves and was killed by Gandalf in the dark."
+    },
+    "ugluk": {
+      "texto": "Chief of the Uruk-hai who captured Merry and Pippin. Éomer killed him near Fangorn."
+    },
+    "lugdush": {
+      "texto": "One of Uglúk’s trusted fighters. He led the march and guarded the two hobbits."
+    },
+    "mauhur": {
+      "texto": "He waited with reinforcements at the edge of Fangorn. His attack on the Riders of Rohan was driven off."
+    },
+    "snaga-isengard": {
+      "texto": "A scout whom Uglúk blamed for not seeing the Riders of Rohan in time. “Snaga” means slave."
+    },
+    "grishnakh": {
+      "texto": "An envoy from Barad-dûr who knew about the Ring. He tried to slip away with Merry and Pippin and was killed by the Riders of Rohan."
+    },
+    "shagrat": {
+      "texto": "Captain of the Tower of Cirith Ungol. He fought Gorbag’s band over Frodo’s mithril coat and carried it to Barad-dûr."
+    },
+    "gorbag": {
+      "texto": "Captain of a troop from Minas Morgul. His quarrel with Shagrat over Frodo’s belongings emptied the tower and cleared the way for Sam."
+    },
+    "snaga-cirith-ungol": {
+      "texto": "An Orc of the tower who refused to obey Shagrat. He broke his neck falling through the trapdoor as he fled from Sam."
+    },
+    "ufthak": {
+      "texto": "Shagrat and his men found him alive in Shelob’s larder and left him there."
+    },
+    "bert": {
+      "texto": "One of the three trolls who caught the Dwarves in sacks. He argued with the others until sunrise and turned to stone."
+    },
+    "tom-trol": {
+      "texto": "One of the three trolls in the woods of Rhudaur. Gandalf mimicked their voices so that the quarrel would not end."
+    },
+    "william-trol": {
+      "outros": ["Bill"],
+      "texto": "The troll who caught Bilbo with a hand in his pocket. He felt sorry for him, but not in time to escape the sun."
+    },
+    "glaurung": {
+      "outros": ["the Golden", "Father of Dragons"],
+      "texto": "Morgoth’s first dragon, wingless, but with fire and a spellbinding gaze. He enjoyed deceiving as much as killing.",
+      "feitos": [
+        "Opened the Battle of Sudden Flame at the head of the armies.",
+        "Sacked Nargothrond and made it his lair.",
+        "Bewitched Nienor, who forgot who she was and married her brother."
+      ]
+    },
+    "ancalagon": {
+      "outros": ["the Black"],
+      "texto": "The greatest of the winged dragons. Eärendil struck him down, and his fall broke the towers of Thangorodrim."
+    },
+    "scatha": {
+      "outros": ["the Worm"],
+      "texto": "A dragon of the Grey Mountains, slain by Fram. The dispute over his hoard made enemies of the Éothéod and the Dwarves."
+    },
+    "smaug": {
+      "outros": ["the Golden", "the Magnificent"],
+      "texto": "The greatest dragon of his day. He slept for 171 years on the gold of Erebor, with a single weak spot on his breast.",
+      "feitos": [
+        "Took Erebor and destroyed Dale in 2770.",
+        "Set Lake-town on fire and was killed by Bard’s arrow."
+      ]
+    },
+    "ungoliant": {
+      "texto": "A being of unknown origin who took the shape of a spider and devoured light. It is said that in her hunger she devoured herself.",
+      "feitos": [
+        "Drained the Two Trees of Valinor.",
+        "Grew so great that she tried to devour Morgoth; the Balrogs saved him."
+      ]
+    },
+    "laracna": {
+      "nome": "Shelob",
+      "outros": ["the Great"],
+      "texto": "Last child of Ungoliant, settled in the pass of Cirith Ungol before Sauron. She stung Frodo, and Sam wounded her with Sting."
+    },
+    "draugluin": {
+      "texto": "Father of the werewolves of Angband. Huan gave him his death-wound on Sauron’s isle, and Beren wore his hide to enter Angband."
+    },
+    "carcharoth": {
+      "outros": ["Red Maw", "Anfauglir"],
+      "texto": "The greatest of wolves, of Draugluin’s breed, raised by Morgoth’s own hand to guard the gate and kill Huan.",
+      "feitos": [
+        "Bit off and swallowed Beren’s hand with the Silmaril.",
+        "Maddened by pain, broke into Doriath and gave Beren his death-wound.",
+        "Died fighting Huan, who did not survive either."
+      ]
+    },
+    "thuringwethil": {
+      "texto": "Messenger of Sauron, who flew to Angband in the form of a vampire. Lúthien used her skin as a disguise."
+    },
+    "thorondor": {
+      "texto": "The greatest bird that ever lived. He watched Morgoth for Manwë and guarded the hidden vale of Gondolin.",
+      "feitos": [
+        "Carried Fingon to Maedhros, chained on Thangorodrim.",
+        "Scarred Morgoth’s face and rescued Fingolfin’s body.",
+        "Bore Beren and Lúthien away from Angband.",
+        "Led the birds against the winged dragons."
+      ]
+    },
+    "gwaihir": {
+      "outros": ["the Windlord"],
+      "texto": "The swiftest of the Great Eagles, a descendant of Thorondor and a friend of Gandalf.",
+      "feitos": [
+        "Rescued Gandalf from the top of Orthanc.",
+        "Found Gandalf on the peak where he had beaten the Balrog.",
+        "Lifted Frodo and Sam from Mount Doom."
+      ]
+    },
+    "landroval": {
+      "texto": "Brother of Gwaihir. He flew with him to Mount Doom to save Frodo and Sam."
+    },
+    "meneldor": {
+      "texto": "A young and very swift eagle, the third to fly to Mount Doom."
+    },
+    "carc": {
+      "texto": "A wise raven who lived with his wife on Ravenhill in the days of King Thrór."
+    },
+    "roac": {
+      "texto": "Chief of the ravens of the Mountain, aged 153. He told the Dwarves that Smaug was dead and advised Thorin to share the gold."
+    },
+    "felarof": {
+      "outros": ["Mansbane", "Father of Horses"],
+      "texto": "He killed Léod, who tried to tame him. Eorl claimed his freedom in payment, and from him came the mearas, the horses of kings."
+    },
+    "scadufax": {
+      "nome": "Shadowfax",
+      "texto": "The greatest of the mearas, swift as the wind. He carried Gandalf without saddle or bridle and faced the Witch-king with him at the gate of Minas Tirith."
+    },
+    "pesperto": {
+      "nome": "Lightfoot"
+    },
+    "snawmana": {
+      "nome": "Snowmane",
+      "texto": "Théoden’s horse. Struck by a dart, he fell upon the king; he was buried on the battlefield beneath a stone."
+    },
+    "pe-de-fogo": {
+      "nome": "Firefoot",
+      "texto": "Éomer’s horse, who also carried Gimli on the way to Helm’s Deep."
+    },
+    "windfola": {
+      "texto": "The grey horse that bore Éowyn and Merry to Gondor. He threw them both in terror when the Witch-king came."
+    },
+    "hasufel": {
+      "texto": "He had been Gárulf’s. Éomer lent him to Aragorn for the search for Merry and Pippin."
+    },
+    "arod": {
+      "texto": "A light and fiery horse that Legolas rode without a saddle, with Gimli behind him."
+    },
+    "stybba": {
+      "texto": "The pony Théoden gave Merry to ride at his side."
+    },
+    "nahar": {
+      "texto": "Oromë’s white horse. He was the first to notice the Elves at Cuiviénen, when he stopped and neighed."
+    },
+    "rochallor": {
+      "texto": "Fingolfin’s horse, who bore him to the door of Angband for the duel with Morgoth."
+    },
+    "arroch": {
+      "texto": "Húrin’s horse. Morwen thought she heard him at night in her long wait for her husband."
+    },
+    "asfaloth": {
+      "texto": "Glorfindel’s white horse. He carried the wounded Frodo ahead of the Nine to the Ford of Bruinen."
+    },
+    "roheryn": {
+      "texto": "Aragorn’s horse, brought from the North by the Rangers. He followed his master through the Paths of the Dead."
+    },
+    "bill-ponei": {
+      "nome": "Bill the Pony",
+      "texto": "An ill-treated pony who became Sam’s friend. He fled at the gates of Moria and got back to Bri alone, where Sam found him again."
+    },
+    "passolargo-ponei": {
+      "nome": "Strider",
+      "texto": "The pony that brought Frodo from Minas Tirith and took him to the Grey Havens. He got the name Aragorn used in Bree."
+    },
+    "parrudinho": {
+      "nome": "Fatty Lumpkin",
+      "texto": "Tom Bombadil’s old, fat pony, a friend of Merry’s five ponies."
+    },
+    "orelha-alerta": {
+      "nome": "Sharp-ears",
+      "texto": "One of Merry’s five ponies. It was Tom Bombadil who gave him this name."
+    },
+    "focinhudo": {
+      "nome": "Wise-nose",
+      "texto": "One of Merry’s five ponies. It was Tom Bombadil who gave him this name."
+    },
+    "bronco": {
+      "nome": "Bumpkin",
+      "texto": "One of Merry’s five ponies. It was Tom Bombadil who gave him this name."
+    },
+    "rabinho": {
+      "nome": "Swish-tail",
+      "texto": "One of Merry’s five ponies. It was Tom Bombadil who gave him this name."
+    },
+    "meia-branca": {
+      "nome": "White-socks",
+      "texto": "One of Merry’s five ponies. It was Tom Bombadil who gave him this name."
+    },
+    "huan": {
+      "outros": ["the Hound of Valinor"],
+      "texto": "Oromë’s gift to Celegorm. He never slept and could speak only three times before he died.",
+      "feitos": [
+        "Left his master to help Lúthien.",
+        "Defeated Sauron in the shape of a wolf.",
+        "Killed Carcharoth and died of his bites."
+      ]
+    },
+    "garra": {
+      "nome": "Grip",
+      "texto": "One of Farmer Maggot’s three fierce dogs, which Frodo had feared since boyhood."
+    },
+    "presa": {
+      "nome": "Fang",
+      "texto": "One of Farmer Maggot’s three fierce dogs, which Frodo had feared since boyhood."
+    },
+    "lobo-magote": {
+      "nome": "Wolf",
+      "texto": "One of Farmer Maggot’s three fierce dogs, which Frodo had feared since boyhood."
+    },
+    "bombadil": {
+      "outros": ["Iarwain Ben-adar", "Orald", "Forn"],
+      "texto": "The merry master of the Old Forest, older than the rivers and the trees. The One Ring does not affect him.",
+      "feitos": [
+        "Freed Merry and Pippin from Old Man Willow.",
+        "Brought the hobbits out of the barrow and gave them Dúnedain blades."
+      ]
+    },
+    "fruta-d-ouro": {
+      "nome": "Goldberry",
+      "outros": ["River-woman’s daughter"],
+      "texto": "Wife of Tom Bombadil, who met her by the Withywindle. She welcomed the four hobbits to their house."
+    },
+    "velho-salgueiro": {
+      "nome": "Old Man Willow",
+      "outros": ["the Great Willow"],
+      "texto": "A rotten-hearted tree that ruled the Old Forest. He put the hobbits to sleep and trapped Merry and Pippin in his trunk."
+    },
+    "vigia-na-agua": {
+      "nome": "Watcher in the Water",
+      "texto": "A many-armed creature in the pool at the gate of Moria. It took the dwarf Óin, seized Frodo and shut the Company inside."
+    },
+    "bladorthin": {
+      "texto": "A king of old who ordered spears from the Dwarves of Erebor. He died before they were delivered, and they stayed in Smaug’s hoard."
+    },
+    "gothmog-morgul": {
+      "outros": ["Lieutenant of Morgul"],
+      "texto": "He took over the attack on Minas Tirith after the Witch-king’s death and threw the reserves into the battle."
+    },
+    "bob": {
+      "texto": "He looks after the stables of the Prancing Pony, where Bill came to live after fleeing from Moria."
+    },
+    "ciryatur": {
+      "texto": "Admiral of Tar-Minastir. He landed part of the army at the mouth of the Gwathló and caught Sauron from behind."
+    }
+  }
+}

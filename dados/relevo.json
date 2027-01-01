@@ -9,23 +9,23 @@
       "norte": -680,
       "sul": 1250
     },
-    "celula": 5,
-    "celulaSimples": 6,
+    "celula": 2.5,
+    "celulaSimples": 4.5,
     "blocos": [
-      {"id":"aman","arquivo":"dados/aman.json","camadas":["aman","tol-eressea","ilhas-encantadas","helcaraxe-oeste"],"eras":[0,1,2],"celula":7,"celulaSimples":9,"limites":{"oeste":-2400,"leste":-1100,"norte":-680,"sul":1250}},
+      {"id":"aman","arquivo":"dados/aman.json","camadas":["aman","tol-eressea","ilhas-encantadas","helcaraxe-oeste"],"eras":[0,1,2],"celula":3.5,"celulaSimples":7,"limites":{"oeste":-2400,"leste":-1100,"norte":-680,"sul":1250}},
       {
         "id": "leste",
         "arquivo": "dados/leste.json",
         "camadas": ["leste"],
         "eras": [0],
-        "celula": 6,
-        "celulaSimples": 9,
+        "celula": 3.5,
+        "celulaSimples": 7,
         "limites": {"oeste": 1400, "leste": 2000, "norte": -680, "sul": 1250}
       }
     ],
     "semente": 1937,
     "texturas": {
-      "terra": "texturas/pergaminho.png",
+      "terra": "texturas/terra.png",
       "mar": "texturas/mar.png"
     }
   },
@@ -162,7 +162,7 @@
         {"nome":"Ithilien","cor":"#86a050","forca":0.55,"pontos":[[723,530],[755,530],[775,737],[704,769]]},
         {"nome":"Terras Castanhas","cor":"#8a6a45","forca":0.55,"pontos":[[624,259],[767,259],[783,371],[672,387],[616,339]]},
         {"nome":"Pântanos Mortos","cor":"#6f7a52","forca":0.6,"pontos":[[656,435],[720,443],[728,514],[664,538],[632,498]]},
-        {"nome":"Mordor","cor":"#4d4340","forca":0.88,"eras":[1,2,3],"pontos":[[761,501],[879,525],[1102,514],[1248,495],[1229,626],[1038,657],[911,705],[783,721]]},
+        {"nome":"Mordor","cor":"#4d4340","forca":0.95,"eras":[1,2,3],"pontos":[[714,450],[856,488],[1124,471],[1299,441],[1276,644],[1047,692],[894,767],[741,791]]},
         {"nome":"Nurn","cor":"#77684c","forca":0.7,"pontos":[[783,721],[911,705],[1038,657],[1229,626],[1245,705],[1102,793],[911,820],[796,809]]},
         {"nome":"Harad","cor":"#cfa55e","forca":0.6,"pontos":[[560,992],[911,880],[1420,880],[1420,1294],[465,1294],[529,1151]]},
         {"nome":"Rhûn","cor":"#b99f5c","forca":0.4,"pontos":[[911,68],[1420,-59],[1420,466],[1038,451],[831,291]]},
@@ -253,7 +253,7 @@
         {"nome":"Ossiriand","cor":"#7ba052","forca":0.55,"pontos":[[-330,-85],[-260,-85],[-241,95],[-382,127],[-356,5]]},
         {"nome":"Ard-galen","cor":"#9fa066","forca":0.45,"pontos":[[-644,-501],[-241,-507],[-234,-283],[-439,-302],[-599,-309],[-644,-341]]},
         {"nome":"Hithlum","cor":"#93a07a","forca":0.4,"pontos":[[-830,-405],[-695,-405],[-657,-321],[-689,-270],[-798,-270]]},
-        {"nome":"Angband","cor":"#4a413f","forca":0.85,"eras":[1],"pontos":[[-702,-571],[-522,-571],[-529,-501],[-574,-475],[-650,-475],[-695,-501]]}
+        {"nome":"Angband","cor":"#4a413f","forca":0.95,"eras":[1],"pontos":[[-720,-588],[-504,-588],[-512,-497],[-566,-463],[-658,-463],[-712,-497]]}
       ]
     },
     {

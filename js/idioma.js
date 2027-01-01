@@ -4,25 +4,32 @@
 const GUARDADO = 'mapa-das-eras-idioma'; // a mesma chave é lida no começo do index.html
 
 // Escolhido no começo do index.html: "?lang=" no endereço, depois a última escolha, depois o navegador.
-let idioma = document.documentElement.lang;
+let idioma = globalThis.document?.documentElement.lang ?? 'pt-BR'; // sem página, nos testes
 let textos = {};
 
 /** Para ordenar nomes e passar textos a maiúsculas. */
 export const idiomaAtual = () => idioma;
 
-/** Baixa as traduções, se a página não estiver em português, e traduz o que já está no HTML. */
-export async function prepararIdioma(carregar) {
+/**
+ * Baixa as traduções, se a página não estiver em português, e traduz o que já está no HTML.
+ * `secoes` escolhe as partes do arquivo que valem para t(); sem elas, valem todas.
+ * Devolve o arquivo inteiro, ou null em português.
+ */
+export async function prepararIdioma(carregar, { arquivo = 'dados/ingles.json', secoes = null, titulo = 'Mapa 3D das Eras' } = {}) {
+  let ingles = null;
   if (idioma === 'en') {
     try {
-      textos = Object.assign({}, ...Object.values(await carregar('dados/ingles.json')));
+      ingles = await carregar(arquivo);
+      textos = Object.assign({}, ...(secoes ? secoes.map((secao) => ingles[secao]) : Object.values(ingles)));
     } catch (erro) {
       console.error(erro);
       idioma = document.documentElement.lang = 'pt-BR';
-      document.title = document.getElementById('titulo').textContent = 'Mapa 3D das Eras'; // o index.html já tinha traduzido
+      document.title = document.getElementById('titulo').textContent = titulo; // o index.html já tinha traduzido
     }
   }
   if (idioma === 'en') traduzirPagina();
   ligarTroca();
+  return ingles;
 }
 
 /** Traduz um texto. `{nome}` no texto dá lugar a `valores.nome`. */

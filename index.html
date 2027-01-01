@@ -40,7 +40,7 @@
     <meta property="og:image" content="https://damianrey.github.io/lotr-map/texturas/previa.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Mapa 3D da Terra-média em estilo de cartografia antiga" />
+    <meta property="og:image:alt" content="Mapa 3D da Terra-média em relevo, com montanhas nevadas, matas e mar" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" hreflang="pt" href="https://damianrey.github.io/lotr-map/?lang=pt" />
     <link rel="alternate" hreflang="en" href="https://damianrey.github.io/lotr-map/?lang=en" />
@@ -60,15 +60,21 @@
     <link rel="modulepreload" href="vendor/MapControls.js" />
     <link rel="modulepreload" href="vendor/OrbitControls.js" />
     <link rel="modulepreload" href="js/terreno.js" />
+    <link rel="modulepreload" href="js/aparencia.js" />
+    <link rel="modulepreload" href="js/efeitos.js" />
+    <link rel="modulepreload" href="js/materiais.js" />
+    <link rel="modulepreload" href="js/organico.js" />
     <link rel="modulepreload" href="js/camera.js" />
     <link rel="modulepreload" href="js/construcoes.js" />
     <link rel="modulepreload" href="js/figuras.js" />
     <link rel="modulepreload" href="js/animacoes.js" />
     <link rel="modulepreload" href="js/criaturas.js" />
+    <link rel="modulepreload" href="js/comum.js" />
     <link rel="modulepreload" href="js/idioma.js" />
     <link rel="modulepreload" href="js/interface.js" />
     <link rel="modulepreload" href="js/busca.js" />
     <link rel="modulepreload" href="js/linha.js" />
+    <link rel="modulepreload" href="js/personagens.js" />
     <link rel="modulepreload" href="js/rotas.js" />
     <link rel="modulepreload" href="js/som.js" />
     <link rel="modulepreload" href="js/viagens.js" />
@@ -87,6 +93,7 @@
       <div class="topo">
         <h1 class="titulo" id="titulo">Mapa 3D das Eras</h1>
         <a class="idioma" id="idioma" href="?lang=en" lang="en" hreflang="en" data-curto="EN"><span>English</span></a>
+        <a class="para-arvore" id="arvore" href="arvore.html" aria-label="Árvore genealógica dos personagens">Árvore</a>
       </div>
       <div class="escolhas">
         <fieldset class="eras" id="eras" hidden>
@@ -171,11 +178,11 @@
             <dt>Som</dt>
             <dd>Vento, mar e pássaros, conforme o lugar do mapa; fogo e tremores, nos eventos</dd>
             <dt>Sem internet</dt>
-            <dd>Depois da primeira visita, o mapa abre neste navegador mesmo sem conexão</dd>
+            <dd>Depois da primeira visita, o mapa e a árvore abrem neste navegador mesmo sem conexão</dd>
             <dt>Caminhos da Guerra</dt>
             <dd>Escolha um viajante no painel para acompanhar só ele. As datas são do calendário do Condado: todo mês tem 30 dias</dd>
             <dt>Escala</dt>
-            <dd>Cada trecho da moldura vale 100 milhas</dd>
+            <dd>A barra embaixo da rosa dos ventos vale 100 milhas</dd>
             <dt>Aman</dt>
             <dd>Posição aproximada, com o Grande Mar encurtado: Tolkien não deixou mapa detalhado</dd>
           </dl>
@@ -215,6 +222,10 @@
           <span class="tempo" id="evento-tempo"></span>
           <button type="button" id="evento-seguir" aria-pressed="true">Acompanhar</button>
         </div>
+        <details class="personagens" id="personagens">
+          <summary>Personagens</summary>
+          <ul id="evento-personagens"></ul>
+        </details>
         <div class="sequencia" id="sequencia" role="group" aria-label="Sequência de eventos" hidden>
           <button type="button" id="sequencia-anterior">Anterior</button>
           <span id="sequencia-rotulo"></span>
@@ -239,6 +250,10 @@
           <div class="ficha-eventos">
             <h3>Eventos</h3>
             <ul id="ficha-eventos"></ul>
+          </div>
+          <div class="ficha-eventos" hidden>
+            <h3>Personagens</h3>
+            <ul id="ficha-personagens"></ul>
           </div>
         </div>
       </section>
@@ -279,6 +294,7 @@
         document.title = document.getElementById('titulo').textContent = '3D Map of the Ages';
         document.getElementById('aviso').textContent = 'Drawing the map…';
         document.querySelector('#idioma span').textContent = 'Português';
+        document.getElementById('arvore').textContent = 'Tree';
       }
       // Módulos não carregam em file://, então o aviso precisa vir de um script comum.
       if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) {

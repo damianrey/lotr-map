@@ -9,7 +9,7 @@ const DISTANCIA_MINIMA = 7;
 const ALVO_NO_CHAO = [16, 48]; // entre estas distâncias, o alvo desce do relevo ao nível do mar
 const INCLINACAO_MINIMA = 0.02; // quase a pino
 const INCLINACAO_MAXIMA = 1.24;
-const MARGEM_MOLDURA = 9;
+const MARGEM = -1;
 const INCLINACAO_VISITA = 0.95;
 const DURACAO_TRANSICAO = 1100; // ms
 const LONGE = 1600; // fim do campo de visão, para um mapa de até 250 unidades de largura
@@ -99,11 +99,11 @@ export function criarCamera(elemento, terreno, movimentoReduzido) {
     else alguma.clearViewOffset();
   }
 
-  // Menor distância em que a moldura inteira cabe no espaço livre da tela, já centralizada.
+  // Menor distância em que o mapa inteiro cabe no espaço livre da tela, já centralizado.
   function poseMapaTodo() {
     const { centro } = mapa;
-    const x = mapa.meiaLargura + MARGEM_MOLDURA;
-    const z = mapa.meiaAltura + MARGEM_MOLDURA;
+    const x = mapa.meiaLargura + MARGEM;
+    const z = mapa.meiaAltura + MARGEM;
     const cantos = [[-x, -z], [x, -z], [-x, z], [x, z]].map(([a, b]) => [centro.x + a, centro.z + b]);
     const pose = {
       alvo: centro.clone(),
@@ -403,13 +403,13 @@ export function criarCamera(elemento, terreno, movimentoReduzido) {
       vistaInteira = true;
     },
 
-    /** Leva a câmera a um lugar, em milhas. Sem `distancia`, só desliza até ele, com o zoom e o ângulo atuais. */
-    visitar({ x, y, distancia }) {
+    /** Leva a câmera a um lugar, em milhas, olhando para o norte ou com o `giro` pedido, em graus. Sem `distancia`, só desliza até ele, com o zoom e o ângulo atuais. */
+    visitar({ x, y, distancia, giro = 0 }) {
       soltar();
       vistaInteira = false;
       irPara(
         distancia
-          ? poseDaVista({ x, y, distancia, inclinacao: INCLINACAO_VISITA, giro: 0 })
+          ? poseDaVista({ x, y, distancia, inclinacao: INCLINACAO_VISITA, giro: THREE.MathUtils.degToRad(giro) })
           : centrar({ ...lerPose(), alvo: terreno.paraCena(x, y) }),
       );
     },

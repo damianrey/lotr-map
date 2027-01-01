@@ -1,8 +1,7 @@
 // Linha do tempo: a lista de eventos de todas as eras e o modo de assistir em sequência.
 
+import { fecharComEsc, NOMES_DAS_ERAS } from './comum.js';
 import { t } from './idioma.js';
-import { fecharComEsc } from './interface.js';
-import { NOMES_DAS_ERAS } from './busca.js';
 
 const PAUSA = 4; // segundos entre o fim de um evento e o começo do seguinte
 

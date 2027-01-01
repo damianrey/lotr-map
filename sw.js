@@ -1,12 +1,16 @@
-// Guarda o site no navegador, para ele abrir sem internet depois da primeira visita.
+// Guarda o site no navegador, para o mapa e a árvore abrirem sem internet depois da primeira visita.
 // Com conexão, vale sempre a versão do servidor, e a cópia guardada é atualizada junto.
 
 const COPIA = 'mapa-das-eras-1';
-const PAGINA = './';
+const MAPA = './';
+const ARVORE = 'arvore.html';
+const ESPERA = 6000; // ms: primeiro, a página aberta baixa o que precisa
 
-// Tudo o que o mapa usa. Um arquivo novo só precisa entrar aqui para valer já na primeira visita.
+// Tudo o que as duas páginas usam. Um arquivo novo só precisa entrar aqui para valer já na primeira visita.
 const ARQUIVOS = [
-  PAGINA,
+  MAPA,
+  ARVORE,
+  'css/arvore.css',
   'css/estilo.css',
   'dados/aman.json',
   'dados/criaturas.json',
@@ -15,32 +19,46 @@ const ARQUIVOS = [
   'dados/ingles.json',
   'dados/leste.json',
   'dados/lugares.json',
+  'dados/personagens-ingles.json',
+  'dados/personagens.json',
   'dados/relevo.json',
   'js/animacoes.js',
+  'js/aparencia.js',
+  'js/efeitos.js',
+  'js/arvore.js',
   'js/busca.js',
   'js/camera.js',
+  'js/cartao.js',
+  'js/comum.js',
   'js/construcoes.js',
   'js/criaturas.js',
+  'js/destaque.js',
+  'js/disposicao.js',
   'js/figuras.js',
+  'js/grupos.js',
   'js/idioma.js',
   'js/interface.js',
   'js/linha.js',
+  'js/lista.js',
   'js/main.js',
+  'js/materiais.js',
+  'js/miniatura.js',
+  'js/organico.js',
+  'js/parentesco.js',
+  'js/personagens.js',
+  'js/quadro.js',
   'js/rotas.js',
   'js/som.js',
   'js/terreno.js',
   'js/viagens.js',
   'texturas/icone.svg',
   'texturas/mar.png',
-  'texturas/pergaminho.png',
+  'texturas/terra.png',
   'vendor/MapControls.js',
   'vendor/OrbitControls.js',
   'vendor/three.core.js',
   'vendor/three.module.js',
 ];
-
-// Só são baixados em algumas eras ou em inglês: a cópia deles é renovada a cada visita, para não ficar para trás das outras.
-const SOB_DEMANDA = ['dados/aman.json', 'dados/ingles.json', 'dados/leste.json'];
 
 self.addEventListener('install', (evento) => {
   self.skipWaiting();
@@ -66,6 +84,24 @@ async function guardar(chave, resposta) {
   }
 }
 
+const enderecoDe = (chave) => new URL(chave.url ?? chave, self.registration.scope).href;
+let pedidos = new Set(); // endereços pedidos desde que a última página foi aberta
+
+/** O que a página aberta não usou (outra era, o inglês, a outra página) é renovado depois, para a cópia não misturar versões. */
+async function renovarOResto() {
+  const desta = (pedidos = new Set());
+  await new Promise((pronto) => setTimeout(pronto, ESPERA));
+  for (const arquivo of ARQUIVOS) {
+    if (desta !== pedidos) return; // outra página foi aberta, e cuida disso
+    if (desta.has(enderecoDe(arquivo))) continue;
+    try {
+      await guardar(arquivo, await fetch(arquivo));
+    } catch {
+      return; // sem conexão, ficam as cópias que já existem
+    }
+  }
+}
+
 async function responder(evento, chave) {
   try {
     const resposta = await fetch(evento.request);
@@ -88,15 +124,11 @@ self.addEventListener('fetch', (evento) => {
   const { origin, pathname } = new URL(pedido.url);
   const raiz = new URL(self.registration.scope);
   if (pedido.method !== 'GET' || origin !== raiz.origin || !pathname.startsWith(raiz.pathname) || pedido.headers.has('range')) return;
-  // O endereço da página muda com a era e o evento, mas a página é uma só.
-  const ehPagina = pedido.mode === 'navigate' && [raiz.pathname, `${raiz.pathname}index.html`].includes(pathname);
-  evento.respondWith(responder(evento, ehPagina ? PAGINA : pedido));
-  if (!ehPagina) return;
-  for (const arquivo of SOB_DEMANDA) {
-    evento.waitUntil(
-      fetch(arquivo)
-        .then((resposta) => guardar(arquivo, resposta))
-        .catch(() => {}), // sem conexão, fica a cópia que já existe
-    );
-  }
+  // O endereço muda com a era, o evento ou a pessoa, mas cada página é uma só.
+  const PAGINAS = { '': MAPA, 'index.html': MAPA, [ARVORE]: ARVORE };
+  const pagina = pedido.mode === 'navigate' ? PAGINAS[pathname.slice(raiz.pathname.length)] : undefined;
+  if (pagina) evento.waitUntil(renovarOResto());
+  const chave = pagina ?? pedido;
+  pedidos.add(enderecoDe(chave));
+  evento.respondWith(responder(evento, chave));
 });

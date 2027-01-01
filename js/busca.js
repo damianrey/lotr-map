@@ -1,9 +1,10 @@
 // Busca de lugares e eventos, e a ficha de cada lugar.
 
+import { casar, elemento, ligarCaixaDeBusca, NOMES_DAS_ERAS, simples } from './comum.js';
 import { idiomaAtual, t } from './idioma.js';
-import { fecharComEsc, nomeNaEra } from './interface.js';
+import { nomeNaEra } from './interface.js';
 
-export const NOMES_DAS_ERAS = ['Anos das Árvores', 'Primeira Era', 'Segunda Era', 'Terceira Era'];
+export { NOMES_DAS_ERAS };
 
 // O que se lê na ficha. O campo "classe" de lugares.json tem preferência.
 const CLASSES = {
@@ -26,34 +27,11 @@ const MAXIMO = 30; // resultados na lista
 export const eraMaisProxima = (lugar, era) =>
   lugar.eras.reduce((melhor, e) => (Math.abs(e - era) < Math.abs(melhor - era) ? e : melhor));
 
-const elemento = (nome, texto) => {
-  const novo = document.createElement(nome);
-  if (texto) novo.textContent = texto;
-  return novo;
-};
-
 /* ---------- busca ---------- */
-
-// "Númenor", "numenor" e "NUMENOR" valem o mesmo; hífen e apóstrofo contam como espaço.
-const simples = (texto) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[-'’]/g, ' ').trim();
-
-// Quanto menor, melhor: começo do nome, começo de uma palavra, meio de uma palavra.
-function casar(nome, pedido) {
-  const onde = nome.indexOf(pedido);
-  if (onde < 0) return Infinity;
-  if (onde === 0) return 0;
-  return nome.includes(` ${pedido}`) ? 1 : 2;
-}
 
 /** `aoEscolher` recebe { lugar } ou { evento }. Devolve { mostrarEra }. */
 export function ligarBusca(lugares, eventos, aoEscolher) {
-  const menu = document.getElementById('busca');
-  const campo = document.getElementById('busca-campo');
-  const lista = document.getElementById('busca-lista');
-  const contagem = document.getElementById('busca-contagem');
   let era = 0;
-  let achados = [];
-  let atual = -1;
 
   const itens = [
     ...lugares.map((lugar) => ({
@@ -90,74 +68,16 @@ export function ligarBusca(lugares, eventos, aoEscolher) {
       .slice(0, MAXIMO);
   }
 
-  function marcar(qual) {
-    lista.children[atual]?.setAttribute('aria-selected', 'false');
-    atual = achados.length ? (qual + achados.length) % achados.length : -1;
-    const opcao = lista.children[atual];
-    if (!opcao) {
-      campo.removeAttribute('aria-activedescendant');
-      return;
-    }
-    opcao.setAttribute('aria-selected', 'true');
-    opcao.scrollIntoView({ block: 'nearest' });
-    campo.setAttribute('aria-activedescendant', opcao.id);
-  }
-
-  function listar() {
-    achados = procurar(campo.value);
-    lista.replaceChildren(
-      ...achados.map((achado, i) => {
-        const { lugar, titulo, outro } = achado;
-        const opcao = elemento('li');
-        opcao.id = `busca-${i}`;
-        opcao.setAttribute('role', 'option');
-        opcao.setAttribute('aria-selected', 'false');
-        const classe = lugar ? classeDe(lugar) : t('Evento');
-        opcao.append(outro ? `${titulo} (${outro})` : titulo, elemento('span', `${classe}, ${t(NOMES_DAS_ERAS[eraDe(achado)])}`));
-        opcao.addEventListener('click', () => escolher(achado));
-        return opcao;
-      }),
-    );
-    lista.parentElement.scrollTop = 0;
-    atual = -1;
-    campo.removeAttribute('aria-activedescendant');
-    if (campo.value.trim()) marcar(0); // Enter abre o primeiro
-    contagem.textContent = achados.length ? '' : t('Nenhum lugar ou evento com esse nome.');
-    contagem.hidden = achados.length > 0;
-  }
-
-  function escolher(achado) {
-    menu.open = false;
-    aoEscolher(achado);
-  }
-
-  campo.addEventListener('input', listar);
-  campo.addEventListener('keydown', (evento) => {
-    if (evento.key === 'ArrowDown' || evento.key === 'ArrowUp') {
-      evento.preventDefault();
-      if (atual < 0) marcar(evento.key === 'ArrowDown' ? 0 : -1);
-      else marcar(atual + (evento.key === 'ArrowDown' ? 1 : -1));
-    } else if (evento.key === 'Enter') {
-      evento.preventDefault();
-      if (achados[atual]) escolher(achados[atual]);
-    }
+  ligarCaixaDeBusca({
+    procurar,
+    descrever: (achado) => {
+      const { lugar, titulo, outro } = achado;
+      const classe = lugar ? classeDe(lugar) : t('Evento');
+      return { titulo: outro ? `${titulo} (${outro})` : titulo, nota: `${classe}, ${t(NOMES_DAS_ERAS[eraDe(achado)])}` };
+    },
+    aoEscolher,
+    vazio: 'Nenhum lugar ou evento com esse nome.',
   });
-  menu.addEventListener('toggle', () => {
-    if (!menu.open) return;
-    campo.value = '';
-    listar();
-    campo.focus({ preventScroll: true });
-  });
-  // Tocar em um resultado não tira o foco do campo antes do clique.
-  lista.addEventListener('mousedown', (evento) => evento.preventDefault());
-  document.addEventListener('pointerdown', (evento) => {
-    if (!menu.contains(evento.target)) menu.open = false;
-  });
-  menu.addEventListener('focusout', ({ relatedTarget }) => {
-    if (relatedTarget && !menu.contains(relatedTarget)) menu.open = false;
-  });
-  fecharComEsc(menu);
-  menu.hidden = false;
 
   return {
     mostrarEra(nova) {
@@ -175,16 +95,18 @@ function textoDaFicha(ficha, era) {
 }
 
 /**
- * Liga o painel que descreve um lugar. `fichas` é a promessa do conteúdo de fichas.json.
+ * Liga o painel que descreve um lugar. `fichas` é a promessa do conteúdo de fichas.json, e
+ * `mostrarPersonagens` vem de js/personagens.js.
  * Devolve { abrir, fechar, lugar }.
  */
-export function ligarFicha({ eventos, fichas, aoAbrirEvento, aoFechar }) {
+export function ligarFicha({ eventos, fichas, mostrarPersonagens, aoAbrirEvento, aoFechar }) {
   const painel = document.getElementById('ficha');
   const titulo = document.getElementById('ficha-titulo');
   const classe = document.getElementById('ficha-classe');
   const texto = document.getElementById('ficha-texto');
   const outras = document.getElementById('ficha-outras');
   const ligados = document.getElementById('ficha-eventos');
+  const personagens = document.getElementById('ficha-personagens');
   let aberto = null;
   let veioDe = null; // quem recebe o foco de volta
 
@@ -228,6 +150,8 @@ export function ligarFicha({ eventos, fichas, aoAbrirEvento, aoFechar }) {
         }),
       );
       ligados.parentElement.hidden = !citam.length;
+      personagens.parentElement.hidden = true;
+      mostrarPersonagens(personagens, { lugar: lugar.id, era });
       painel.hidden = false;
       painel.querySelector('.ficha-corpo').scrollTop = 0;
       const ficha = textoDaFicha((await fichas)[lugar.id], era);

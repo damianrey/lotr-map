@@ -2,12 +2,14 @@
 
 :root {
   color-scheme: light dark;
-  --fundo: #cbd6cf;
-  --papel: #f1e7c9;
-  --tinta: #2a2c3a;
-  --tinta-suave: #565768;
-  --destaque: #8e2433;
+  --fundo: #cdd6d8;
+  --papel: #f7f5ee;
+  --tinta: #24303a;
+  --tinta-suave: #56636c;
+  --destaque: #b0412a;
   --sombra: 0 1px 0 rgb(42 44 58 / 35%), 0 6px 18px rgb(42 44 58 / 18%);
+  /* Mantém o título legível sobre o mapa. */
+  --halo: 0 0 2px var(--fundo), 0 0 4px var(--fundo), 0 0 6px var(--fundo), 0 0 10px var(--fundo), 0 0 14px var(--fundo), 0 0 20px var(--fundo), 0 0 20px var(--fundo);
   --letra: 'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', serif;
   --margem: clamp(12px, 2.4vw, 28px);
   /* Afasta a interface do recorte da câmera, com o celular deitado. */
@@ -17,7 +19,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fundo: #131d24;
+    --fundo: #131d28;
     --papel: #26313a;
     --tinta: #e9dcb8;
     --tinta-suave: #b3ab93;
@@ -113,8 +115,7 @@ body {
   font-size: clamp(1.35rem, 1rem + 1.6vw, 2.1rem);
   font-weight: 400;
   line-height: 1.1;
-  /* Halo na cor do fundo: mantém o título legível sobre o mapa. */
-  text-shadow: 0 0 3px var(--fundo), 0 0 8px var(--fundo), 0 0 16px var(--fundo), 0 0 16px var(--fundo);
+  text-shadow: var(--halo);
 }
 
 .topo {
@@ -124,7 +125,18 @@ body {
   column-gap: 1rem;
 }
 
-.idioma {
+/* No mapa, o título fica sobre papel: o relevo embaixo dele muda de cor o tempo todo. */
+body:not(.pagina-arvore) .topo {
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--tinta);
+  border-radius: 3px;
+  background: var(--papel);
+  box-shadow: var(--sombra);
+  --halo: none;
+}
+
+.idioma,
+.para-arvore {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -132,10 +144,11 @@ body {
   color: inherit;
   pointer-events: auto;
   text-underline-offset: 0.2em;
-  text-shadow: 0 0 3px var(--fundo), 0 0 8px var(--fundo), 0 0 16px var(--fundo), 0 0 16px var(--fundo);
+  text-shadow: var(--halo);
 }
 
-.idioma:hover {
+.idioma:hover,
+.para-arvore:hover {
   color: var(--destaque);
 }
 
@@ -729,17 +742,65 @@ body {
   font-weight: 400;
 }
 
+.ficha-eventos[hidden] {
+  display: none;
+}
+
 .ficha-eventos ul {
   display: contents;
   list-style: none;
 }
 
-.ficha-eventos button {
+/* ---------- quem aparece no evento ---------- */
+
+.personagens {
+  border-top: 1px solid var(--tinta-suave);
+}
+
+.personagens summary {
+  width: max-content;
   min-height: 36px;
+  padding: 0.35rem 0.9rem 0.35rem 0;
+  font-size: 0.94rem;
+  cursor: pointer;
+}
+
+.personagens summary:hover {
+  color: var(--destaque);
+}
+
+.personagens ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  max-height: 24dvh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+:is(.ficha-eventos, .personagens) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: inherit;
+}
+
+:is(.ficha-eventos, .personagens) a:hover {
+  color: var(--destaque);
+}
+
+:is(.ficha-eventos, .personagens) li :is(a, button) {
+  font-size: 0.97rem;
   text-align: left;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+}
+
+.reprodutor :is(.ficha-eventos, .personagens) li button {
+  min-height: 36px;
 }
 
 .linha-do-tempo {
@@ -1053,6 +1114,10 @@ summary:focus-visible {
 /* ---------- telas pequenas ---------- */
 
 @media (max-width: 34rem) {
+  .topo:has(.para-arvore) {
+    column-gap: 0.8rem;
+  }
+
   .eras span,
   .controles button,
   .ajuda summary {
@@ -1157,6 +1222,17 @@ summary:focus-visible {
 }
 
 @media (max-width: 22rem) {
+  /* O idioma vira uma sigla, para a árvore caber ao lado do título. */
+  .topo:has(.para-arvore) .idioma span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .topo:has(.para-arvore) .idioma::after {
+    content: attr(data-curto);
+    content: attr(data-curto) / '';
+  }
+
   .escolhas {
     gap: 8px 5px;
   }
@@ -1184,6 +1260,12 @@ summary:focus-visible {
 
   .titulo {
     font-size: 1.2rem;
+  }
+
+  /* O idioma e a árvore ficam juntos embaixo do título. */
+  .topo:has(.para-arvore) {
+    column-gap: 0.8rem;
+    max-width: 11rem;
   }
 
   .escolhas {
@@ -1234,19 +1316,32 @@ summary:focus-visible {
   }
 
   .viajantes {
-    max-height: calc(100dvh - 13rem);
+    max-height: calc(100dvh - 15.9rem);
     overflow-y: auto;
   }
 
   #evento-texto {
-    min-height: 7em;
-    max-height: calc(100dvh - 12.5rem);
+    min-height: min(7em, 100dvh - 14.9rem);
+    max-height: calc(100dvh - 14.9rem);
     overflow-y: auto;
   }
 
   .reprodutor:has(.sequencia:not([hidden])) #evento-texto {
-    min-height: 4.2em;
-    max-height: calc(100dvh - 15.4rem);
+    min-height: min(4.2em, 100dvh - 17.8rem);
+    max-height: calc(100dvh - 17.8rem);
+  }
+
+  /* Sem altura para os dois, os nomes tomam o lugar do texto. */
+  .reprodutor:has(.personagens[open]) :is(#evento-texto, .viajantes) {
+    display: none;
+  }
+
+  .personagens ul {
+    max-height: calc(100dvh - 15.6rem);
+  }
+
+  .reprodutor:has(.sequencia:not([hidden])) .personagens ul {
+    max-height: calc(100dvh - 18.5rem);
   }
 
   #evento-seguir[aria-pressed='true']:not(:focus) {
@@ -1271,6 +1366,16 @@ summary:focus-visible {
   .titulo {
     position: absolute;
     clip-path: inset(50%);
+  }
+
+  .topo:has(.para-arvore) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .topo:has(.para-arvore) a {
+    min-height: 24px;
+    margin: 0;
   }
 }
 
@@ -1305,7 +1410,8 @@ summary:focus-visible {
     padding-inline: 0.4rem;
   }
 
-  .idioma {
+  .idioma,
+  .para-arvore {
     margin-block: 0;
   }
 
@@ -1322,6 +1428,12 @@ summary:focus-visible {
 
   :root {
     --alto-cabecalho: 8.5rem;
+  }
+
+  @media (max-width: 22rem) {
+    :root {
+      --alto-cabecalho: 11rem; /* o idioma e a árvore ocupam mais uma linha */
+    }
   }
 
   .titulo {

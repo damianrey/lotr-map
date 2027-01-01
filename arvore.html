@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      // Escolhe o idioma antes de a página aparecer, como no index.html; js/idioma.js faz o resto.
+      (function () {
+        var pedido = new URLSearchParams(location.search).get('lang');
+        var guardado = null;
+        try {
+          guardado = localStorage.getItem('mapa-das-eras-idioma');
+        } catch (erro) {} // armazenamento bloqueado: vale o idioma do navegador
+        var valido = /^(pt|en)$/;
+        var idioma = valido.test(pedido) ? pedido : valido.test(guardado) ? guardado : navigator.language || 'pt';
+        if (/^pt/i.test(idioma)) return;
+        document.documentElement.lang = 'en';
+        var textos = document.createElement('link');
+        textos.rel = 'preload';
+        textos.as = 'fetch';
+        textos.crossOrigin = '';
+        textos.href = 'dados/personagens-ingles.json';
+        document.head.append(textos);
+      })();
+    </script>
+    <title>Árvore das Eras</title>
+    <meta
+      name="description"
+      content="Árvore genealógica dos personagens de Tolkien, com quem são, seus feitos e os lugares deles no mapa. Projeto de fã, gratuito."
+    />
+    <meta name="theme-color" content="#cbd6cf" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131d24" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="texturas/icone.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/estilo.css" />
+    <link rel="stylesheet" href="css/arvore.css" />
+    <link rel="modulepreload" href="js/cartao.js" />
+    <link rel="modulepreload" href="js/comum.js" />
+    <link rel="modulepreload" href="js/destaque.js" />
+    <link rel="modulepreload" href="js/disposicao.js" />
+    <link rel="modulepreload" href="js/grupos.js" />
+    <link rel="modulepreload" href="js/idioma.js" />
+    <link rel="modulepreload" href="js/lista.js" />
+    <link rel="modulepreload" href="js/miniatura.js" />
+    <link rel="modulepreload" href="js/parentesco.js" />
+    <link rel="modulepreload" href="js/quadro.js" />
+    <link rel="preload" href="dados/personagens.json" as="fetch" crossorigin />
+    <script type="module" src="js/arvore.js"></script>
+  </head>
+  <body class="pagina-arvore">
+    <main class="mapa">
+      <canvas id="quadro" tabindex="0" role="application" aria-label="Árvore genealógica. Use a busca ou a lista para escolher um personagem." aria-describedby="escolhido"></canvas>
+      <p class="so-leitor" id="escolhido" role="status"></p>
+    </main>
+
+    <header class="cabecalho" id="cabecalho">
+      <div class="topo">
+        <h1 class="titulo" id="titulo">Árvore das Eras</h1>
+        <a class="idioma" id="idioma" href="?lang=en" lang="en" hreflang="en" data-curto="EN"><span>English</span></a>
+      </div>
+      <div class="escolhas">
+        <a class="ir-ao-mapa" id="mapa" href="./">Mapa</a>
+        <details class="eventos busca" id="busca" hidden>
+          <summary aria-label="Buscar personagem">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12 12l4 4M13 7.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" /></svg>
+            <span>Buscar</span>
+          </summary>
+          <div class="eventos-menu" id="busca-menu">
+            <input
+              type="search"
+              id="busca-campo"
+              role="combobox"
+              aria-label="Nome do personagem"
+              aria-expanded="true"
+              aria-controls="busca-lista"
+              aria-autocomplete="list"
+              placeholder="Nome do personagem"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="go"
+            />
+            <ul id="busca-lista" role="listbox" aria-label="Resultados"></ul>
+            <p id="busca-contagem" role="status" hidden></p>
+          </div>
+        </details>
+        <details class="eventos destacar" id="destacar" hidden>
+          <summary>Destacar <span id="destacar-total" hidden></span></summary>
+          <div class="eventos-menu">
+            <div class="grupo" role="group" aria-labelledby="destacar-povo-nome">
+              <h2 id="destacar-povo-nome">Povo</h2>
+              <div class="opcoes" id="destacar-povo"></div>
+            </div>
+            <div class="grupo" role="group" aria-labelledby="destacar-era-nome">
+              <h2 id="destacar-era-nome">Era em que viveu</h2>
+              <div class="opcoes" id="destacar-era"></div>
+            </div>
+            <div class="grupo">
+              <h2><label for="destacar-casa">Casa</label></h2>
+              <select id="destacar-casa"><option value="">Todas</option></select>
+              <div class="opcoes uma">
+                <button type="button" id="destacar-governantes" aria-pressed="false">Só governantes <span></span></button>
+              </div>
+            </div>
+            <div class="destacar-fim">
+              <p id="destacar-conta" role="status"></p>
+              <button type="button" id="destacar-limpar" hidden>Limpar</button>
+            </div>
+          </div>
+        </details>
+        <details class="eventos legenda" id="legenda" hidden>
+          <summary>Legenda</summary>
+          <div class="eventos-menu" tabindex="0" role="region" aria-label="Legenda">
+            <h2>Linhas</h2>
+            <ul>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="3" y="4" width="20" height="10" /><rect class="caixa" x="37" y="4" width="20" height="10" /><path d="M13 14v7h34v-7" /></svg><span>Casamento</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="20" y="1" width="20" height="10" /><rect class="caixa" x="3" y="19" width="20" height="10" /><rect class="caixa" x="37" y="19" width="20" height="10" /><path d="M30 11v4M13 19v-4h34v4" /></svg><span>Pais e filhos</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="10" width="13" height="10" /><rect class="caixa" x="45" y="10" width="13" height="10" /><path stroke-dasharray="5 3.5" d="M15 15h30" /></svg><span>Gerações sem nome nos livros</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="3" y="16" width="20" height="10" /><rect class="caixa" x="37" y="16" width="20" height="10" /><path d="M13 16V8h34v8" /></svg><span>Irmãos de pais desconhecidos</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="10" width="13" height="10" /><rect class="caixa" x="45" y="10" width="13" height="10" /><path stroke-dasharray="1.5 3" d="M15 15h30" /></svg><span>Parentesco incerto</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="10" width="13" height="10" /><rect class="caixa" x="45" y="10" width="13" height="10" /><path stroke-dasharray="8 3 2 3" d="M15 15h30" /></svg><span>Ilúvatar e os Ainur que ele criou</span></li>
+            </ul>
+            <h2>Marcas</h2>
+            <ul>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="3" width="56" height="24" /><path class="cheio" d="M23 21v-9l3.5 3.5L30 10l3.5 5.5L37 12v9z" /></svg><span>Governante</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="3" width="56" height="24" /><rect class="dentro" x="6" y="6.5" width="48" height="17" /></svg><span>Personagem de maior destaque</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="3" width="56" height="24" /><path d="M25.5 12.5h9M25.5 17.5h9M32.5 9l-5 12" /></svg><span>Os livros trazem outra versão; ela está no cartão</span></li>
+            </ul>
+            <h2>Cor da faixa</h2>
+            <ul>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="3" width="56" height="24" /><rect class="faixa" style="fill: var(--povo-elfo)" x="2" y="3" width="6" height="24" /></svg><span>Elfos</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="3" width="56" height="24" /><rect class="faixa" style="fill: var(--povo-meio-elfo)" x="2" y="3" width="6" height="24" /></svg><span>Meio-Elfos</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="3" width="56" height="24" /><rect class="faixa" style="fill: var(--povo-homem)" x="2" y="3" width="6" height="24" /></svg><span>Homens</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="3" width="56" height="24" /><rect class="faixa" style="fill: var(--povo-hobbit)" x="2" y="3" width="6" height="24" /></svg><span>Hobbits</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="3" width="56" height="24" /><rect class="faixa" style="fill: var(--povo-anao)" x="2" y="3" width="6" height="24" /></svg><span>Anãos</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="3" width="56" height="24" /><rect class="faixa" style="fill: var(--povo-ainu)" x="2" y="3" width="6" height="24" /></svg><span>Ainur</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="3" width="56" height="24" /><rect class="faixa" style="fill: var(--povo-ent)" x="2" y="3" width="6" height="24" /></svg><span>Ents</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="3" width="56" height="24" /><rect class="faixa" style="fill: var(--povo-orque)" x="2" y="3" width="6" height="24" /></svg><span>Orques e trols</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="3" width="56" height="24" /><rect class="faixa" style="fill: var(--povo-monstro)" x="2" y="3" width="6" height="24" /></svg><span>Dragões e monstros</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="3" width="56" height="24" /><rect class="faixa" style="fill: var(--povo-animal)" x="2" y="3" width="6" height="24" /></svg><span>Animais</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa" x="2" y="3" width="56" height="24" /><rect class="faixa" style="fill: var(--povo-outro)" x="2" y="3" width="6" height="24" /></svg><span>Outros seres</span></li>
+            </ul>
+            <h2>Ao escolher alguém</h2>
+            <ul>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="escolhida" x="2" y="3" width="56" height="24" /></svg><span>Pessoa escolhida</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa forte" x="3" y="4" width="54" height="22" /></svg><span>Antepassados e descendentes</span></li>
+              <li><svg viewBox="0 0 60 30" aria-hidden="true"><rect class="caixa suave" x="2.5" y="3.5" width="55" height="23" /></svg><span>Cônjuges e irmãos</span></li>
+            </ul>
+          </div>
+        </details>
+        <details class="eventos lista" id="lista" hidden>
+          <summary>Lista</summary>
+          <div class="eventos-menu">
+            <div class="lista-filtro">
+              <label for="lista-povo">Povo</label>
+              <select id="lista-povo"><option value="">Todos os povos</option></select>
+            </div>
+            <div id="lista-nomes"></div>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <section class="reprodutor ficha cartao" id="cartao" aria-labelledby="cartao-nome" hidden>
+      <header>
+        <h2 id="cartao-nome" tabindex="-1"></h2>
+        <button type="button" class="copiar" aria-label="Copiar link do personagem">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7.5 10.5l3-3M8 5.5l1.6-1.6a3.2 3.2 0 0 1 4.5 4.5L12.5 10M10 12.5l-1.6 1.6a3.2 3.2 0 0 1-4.5-4.5L5.5 8" /></svg>
+        </button>
+        <button type="button" id="cartao-fechar" aria-label="Fechar cartão">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" /></svg>
+        </button>
+      </header>
+      <div class="ficha-corpo" id="cartao-corpo"></div>
+    </section>
+
+    <canvas class="miniatura" id="miniatura" aria-hidden="true"></canvas>
+
+    <footer class="rodape" id="rodape">
+      <div class="controles" id="controles" role="group" aria-label="Zoom" hidden>
+        <button type="button" data-acao="afastar" aria-label="Afastar">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12" /></svg>
+        </button>
+        <button type="button" data-acao="aproximar" aria-label="Aproximar">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M9 3v12" /></svg>
+        </button>
+        <button type="button" data-acao="inteira">Árvore inteira</button>
+      </div>
+      <details class="ajuda" id="ajuda">
+        <summary>Ajuda</summary>
+        <div class="ajuda-texto">
+          <dl>
+            <dt>Mover</dt>
+            <dd><span class="com-mouse">Arraste ou use as setas</span><span class="com-toque">Arraste com um dedo</span></dd>
+            <dt>Zoom</dt>
+            <dd><span class="com-mouse">Role ou use + e −</span><span class="com-toque">Faça pinça</span></dd>
+            <dt>Escolher</dt>
+            <dd>Clique em um nome para acender antepassados, descendentes, cônjuges e irmãos</dd>
+          </dl>
+          <p>Projeto de fã, sem vínculo com o Tolkien Estate, a Middle-earth Enterprises ou o LotrProject.</p>
+        </div>
+      </details>
+    </footer>
+
+    <p class="aviso" id="aviso" role="status">Montando a árvore…</p>
+
+    <noscript>
+      <style>
+        #aviso {
+          display: none;
+        }
+      </style>
+      <p class="aviso">
+        Esta árvore precisa de JavaScript. Ative-o no navegador e recarregue a página.
+        <span lang="en">This tree needs JavaScript. Turn it on in your browser and reload the page.</span>
+      </p>
+    </noscript>
+    <script>
+      // Estes textos aparecem antes de os módulos e as traduções chegarem.
+      var emIngles = document.documentElement.lang === 'en';
+      if (emIngles) {
+        document.title = document.getElementById('titulo').textContent = 'Tree of the Ages';
+        document.getElementById('aviso').textContent = 'Building the tree…';
+        document.querySelector('#idioma span').textContent = 'Português';
+      }
+      // Módulos não carregam em file://, então o aviso precisa vir de um script comum.
+      if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) {
+        document.getElementById('aviso').textContent = emIngles
+          ? 'This browser is too old for the tree. Use a recent version of Chrome, Edge, Firefox or Safari.'
+          : 'Este navegador é antigo demais para a árvore. Use uma versão recente de Chrome, Edge, Firefox ou Safari.';
+      }
+      if (location.protocol === 'file:') {
+        document.getElementById('aviso').textContent = emIngles
+          ? 'Open the tree through a local server: run "python -m http.server" in this folder and go to http://localhost:8000/arvore.html.'
+          : 'Abra a árvore por um servidor local: rode "python -m http.server" nesta pasta e acesse http://localhost:8000/arvore.html.';
+      }
+    </script>
+  </body>
+</html>

@@ -1,11 +1,12 @@
 # Guia de edição
 
-Como mudar o que aparece no mapa: lugares, eventos, criaturas, relevo e traduções. Quase tudo se faz só nos arquivos de `dados/`. A apresentação do projeto está no [README](../README.md).
+Como mudar o que aparece no mapa: lugares, eventos, criaturas, personagens, relevo e traduções. Quase tudo se faz só nos arquivos de `dados/`. A apresentação do projeto está no [README](../README.md).
 
 - [Arquivos](#arquivos)
 - [Eventos](#eventos), com [viagens dia a dia](#viagens-dia-a-dia)
 - [Lugares](#lugares), com [fichas](#fichas) e [construções](#construções)
 - [Criaturas](#criaturas)
+- [Personagens](#personagens)
 - [Inglês](#inglês)
 - [Relevo](#relevo) e [blocos do mapa](#blocos-do-mapa)
 - [Arquivos novos e uso sem internet](#arquivos-novos-e-uso-sem-internet)
@@ -17,8 +18,12 @@ Um item com erro fica fora do mapa, sem derrubar o resto, e o console do navegad
 | Caminho | Conteúdo |
 | --- | --- |
 | `js/main.js` | Carga e laço de desenho |
-| `js/terreno.js` | Relevo, mar, rios e florestas |
-| `js/construcoes.js` | Maquetes dos lugares |
+| `js/terreno.js` | Formas do mapa: relevo, mar, rios e florestas |
+| `js/aparencia.js` | Aparência do solo, da água e das matas: cores, grotas, ondas e névoa |
+| `js/efeitos.js` | Fogo, clarões, fumaça e poeira dos eventos |
+| `js/construcoes.js` | Maquetes dos lugares e cor das luzes de cada um à noite (`LUMES`) |
+| `js/materiais.js` | Pedra, telha, madeira, folhagem, pelo e escama das construções e criaturas, e as luzes da noite |
+| `js/organico.js` | Funde as partes do corpo das criaturas em uma peça só |
 | `js/camera.js` | Câmera, por mouse, toque e teclado |
 | `js/animacoes.js` | Eventos e tipos de etapa |
 | `js/criaturas.js` | Modelos e movimento das criaturas |
@@ -30,8 +35,16 @@ Um item com erro fica fora do mapa, sem derrubar o resto, e o console do navegad
 | `js/viagens.js` | Calendário e viajantes dia a dia |
 | `js/som.js` | Som ambiente |
 | `js/idioma.js` | Escolha do idioma e tradução |
+| `js/personagens.js` | Personagens nas fichas e nos eventos |
+| `arvore.html`, `js/arvore.js` | Página da árvore genealógica |
+| `js/parentesco.js` | Leitura dos personagens e linhagens |
+| `js/disposicao.js` | Posição das caixas e linhas da árvore |
+| `js/quadro.js`, `js/miniatura.js` | Desenho da árvore, zoom e miniatura |
+| `js/cartao.js`, `js/destaque.js`, `js/lista.js`, `js/grupos.js` | Cartão, painel Destacar e lista |
+| `js/comum.js` | O que as duas páginas usam |
+| `testes/` | Testes automáticos |
 | `sw.js` | Cópia do site para uso sem internet |
-| `dados/` | Lugares, fichas, eventos, criaturas, relevo e textos em inglês, em JSON |
+| `dados/` | Lugares, fichas, eventos, criaturas, personagens, relevo e textos em inglês, em JSON |
 | `vendor/` | Three.js 0.188.0 |
 
 ## Eventos
@@ -124,7 +137,7 @@ Cada lugar é um item de `dados/lugares.json`:
 - `importancia`: 1 aparece sempre, 2 e 3 só com o mapa mais perto.
 - `x` e `y`: milhas, como no relevo.
 - `eras`: eras em que o lugar aparece (`0` são os Anos das Árvores).
-- Opcionais: `nomes` (nome diferente em cada era), `ruinas` (eras em que a marca fica vazada), `lado` (posição preferida do nome: `direita`, `esquerda`, `acima` ou `abaixo`), `construcao` e `aproximado`.
+- Opcionais: `nomes` (nome diferente em cada era), `ruinas` (eras em que a marca fica vazada), `lado` (posição preferida do nome: `direita`, `esquerda`, `acima` ou `abaixo`), `vista` (graus que a câmera gira ao visitar o lugar; sem ela, olha para o norte), `construcao` e `aproximado`.
 - Para a busca e a ficha, também opcionais: `classe` (o que o lugar é, como `"Vulcão"`; sem ela, vale o `tipo`) e `busca` (lista de outros nomes pelos quais ele é encontrado).
 
 Quando dois nomes não cabem juntos, fica o mais importante.
@@ -154,6 +167,7 @@ O campo `construcao` põe uma maquete no lugar. Pode ser só o nome do modelo ou
 - `giro`: graus, no sentido horário. Com 0, a frente fica para o sul.
 - `desvio`: milhas para leste e para o sul, a partir de `x` e `y`.
 - `planicie` (raio, em milhas) e `nivel` (altura) ajustam o terreno aplainado em volta.
+- As serras ao sul de uma construção são rebaixadas, para nenhum pico a encobrir. `"encoberto": true` as mantém inteiras.
 - `aumento` limita quanto a maquete cresce quando vista de longe (padrão 1,6; use 1 para não crescer).
 
 Um lugar em `ruinas` cujo modelo não tem versão em ruínas usa `ruina` sozinho. As maquetes são desenhadas em código, sem arquivos externos, e ficam bem maiores que a escala do mapa. Elas interpretam as descrições dos livros; onde o texto não detalha, a inspiração são ilustrações conhecidas e os filmes.
@@ -173,6 +187,24 @@ Cada criatura é um item de `dados/criaturas.json`:
 - `someEm`: ids dos eventos em que ela sai de cena, por participar deles ou não existir na época. Use `"todos"` para que saia em qualquer evento.
 
 As criaturas são bem maiores que a escala do mapa. Uma criatura com erro fica de fora, e o console diz o que corrigir.
+
+## Personagens
+
+Cada pessoa da árvore é um item de `personagens`, em `dados/personagens.json`. A posição na tela é calculada sozinha:
+
+```json
+{ "id": "exemplo", "nome": "Exemplo", "genero": "f", "povo": ["elfo"], "casa": "finwe", "eras": [1], "nivel": 2, "pais": ["finwe", "indis"], "texto": "Quem é, em até 200 letras.", "lugares": ["gondolin"], "livros": ["silmarillion"], "fontes": { "pais": "silmarillion" } }
+```
+
+- `povo`: `elfo`, `meio-elfo`, `homem`, `hobbit`, `anao`, `ainu`, `ent`, `orque`, `monstro`, `animal` ou `outro`. `especie` troca a palavra mostrada no cartão, como `"Dragão"`.
+- `casa`: o `id` de um item de `casas`, no começo do arquivo. É o título que aparece sobre o grupo.
+- `nivel`: 1 é só o nome, 2 tem `texto`, e 3 tem também `feitos`, de 2 a 5, com até 90 letras cada: `{ "texto": "…", "evento": "queda-de-gondolin" }`.
+- Parentes, sempre em listas de `id`: `pais`, `conjuges`, `criadoPor`, `parentes` e `irmaos` (só quando os pais são desconhecidos). Basta escrever de um lado: filhos e irmãos saem de `pais`.
+- `geracoes`: há gerações sem nome entre a pessoa e `pais`; use o número delas ou `true`, se não se sabe. `incerto`: o livro não explica o parentesco. `criacao`: só para os Ainur.
+- Opcionais: `outros` (outros nomes), `busca` (nomes que só a busca conhece), `governante` (título), `nascimento` e `morte` (`"T.E. 2931"`, `"c. S.E. 1600"`), `eventos` e `divergencia` (o que diz outra versão).
+- `livros` e `fontes`: `silmarillion`, `senhor-dos-aneis`, `hobbit` ou `contos`. Todo vínculo precisa de fonte.
+
+O inglês fica em `dados/personagens-ingles.json`, com o `id` como chave. Um vínculo com erro fica de fora, e o console diz qual. Com o [Node](https://nodejs.org/) 22, `node --test testes/*.test.js` confere os dados e o desenho; ao acrescentar alguém, inclua o `id` na lista de `testes/dados-personagens.test.js`.
 
 ## Inglês
 
@@ -200,7 +232,9 @@ Tudo é desenhado a partir de `dados/relevo.json`, em milhas contadas da Vila-do
 
 `passos` abre passagens nas serras, para tropas e rotas não escalarem os cumes: `pontos` é a linha da passagem. São opcionais `largura` (milhas de cada lado; o normal é 13) e `fundo` (parte da altura da serra que sobra no meio; o normal é 0.3).
 
-As texturas `texturas/pergaminho.png` e `texturas/mar.png` são originais e podem ser trocadas por qualquer imagem que se repita sem emendas.
+Nas `regioes`, a `cor` diz também o clima. Tons de areia ressecam o chão, os quase pretos o cobrem de cinzas e escurecem as pedras, os quase brancos trazem neve, e os vermelhos dão pedra vermelha.
+
+As texturas `texturas/terra.png` (grão do chão) e `texturas/mar.png` são originais e podem ser trocadas por qualquer imagem que se repita sem emendas.
 
 ## Blocos do mapa
 
@@ -208,7 +242,7 @@ O mapa principal está em `dados/relevo.json`. Aman (`dados/aman.json`) e as ter
 
 - `arquivo`: JSON com as `camadas` do bloco, no mesmo formato de `relevo.json`.
 - `camadas`: ids dessas camadas, para os eventos poderem citá-las antes de o arquivo ser baixado.
-- `eras`: eras em que ele aparece. A moldura e a câmera se ajustam sozinhas.
+- `eras`: eras em que ele aparece. A névoa das bordas e a câmera se ajustam sozinhas.
 - `limites`: em milhas, encostado no mapa principal e com o mesmo `norte` e `sul`.
 - `celula` e `celulaSimples`: tamanho dos triângulos no computador e em telas de toque; quanto maior, mais leve.
 
@@ -231,4 +265,4 @@ Outros lugares são conhecidos só pelos textos ou por mapas pouco detalhados, e
 
 ## Arquivos novos e uso sem internet
 
-Com conexão, vale sempre a versão publicada: não é preciso mudar nada em `sw.js` ao editar um arquivo. Ao criar ou apagar um arquivo usado pelo mapa, atualize a lista `ARQUIVOS`, no começo de `sw.js`. Se um arquivo da lista não existir, nada é guardado para quem visita pela primeira vez.
+Com conexão, vale sempre a versão publicada: não é preciso mudar nada em `sw.js` ao editar um arquivo. Ao criar ou apagar um arquivo usado pelo mapa ou pela árvore, atualize a lista `ARQUIVOS`, no começo de `sw.js`. Se um arquivo da lista não existir, nada é guardado para quem visita pela primeira vez.

@@ -8,6 +8,8 @@ import { bola, FIGURAS_MARCHA, FIGURAS_VOO, haste } from './figuras.js';
 import { criarCaminho, criarLinha, criarMarca, MARCAS, naTela, pisar, pixelEm, tracarVoo } from './rotas.js';
 import { ERAS, MILHAS_POR_UNIDADE } from './terreno.js';
 import { conferirViagens, criarViagens } from './viagens.js';
+import { criarClaroes, criarFumaca, criarLabaredas } from './efeitos.js';
+import { criarMaterialDePele } from './materiais.js';
 
 const { clamp: limitar, lerp: misturar } = THREE.MathUtils;
 const suave = (t) => t * t * (3 - 2 * t);
@@ -75,9 +77,17 @@ const MADEIRA = '#5b3a20';
 const CONTORNO = '#f4e8c6';
 
 function figuraSoldado({ corpo }) {
+  const sombrio = corpo === POVOS.sombra.corpo;
+  const ferro = sombrio ? '#4b4650' : '#b9bdc2';
+  const perfil = [[3, 0], [2.5, 2.4], [1.9, 4.8], [2.3, 6.8], [1.6, 8], [0, 8.4]].map((p) => new THREE.Vector2(...p));
   return juntar([
-    [new THREE.ConeGeometry(2.9, 8.5, 9).translate(0, 4.25, 0), corpo],
-    [new THREE.IcosahedronGeometry(1.9, 1).translate(0, 9, 0), corpo === POVOS.sombra.corpo ? '#6d5a52' : PELE],
+    [new THREE.LatheGeometry(perfil, 9), corpo],
+    [new THREE.IcosahedronGeometry(1.7, 1).translate(0, 9.3, 0), sombrio ? '#6d5a52' : PELE],
+    // Elmo, escudo no braço esquerdo e lança no direito.
+    [new THREE.SphereGeometry(1.95, 9, 4, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 1.25, 1).translate(0, 9.5, 0), ferro],
+    [new THREE.CylinderGeometry(1.9, 1.9, 0.4, 9).rotateX(Math.PI / 2).translate(-1.7, 5.4, 2.3), ferro],
+    haste([2.7, 0.6, 0.8], [2.7, 14.4, 1.2], 0.22, 0.22, MADEIRA, 4),
+    [new THREE.ConeGeometry(0.55, 1.8, 4).translate(2.7, 15.2, 1.2), ferro],
   ]);
 }
 
@@ -272,7 +282,7 @@ function criarTropa(etapa, { terreno, id, movimentoReduzido }, formacao, desenha
   const geometria = desenharFigura(povo);
   const corpo = new THREE.InstancedMesh(
     geometria,
-    new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }),
+    criarMaterialDePele('pano'),
     total,
   );
   const contorno = new THREE.InstancedMesh(geometria, materialDeContorno(), total);
@@ -424,7 +434,7 @@ function criarMarcha(etapa, { terreno, id, movimentoReduzido }) {
   const modelo = FIGURAS_MARCHA[etapa.figura];
   const { corpo, brasas, partes = [], gomos } = modelo.criar();
   const porte = PORTES[(etapa.tamanho ?? 1) - 1];
-  const tinta = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
+  const tinta = criarMaterialDePele(modelo.pele ?? 'pelo');
   const tintaContorno = materialDeContorno(0.7 / porte);
   const figura = new THREE.Group();
   const peca = (geometria) => {
@@ -533,7 +543,7 @@ function criarVoo(etapa, { terreno, id, movimentoReduzido }) {
     const antes = Math.min(Math.floor(i), Math.max(0, teto.length - 2));
     return misturar(teto[antes], teto[antes + 1] ?? teto[antes], i - antes);
   };
-  const tinta = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide });
+  const tinta = criarMaterialDePele(modelo.pele, { doisLados: true });
   const tintaSombra = new THREE.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: 0.28, depthWrite: false });
   const corpo = modelo.corpo();
   const asaDireita = modelo.asa?.();
@@ -618,22 +628,7 @@ function criarVoo(etapa, { terreno, id, movimentoReduzido }) {
 
 /* ---------- fogo: chamas que se espalham por uma área ou ao longo de um caminho ---------- */
 
-function geometriaChama() {
-  const perfil = [[0, 0], [3.6, 3], [2.8, 7], [0, 16]].map((p) => new THREE.Vector2(...p));
-  const chama = new THREE.LatheGeometry(perfil, 6).toNonIndexed();
-  const altura = chama.attributes.position;
-  const tons = ['#ffe28c', '#f59a22', '#b92a16'].map((c) => new THREE.Color(c));
-  const cor = new THREE.Color();
-  const cores = [];
-  for (let i = 0; i < altura.count; i++) {
-    const h = altura.getY(i) / 16;
-    if (h < 0.4) cor.lerpColors(tons[0], tons[1], h / 0.4);
-    else cor.lerpColors(tons[1], tons[2], (h - 0.4) / 0.6);
-    cores.push(cor.r, cor.g, cor.b);
-  }
-  chama.setAttribute('color', new THREE.Float32BufferAttribute(cores, 3));
-  return chama;
-}
+const fracao = (n) => n - Math.floor(n);
 
 function criarFogo(etapa, { terreno, construcoes, movimentoReduzido }) {
   const emLinha = Boolean(etapa.pontos);
@@ -659,14 +654,15 @@ function criarFogo(etapa, { terreno, construcoes, movimentoReduzido }) {
     }
     return { lugar, acende: parte * 0.88, tamanho: 0.7 + acaso(i, 6) * 0.65, fase: acaso(i, 7) * 6.28 };
   });
-  const objeto = new THREE.InstancedMesh(geometriaChama(), new THREE.MeshBasicMaterial({ vertexColors: true }), total);
-  objeto.frustumCulled = false;
+  const labaredas = criarLabaredas(total);
+  const claroes = criarClaroes(total);
+  const SALTO = total > 40 ? 5 : 2; // em incêndio grande, menos chamas soltam fumaça: ela pesa no celular
+  const fumaca = criarFumaca(Math.ceil(total / SALTO) * 3, ['#4d4641', '#5f5750', '#3d3733']);
+  const objeto = new THREE.Group();
+  objeto.add(claroes.objeto, labaredas.objeto, fumaca.objeto);
+  const ar = new THREE.Vector3();
 
   const estado = { progresso: 0, presenca: 0, tempo: 0 };
-  const matriz = new THREE.Matrix4();
-  const escala = new THREE.Vector3();
-  const PE = new THREE.Quaternion();
-
   return {
     objeto,
     vista: emLinha ? caminho.vista : () => ({ x: etapa.x, y: etapa.y, distancia: limitar(raio * 5 + 25, 35, 160) }),
@@ -684,13 +680,22 @@ function criarFogo(etapa, { terreno, construcoes, movimentoReduzido }) {
       const tempo = movimentoReduzido.matches ? 0 : estado.tempo;
       const pixel = pixelEm(camera, chamas[Math.floor(total / 2)].lugar, altura);
       chamas.forEach(({ lugar, acende, tamanho, fase }, i) => {
-        const acesa = limitar((progresso - acende) / 0.12, 0, 1) * presenca * tamanho * pixel;
-        const tremor = Math.sin(tempo * 9 + fase) * 0.16 + Math.sin(tempo * 14.3 + fase * 2) * 0.09;
-        escala.set(acesa * (1 - tremor * 0.4), acesa * (1 + tremor), acesa * (1 - tremor * 0.4));
+        const acesa = limitar((progresso - acende) / 0.12, 0, 1) * presenca;
+        const medida = acesa * tamanho * pixel;
+        const tremor = Math.sin(tempo * 7 + fase) * 0.1 + Math.sin(tempo * 11.3 + fase * 2) * 0.06;
         lugar.y = Math.max(caminho.soloEm(lugar), construcoes.telhadoEm(lugar)); // arde sobre os telhados
-        objeto.setMatrixAt(i, matriz.compose(lugar, PE, escala));
+        labaredas.por(i, lugar, medida * 9, medida * 27 * (1 + tremor), tempo + fase * 10, acesa);
+        ar.copy(lugar).y += medida * 5;
+        claroes.por(i, ar, medida * 30, medida * 30, acesa * (0.16 + tremor * 0.2), 0);
+        if (i % SALTO) return;
+        for (let k = 0; k < 3; k++) {
+          const u = fracao(tempo / 5 + k / 3 + fase);
+          ar.copy(lugar).y += medida * (12 + u * 44);
+          ar.x += medida * u * u * 26; // o vento leva a fumaça para leste
+          fumaca.por((i / SALTO) * 3 + k, ar, medida * (6 + u * 15), acesa * 0.34 * Math.min(1, u * 5) * (1 - u), (1 - u) ** 6 * 0.5);
+        }
       });
-      objeto.instanceMatrix.needsUpdate = true;
+      for (const parte of [labaredas, claroes, fumaca]) parte.enviar();
     },
   };
 }
@@ -758,37 +763,31 @@ function criarSombra(etapa, { terreno, movimentoReduzido }) {
 /* ---------- erupção: brasas e fumaça que saem de um cume ---------- */
 
 const BRASAS = 46;
-const NUVENS = 18;
+const NUVENS = 44;
 
 function criarErupcao(etapa, { terreno, movimentoReduzido }) {
   const caminho = criarCaminho([[etapa.x, etapa.y]], terreno);
   const forca = etapa.forca ?? 1;
   const poeira = etapa.brasas === false; // desmoronamento: só a nuvem, cor de terra
   const brasas = new THREE.InstancedMesh(
-    new THREE.TetrahedronGeometry(0.3),
+    new THREE.TetrahedronGeometry(0.2),
     new THREE.MeshBasicMaterial({ color: '#ffffff' }),
     BRASAS,
   );
-  const nuvens = new THREE.InstancedMesh(
-    new THREE.IcosahedronGeometry(1, 1),
-    new THREE.MeshLambertMaterial({ color: '#ffffff', flatShading: true }),
-    NUVENS,
-  );
+  const nuvens = criarFumaca(NUVENS, poeira ? ['#a3927a', '#8b7a64', '#bcab90'] : ['#4a4144', '#5d5253', '#38302f']);
+  const clarao = criarClaroes(1);
   const cor = new THREE.Color();
   for (let i = 0; i < BRASAS; i++) brasas.setColorAt(i, cor.set(['#ffd45e', '#ff9124', '#e8431a'][i % 3]));
-  for (let i = 0; i < NUVENS; i++) nuvens.setColorAt(i, cor.set((poeira ? ['#a3927a', '#8b7a64', '#bcab90'] : ['#4a4144', '#5d5253', '#38302f'])[i % 3]));
   const objeto = new THREE.Group();
-  objeto.add(brasas, nuvens);
-  brasas.visible = !poeira;
+  objeto.add(clarao.objeto, brasas, nuvens.objeto);
+  brasas.visible = clarao.objeto.visible = !poeira;
   brasas.frustumCulled = false;
-  nuvens.frustumCulled = false;
 
   const matriz = new THREE.Matrix4();
   const lugar = new THREE.Vector3();
   const escala = new THREE.Vector3();
   const giro = new THREE.Quaternion();
   const EIXO = new THREE.Vector3(0.6, 0.8, 0).normalize();
-  const fracao = (n) => n - Math.floor(n);
 
   return {
     objeto,
@@ -816,16 +815,17 @@ function criarErupcao(etapa, { terreno, movimentoReduzido }) {
       for (let i = 0; i < NUVENS; i++) {
         const u = fracao(tempo / 6 + i / NUVENS);
         lugar.set(
-          x + (acaso(i, 13) - 0.5) * 1.6 + u * u * 4,
-          boca + 0.4 + u * 9 * Math.min(1, vigor),
-          z + (acaso(i, 14) - 0.5) * 1.6 - u * u * 1.5,
+          x + (acaso(i, 13) - 0.5) * (0.9 + u * 2.4) + u * u * 4,
+          boca + 0.2 + u * 9 * Math.min(1, vigor),
+          z + (acaso(i, 14) - 0.5) * (0.9 + u * 2.4) - u * u * 1.5,
         );
-        giro.setFromAxisAngle(EIXO, i + u);
-        // Cresce ao subir e se desfaz no alto.
-        nuvens.setMatrixAt(i, matriz.compose(lugar, giro, escala.setScalar(vigor * (0.4 + u * 1.5) * Math.min(1, (1 - u) * 4))));
+        // Cresce ao subir e se desfaz no alto. Junto da cratera, a lava a ilumina por baixo.
+        nuvens.por(i, lugar, vigor * (0.7 + u * 2), 0.62 * Math.min(1, u * 9, (1 - u) * 2.4) * Math.min(1, presenca), poeira ? 0 : (1 - u) ** 7);
       }
       brasas.instanceMatrix.needsUpdate = true;
-      nuvens.instanceMatrix.needsUpdate = true;
+      nuvens.enviar();
+      clarao.por(0, lugar.set(x, boca + 0.8, z), vigor * 5.5, vigor * 5.5, 0.9 * Math.min(1, vigor) * (1 + Math.sin(tempo * 3.1) * 0.12), 0);
+      clarao.enviar();
     },
   };
 }
@@ -838,8 +838,8 @@ function criarOnda(etapa, { terreno, movimentoReduzido }) {
   const altura = etapa.altura ?? 5;
   // Perfil da crista: [para a frente, para cima, cor].
   const perfil = [
-    [-7, 0, '#4f8f92'], [-4, 0.28, '#478a8f'], [-1.6, 0.72, '#3a7a84'], [0, 0.97, '#e9f3ee'],
-    [1.1, 1, '#ffffff'], [1.7, 0.84, '#e3f0ea'], [1.1, 0.6, '#2d6674'], [0.8, 0.3, '#28596a'], [1.5, 0, '#dcebe4'],
+    [-7, 0, '#174a5e'], [-4, 0.28, '#1c5a6c'], [-1.6, 0.72, '#2c7580'], [0, 0.97, '#cfe3e0'],
+    [1.1, 1, '#f4faf8'], [1.7, 0.84, '#d3e6e2'], [1.1, 0.6, '#2a7480'], [0.8, 0.3, '#184c60'], [1.5, 0, '#c4dad8'],
   ];
   const SEGMENTOS = 44;
   const colunas = SEGMENTOS + 1;
@@ -862,9 +862,11 @@ function criarOnda(etapa, { terreno, movimentoReduzido }) {
   geometria.setIndex(indices);
   const objeto = new THREE.Mesh(
     geometria,
-    new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide }),
+    new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }),
   );
   objeto.frustumCulled = false;
+  const borrifo = criarFumaca(colunas * 2, ['#e8f2f2', '#d6e6e8']);
+  objeto.add(borrifo.objeto);
   const centro = new THREE.Vector3();
   const direcao = new THREE.Vector3();
   const ponto = new THREE.Vector3();
@@ -897,8 +899,17 @@ function criarOnda(etapa, { terreno, movimentoReduzido }) {
           ponto.y = misturar(caminho.soloEm(ponto), topo, y) + y * alta - 0.05;
           ponto.toArray(vertices, (i * perfil.length + j) * 3);
         });
+        // Borrifo que o vento arranca da crista.
+        for (let k = 0; k < 2; k++) {
+          const u = fracao(tempo * 0.7 + acaso(i, 20 + k));
+          pousar(v * meia, recuo + 0.8 - u * 1.6);
+          ponto.y = topo + alta * (1 + u * 0.16);
+          borrifo.por(i * 2 + k, ponto, (0.35 + u * 0.7) * ponta * Math.min(1, altura / 4), 0.5 * ponta * crista * (1 - u));
+        }
       }
       posicao.needsUpdate = true;
+      geometria.computeVertexNormals();
+      borrifo.enviar();
     },
   };
 }

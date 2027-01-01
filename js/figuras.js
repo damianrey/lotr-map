@@ -3,6 +3,11 @@
 
 import * as THREE from 'three';
 import { juntar } from './construcoes.js';
+import { fundirFormas } from './organico.js';
+
+// No celular, as peças redondas têm menos lados.
+const SIMPLES = Boolean(globalThis.matchMedia?.('(pointer: coarse)').matches);
+const lisa = (lados) => (SIMPLES || lados < 5 ? lados : Math.round(lados * 1.9));
 
 /* ---------- peças ---------- */
 
@@ -19,25 +24,46 @@ function asa(pontos, cor, ossos = []) {
 export function haste(de, ate, raioDe, raioAte, cor, lados = 7) {
   const [a, b] = [new THREE.Vector3(...de), new THREE.Vector3(...ate)];
   const eixo = b.clone().sub(a);
-  const geometria = new THREE.CylinderGeometry(raioAte, raioDe, eixo.length(), lados);
+  const geometria = new THREE.CylinderGeometry(raioAte, raioDe, eixo.length(), lisa(lados));
   geometria.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), eixo.normalize()));
+  geometria.userData.forma = { tipo: 'haste', de, ate, raioDe, raioAte, cor };
   return [geometria.translate(...a.add(b).multiplyScalar(0.5).toArray()), cor];
 }
 
 // Corpo torneado ao longo de z, por pares [raio, z] da cauda ao focinho.
 const torneado = (perfil, cor, lados = 9) =>
-  [new THREE.LatheGeometry(perfil.map((p) => new THREE.Vector2(...p)), lados).rotateX(Math.PI / 2), cor];
+  [new THREE.LatheGeometry(perfil.map((p) => new THREE.Vector2(...p)), lisa(lados)).rotateX(Math.PI / 2), cor];
 
 const cone = (raio, altura, lados, [x, y, z], cor, giro = 0) =>
   [new THREE.ConeGeometry(raio, altura, lados).rotateX(giro).translate(x, y, z), cor];
 
-export const bola = (raio, [x, y, z], [l, h, p], cor, detalhe = 2) => [new THREE.IcosahedronGeometry(raio, detalhe).scale(l, h, p).translate(x, y, z), cor];
+export const bola = (raio, [x, y, z], [l, h, p], cor, detalhe = 2) => {
+  const geometria = new THREE.IcosahedronGeometry(raio, SIMPLES || !detalhe ? detalhe : detalhe + 2);
+  geometria.userData.forma = { tipo: 'bola', centro: [x, y, z], raios: [raio * l, raio * h, raio * p], cor };
+  return [geometria.scale(l, h, p).translate(x, y, z), cor];
+};
+
+const FINA = 0.5; // raio abaixo do qual uma peça (olho, chifre, ponta) fica como está
+const MACIO = 1.5;
+const grossura = ({ tipo, raios, raioDe, raioAte }) => (tipo === 'bola' ? Math.min(...raios) : Math.max(raioDe, raioAte));
+
+/** Como `juntar`, mas as bolas e hastes grossas viram um corpo só, sem emendas. */
+export function fundir(pecas) {
+  const ehCorpo = ([geometria]) => geometria.userData.forma && grossura(geometria.userData.forma) > FINA;
+  const corpo = pecas.filter(ehCorpo);
+  if (corpo.length < 2) return juntar(pecas);
+  const formas = corpo.map(([geometria]) => geometria.userData.forma);
+  const menor = Math.min(...formas.map(grossura));
+  const maior = Math.max(...formas.map(grossura));
+  const casa = Math.min(0.85, Math.max(0.36, menor * 0.42, maior * 0.095)) * (SIMPLES ? 1.5 : 1); // malha do tamanho do bicho
+  return juntar([[fundirFormas(formas, Math.min(MACIO, menor * 1.5), casa), '#ffffff'], ...pecas.filter((peca) => !ehCorpo(peca))]);
+}
 
 // Parte que gira em torno de um ponto: { geometria, pivo, eixo, fase, amplitude }.
-export const perna = (x, y, z, fase, amplitude, pecas) => ({ geometria: juntar(pecas), pivo: [x, y, z], eixo: 'x', fase, amplitude });
+export const perna = (x, y, z, fase, amplitude, pecas) => ({ geometria: fundir(pecas), pivo: [x, y, z], eixo: 'x', fase, amplitude });
 
 // Parte que se mexe mesmo com a criatura parada: cabeça, cauda, tentáculos.
-export const viva = (pivo, eixo, amplitude, fase, pecas) => ({ geometria: juntar(pecas), pivo, eixo, amplitude, fase, viva: true });
+export const viva = (pivo, eixo, amplitude, fase, pecas) => ({ geometria: fundir(pecas), pivo, eixo, amplitude, fase, viva: true });
 
 export const deLobo = ({ pelo, sombra, crina, olho, feroz = false }) => ({
   raio: 13,
@@ -55,7 +81,7 @@ export const deLobo = ({ pelo, sombra, crina, olho, feroz = false }) => ({
     const presas = [-1, 1].flatMap((lado) => [0, 1].map((i) => [
       new THREE.ConeGeometry(0.28, feroz ? 1.5 : 0.8, 4).rotateX(Math.PI).translate(lado * 0.9, -1.5, 5.2 - i * 1.7), '#efe5cb']));
     return {
-      corpo: juntar([
+      corpo: fundir([
         bola(4, [0, 10.6, 3.6], [0.85, 1.02, 1.2], pelo),
         bola(3, [0, 10, -4], [0.82, 0.98, 1.6], pelo),
         haste([0, 11.4, 5], [0, 14, 9.6], 3.1, 2.2, crina, 9),
@@ -92,6 +118,7 @@ export const deLobo = ({ pelo, sombra, crina, olho, feroz = false }) => ({
 
 export const FIGURAS_VOO = {
   dragao: {
+    pele: 'escama',
     raio: 26,
     bater: 5,
     corpo: () => juntar([
@@ -113,6 +140,7 @@ export const FIGURAS_VOO = {
     ),
   },
   nazgul: {
+    pele: 'couro',
     raio: 21,
     bater: 5.5,
     corpo: () => juntar([
@@ -133,6 +161,7 @@ export const FIGURAS_VOO = {
     ),
   },
   aguia: {
+    pele: 'pena',
     raio: 17,
     bater: 4,
     corpo: () => juntar([
@@ -151,6 +180,7 @@ export const FIGURAS_VOO = {
     ),
   },
   barco: {
+    pele: 'pano',
     raio: 17,
     bater: 0,
     corpo: () => juntar([
@@ -212,7 +242,7 @@ export const FIGURAS_MARCHA = {
       };
       const olhos = [[1, 0.2, 1], [2.1, 1, 0.75], [0.8, 1.7, 0.7], [2.6, 2.4, 0.5]];
       return {
-        corpo: juntar([
+        corpo: fundir([
           bola(9.4, [0, 12.6, -12], [1, 0.95, 1.22], corpo, 3),
           bola(5.4, [0, 9, 3], [1, 0.82, 1.2], pelo),
           haste([0, 9.6, -1], [0, 10.4, -5], 2.6, 2.2, corpo, 9),
@@ -233,6 +263,7 @@ export const FIGURAS_MARCHA = {
 
   // Na forma de senhor sombrio, com a lança negra. A coroa de ferro só viria depois, em Angband.
   melkor: {
+    pele: 'pano',
     raio: 13,
     cadencia: 5,
     salto: 0.8,
@@ -268,7 +299,7 @@ export const FIGURAS_MARCHA = {
       const [manto, veste, pele, ouro, trompa] = ['#2f6136', '#6a4a26', '#e8c79b', '#d9a531', '#f4e6bf'];
       return {
         corpo: juntar([
-          ...pecas,
+          [fundir(pecas), '#ffffff'], // só o cavalo é fundido: as roupas e a trompa têm bordas nítidas
           [new THREE.BoxGeometry(5.4, 0.6, 5.4).translate(0, 12.2, -0.4), ouro],
           ...[-1, 1].flatMap((lado) => [
             haste([lado * 1.4, 12.8, 0], [lado * 3.2, 9, 2], 1.1, 0.85, veste),
@@ -309,7 +340,7 @@ export const FIGURAS_MARCHA = {
         bola(1.9, [0, -7.1, 0.9], [1, 0.5, 1.4], sombra, 1),
       ]);
       return {
-        corpo: juntar([
+        corpo: fundir([
           bola(5.4, [0, 11, -4], [0.95, 0.95, 1.2], pelo),
           bola(5.2, [0, 12.2, 3], [0.95, 1, 1.1], pelo),
           haste([0, 12.6, 6], [0, 12.4, 10], 3.9, 2.9, sombra, 9),
@@ -333,6 +364,7 @@ export const FIGURAS_MARCHA = {
 
   // Dragão sem asas: gomos que seguem um ao outro e serpenteiam.
   glaurung: {
+    pele: 'escama',
     raio: 28,
     perfil: 0.2,
     cadencia: 2.4,
@@ -344,15 +376,22 @@ export const FIGURAS_MARCHA = {
         haste([lado * (r + 3.2), r * 0.9, 1], [lado * (r + 3.6), 0, 2.6], 1.1, 1.5, bronze),
       ]);
       const gomo = (r, extras = []) => juntar([
-        [new THREE.SphereGeometry(r, 12, 8).scale(1, 0.8, 5 / r).translate(0, r * 0.75, 0), ouro],
+        [new THREE.SphereGeometry(r, lisa(12), lisa(8)).scale(1, 0.8, Math.min(6.2, r * 2) / r).translate(0, r * 0.75, 0), ouro],
         [new THREE.ConeGeometry(r * 0.34, r * 0.95, 4).translate(0, r * 1.75, 0), bronze],
         ...extras,
       ]);
-      const cabeca = juntar([
-        [new THREE.BoxGeometry(5, 3.2, 6).translate(0, 5, 0), ouro],
-        [new THREE.BoxGeometry(3.6, 1.8, 6).translate(0, 5.2, 5.4), ouro],
-        [new THREE.BoxGeometry(3.2, 0.9, 5.4).rotateX(0.22).translate(0, 3, 4.8), ventre],
-        [new THREE.BoxGeometry(5.2, 0.8, 1).translate(0, 6.2, 2.4), '#f2e36b'],
+      const cabeca = fundir([
+        bola(3, [0, 5, -0.4], [0.95, 0.8, 1.35], ouro),
+        haste([0, 5.2, 0.8], [0, 4.9, 7.6], 2.3, 1.25, ouro, 9),
+        bola(1.4, [0, 4.9, 7.7], [1.05, 0.8, 0.9], ouro, 1),
+        haste([0, 3.5, 0.6], [0, 2.5, 7.4], 1.7, 0.75, ventre, 8),
+        // Sobrolho pesado, olhos sem pálpebras, narinas e presas.
+        ...[-1, 1].flatMap((lado) => [
+          haste([lado * 0.9, 7, 2.9], [lado * 2.2, 6.9, -0.6], 0.5, 0.75, bronze),
+          bola(0.6, [lado * 2.2, 6.3, 2.5], [0.8, 0.8, 1.2], '#f2e36b', 1),
+          bola(0.3, [lado * 0.6, 5.7, 8.5], [1, 0.7, 1], '#3a2410', 1),
+          ...[2.6, 4.6, 6.6].map((z) => [new THREE.ConeGeometry(0.28, 1.3, 5).rotateX(Math.PI).translate(lado * (2.35 - z * 0.13), 3.75, z), '#f3ead0']),
+        ]),
         haste([-1.8, 6.4, -1], [-2.8, 9.4, -5], 0.8, 0.15, bronze),
         haste([1.8, 6.4, -1], [2.8, 9.4, -5], 0.8, 0.15, bronze),
       ]);

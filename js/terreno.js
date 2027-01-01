@@ -1,4 +1,5 @@
-// Terreno: transforma dados/relevo.json em relevo low-poly, mar, rios e florestas.
+// Terreno: transforma dados/relevo.json em montanhas, mar, rios e florestas.
+// As formas saem daqui; as cores e os detalhes, de js/aparencia.js.
 //
 // Coordenadas dos dados: milhas a partir da Vila dos Hobbits (x = leste, y = sul).
 // Coordenadas da cena:   1 unidade = 10 milhas, com o centro do bloco principal na origem.
@@ -7,12 +8,22 @@
 // têm arquivo próprio e só são carregados quando uma era deles é escolhida.
 
 import * as THREE from 'three';
+import {
+  ABA,
+  corDaArvore,
+  criarMaterialDaAgua,
+  criarMaterialDaMata,
+  criarMaterialDoSolo,
+  criarRuido,
+  geometriaDaArvore,
+  INCLINACAO_MAXIMA,
+} from './aparencia.js';
 import { t } from './idioma.js';
 
 export const MILHAS_POR_UNIDADE = 10;
 export const ERAS = [0, 1, 2, 3]; // 0 = Anos das Árvores
 
-const ALCANCE_COSTA = 90; // milhas em que a distância até a costa é calculada
+const ALCANCE_COSTA = 50; // milhas em que a distância até a costa é calculada; mais longe, o mar tem uma cor só
 const DECLIVE = 0.06; // altura ganha (ou perdida) por milha a partir da costa
 const LARGURA_PASSO = 13; // milhas, de cada lado da linha de um passo entre montanhas
 const FUNDO_PASSO = 0.3; // parte da altura da serra que sobra no meio dele
@@ -112,22 +123,20 @@ class Grade {
   }
 
   // Chama fn(indice, distancia) para cada ponto a até `alcance` milhas do segmento.
-  // `posicoes` permite usar os vértices deslocados em vez dos pontos regulares.
-  pertoDoSegmento([ax, ay], [bx, by], alcance, fn, posicoes) {
+  pertoDoSegmento([ax, ay], [bx, by], alcance, fn) {
     const { oeste, norte } = this.limites;
-    const folga = alcance + (posicoes ? Math.max(this.dx, this.dy) : 0);
-    const c0 = limitar(Math.floor((Math.min(ax, bx) - folga - oeste) / this.dx), 0, this.colunas - 1);
-    const c1 = limitar(Math.ceil((Math.max(ax, bx) + folga - oeste) / this.dx), 0, this.colunas - 1);
-    const l0 = limitar(Math.floor((Math.min(ay, by) - folga - norte) / this.dy), 0, this.linhas - 1);
-    const l1 = limitar(Math.ceil((Math.max(ay, by) + folga - norte) / this.dy), 0, this.linhas - 1);
+    const c0 = limitar(Math.floor((Math.min(ax, bx) - alcance - oeste) / this.dx), 0, this.colunas - 1);
+    const c1 = limitar(Math.ceil((Math.max(ax, bx) + alcance - oeste) / this.dx), 0, this.colunas - 1);
+    const l0 = limitar(Math.floor((Math.min(ay, by) - alcance - norte) / this.dy), 0, this.linhas - 1);
+    const l1 = limitar(Math.ceil((Math.max(ay, by) + alcance - norte) / this.dy), 0, this.linhas - 1);
     const vx = bx - ax;
     const vy = by - ay;
     const quadrado = vx * vx + vy * vy || 1;
     for (let l = l0; l <= l1; l++) {
       for (let c = c0; c <= c1; c++) {
         const i = l * this.colunas + c;
-        const x = posicoes ? posicoes[i * 2] : oeste + c * this.dx;
-        const y = posicoes ? posicoes[i * 2 + 1] : norte + l * this.dy;
+        const x = oeste + c * this.dx;
+        const y = norte + l * this.dy;
         const t = limitar(((x - ax) * vx + (y - ay) * vy) / quadrado, 0, 1);
         const ex = x - ax - t * vx;
         const ey = y - ay - t * vy;
@@ -137,7 +146,7 @@ class Grade {
     }
   }
 
-  // Marca com `valor` os pontos regulares dentro do polígono (varredura por linhas).
+  // Marca com `valor` os pontos dentro do polígono (varredura por linhas).
   preencher(poligono, campo, valor) {
     const { oeste, norte } = this.limites;
     for (let l = 0; l < this.linhas; l++) {
@@ -226,7 +235,25 @@ function marcarLagos(camada, grade) {
   return marcas;
 }
 
-function calcularAlturas(camada, grade, posicoes, distancia, semente) {
+// Cristas: a dobra do ruído forma uma aresta, e cada finura só aparece onde a anterior já é alta.
+function crista(x, y, semente) {
+  let soma = 0;
+  let forca = 0.56;
+  let peso = 1;
+  for (let oitava = 0; oitava < 4; oitava++) {
+    const aresta = 1 - Math.abs(ruido(x, y, semente + oitava * 13) * 2 - 1);
+    const parte = aresta * aresta * peso;
+    soma += parte * forca;
+    peso = Math.min(1, parte * 1.7 + 0.25);
+    x *= 2.07;
+    y *= 2.07;
+    forca *= 0.52;
+  }
+  return soma;
+}
+
+function calcularAlturas(camada, grade, semente) {
+  const { distancia } = camada;
   const serra = new Float32Array(grade.total);
   const pico = new Float32Array(grade.total);
   const rio = new Float32Array(grade.total).fill(99);
@@ -234,9 +261,7 @@ function calcularAlturas(camada, grade, posicoes, distancia, semente) {
 
   // Percorre uma linha do JSON e acumula o seu efeito nos vértices próximos.
   const aplicar = (pontos, alcance, fn) => {
-    for (let i = 0; i + 1 < pontos.length; i++) {
-      grade.pertoDoSegmento(pontos[i], pontos[i + 1], alcance, fn, posicoes);
-    }
+    for (let i = 0; i + 1 < pontos.length; i++) grade.pertoDoSegmento(pontos[i], pontos[i + 1], alcance, fn);
   };
 
   for (const { pontos, altura, largura } of camada.montanhas) {
@@ -265,58 +290,75 @@ function calcularAlturas(camada, grade, posicoes, distancia, semente) {
 
   const alturas = new Float32Array(grade.total);
   for (let k = 0; k < grade.total; k++) {
-    const x = posicoes[k * 2];
-    const y = posicoes[k * 2 + 1];
-    const d = grade.amostrar(distancia, x, y);
+    const d = distancia[k];
     if (d <= 0) {
-      alturas[k] = Math.max(d * DECLIVE, FUNDO_MINIMO);
+      alturas[k] = d <= -ALCANCE_COSTA ? FUNDO_MINIMO : d * DECLIVE;
       continue;
     }
-    const interior = suave(d / 45);
+    const x = grade.limites.oeste + (k % grade.colunas) * grade.dx;
+    const y = grade.limites.norte + Math.floor(k / grade.colunas) * grade.dy;
     const ondulado = ruido(x / 60, y / 60, semente) * 0.5 + ruido(x / 24, y / 24, semente + 1) * 0.3;
-    // Ruído em dobra: transforma a serra em uma sequência de picos e gargantas.
-    const dobra = 1 - Math.abs(ruido(x / 17, y / 17, semente + 2) * 2 - 1);
-    // Arestas e grotas menores, que a malha fina consegue mostrar.
-    const lasca = 1 - Math.abs(ruido(x / 7.5, y / 7.5, semente + 3) * 2 - 1);
     const vale = 0.35 + 0.65 * suave(rio[k] / 15); // o rio corta a serra, mas não os picos nomeados
-    const relevo = Math.max(serra[k] * (0.45 + 0.72 * dobra + 0.13 * lasca) * vale, pico[k]) * passo[k];
-    alturas[k] = Math.min(d * DECLIVE, 0.36) + ondulado * interior * vale + relevo * suave(d / 14);
+    let relevo = 0;
+    if (serra[k] || pico[k]) {
+      // Torce as coordenadas, para as cristas não saírem em linha reta.
+      const tx = x + (ruido(x / 34, y / 34, semente + 5) - 0.5) * 26;
+      const ty = y + (ruido(x / 34, y / 34, semente + 6) - 0.5) * 26;
+      if (serra[k]) relevo = serra[k] * (0.3 + 1.12 * crista(tx / 33, ty / 33, semente + 7)) * vale;
+      if (pico[k]) relevo = Math.max(relevo, pico[k] * (0.72 + 0.42 * crista(tx / 20, ty / 20, semente + 9)));
+    }
+    alturas[k] = Math.min(d * DECLIVE, 0.36) + ondulado * suave(d / 45) * vale + relevo * passo[k] * suave(d / 14);
   }
-  return alturas;
+  camada.alturas = alturas;
+  camada.rio = rio;
 }
 
-/* ---------- carta: a pintura aplicada sobre o relevo ---------- */
+// Luz que chega a cada ponto: menos no fundo dos vales, mais nas cristas. Vai de 0 a 255; 204 é o normal.
+function sombrearVales(alturas, grade) {
+  const { colunas, linhas, total } = grade;
+  const luz = new Uint8Array(total).fill(204);
+  const longe = Math.max(1, Math.round(14 / grade.dx));
+  const perto = Math.max(1, Math.round(7 / grade.dx));
+  const vizinhos = [[-longe, 0], [longe, 0], [0, -longe], [0, longe], [-perto, -perto], [perto, perto], [-perto, perto], [perto, -perto]];
+  for (let l = 0; l < linhas; l++) {
+    for (let c = 0; c < colunas; c++) {
+      const i = l * colunas + c;
+      if (alturas[i] <= 0) continue;
+      let soma = 0;
+      for (const [dc, dl] of vizinhos) {
+        soma += Math.max(0, alturas[limitar(l + dl, 0, linhas - 1) * colunas + limitar(c + dc, 0, colunas - 1)]);
+      }
+      luz[i] = limitar(1 + (alturas[i] - soma / 8) * 0.42, 0.5, 1.22) * 204;
+    }
+  }
+  return luz;
+}
+
+/* ---------- carta: as cores das regiões e os rios, pintados vistos de cima ---------- */
+
+const COR_DO_CAMPO = '#a5b06b';
 
 // `parte`: largura do bloco em relação ao principal, para o traço ter a mesma escala em todos.
-function criarCarta(grade, imagemPapel, larguraPx, parte) {
-  const tela = document.createElement('canvas');
-  tela.width = larguraPx;
-  tela.height = Math.round((larguraPx * grade.altura) / grade.largura);
-  const escala = tela.width / grade.largura; // pixels por milha
+function criarCarta(grade, larguraPx, parte) {
+  const criarTela = (largura) => {
+    const tela = document.createElement('canvas');
+    tela.width = Math.round(largura);
+    tela.height = Math.round((tela.width * grade.altura) / grade.largura);
+    return tela;
+  };
+  const rios = criarTela(larguraPx);
+  const regioes = criarTela(512 * parte);
+  // As manchas são pintadas pequenas e ampliadas: é isso que faz uma região se fundir à outra.
+  const manchas = criarTela(160 * parte);
+  const esfumada = criarTela(56 * parte);
   const { oeste, norte } = grade.limites;
 
-  // As manchas de cor são pintadas pequenas e ampliadas: é isso que dá a aguada suave.
-  const aguada = document.createElement('canvas');
-  aguada.width = Math.round(160 * parte);
-  aguada.height = Math.round((aguada.width * grade.altura) / grade.largura);
-  const esfumada = document.createElement('canvas');
-  esfumada.width = Math.round(56 * parte);
-  esfumada.height = Math.round((esfumada.width * grade.altura) / grade.largura);
-
-  const caminho = (ctx, pontos, k) => {
-    ctx.beginPath();
-    pontos.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo']((x - oeste) * k, (y - norte) * k));
-    ctx.closePath();
-  };
-
-  function tracarRio(ctx, { pontos, largura }, cor, extra) {
-    ctx.strokeStyle = cor;
-    ctx.lineCap = 'round';
+  function tracarRio(ctx, { pontos, largura }, extra) {
+    const escala = rios.width / grade.largura; // pixels por milha
     const n = pontos.length - 1;
     for (let i = 0; i < n; i++) {
       const curso = 0.14 + 0.86 * Math.sqrt(i / n); // fino na nascente, cheio na foz
-      const grossura = (largura + extra) * curso;
-      ctx.lineWidth = grossura * escala;
+      ctx.lineWidth = Math.max(largura + extra, 0.8) * curso * escala;
       ctx.beginPath();
       ctx.moveTo((pontos[i][0] - oeste) * escala, (pontos[i][1] - norte) * escala);
       ctx.lineTo((pontos[i + 1][0] - oeste) * escala, (pontos[i + 1][1] - norte) * escala);
@@ -324,143 +366,165 @@ function criarCarta(grade, imagemPapel, larguraPx, parte) {
     }
   }
 
-  function pintar(camadas, naEra) {
-    const ctx = tela.getContext('2d');
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = imagemPapel ? ctx.createPattern(imagemPapel, 'repeat') : '#e6d5a8';
-    ctx.fillRect(0, 0, tela.width, tela.height);
-
-    const ctxAguada = aguada.getContext('2d');
-    const k = aguada.width / grade.largura;
-    const mancha = (pontos, cor, forca) => {
-      caminho(ctxAguada, pontos, k);
-      ctxAguada.globalAlpha = forca;
-      ctxAguada.fillStyle = cor;
-      ctxAguada.fill();
-    };
-    ctxAguada.clearRect(0, 0, aguada.width, aguada.height);
+  function pintarRegioes(camadas, naEra) {
+    const ctxManchas = manchas.getContext('2d');
+    const k = manchas.width / grade.largura;
+    ctxManchas.clearRect(0, 0, manchas.width, manchas.height);
     for (const camada of camadas) {
-      for (const r of camada.regioes.filter(naEra)) mancha(r.pontos, r.cor, r.forca);
-      for (const f of camada.florestas.filter(naEra)) {
-        mancha(f.pontos, f.tipo === 'dourada' ? '#b8963a' : '#54703f', 0.5 * Math.min(1, f.densidade));
+      for (const { pontos, cor, forca } of camada.regioes.filter(naEra)) {
+        ctxManchas.beginPath();
+        for (const [x, y] of pontos) ctxManchas.lineTo((x - oeste) * k, (y - norte) * k);
+        ctxManchas.closePath();
+        ctxManchas.globalAlpha = forca;
+        ctxManchas.fillStyle = cor;
+        ctxManchas.fill();
       }
     }
     const ctxEsfumada = esfumada.getContext('2d');
     ctxEsfumada.imageSmoothingQuality = 'high';
     ctxEsfumada.clearRect(0, 0, esfumada.width, esfumada.height);
-    ctxEsfumada.drawImage(aguada, 0, 0, esfumada.width, esfumada.height);
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    ctx.globalCompositeOperation = 'multiply'; // preserva o grão do papel
-    ctx.globalAlpha = 0.55;
-    ctx.drawImage(esfumada, 0, 0, tela.width, tela.height);
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.globalAlpha = 0.5;
-    ctx.drawImage(esfumada, 0, 0, tela.width, tela.height);
-    ctx.globalAlpha = 1;
+    ctxEsfumada.drawImage(manchas, 0, 0, esfumada.width, esfumada.height);
 
+    const ctx = regioes.getContext('2d');
+    ctx.fillStyle = COR_DO_CAMPO;
+    ctx.fillRect(0, 0, regioes.width, regioes.height);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(esfumada, 0, 0, regioes.width, regioes.height);
+  }
+
+  // Um canal só: até um quarto do branco é várzea; acima da metade, água.
+  function pintarRios(camadas, naEra) {
+    const ctx = rios.getContext('2d');
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, rios.width, rios.height);
+    ctx.lineCap = 'round';
+    ctx.globalCompositeOperation = 'lighten';
     for (const camada of camadas) {
-      const rios = camada.rios.filter(naEra);
-      rios.forEach((r) => tracarRio(ctx, r, '#2d3a4a', 2.2));
-      rios.forEach((r) => tracarRio(ctx, r, '#6fa3a0', 0));
+      const daEra = camada.rios.filter(naEra);
+      for (const [extra, cor] of [[13, '#0b0b0b'], [9, '#191919'], [5, '#292929'], [0, '#fff']]) {
+        ctx.strokeStyle = cor;
+        for (const rio of daEra) tracarRio(ctx, rio, extra);
+      }
     }
   }
 
-  return { tela, pintar };
+  return {
+    regioes,
+    rios,
+    pintar(camadas, naEra) {
+      pintarRegioes(camadas, naEra);
+      pintarRios(camadas, naEra);
+    },
+  };
 }
 
 /* ---------- florestas ---------- */
 
-function geometriaArvore(tipo) {
-  if (tipo === 'conifera') {
-    const g = new THREE.ConeGeometry(0.4, 1.25, 5);
-    g.translate(0, 0.6, 0);
-    return g;
-  }
-  const g = new THREE.IcosahedronGeometry(0.46, 0);
-  g.translate(0, 0.42, 0);
-  return g;
-}
-
-const CORES_ARVORE = { conifera: '#4a6a4a', folhosa: '#6c8a48', dourada: '#d0a440' };
-
 /** Vértices cobertos de neve nos picos com "neve": a fração da altura em que ela começa. */
-function marcarNeve(camada, posicoes) {
+function marcarNeve(camada, grade) {
   const nevados = camada.picos.filter((pico) => pico.neve);
   if (!nevados.length) return null;
-  return Uint8Array.from(camada.alturas, (h, i) =>
-    nevados.some(({ ponto, altura, raio, neve }) => {
-      const irregular = 0.8 + 0.4 * acaso2(i, 3, 7);
-      return h > altura * neve * irregular && Math.hypot(posicoes[i * 2] - ponto[0], posicoes[i * 2 + 1] - ponto[1]) < raio;
-    }) ? 1 : 0);
+  const marcas = new Uint8Array(grade.total);
+  for (const { ponto, altura, raio, neve } of nevados) {
+    grade.pertoDoSegmento(ponto, ponto, raio, (i) => {
+      const irregular = 0.8 + 0.4 * ruido(i % grade.colunas / 3, Math.floor(i / grade.colunas) / 3, 7);
+      if (camada.alturas[i] > altura * neve * irregular) marcas[i] = 1;
+    });
+  }
+  return marcas;
 }
 
 const BORDA_SITIO = 10; // milhas entre o chão plano de uma construção e o relevo em volta
+const ALCANCE_VISTA = 75; // milhas ao sul de uma construção em que os picos não a encobrem
+const LADO_VISTA = 16; // milhas, dos lados da construção, em que a vista se fecha
+const RAMPA_VISTA = 0.058; // quanto a linha de visão sobe por milha: um pouco menos que a câmera ao visitar um lugar
+
+// Nível do chão plano de uma construção: o pedido, ou um dos mais baixos que há ali.
+function nivelarSitio(camada, grade, { x, y, raio, eras, nivel }) {
+  if (!eras.some((era) => camada.eras.includes(era)) || grade.amostrar(camada.alturas, x, y) <= 0) return null;
+  const miolo = [];
+  grade.pertoDoSegmento([x, y], [x, y], raio, (k) => camada.alturas[k] > 0 && miolo.push(camada.alturas[k]));
+  if (!miolo.length) return null;
+  return nivel ?? miolo.sort((a, b) => a - b)[Math.floor(miolo.length * 0.25)];
+}
+
+// Rebaixa a serra entre a construção e quem a olha do sul, para ela não ficar atrás de um pico.
+function abrirVista(camada, grade, sitios) {
+  for (const sitio of sitios) {
+    if (sitio.encoberto) continue;
+    const nivel = nivelarSitio(camada, grade, sitio);
+    if (nivel === null) continue;
+    const { x, y, raio } = sitio;
+    grade.pertoDoSegmento([x, y], [x, y + ALCANCE_VISTA], raio + LADO_VISTA, (k) => {
+      const aoSul = grade.limites.norte + Math.floor(k / grade.colunas) * grade.dy - y - raio * 0.5;
+      if (aoSul <= 0) return;
+      const aoLado = Math.abs(grade.limites.oeste + (k % grade.colunas) * grade.dx - x);
+      const teto = nivel + 0.3 + aoSul * RAMPA_VISTA;
+      const sobra = camada.alturas[k] - teto;
+      if (sobra > 0) camada.alturas[k] -= sobra * 0.85 * suave(limitar(1 - (aoLado - raio * 0.8) / LADO_VISTA, 0, 1));
+    });
+  }
+}
 
 // Aplaina o terreno sob cada construção, como um terraço que se funde às encostas.
-function aplainar(camada, grade, posicoes, sitios) {
-  for (const { x, y, raio, eras, nivel: pedido } of sitios) {
-    if (!eras.some((era) => camada.eras.includes(era)) || grade.amostrar(camada.alturas, x, y) <= 0) continue;
+function aplainar(camada, grade, sitios) {
+  for (const sitio of sitios) {
+    const nivel = nivelarSitio(camada, grade, sitio);
+    if (nivel === null) continue;
+    const { x, y, raio } = sitio;
     const perto = [];
-    grade.pertoDoSegmento([x, y], [x, y], raio + BORDA_SITIO, (k, d) => perto.push([k, d]), posicoes);
-    const terra = perto.filter(([k]) => camada.alturas[k] > 0);
-    const miolo = terra.filter(([, d]) => d <= raio).map(([k]) => camada.alturas[k]).sort((a, b) => a - b);
-    if (!miolo.length) continue;
-    const nivel = pedido ?? miolo[Math.floor(miolo.length * 0.25)];
-    for (const [k, d] of terra) {
+    grade.pertoDoSegmento([x, y], [x, y], raio + BORDA_SITIO, (k, d) => perto.push([k, d]));
+    for (const [k, d] of perto) {
+      if (camada.alturas[k] <= 0) continue;
       const s = suave(limitar(1 - (d - raio) / BORDA_SITIO, 0, 1));
       camada.alturas[k] += (nivel - camada.alturas[k]) * s;
     }
   }
 }
 
-function semearFlorestas(camada, grade, paraCena, alturaEm, sitios, trilhas, semente) {
+function semearFlorestas(camada, grade, material, { paraCena, sitios, trilhas, simples }, alturaEm, semente) {
   const grupo = new THREE.Group();
   const sorteio = criarSorteio(semente);
   const cor = new THREE.Color();
   const matriz = new THREE.Matrix4();
   const giro = new THREE.Quaternion();
   const eixo = new THREE.Vector3(0, 1, 0);
-  const material = new THREE.MeshLambertMaterial({ flatShading: true });
-
-  const margens = camada.rios.flatMap((r) => r.pontos);
-  const longeDosRios = (x, y) => margens.every(([a, b]) => Math.abs(a - x) + Math.abs(b - y) > 6);
 
   // Clareiras em volta das construções e ao longo do caminho de algumas criaturas.
   const passagens = trilhas.flatMap(({ pontos, clareira }) => suavizarLinha(pontos, true, 8).map(([x, y]) => [x, y, clareira]));
   const livre = (x, y) =>
-    sitios.every((s) => Math.hypot(s.x - x, s.y - y) > s.raio + 3) &&
+    sitios.every((s) => Math.hypot(s.x - x, (y - s.y) * (y > s.y ? 0.68 : 1)) > s.raio + 3) && // ao sul a clareira é maior, para as copas não taparem a construção
     passagens.every(([a, b, folga]) => Math.hypot(a - x, b - y) > folga);
 
   for (const floresta of camada.florestas) {
     const contorno = suavizarLinha(floresta.pontos, true, 4);
     const xs = contorno.map((p) => p[0]);
     const ys = contorno.map((p) => p[1]);
-    const passo = 7.4 / Math.sqrt(floresta.densidade);
+    const passo = (simples ? 6 : 4.1) / Math.sqrt(floresta.densidade);
     const lugares = [];
     for (let y = Math.min(...ys); y <= Math.max(...ys); y += passo) {
       for (let x = Math.min(...xs); x <= Math.max(...xs); x += passo) {
         const px = x + (sorteio() - 0.5) * passo * 0.95;
         const py = y + (sorteio() - 0.5) * passo * 0.95;
-        const porte = 0.75 + sorteio() * 0.55;
+        const porte = (simples ? 0.62 : 0.46) + sorteio() * 0.34;
         const tom = sorteio();
         if (!dentroDoPoligono(px, py, contorno)) continue;
-        if (grade.amostrar(camada.distancia, px, py) < 5 || !longeDosRios(px, py) || !livre(px, py)) continue;
+        if (grade.amostrar(camada.distancia, px, py) < 5 || grade.amostrar(camada.rio, px, py) < 5 || !livre(px, py)) continue;
         const h = alturaEm(px, py);
         if (h > 3.4) continue; // acima da linha das árvores
         lugares.push([px, py, h, porte, tom]);
       }
     }
     if (!lugares.length) continue;
-    const malha = new THREE.InstancedMesh(geometriaArvore(floresta.tipo), material, lugares.length);
+    const malha = new THREE.InstancedMesh(geometriaDaArvore(floresta.tipo, simples), material, lugares.length);
     lugares.forEach(([x, y, h, porte, tom], i) => {
       giro.setFromAxisAngle(eixo, tom * Math.PI * 2);
       const p = paraCena(x, y);
       p.y = h - 0.08;
-      matriz.compose(p, giro, new THREE.Vector3(porte, porte * (0.85 + tom * 0.4), porte));
+      matriz.compose(p, giro, new THREE.Vector3(porte, porte * (0.85 + tom * 0.45), porte));
       malha.setMatrixAt(i, matriz);
-      cor.set(CORES_ARVORE[floresta.tipo] ?? CORES_ARVORE.folhosa);
-      cor.offsetHSL((tom - 0.5) * 0.04, 0, (tom - 0.5) * 0.1);
+      cor.set(corDaArvore(floresta.tipo)).offsetHSL((tom - 0.5) * 0.05, (tom - 0.5) * 0.12, (tom - 0.5) * 0.09);
       malha.setColorAt(i, cor);
     });
     malha.castShadow = true;
@@ -470,27 +534,6 @@ function semearFlorestas(camada, grade, paraCena, alturaEm, sitios, trilhas, sem
     grupo.add(malha);
   }
   return grupo;
-}
-
-/* ---------- contorno da costa ---------- */
-
-// Traço de pena onde o relevo toca a água. Como depende só da altura,
-// acompanha a costa de cada era e o afundamento das terras.
-function contornarCosta(material) {
-  material.onBeforeCompile = (shader) => {
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying float vAltura;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAltura = position.y;');
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying float vAltura;')
-      .replace(
-        '#include <color_fragment>',
-        `#include <color_fragment>
-        float traco = 1.0 - smoothstep(0.075, 0.075 + fwidth(vAltura), vAltura);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.035, 0.03, 0.035), traco * 0.85);`,
-      );
-  };
-  return material;
 }
 
 // Prepara o material para se desvanecer. Sem isto, ligar a transparência no meio de um evento
@@ -504,145 +547,19 @@ function permitirVeu(material) {
   material.customProgramCacheKey = () => `veu ${anterior}`;
 }
 
-/* ---------- mar ---------- */
-
-// `base`: limites do bloco principal; o papel do mar continua de um bloco para o outro sem emenda.
-function criarMar(grade, texturaMar, texturaProfundidade, base) {
-  const [folhaX, folhaY] = [(base.leste - base.oeste) / 7, (base.sul - base.norte) / 5.4]; // milhas de uma folha de papel
-  const uniformes = {
-    escalaPapel: { value: new THREE.Vector2(grade.largura / folhaX, grade.altura / folhaY) },
-    origemPapel: {
-      value: new THREE.Vector2((grade.limites.oeste - base.oeste) / folhaX, (base.sul - grade.limites.sul) / folhaY),
-    },
-    papel: { value: texturaMar },
-    temPapel: { value: texturaMar ? 1 : 0 },
-    profundidade: { value: texturaProfundidade },
-    corRasa: { value: new THREE.Color() },
-    corFunda: { value: new THREE.Color() },
-    corTinta: { value: new THREE.Color() },
-  };
-  const material = new THREE.MeshLambertMaterial();
-  // Mantém luz e sombra do Three.js e troca só a cor de base.
-  material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, uniformes);
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec2 vMapa;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvMapa = uv;');
-    shader.fragmentShader = shader.fragmentShader
-      .replace(
-        '#include <common>',
-        `#include <common>
-        varying vec2 vMapa;
-        uniform sampler2D papel;
-        uniform vec2 escalaPapel;
-        uniform vec2 origemPapel;
-        uniform float temPapel;
-        uniform sampler2D profundidade;
-        uniform vec3 corRasa;
-        uniform vec3 corFunda;
-        uniform vec3 corTinta;
-        // Linha a "centro" milhas da costa, com espessura estável em qualquer zoom.
-        float linhaDagua(float milhas, float centro, float meia) {
-          float borda = fwidth(milhas) + 0.0001;
-          float traco = 1.0 - smoothstep(meia, meia + borda, abs(milhas - centro));
-          return traco * min(1.0, meia * 2.5 / borda);
-        }`,
-      )
-      .replace(
-        '#include <color_fragment>',
-        `#include <color_fragment>
-        float milhas = texture2D(profundidade, vMapa).r * 80.0;
-        vec3 agua = mix(corRasa, corFunda, smoothstep(0.0, 62.0, milhas));
-        float tinta = 0.0;
-        tinta += linhaDagua(milhas, 5.0, 0.55) * 0.75;
-        tinta += linhaDagua(milhas, 11.0, 0.45) * 0.55;
-        tinta += linhaDagua(milhas, 19.0, 0.40) * 0.40;
-        tinta += linhaDagua(milhas, 29.0, 0.35) * 0.28;
-        tinta += linhaDagua(milhas, 42.0, 0.30) * 0.18;
-        agua = mix(agua, corTinta, clamp(tinta, 0.0, 1.0));
-        vec3 grao = texture2D(papel, vMapa * escalaPapel + origemPapel).rgb;
-        agua *= mix(vec3(1.0), grao, temPapel);
-        diffuseColor.rgb = agua;`,
-      );
-  };
-  const malha = new THREE.Mesh(
-    new THREE.PlaneGeometry(grade.largura / MILHAS_POR_UNIDADE, grade.altura / MILHAS_POR_UNIDADE),
-    material,
-  );
-  malha.rotation.x = -Math.PI / 2;
-  malha.receiveShadow = true;
-  malha.name = 'mar';
-  return { malha, uniformes };
-}
-
-/* ---------- moldura e rosa dos ventos ---------- */
-
-function criarMoldura({ oeste, leste, norte, sul }) {
-  const margem = 9; // unidades da cena
-  const lx = (leste - oeste) / MILHAS_POR_UNIDADE;
-  const lz = (sul - norte) / MILHAS_POR_UNIDADE;
-  const tela = document.createElement('canvas');
-  const k = 2048 / 268; // pixels por unidade
-  tela.width = Math.round((lx + margem * 2) * k);
-  tela.height = Math.round((lz + margem * 2) * k);
-  const ctx = tela.getContext('2d');
-  const m = margem * k;
-
-  function pintar(cores) {
-    ctx.fillStyle = cores.papelMoldura;
-    ctx.fillRect(0, 0, tela.width, tela.height);
-    ctx.strokeStyle = cores.tinta;
-    ctx.fillStyle = cores.tinta;
-    ctx.lineWidth = 2;
-    const faixa = 2.2 * k;
-    const f0 = m - faixa * 1.35;
-    const f1 = f0 + faixa;
-    ctx.strokeRect(f0, f0, tela.width - 2 * f0, tela.height - 2 * f0);
-    ctx.strokeRect(f1, f1, tela.width - 2 * f1, tela.height - 2 * f1);
-    ctx.lineWidth = 5;
-    ctx.strokeRect(m * 0.32, m * 0.32, tela.width - m * 0.64, tela.height - m * 0.64);
-    // Régua: cada trecho cheio ou vazio vale 100 milhas.
-    const cem = (100 / MILHAS_POR_UNIDADE) * k;
-    for (let i = 0; i * cem < lx * k; i += 2) {
-      const w = Math.min(cem, lx * k - i * cem);
-      ctx.fillRect(m + i * cem, f0, w, faixa);
-      ctx.fillRect(m + i * cem, tela.height - f1, w, faixa);
-    }
-    for (let i = 0; i * cem < lz * k; i += 2) {
-      const h = Math.min(cem, lz * k - i * cem);
-      ctx.fillRect(f0, m + i * cem, faixa, h);
-      ctx.fillRect(tela.width - f1, m + i * cem, faixa, h);
-    }
-  }
-
-  const textura = new THREE.CanvasTexture(tela);
-  textura.colorSpace = THREE.SRGBColorSpace;
-  textura.anisotropy = 8;
-  const grupo = new THREE.Group();
-  const folha = new THREE.Mesh(
-    new THREE.PlaneGeometry(lx + margem * 2, lz + margem * 2),
-    new THREE.MeshLambertMaterial({ map: textura }),
-  );
-  folha.rotation.x = -Math.PI / 2;
-  folha.position.y = -0.25;
-  folha.receiveShadow = true;
-  const borda = new THREE.Mesh(
-    new THREE.BoxGeometry(lx + margem * 2, 2.4, lz + margem * 2),
-    new THREE.MeshLambertMaterial(),
-  );
-  borda.position.y = -1.7;
-  grupo.add(folha, borda);
-  return { grupo, textura, borda, pintar };
-}
+/* ---------- rosa dos ventos, com a barra de escala ---------- */
 
 function criarRosa(paraCena) {
   const n = 512;
+  const altura = 690; // a barra fica embaixo da rosa
+  const lado = 24; // unidades da cena
   const tela = document.createElement('canvas');
-  tela.width = tela.height = n;
+  tela.width = n;
+  tela.height = altura;
   const ctx = tela.getContext('2d');
 
   function pintar(cores) {
-    ctx.clearRect(0, 0, n, n);
+    ctx.clearRect(0, 0, n, altura);
     ctx.save();
     ctx.translate(n / 2, n / 2);
     ctx.strokeStyle = cores.rosaCheia;
@@ -675,6 +592,16 @@ function criarRosa(paraCena) {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     [['N', 0, -218], ['L', 218, 0], ['S', 0, 220], ['O', -218, 0]].forEach(([letra, x, y]) => ctx.fillText(t(letra), x, y));
+    const cem = ((100 / MILHAS_POR_UNIDADE) * n) / lado; // pixels em 100 milhas
+    ctx.lineWidth = 9;
+    ctx.beginPath();
+    ctx.moveTo(-cem / 2, 262);
+    ctx.lineTo(-cem / 2, 280);
+    ctx.lineTo(cem / 2, 280);
+    ctx.lineTo(cem / 2, 262);
+    ctx.stroke();
+    ctx.font = 'italic 84px "Palatino Linotype", Palatino, "Book Antiqua", serif';
+    ctx.fillText(t('100 milhas'), 0, 338);
     ctx.restore();
   }
 
@@ -682,7 +609,7 @@ function criarRosa(paraCena) {
   textura.colorSpace = THREE.SRGBColorSpace;
   textura.anisotropy = 8;
   const malha = new THREE.Mesh(
-    new THREE.PlaneGeometry(24, 24),
+    new THREE.PlaneGeometry(lado, (lado * altura) / n),
     new THREE.MeshLambertMaterial({ map: textura, transparent: true, depthWrite: false }),
   );
   malha.rotation.x = -Math.PI / 2;
@@ -690,41 +617,6 @@ function criarRosa(paraCena) {
   malha.position.set(p.x, 0.03, p.z);
   malha.renderOrder = 1;
   return { malha, textura, pintar };
-}
-
-/* ---------- saia: fecha a lateral onde a terra é cortada pela borda do mapa ---------- */
-
-function criarSaia(grade) {
-  const { colunas, linhas } = grade;
-  const contorno = [];
-  for (let c = 0; c < colunas; c++) contorno.push(c);
-  for (let l = 1; l < linhas; l++) contorno.push(l * colunas + colunas - 1);
-  for (let c = colunas - 2; c >= 0; c--) contorno.push((linhas - 1) * colunas + c);
-  for (let l = linhas - 2; l >= 0; l--) contorno.push(l * colunas);
-
-  const vertices = new Float32Array(contorno.length * 6);
-  const indices = [];
-  for (let i = 0; i + 1 < contorno.length; i++) {
-    indices.push(i * 2, i * 2 + 2, i * 2 + 1, i * 2 + 1, i * 2 + 2, i * 2 + 3);
-  }
-  const geometria = new THREE.BufferGeometry();
-  geometria.setIndex(indices);
-  geometria.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
-  const malha = new THREE.Mesh(
-    geometria,
-    new THREE.MeshLambertMaterial({ color: '#b39a68', flatShading: true, side: THREE.DoubleSide, forceSinglePass: true }),
-  );
-
-  function atualizar(relevo) {
-    contorno.forEach((i, k) => {
-      const x = relevo[i * 3];
-      const z = relevo[i * 3 + 2];
-      vertices.set([x, Math.max(relevo[i * 3 + 1], 0), z, x, -0.3, z], k * 6);
-    });
-    geometria.attributes.position.needsUpdate = true;
-    geometria.computeBoundingSphere();
-  }
-  return { malha, atualizar };
 }
 
 /* ---------- terreno completo ---------- */
@@ -756,38 +648,47 @@ const unir = (a, b) => ({
 export const limitesDaEra = ({ limites, blocos = [] }, era) =>
   blocos.filter((bloco) => bloco.eras.includes(era)).reduce((soma, bloco) => unir(soma, bloco.limites), limites);
 
-// Um pedaço do mapa, com malha, mar e pintura próprios.
-async function criarBloco({ limites, celula, semente, dados, base, paraCena, papel, texturaMar, larguraCarta, anisotropia, sitios, trilhas }) {
+// Quadrados da malha em cada lado de um pedaço: a câmera desenha só os que vê.
+const QUADRO = 110;
+
+// Divide n quadrados em pedaços iguais, com cerca de QUADRO cada um.
+function repartir(n) {
+  const partes = Math.max(1, Math.round(n / QUADRO));
+  return Array.from({ length: partes }, (_, i) => [Math.round((n * i) / partes), Math.round((n * (i + 1)) / partes)]);
+}
+
+// Um bloco do mapa, com malha, mar e pintura próprios.
+async function criarBloco({ limites, celula, semente, dados, larguraCarta, ...comum }) {
+  const { base, paraCena, texturas, limitesDoMapa, anisotropia, sitios, simples } = comum;
   const grade = new Grade(limites, celula);
   const parte = grade.largura / (base.leste - base.oeste);
 
-  // Vértices levemente fora do lugar: quebra o aspecto de tabuleiro do low-poly.
-  const sorteio = criarSorteio(semente);
-  const posicoes = new Float32Array(grade.total * 2);
-  for (let l = 0; l < grade.linhas; l++) {
-    for (let c = 0; c < grade.colunas; c++) {
-      const i = l * grade.colunas + c;
-      const naBordaX = c === 0 || c === grade.colunas - 1;
-      const naBordaY = l === 0 || l === grade.linhas - 1;
-      const jx = (sorteio() - 0.5) * 0.62;
-      const jy = (sorteio() - 0.5) * 0.62;
-      posicoes[i * 2] = limites.oeste + (c + (naBordaX ? 0 : jx)) * grade.dx;
-      posicoes[i * 2 + 1] = limites.norte + (l + (naBordaY ? 0 : jy)) * grade.dy;
-    }
-  }
+  const canto = paraCena(limites.oeste, limites.norte);
+  const cantoOposto = paraCena(limites.leste, limites.sul);
+  const uniformes = {
+    ruidos: texturas.ruidos,
+    limites: limitesDoMapa,
+    bloco: { value: new THREE.Vector4(canto.x, canto.z, cantoOposto.x, cantoOposto.z) },
+  };
+  const materialDaMata = criarMaterialDaMata(uniformes);
 
   const camadas = [];
   for (const [ordem, ficha] of dados.entries()) {
     await respirar();
     const camada = prepararCamada(ficha, ordem);
     camada.distancia = calcularDistancia(camada, grade);
-    camada.alturas = calcularAlturas(camada, grade, posicoes, camada.distancia, semente + ordem * 7);
-    aplainar(camada, grade, posicoes, sitios);
-    camada.nevados = marcarNeve(camada, posicoes);
+    calcularAlturas(camada, grade, semente + ordem * 7);
+    abrirVista(camada, grade, sitios);
+    aplainar(camada, grade, sitios);
+    camada.luz = sombrearVales(camada.alturas, grade);
+    camada.nevados = marcarNeve(camada, grade);
     camada.dentroDeLago = marcarLagos(camada, grade);
     camada.submersao = 1; // 0 = emersa, 1 = no fundo do mar
     // Vértices que esta camada pode mover: os que ela ergue acima do fundo.
-    camada.regiao = Uint32Array.from(camada.alturas.keys()).filter((k) => camada.alturas[k] > FUNDO_MINIMO);
+    camada.regiao = new Uint32Array(grade.total);
+    let quantos = 0;
+    for (let k = 0; k < grade.total; k++) if (camada.alturas[k] > FUNDO_MINIMO) camada.regiao[quantos++] = k;
+    camada.regiao = camada.regiao.slice(0, quantos);
     camadas.push(camada);
   }
 
@@ -796,78 +697,102 @@ async function criarBloco({ limites, celula, semente, dados, base, paraCena, pap
     await respirar();
     const solo = (x, y) =>
       Math.max(grade.amostrar(camada.alturas, x, y), grade.amostrar(camadas[0].alturas, x, y));
-    camada.arvores = semearFlorestas(camada, grade, paraCena, solo, sitios, trilhas, semente + 50 + i);
+    camada.arvores = semearFlorestas(camada, grade, materialDaMata, comum, solo, semente + 50 + i);
+    camada.distancia = camada.rio = null; // já cumpriram o papel
   }
   await respirar();
 
   /* malha do relevo */
   const vertices = new Float32Array(grade.total * 3);
-  const uvs = new Float32Array(grade.total * 2);
-  const cores = new Float32Array(grade.total * 3);
+  const relevo = new Int16Array(grade.total * 4); // ver criarMaterialDoSolo
   const alturas = new Float32Array(grade.total).fill(NaN); // NaN: ainda não calculada
+  const [dx, dz] = [grade.dx / MILHAS_POR_UNIDADE, grade.dy / MILHAS_POR_UNIDADE];
   for (let i = 0; i < grade.total; i++) {
-    const p = paraCena(posicoes[i * 2], posicoes[i * 2 + 1]);
-    vertices[i * 3] = p.x;
-    vertices[i * 3 + 2] = p.z;
-    uvs[i * 2] = (posicoes[i * 2] - limites.oeste) / grade.largura;
-    uvs[i * 2 + 1] = 1 - (posicoes[i * 2 + 1] - limites.norte) / grade.altura;
+    const c = i % grade.colunas;
+    vertices[i * 3] = canto.x + c * dx;
+    vertices[i * 3 + 2] = canto.z + ((i - c) / grade.colunas) * dz;
   }
-  const indices = new Uint32Array((grade.colunas - 1) * (grade.linhas - 1) * 6);
-  let q = 0; // cada quadrado da malha ocupa seis índices: dois triângulos
-  for (let l = 0; l + 1 < grade.linhas; l++) {
-    for (let c = 0; c + 1 < grade.colunas; c++) {
-      const a = l * grade.colunas + c;
-      const b = a + 1;
-      const d = a + grade.colunas;
-      const e = d + 1;
-      // Diagonal alternada ao acaso, para os triângulos não formarem listras.
-      if (acaso2(c, l, semente) > 0.5) indices.set([a, d, b, b, d, e], q);
-      else indices.set([a, d, e, a, e, b], q);
-      q += 6;
-    }
-  }
-  const geometria = new THREE.BufferGeometry();
-  geometria.setIndex(new THREE.BufferAttribute(indices, 1));
-  geometria.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
-  geometria.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
-  geometria.setAttribute('color', new THREE.BufferAttribute(cores, 3));
+  const posicao = new THREE.BufferAttribute(vertices, 3);
+  const atributoRelevo = new THREE.BufferAttribute(relevo, 4, true);
 
   await respirar();
-  const carta = criarCarta(grade, papel, larguraCarta, parte);
-  const texturaCarta = new THREE.CanvasTexture(carta.tela);
-  texturaCarta.colorSpace = THREE.SRGBColorSpace;
-  texturaCarta.anisotropy = anisotropia;
-  const malha = new THREE.Mesh(
-    geometria,
-    contornarCosta(new THREE.MeshLambertMaterial({ map: texturaCarta, vertexColors: true, flatShading: true })),
+  const carta = criarCarta(grade, larguraCarta, parte);
+  const texturaRegioes = new THREE.CanvasTexture(carta.regioes);
+  texturaRegioes.colorSpace = THREE.SRGBColorSpace;
+  const texturaRios = new THREE.CanvasTexture(carta.rios);
+  texturaRios.format = THREE.RedFormat;
+  texturaRios.anisotropy = anisotropia;
+  const material = criarMaterialDoSolo(
+    { ...uniformes, ...texturas.terra, regioes: { value: texturaRegioes }, rios: { value: texturaRios } },
+    simples,
   );
-  malha.castShadow = true;
-  malha.receiveShadow = true;
-  malha.name = 'relevo';
-  malha.frustumCulled = false; // está sempre à vista; dispensa refazer os limites quando a terra afunda
 
-  // Altura exata do triângulo desenhado em um ponto. Os vértices ficam até um terço de quadrado
-  // fora do lugar, então o triângulo pode ser de um quadrado vizinho.
-  const VIZINHOS = [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]];
-  function pisoEm(x, y) {
-    const c = Math.floor((x - limites.oeste) / grade.dx);
-    const l = Math.floor((y - limites.norte) / grade.dy);
-    for (const [dc, dl] of VIZINHOS) {
-      const [coluna, linha] = [c + dc, l + dl];
-      if (coluna < 0 || linha < 0 || coluna > grade.colunas - 2 || linha > grade.linhas - 2) continue;
-      const inicio = (linha * (grade.colunas - 1) + coluna) * 6;
-      for (let k = inicio; k < inicio + 6; k += 3) {
-        const [i, j, m] = [indices[k], indices[k + 1], indices[k + 2]];
-        const [ax, ay] = [posicoes[i * 2], posicoes[i * 2 + 1]];
-        const [bx, by] = [posicoes[j * 2] - ax, posicoes[j * 2 + 1] - ay];
-        const [cx, cy] = [posicoes[m * 2] - ax, posicoes[m * 2 + 1] - ay];
-        const area = bx * cy - cx * by;
-        const u = ((x - ax) * cy - cx * (y - ay)) / area;
-        const v = (bx * (y - ay) - (x - ax) * by) / area;
-        if (u >= -1e-6 && v >= -1e-6 && u + v <= 1.000001) return alturas[i] * (1 - u - v) + alturas[j] * u + alturas[m] * v;
+  // Diagonal alternada ao acaso, para os triângulos não formarem listras.
+  const desce = (c, l) => acaso2(c, l, semente) > 0.5;
+  const pedacos = [];
+  const reflexos = [];
+  const chao = new THREE.Group();
+  for (const [l0, l1] of repartir(grade.linhas - 1)) {
+    for (const [c0, c1] of repartir(grade.colunas - 1)) {
+      const indices = new Uint32Array((l1 - l0) * (c1 - c0) * 6); // dois triângulos por quadrado
+      let q = 0;
+      for (let l = l0; l < l1; l++) {
+        for (let c = c0; c < c1; c++) {
+          const a = l * grade.colunas + c;
+          const b = a + 1;
+          const d = a + grade.colunas;
+          const e = d + 1;
+          const caindo = desce(c, l);
+          indices[q++] = a;
+          indices[q++] = d;
+          indices[q++] = caindo ? b : e;
+          indices[q++] = caindo ? b : a;
+          indices[q++] = caindo ? d : e;
+          indices[q++] = caindo ? e : b;
+        }
+      }
+      // Os pedaços dividem os mesmos vértices; só os triângulos são de cada um.
+      const geometria = new THREE.BufferGeometry();
+      geometria.setIndex(new THREE.BufferAttribute(indices, 1));
+      geometria.setAttribute('position', posicao);
+      geometria.setAttribute('relevo', atributoRelevo);
+      const meio = new THREE.Vector3(canto.x + ((c0 + c1) / 2) * dx, 0, canto.z + ((l0 + l1) / 2) * dz);
+      geometria.boundingSphere = new THREE.Sphere(meio, Math.hypot(((c1 - c0) / 2) * dx, PROFUNDIDADE_AFUNDAR, ((l1 - l0) / 2) * dz));
+      const malha = new THREE.Mesh(geometria, material);
+      malha.castShadow = true;
+      malha.receiveShadow = true;
+      malha.name = 'relevo';
+      pedacos.push(malha);
+      chao.add(malha);
+
+      // Além da borda, o relevo continua como em um espelho, até sumir na névoa.
+      const ladosX = [0, c0 === 0 && -1, c1 === grade.colunas - 1 && 1];
+      const ladosZ = [0, l0 === 0 && -1, l1 === grade.linhas - 1 && 1];
+      for (const x of ladosX) {
+        for (const z of ladosZ) {
+          if (x === false || z === false || (!x && !z)) continue;
+          const reflexo = new THREE.Mesh(geometria, material);
+          reflexo.scale.set(x ? -1 : 1, 1, z ? -1 : 1);
+          reflexo.position.set(x && 2 * (x < 0 ? canto.x : cantoOposto.x), 0, z && 2 * (z < 0 ? canto.z : cantoOposto.z));
+          reflexo.receiveShadow = true;
+          reflexos.push({ malha: reflexo, x });
+          chao.add(reflexo);
+        }
       }
     }
-    return grade.amostrar(alturas, x, y); // fora da malha
+  }
+
+  // Altura exata do triângulo desenhado em um ponto.
+  function pisoEm(x, y) {
+    const u = limitar((x - limites.oeste) / grade.dx, 0, grade.colunas - 1.0001);
+    const v = limitar((y - limites.norte) / grade.dy, 0, grade.linhas - 1.0001);
+    const c = Math.floor(u);
+    const l = Math.floor(v);
+    const [s, p] = [u - c, v - l]; // posição dentro do quadrado: para leste e para o sul
+    const i = l * grade.colunas + c;
+    const [a, b, d, e] = [alturas[i], alturas[i + 1], alturas[i + grade.colunas], alturas[i + grade.colunas + 1]];
+    if (desce(c, l)) return s + p <= 1 ? a + s * (b - a) + p * (d - a) : e + (1 - s) * (d - e) + (1 - p) * (b - e);
+    return p >= s ? a + p * (d - a) + s * (e - d) : a + s * (b - a) + p * (e - b);
   }
 
   /* mar */
@@ -879,20 +804,26 @@ async function criarBloco({ limites, celula, semente, dados, base, paraCena, pap
     THREE.RedFormat,
   );
   texturaProfundidade.unpackAlignment = 1;
+  texturaProfundidade.wrapS = texturaProfundidade.wrapT = THREE.MirroredRepeatWrapping; // como o relevo além da borda
   texturaProfundidade.minFilter = texturaProfundidade.magFilter = THREE.LinearFilter;
-  const mar = criarMar(grade, texturaMar, texturaProfundidade, base);
+  const corRasa = { value: new THREE.Color() };
+  const corFunda = { value: new THREE.Color() };
+  const lamina = new THREE.PlaneGeometry(grade.largura / MILHAS_POR_UNIDADE + ABA * 2, grade.altura / MILHAS_POR_UNIDADE + ABA * 2);
   const meio = paraCena((limites.oeste + limites.leste) / 2, (limites.norte + limites.sul) / 2);
-  mar.malha.position.set(meio.x, 0, meio.z);
+  lamina.rotateX(-Math.PI / 2).translate(meio.x, 0, meio.z);
+  const mar = new THREE.Mesh(
+    lamina,
+    criarMaterialDaAgua({ ...uniformes, ...texturas.mar, profundidade: { value: texturaProfundidade }, corRasa, corFunda }),
+  );
+  mar.receiveShadow = true;
+  mar.name = 'mar';
 
   await respirar();
-  const saia = criarSaia(grade);
   const grupo = new THREE.Group();
-  grupo.add(malha, saia.malha, mar.malha, ...camadas.map((c) => c.arvores));
+  grupo.add(chao, mar, ...camadas.map((c) => c.arvores));
 
-  const desvanecem = camadas.some((c) => c.some === 'veu')
-    ? [malha, saia.malha, ...camadas.flatMap((c) => c.arvores.children)]
-    : [];
-  for (const material of new Set(desvanecem.map((peca) => peca.material))) permitirVeu(material);
+  const desvanecem = camadas.some((c) => c.some === 'veu') ? [...pedacos, ...camadas.flatMap((c) => c.arvores.children)] : [];
+  if (desvanecem.length) for (const some of [material, materialDaMata]) permitirVeu(some);
   let veu = 0; // 1 = o bloco se desvaneceu; ver "some" em submergir
   let veuGravado = 0;
 
@@ -928,11 +859,13 @@ async function criarBloco({ limites, celula, semente, dados, base, paraCena, pap
       const i = regiao ? regiao[n] : n;
       let h = FUNDO_MINIMO;
       let gelo = false;
+      let luz = 204;
       for (let k = 0; k < ativas.length; k++) {
         const altura = ativas[k].alturas[i] - fundos[k];
         if (altura > h) {
           h = altura;
           gelo = ativas[k].gelo || ativas[k].nevados?.[i];
+          luz = ativas[k].luz[i];
         }
       }
       // O lago de uma camada também corta a terra das outras. Se ela afunda, a terra volta aos poucos.
@@ -944,24 +877,24 @@ async function criarBloco({ limites, celula, semente, dados, base, paraCena, pap
       alturas[i] = h;
       vertices[i * 3 + 1] = h;
       gravarProfundidade(i, h);
-      if (gelo) {
-        // Clareia o pergaminho até um branco azulado.
-        cores[i * 3] = 1.3;
-        cores[i * 3 + 1] = 1.66;
-        cores[i * 3 + 2] = 2.6;
-        continue;
-      }
-      // Aguada de altitude: encosta parda, cume claro.
-      const pardo = suave((h - 0.9) / 2.2);
-      const cume = suave((h - 4.3) / 1.6);
-      cores[i * 3] = 1 - 0.3 * pardo + 0.75 * cume;
-      cores[i * 3 + 1] = 1 - 0.4 * pardo + 0.95 * cume;
-      cores[i * 3 + 2] = 1 - 0.42 * pardo + 1.35 * cume;
+      relevo[i * 4 + 2] = luz * 128;
+      relevo[i * 4 + 3] = gelo ? 32767 : 0;
+    }
+    // Com todas as alturas prontas, a inclinação de cada ponto sai dos vizinhos.
+    const { colunas, total } = grade;
+    const [kx, kz] = [32767 / INCLINACAO_MAXIMA / (2 * dx), 32767 / INCLINACAO_MAXIMA / (2 * dz)];
+    for (let n = 0; n < quantos; n++) {
+      const i = regiao ? regiao[n] : n;
+      const c = i % colunas;
+      const [oeste, leste] = [alturas[c ? i - 1 : i], alturas[c < colunas - 1 ? i + 1 : i]];
+      const [norte, sul] = [alturas[i >= colunas ? i - colunas : i], alturas[i + colunas < total ? i + colunas : i]];
+      relevo[i * 4] = limitar((leste - oeste) * kx, -32767, 32767);
+      relevo[i * 4 + 1] = limitar((sul - norte) * kz, -32767, 32767);
     }
     if (veu !== veuGravado) gravarVeu();
-    saia.atualizar(vertices);
-    for (const atributo of [geometria.attributes.position, geometria.attributes.color]) {
-      if (regiao) atributo.addUpdateRange(regiao[0] * 3, (regiao.at(-1) - regiao[0] + 1) * 3);
+    for (const atributo of [posicao, atributoRelevo]) {
+      const { itemSize: partes } = atributo;
+      if (regiao) atributo.addUpdateRange(regiao[0] * partes, (regiao.at(-1) - regiao[0] + 1) * partes);
       else atributo.addUpdateRange(0, atributo.array.length);
       atributo.needsUpdate = true;
     }
@@ -975,41 +908,45 @@ async function criarBloco({ limites, celula, semente, dados, base, paraCena, pap
     // "some": "veu" — em vez de afundar, a terra se desvanece e deixa o mar no lugar.
     if (camada.some === 'veu') {
       veu = camada.submersao;
-      for (const peca of desvanecem) {
-        peca.material.opacity = 1 - veu;
-        peca.material.transparent = veu > 0;
-        if (peca !== saia.malha) peca.castShadow = veu < 0.5;
+      for (const some of [material, materialDaMata]) {
+        some.opacity = 1 - veu;
+        some.transparent = veu > 0;
       }
+      for (const peca of desvanecem) peca.castShadow = veu < 0.5;
       return;
     }
     camada.arvores.position.y = -camada.submersao * PROFUNDIDADE_AFUNDAR;
   }
 
-  // Rios, aguadas e matas que só existem em algumas eras.
+  // Rios, cores e matas que só existem em algumas eras.
   function vestirEra(naEra) {
     for (const camada of camadas) {
       for (const mata of camada.arvores.children) mata.visible = naEra(mata.userData);
     }
     carta.pintar(camadas.filter(naEra), naEra);
-    texturaCarta.needsUpdate = true;
+    texturaRegioes.needsUpdate = texturaRios.needsUpdate = true;
   }
 
   function definirCores(cores) {
-    mar.uniformes.corRasa.value.set(cores.marRaso);
-    mar.uniformes.corFunda.value.set(cores.marFundo);
-    mar.uniformes.corTinta.value.set(cores.tintaMar);
+    corRasa.value.set(cores.marRaso);
+    corFunda.value.set(cores.marFundo);
+  }
+
+  // Só há reflexo nos lados em que o mapa acaba; nos outros está o bloco vizinho.
+  function definirVizinhos({ oeste, leste }) {
+    for (const { malha, x } of reflexos) malha.visible = !x || (x < 0 ? oeste === limites.oeste : leste === limites.leste);
   }
 
   for (const camada of camadas) submergir(camada, 1);
 
   return {
     grupo,
-    malha,
     limites,
     camadas,
     submergir,
     reconstruir,
     vestirEra,
+    definirVizinhos,
     definirCores,
     solo: pisoEm,
     alturaDaCamada: (camada, x, y) => grade.amostrar(camada.alturas, x, y),
@@ -1026,20 +963,28 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
   const paraCena = (x, y) =>
     new THREE.Vector3((x - centro.x) / MILHAS_POR_UNIDADE, 0, (y - centro.y) / MILHAS_POR_UNIDADE);
 
-  const [papel, imagemMar] = await Promise.all([
-    carregarImagem(texturas.terra),
-    carregarImagem(texturas.mar),
-  ]);
-  let texturaMar = null;
-  if (imagemMar) {
-    texturaMar = new THREE.Texture(imagemMar);
-    texturaMar.wrapS = texturaMar.wrapT = THREE.RepeatWrapping;
-    texturaMar.colorSpace = THREE.SRGBColorSpace;
-    texturaMar.anisotropy = anisotropia;
-    texturaMar.needsUpdate = true;
-  }
+  // Um arquivo que se repete sem emendas dá o grão do chão; outro, o do mar.
+  const carregarGrao = async (caminho) => {
+    const imagem = await carregarImagem(caminho);
+    const textura = new THREE.Texture(imagem);
+    textura.wrapS = textura.wrapT = THREE.RepeatWrapping;
+    textura.colorSpace = THREE.SRGBColorSpace;
+    textura.anisotropy = anisotropia;
+    if (imagem) textura.needsUpdate = true;
+    return { grao: { value: textura }, temGrao: { value: imagem ? 1 : 0 } };
+  };
+  const [terra, mar] = await Promise.all([carregarGrao(texturas.terra), carregarGrao(texturas.mar)]);
 
-  const comum = { base, paraCena, papel, texturaMar, anisotropia, sitios, trilhas };
+  const comum = {
+    base,
+    paraCena,
+    texturas: { terra, mar, ruidos: { value: criarRuido(criarSorteio(semente)) } },
+    limitesDoMapa: { value: new THREE.Vector4() }, // em unidades da cena
+    anisotropia,
+    sitios,
+    trilhas,
+    simples,
+  };
   const principal = await criarBloco({
     ...comum,
     limites: base,
@@ -1054,7 +999,7 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
   grupo.add(principal.grupo, rosa.malha);
 
   let cores = null;
-  let limites = base; // o que está emoldurado agora
+  let limites = null; // do mapa mostrado agora
   let troca = null; // mudança de era em andamento
   let naEraAtual = () => true;
   let alterado = false; // o relevo mudou fora de atualizar()
@@ -1072,12 +1017,6 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
       });
       bloco.eras = ficha.eras;
       bloco.grupo.visible = false;
-      // Fica fora da conta quando a câmera olha para o outro lado do mapa.
-      const { oeste, leste, norte, sul } = ficha.limites;
-      const canto = paraCena(oeste, norte);
-      const meio = paraCena((oeste + leste) / 2, (norte + sul) / 2);
-      bloco.malha.geometry.boundingSphere = new THREE.Sphere(meio, canto.distanceTo(meio) + PROFUNDIDADE_AFUNDAR);
-      bloco.malha.frustumCulled = true;
       if (cores) bloco.definirCores(cores);
       bloco.reconstruir();
       blocos.push(bloco);
@@ -1094,26 +1033,13 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
   const blocoEm = (x, y) => blocos.find((b) => b !== principal && b.grupo.visible && contem(b.limites, x, y)) ?? principal;
   const algumaCamada = (fn) => blocos.some((bloco) => bloco.camadas.some((camada) => fn(camada, bloco)));
 
-  /* A moldura abraça os blocos da era. Cada tamanho é desenhado uma vez. */
-  const molduras = new Map();
-  function emoldurar(novos) {
-    const chave = JSON.stringify(novos);
-    if (!molduras.has(chave)) {
-      const moldura = criarMoldura(novos);
-      const meio = paraCena((novos.oeste + novos.leste) / 2, (novos.norte + novos.sul) / 2);
-      moldura.grupo.position.set(meio.x, 0, meio.z);
-      molduras.set(chave, { ...moldura, limites: novos });
-      grupo.add(moldura.grupo);
-      if (cores) colorirMoldura(moldura);
-    }
-    for (const [qual, moldura] of molduras) moldura.grupo.visible = qual === chave;
-    limites = molduras.get(chave).limites;
+  function definirLimites(novos) {
+    if (JSON.stringify(novos) === JSON.stringify(limites)) return;
+    limites = novos;
+    const [a, b] = [paraCena(novos.oeste, novos.norte), paraCena(novos.leste, novos.sul)];
+    comum.limitesDoMapa.value.set(a.x, a.z, b.x, b.z);
   }
-  function colorirMoldura(moldura) {
-    moldura.borda.material.color.set(cores.bordaMoldura);
-    moldura.pintar(cores);
-    moldura.textura.needsUpdate = true;
-  }
+  definirLimites(base);
 
   // Pinta os mapas da era e põe ou tira da mesa os blocos que não são de todas.
   // Devolve os passos, para a troca de era fazer um por quadro: cada pintura é demorada.
@@ -1123,7 +1049,8 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
       ...presentes.map((bloco) => () => bloco.vestirEra(naEra)),
       () => {
         for (const bloco of blocos) bloco.grupo.visible = presentes.includes(bloco);
-        emoldurar(presentes.reduce((soma, bloco) => unir(soma, bloco.limites), base));
+        definirLimites(presentes.reduce((soma, bloco) => unir(soma, bloco.limites), base));
+        for (const bloco of presentes) bloco.definirVizinhos(limites);
       },
     ];
   }
@@ -1258,7 +1185,6 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
     definirCores(novas) {
       cores = novas;
       for (const bloco of blocos) bloco.definirCores(cores);
-      for (const moldura of molduras.values()) colorirMoldura(moldura);
       rosa.pintar(cores);
       rosa.textura.needsUpdate = true;
     },

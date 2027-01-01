@@ -6,6 +6,7 @@ import { prepararIdioma, t, traduzirDados, traduzirLugares } from './idioma.js';
 import { criarTerreno, ERAS, respirar } from './terreno.js';
 import { criarCamera } from './camera.js';
 import { criarConstrucoes, sitiosDe } from './construcoes.js';
+import { noite } from './materiais.js';
 import { conferirEvento, criarReprodutor } from './animacoes.js';
 import {
   acompanharTema,
@@ -21,12 +22,14 @@ import {
   mostrarAviso,
 } from './interface.js';
 import { eraMaisProxima, ligarBusca, ligarFicha, NOMES_DAS_ERAS } from './busca.js';
+import { guardarParaUsoSemInternet } from './comum.js';
 import { criarSequencia, emOrdem, ligarLinha } from './linha.js';
+import { criarPersonagens } from './personagens.js';
 import { criarSom } from './som.js';
 import { prepararCalendario } from './viagens.js';
 
 const ERA_INICIAL = 3;
-const RESPIRO = 10; // pixels entre a moldura do mapa e a interface
+const RESPIRO = 10; // pixels entre o mapa e a interface
 const ABERTURA_DA_ERA = 2.6; // segundos com o nome da era na tela, quando a sequência muda de era
 const DURACAO_TROCA = 1.5; // segundos para uma terra afundar ou se erguer
 const FALTOU_MAPA = 'Não foi possível baixar o mapa dessa era. Verifique a conexão e escolha a era de novo.';
@@ -59,26 +62,33 @@ async function carregarJson(caminho) {
 
 function criarRenderizador() {
   const renderizador = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderizador.toneMapping = THREE.ACESFilmicToneMapping; // luz de fotografia: o sol forte não estoura as cores
+  renderizador.toneMappingExposure = 1.12;
   renderizador.shadowMap.enabled = true;
   renderizador.shadowMap.type = THREE.PCFShadowMap;
   renderizador.shadowMap.autoUpdate = false; // o relevo é estático: a sombra é calculada só quando muda
   return renderizador;
 }
 
-const LUZ = new THREE.Vector3(-150, 135, -120); // do noroeste, a convenção dos mapas com relevo sombreado
+const LUZ = new THREE.Vector3(-172, 108, -112); // do noroeste, a convenção dos mapas com relevo sombreado
+const REBATE = new THREE.Vector3(110, 90, 160); // luz fraca do céu do sul, que desenha as encostas em sombra
 
 function criarLuzes() {
   const sol = new THREE.DirectionalLight();
   sol.castShadow = true;
-  sol.shadow.bias = -0.0012;
+  sol.shadow.bias = -0.0008;
+  sol.shadow.normalBias = 0.35;
+  sol.shadow.radius = 2.5;
   const ceu = new THREE.HemisphereLight();
-  return { sol, ceu };
+  const rebate = new THREE.DirectionalLight();
+  rebate.position.copy(REBATE);
+  return { sol, ceu, rebate };
 }
 
 const NOITE = { sol: new THREE.Color('#8ea6dc'), ceu: new THREE.Color('#7f93c4'), fundo: new THREE.Color('#0c101c') };
 
 // Luz do mapa: as cores do tema e, durante um evento, a escuridão que ele pede.
-function criarAmbiente(cena, { sol, ceu }) {
+function criarAmbiente(cena, { sol, ceu, rebate }) {
   let cores = null;
   let escuridao = 0; // de 0 a 1
   function iluminar() {
@@ -87,9 +97,19 @@ function criarAmbiente(cena, { sol, ceu }) {
     ceu.color.set(cores.ceu.alto).lerp(NOITE.ceu, escuridao);
     ceu.groundColor.set(cores.ceu.baixo);
     ceu.intensity = cores.ceu.forca * (1 - 0.45 * escuridao);
+    rebate.color.copy(ceu.color);
+    rebate.intensity = ceu.intensity * 0.7;
     cena.background.set(cores.fundo).lerp(NOITE.fundo, escuridao * 0.85);
+    noite.value = Math.max(cores.noite ?? 0, escuridao);
   }
+  cena.fog = new THREE.Fog(0);
+  cena.fog.color = cena.background; // o longe se funde com o fundo
   return {
+    // A névoa se afasta junto com a câmera: esmaece o horizonte, e não o que se está olhando.
+    enevoar(distancia) {
+      cena.fog.near = distancia * 1.05;
+      cena.fog.far = distancia * 3.6 + 60;
+    },
     get escuridao() {
       return escuridao;
     },
@@ -138,7 +158,7 @@ function vigiarRitmo(renderizador, aoMudar) {
     else if (++quadros > 1) soma += dt;
     if (quadros <= QUADROS) return;
     const atual = renderizador.getPixelRatio();
-    const menor = Math.max(1, atual * 0.75);
+    const menor = Math.max(0.75, atual * 0.75);
     if (soma / QUADROS > LENTO && menor < atual) {
       renderizador.setPixelRatio(menor);
       aoMudar();
@@ -216,9 +236,9 @@ async function iniciar() {
 
   const cena = new THREE.Scene();
   cena.background = new THREE.Color();
-  const { sol, ceu } = criarLuzes();
-  const ambiente = criarAmbiente(cena, { sol, ceu });
-  cena.add(sol, sol.target, ceu, terreno.grupo);
+  const { sol, ceu, rebate } = criarLuzes();
+  const ambiente = criarAmbiente(cena, { sol, ceu, rebate });
+  cena.add(sol, sol.target, ceu, rebate, terreno.grupo);
   let mapaMostrado = null;
   const acompanharMapa = () => {
     mapaMostrado = terreno.limites;
@@ -263,7 +283,7 @@ async function iniciar() {
 
   await respirar();
 
-  // A moldura muda de tamanho com a era.
+  // O mapa muda de tamanho com a era.
   const conferirMapa = () => {
     if (terreno.limites === mapaMostrado) return;
     acompanharMapa();
@@ -319,9 +339,11 @@ async function iniciar() {
     else if (ficha.lugar) partes.lugar = ficha.lugar.id;
     history.replaceState(null, '', `?${new URLSearchParams(partes)}`);
   };
+  const mostrarPersonagens = criarPersonagens(carregarJson);
   const ficha = ligarFicha({
     eventos: eventosValidos,
     fichas,
+    mostrarPersonagens,
     aoAbrirEvento: abrirEvento,
     aoFechar() {
       nomes.destacar();
@@ -330,7 +352,12 @@ async function iniciar() {
     },
   });
   const painelDoEvento = ligarPainelDoEvento(reprodutor, (evento) => {
-    if (evento) ficha.fechar();
+    if (evento) {
+      ficha.fechar();
+      const personagens = document.getElementById('personagens');
+      personagens.open = personagens.hidden = false;
+      mostrarPersonagens(document.getElementById('evento-personagens'), { evento: evento.id });
+    }
     // A rota se apoia no relevo: se ele ainda estiver se movendo, vai direto ao fim.
     if (evento && terreno.emTransicao()) terreno.definirEra(evento.era);
     // Ao fechar, a terra que o evento afundou volta a se erguer.
@@ -362,6 +389,8 @@ async function iniciar() {
   });
   busca.mostrarEra(era);
   ligarLinks();
+  const lang = new URLSearchParams(location.search).get('lang');
+  if (lang) document.getElementById('arvore').href = `arvore.html?lang=${lang}`;
 
   // Com `imediata`, o mapa já fica pronto para receber um evento ou uma visita.
   // Devolve false se a era não veio ou se outra foi escolhida no caminho.
@@ -372,6 +401,7 @@ async function iniciar() {
     linha.esperar(true);
     const demora = setTimeout(() => ultimoPedido === nova && mostrarAviso('Desenhando o mapa…'), 300);
     const completa = await terreno.prepararEra(nova); // só demora na primeira vez, se a era usa um bloco ainda não carregado
+    await renderizador.compileAsync(terreno.grupo, camera.camera, cena);
     clearTimeout(demora);
     if (ultimoPedido !== nova) return false;
     linha.esperar(false);
@@ -449,7 +479,7 @@ async function iniciar() {
     if (!(await trocarEra(eraMaisProxima(lugar, eraAtual), true))) return;
     reprodutor.fechar();
     mostrarFicha(lugar, document.querySelector('#busca summary'));
-    camera.visitar({ x: lugar.x, y: lugar.y, distancia: distanciaDe(lugar) });
+    camera.visitar({ x: lugar.x, y: lugar.y, distancia: distanciaDe(lugar), giro: lugar.vista });
   }
 
   /* Tocar em um nome ou em uma construção abre a ficha. Durante um evento, o toque só mexe no mapa. */
@@ -536,6 +566,7 @@ async function iniciar() {
     precisaDesenhar = false;
     conferirRitmo(dt, cenaMudou);
     if (cenaMudou) {
+      ambiente.enevoar(camera.vista.distancia);
       construcoes.ajustarTela(camera.camera, recipiente.clientHeight);
       marcas = reprodutor.ajustarTela(camera.camera, recipiente.clientWidth, recipiente.clientHeight);
       marcasCriaturas = criaturas.ajustarTela(recipiente.clientWidth, recipiente.clientHeight);
@@ -555,11 +586,6 @@ async function iniciar() {
   });
 
   esconderAviso();
-}
-
-// Só depois de o mapa abrir, para não disputar a conexão com ele.
-function guardarParaUsoSemInternet() {
-  navigator.serviceWorker?.register('sw.js').catch((erro) => console.warn('O mapa não ficará guardado para uso sem internet.', erro));
 }
 
 iniciar()
