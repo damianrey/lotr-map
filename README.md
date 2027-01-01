@@ -2,11 +2,11 @@
 
 # Mapa 3D das Eras
 
-Mapa 3D interativo da Terra-média e de Aman, dos Anos das Árvores à Terceira Era.
+Mapa 3D interativo da Terra-média e de Aman, em relevo realista, dos Anos das Árvores à Terceira Era.
 
 **[Abrir o mapa](https://damianrey.github.io/lotr-map/)** · **[Abrir a árvore genealógica](https://damianrey.github.io/lotr-map/arvore.html)**
 
-[O que há no mapa](#o-que-há-no-mapa) · [Eventos](#eventos) · [Árvore genealógica](#árvore-genealógica) · [Controles](#controles) · [Rodar localmente](#rodar-localmente) · [Adicionar um evento](#adicionar-um-evento) · [Guia de edição](docs/GUIA.md)
+[O que há no mapa](#o-que-há-no-mapa) · [De perto](#de-perto) · [Eventos](#eventos) · [Árvore genealógica](#árvore-genealógica) · [Controles](#controles) · [Rodar localmente](#rodar-localmente) · [Adicionar um evento](#adicionar-um-evento) · [Guia de edição](docs/GUIA.md)
 
 <a href="https://damianrey.github.io/lotr-map/">
 <picture>
@@ -26,7 +26,7 @@ Funciona direto no navegador, em computador e celular, sem instalar nada. É um 
 - **Quatro eras.** Terras, nomes, cidades e ruínas mudam com o tempo: Beleriand afunda, Númenor aparece e some.
 - **23 acontecimentos animados**, da Grande Jornada dos Eldar ao Expurgo do Condado, um a um ou todos em sequência.
 - **Caminhos da Guerra do Anel**, que compara dia a dia onde estavam Frodo e Sam, Aragorn e Gandalf.
-- **230 lugares**, com busca e uma ficha curta sobre cada um.
+- **230 lugares**, com busca e uma ficha curta sobre cada um. Noventa deles têm construção em 3D.
 - **21 criaturas** em suas regiões, das Águias de Manwë a Smaug.
 - **Árvore genealógica** com 890 personagens, ligada aos lugares e aos eventos do mapa.
 - **Português e inglês**, temas claro e escuro, som ambiente opcional e uso sem internet depois da primeira visita.
@@ -50,6 +50,33 @@ Funciona direto no navegador, em computador e celular, sem instalar nada. É um 
 <td width="50%" valign="top">
 <a href="https://damianrey.github.io/lotr-map/?era=3"><img src="docs/imagens/terceira-era.jpg" alt="Minas Tirith, em sete níveis na encosta, diante de Osgiliath e de Minas Morgul"></a>
 <p><strong><a href="https://damianrey.github.io/lotr-map/?era=3">Terceira Era</a></strong><br>Minas Tirith diante de Osgiliath e de Minas Morgul.</p>
+</td>
+</tr>
+</table>
+
+## De perto
+
+Aproxime a câmera para ver pedra, telhas, palha, pelo e escamas. No tema escuro, as cidades acendem as luzes: lampiões claros entre os Elfos, fogo de forja nas fortalezas do Inimigo e um brilho pálido em Minas Morgul. As ruínas ficam apagadas.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://damianrey.github.io/lotr-map/?era=3&lugar=minas-tirith"><img src="docs/imagens/perto-minas-tirith.jpg" alt="Minas Tirith de perto, com sete níveis de muralha branca, a rocha ao lado e as ruínas de Osgiliath no rio"></a>
+<p><strong><a href="https://damianrey.github.io/lotr-map/?era=3&lugar=minas-tirith">Minas Tirith</a></strong><br>Os sete níveis da Cidade Branca, com Osgiliath no Anduin.</p>
+</td>
+<td width="50%" valign="top">
+<a href="https://damianrey.github.io/lotr-map/?era=3&lugar=minas-morgul"><img src="docs/imagens/perto-noite.jpg" alt="Minas Morgul com brilho esverdeado no tema escuro, entre Minas Tirith iluminada e Cirith Ungol com janelas vermelhas"></a>
+<p><strong><a href="https://damianrey.github.io/lotr-map/?era=3&lugar=minas-morgul">Minas Morgul</a></strong><br>A fronteira de Mordor no tema escuro.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://damianrey.github.io/lotr-map/?era=3&lugar=valfenda"><img src="docs/imagens/perto-valfenda.jpg" alt="Valfenda de perto: a casa de Elrond entre rochas altas, com cascatas, ponte e árvores de outono"></a>
+<p><strong><a href="https://damianrey.github.io/lotr-map/?era=3&lugar=valfenda">Valfenda</a></strong><br>A casa de Elrond no vale escondido.</p>
+</td>
+<td width="50%" valign="top">
+<a href="https://damianrey.github.io/lotr-map/?era=1&lugar=angband"><img src="docs/imagens/perto-glaurung.jpg" alt="Glaurung, dragão dourado de escamas, diante dos portões de Angband, com o lobo Carcharoth ao fundo"></a>
+<p><strong><a href="https://damianrey.github.io/lotr-map/?era=1&lugar=angband">Glaurung e Carcharoth</a></strong><br>O dragão e o lobo diante de Angband.</p>
 </td>
 </tr>
 </table>
@@ -119,7 +146,7 @@ O endereço acompanha o que está aberto e pode ser compartilhado: `?era=1&lugar
 - **Teclado e leitor de tela:** tudo funciona pelo teclado. Na árvore, a busca e a lista dão acesso a todos os personagens. Os nomes do mapa também estão em uma lista para leitores de tela, e a legenda de cada etapa é anunciada.
 - **Movimento reduzido:** com `prefers-reduced-motion`, os eventos não começam sozinhos, a não ser em sequência, e a câmera e as criaturas não se movem por conta própria. O alto contraste do sistema é respeitado.
 - **Som:** vento, mar, folhas e pássaros, conforme o lugar para onde a câmera olha. É gerado por código, sem música nem arquivos de áudio, e a página sempre abre em silêncio.
-- **Desempenho:** o mapa só é redesenhado quando algo muda. Desligar as criaturas poupa bateria.
+- **Desempenho:** o mapa só é redesenhado quando algo muda. Celulares recebem uma versão mais leve, com menos detalhes nas formas. Desligar as criaturas poupa bateria.
 - **Sem internet:** na primeira visita, o navegador guarda o site inteiro, cerca de 4 MB, com o mapa e a árvore. Ele pode apagar a cópia se precisar de espaço.
 
 </details>
@@ -173,7 +200,7 @@ O **[guia de edição](docs/GUIA.md)** explica todos os campos e como mudar luga
 
 ## Como é feito
 
-HTML, CSS e JavaScript puros, em módulos, com o [Three.js](https://threejs.org/) 0.188.0 guardado em `vendor/`. O relevo, as construções e as criaturas são gerados por código a partir dos arquivos de `dados/`; não há modelos 3D prontos. A posição de tudo em um evento depende só do instante, por isso a barra de tempo avança e volta à vontade.
+HTML, CSS e JavaScript puros, em módulos, com o [Three.js](https://threejs.org/) 0.188.0 guardado em `vendor/`. O relevo, as construções e as criaturas são gerados por código a partir dos arquivos de `dados/`; não há modelos 3D prontos. Pedra, madeira, pelo, água e luzes são desenhados na placa de vídeo, por shaders próprios; só o grão do chão e o mar usam imagens, guardadas em `texturas/`. A posição de tudo em um evento depende só do instante, por isso a barra de tempo avança e volta à vontade.
 
 ## Fontes e fidelidade
 
