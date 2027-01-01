@@ -1317,8 +1317,9 @@ svg {
 /* ---------- a porta inteira, quando há altura para ela ---------- */
 
 /* O alto e o pé da porta têm tamanho fixo; só o trecho reto das colunas estica.
+   Com menos altura que a pedida aqui, o botão de pausar ficaria cortado. A linha do tempo muda de altura com a largura.
    Os três relatos de "Caminhos da Guerra" não cabem entre as colunas: esse evento fica com o arco simples. */
-@media (min-width: 72rem) and (min-height: 48rem), (min-width: 52rem) and (min-height: 56rem) {
+@media (min-width: 82.01rem) and (min-height: 55rem), (min-width: 72rem) and (min-height: 56rem), (min-width: 52rem) and (min-height: 60rem) {
   .hud {
     grid-template-columns: minmax(0, 1fr) calc(384px - 0.5 * var(--margem));
   }
