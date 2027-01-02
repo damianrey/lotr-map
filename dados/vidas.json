@@ -1,0 +1,160 @@
+{
+  "vidas": [
+    {
+      "id": "galadriel",
+      "paradas": [
+        { "lugar": "tirion", "era": 0, "texto": "Quando Fëanor chama os Noldor a deixar Aman, ela apoia a partida, mas não faz o juramento dele. Quer conhecer a Terra-média e governar um reino seu.", "fonte": "silmarillion" },
+        { "lugar": "helcaraxe", "era": 0, "texto": "Sem navios, atravessa o gelo do norte a pé, com o irmão Finrod e a gente de Fingolfin. Muitos morrem no caminho.", "fonte": "silmarillion", "evento": "travessia-do-helcaraxe" },
+        { "lugar": "menegroth", "era": 1, "texto": "Hóspede de Thingol, fica em Doriath por amor a Celeborn e aprende com Melian. Conta a ela sobre as Silmarils, mas cala sobre as mortes em Alqualondë.", "fonte": "silmarillion" },
+        { "lugar": "lindon", "era": 2, "texto": "Com Beleriand no fundo do mar, vive por um tempo com Celeborn na parte sul de Lindon, o reino de Gil-galad.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "ost-in-edhil", "era": 2, "texto": "Governa Eregion com Celeborn e trata com desprezo Sauron, que chega disfarçado. Em segredo, ele conquista os ferreiros, que tomam o poder.", "fonte": "contos", "incerto": true },
+        { "lugar": "lorien", "era": 2, "texto": "Passa por Khazad-dûm e assume a defesa dos Elfos da floresta. Recebe de Celebrimbor o anel Nenya e o aconselha a esconder os Três.", "fonte": "contos", "incerto": true },
+        { "lugar": "caras-galadhon", "era": 3, "ano": "T.E. 3019", "texto": "Acolhe a Comitiva, que acaba de perder Gandalf. Frodo lhe oferece o Um Anel, e ela o recusa, mesmo sabendo que o fim dele será o fim do seu poder.", "fonte": "senhor-dos-aneis", "evento": "jornada-do-anel" },
+        { "lugar": "dol-guldur", "era": 3, "ano": "T.E. 3019", "texto": "Com a queda de Sauron, o exército de Lórien cruza o Anduin e toma a fortaleza. É ela quem põe os muros abaixo.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "portos-cinzentos", "era": 3, "ano": "T.E. 3021", "texto": "Embarca para o Oeste com Elrond, Gandalf e os Portadores do Anel. Leva Nenya, já sem poder, e Celeborn fica na Terra-média.", "fonte": "senhor-dos-aneis" }
+      ]
+    },
+    {
+      "id": "beren",
+      "paradas": [
+        { "lugar": "tarn-aeluin", "era": 1, "texto": "Vive escondido com o pai, Barahir, e um bando de proscritos. Ao voltar de uma missão, encontra todos mortos. Vinga o pai e recupera o anel de Finrod.", "fonte": "silmarillion" },
+        { "lugar": "menegroth", "era": 1, "texto": "Encontra Lúthien na floresta, e ela também o ama. Para aceitar o casamento, Thingol exige uma das Silmarils que Morgoth traz na coroa.", "fonte": "silmarillion", "evento": "beren-e-luthien" },
+        { "lugar": "nargothrond", "era": 1, "texto": "Mostra o anel a Finrod, que jurou ajudar a família de Barahir. O rei abre mão da coroa e segue com ele, com mais dez companheiros.", "fonte": "silmarillion" },
+        { "lugar": "minas-tirith-sirion", "era": 1, "texto": "Sauron os prende na torre que tomou dos Elfos. Finrod morre ao salvá-lo de um lobisomem, e Lúthien chega com o cão Huan para soltá-lo.", "fonte": "silmarillion" },
+        { "lugar": "angband", "era": 1, "texto": "Entra disfarçado com Lúthien, que faz Morgoth dormir. Tira uma Silmaril da coroa, mas o lobo Carcharoth lhe arranca a mão com a joia.", "fonte": "silmarillion", "evento": "beren-e-luthien" },
+        { "lugar": "menegroth", "era": 1, "texto": "Volta sem a joia, e Thingol enfim o aceita. Na caçada a Carcharoth, põe-se na frente do rei, é ferido e morre.", "fonte": "silmarillion" },
+        { "lugar": "tol-galen", "era": 1, "texto": "Lúthien comove Mandos, e os dois voltam à vida, ela também mortal. Moram na ilha, longe de todos, e ali nasce o filho, Dior.", "fonte": "silmarillion" }
+      ]
+    },
+    {
+      "id": "bilbo",
+      "paradas": [
+        { "lugar": "vila-hobbits", "era": 3, "ano": "T.E. 2941", "texto": "Gandalf e treze Anãos aparecem para o chá. Na manhã seguinte, Bilbo sai às pressas, sem chapéu nem lenço, para ajudá-los a recuperar o tesouro de Erebor.", "fonte": "hobbit" },
+        { "lugar": "valfenda", "era": 3, "ano": "T.E. 2941", "texto": "O grupo descansa na casa de Elrond, que acha no mapa de Thorin letras visíveis só ao luar. Elas contam como abrir a porta secreta da Montanha.", "fonte": "hobbit" },
+        { "lugar": "nevoentas", "era": 3, "ano": "T.E. 2941", "texto": "Perdido nos túneis dos Orques, acha um anel que o deixa invisível. Vence Gollum em um jogo de adivinhas e foge sem matá-lo.", "fonte": "hobbit" },
+        { "lugar": "thranduil", "era": 3, "ano": "T.E. 2941", "texto": "Depois de salvar os Anãos das aranhas, entra invisível no palácio do rei élfico. Semanas mais tarde, tira todos da prisão dentro de barris.", "fonte": "hobbit" },
+        { "lugar": "esgaroth", "era": 3, "ano": "T.E. 2941", "texto": "Chega pelo rio, montado em um barril, molhado e resfriado. A cidade festeja a volta de Thorin e dá ao grupo barcos e mantimentos.", "fonte": "hobbit" },
+        { "lugar": "erebor", "era": 3, "ano": "T.E. 2941", "texto": "Conversa com Smaug e descobre a falha na couraça dele. Com o dragão morto, entrega a Pedra Arken a Bard para tentar evitar uma guerra.", "fonte": "hobbit", "evento": "retomada-de-erebor" },
+        { "lugar": "vila-hobbits", "era": 3, "ano": "T.E. 2942", "texto": "Chega em casa no meio de um leilão: davam-no por morto e vendiam suas coisas. Leva anos para provar que está vivo.", "fonte": "hobbit" },
+        { "lugar": "valfenda", "era": 3, "ano": "T.E. 3002", "texto": "Depois da festa dos 111 anos, deixa o anel para Frodo e vai embora do Condado. No ano seguinte, instala-se na casa de Elrond, onde escreve e traduz histórias dos Elfos.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "portos-cinzentos", "era": 3, "ano": "T.E. 3021", "texto": "Completa 131 anos e passa a idade do Velho Tûk, como queria. Dias depois, parte com Frodo para o Oeste.", "fonte": "senhor-dos-aneis" }
+      ]
+    },
+    {
+      "id": "elrond",
+      "paradas": [
+        { "lugar": "fozes-sirion", "era": 1, "texto": "Ainda criança quando os filhos de Fëanor atacam os portos para tomar a Silmaril de sua mãe, Elwing. É capturado com o irmão, Elros, e Maglor cuida dos dois.", "fonte": "silmarillion" },
+        { "lugar": "lindon", "era": 2, "texto": "De sangue élfico e humano, pode escolher seu destino e fica com os Elfos. Elros prefere os Homens e se torna o primeiro rei de Númenor. Elrond vive no reino de Gil-galad.", "fonte": "silmarillion" },
+        { "lugar": "ost-in-edhil", "era": 2, "ano": "S.E. 1697", "texto": "Gil-galad o envia com um exército para socorrer Eregion, invadida por Sauron. A cidade cai, e Elrond recua para o norte com os sobreviventes.", "fonte": "senhor-dos-aneis", "evento": "saque-de-eregion" },
+        { "lugar": "valfenda", "era": 2, "ano": "S.E. 1697", "texto": "Em um vale escondido, funda Imladris, mais conhecida como Valfenda. Vai morar ali por mais de quatro mil anos.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "orodruin", "era": 2, "ano": "S.E. 3441", "texto": "Arauto de Gil-galad, vê o rei e Elendil morrerem na luta que derruba Sauron. Aconselha Isildur a destruir o Anel no fogo, sem sucesso.", "fonte": "senhor-dos-aneis", "evento": "ultima-alianca" },
+        { "lugar": "valfenda", "era": 3, "ano": "T.E. 3018", "texto": "Cura Frodo, ferido por uma lâmina dos Nazgûl, e reúne o Conselho que decide destruir o Um Anel. Oito companheiros vão com ele.", "fonte": "senhor-dos-aneis", "evento": "jornada-do-anel" },
+        { "lugar": "minas-tirith", "era": 3, "ano": "T.E. 3019", "texto": "Traz a filha, Arwen, para se casar com Aragorn, e entrega ao novo rei o cetro de Annúminas. Arwen escolheu a vida mortal, e pai e filha vão se separar para sempre.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "portos-cinzentos", "era": 3, "ano": "T.E. 3021", "texto": "Com o fim do Um Anel, o seu, Vilya, perdeu o poder. Cansado, embarca para o Oeste com Galadriel, Gandalf, Bilbo e Frodo.", "fonte": "senhor-dos-aneis" }
+      ]
+    },
+    {
+      "id": "gandalf",
+      "paradas": [
+        { "lugar": "jardins-lorien", "era": 0, "texto": "Em Aman seu nome é Olórin, o mais sábio dos Maiar. Mora nos jardins de Irmo e visita sempre Nienna, com quem aprende a ter piedade.", "fonte": "silmarillion" },
+        { "lugar": "portos-cinzentos", "era": 3, "ano": "c. T.E. 1000", "texto": "Chega do Oeste com a aparência de um velho, enviado para ajudar os povos livres contra Sauron. Círdan percebe quem ele é e lhe dá Narya, o Anel de Fogo.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "dol-guldur", "era": 3, "ano": "T.E. 2850", "texto": "Entra em segredo na fortaleza e descobre que o senhor dela é Sauron. Encontra Thráin, pai de Thorin, à beira da morte, e recebe dele a chave de Erebor.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "vila-hobbits", "era": 3, "ano": "T.E. 3018", "texto": "Joga o anel de Frodo na lareira, e surgem nele as letras que confirmam: é o Um Anel. Aconselha o hobbit a sair do Condado.", "fonte": "senhor-dos-aneis", "evento": "jornada-do-anel" },
+        { "lugar": "isengard", "era": 3, "ano": "T.E. 3018", "texto": "Procura Saruman, que quer o Anel para si e o prende no alto da torre de Orthanc. Gwaihir, a Grande Águia, o leva embora.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "moria", "era": 3, "ano": "T.E. 3019", "texto": "Enfrenta o Balrog na ponte para a Comitiva escapar, e os dois caem no abismo. Vence-o dias depois no alto da montanha, morre e é mandado de volta.", "fonte": "senhor-dos-aneis", "evento": "jornada-do-anel" },
+        { "lugar": "edoras", "era": 3, "ano": "T.E. 3019", "texto": "Agora é Gandalf, o Branco. Livra o rei Théoden dos conselhos de Língua-de-Cobra, que servia a Saruman, e Rohan entra na guerra.", "fonte": "senhor-dos-aneis", "evento": "caminhos-da-guerra" },
+        { "lugar": "minas-tirith", "era": 3, "ano": "T.E. 3019", "texto": "Comanda a defesa quando Denethor desiste de lutar. Espera o Rei-bruxo sozinho diante do portão destruído, até que soam as trompas de Rohan.", "fonte": "senhor-dos-aneis", "evento": "campos-do-pelennor" },
+        { "lugar": "portos-cinzentos", "era": 3, "ano": "T.E. 3021", "texto": "Cumprida a tarefa, parte do mesmo porto em que chegou dois mil anos antes. Traz Narya à vista no dedo.", "fonte": "senhor-dos-aneis" }
+      ]
+    },
+    {
+      "id": "sauron",
+      "paradas": [
+        { "lugar": "angband", "era": 1, "texto": "Já foi um Maia de Aulë, mas agora serve a Morgoth. Quando o mestre sai para corromper os primeiros Homens, é ele quem comanda a guerra.", "fonte": "silmarillion" },
+        { "lugar": "minas-tirith-sirion", "era": 1, "texto": "Toma dos Elfos a torre e a enche de lobisomens. Ali Finrod morre, mas Lúthien e o cão Huan o derrotam, e ele foge em forma de vampiro.", "fonte": "silmarillion", "evento": "beren-e-luthien" },
+        { "lugar": "ost-in-edhil", "era": 2, "ano": "c. S.E. 1500", "texto": "Com bela aparência e o nome de Annatar, ganha a confiança dos ferreiros élficos. Ensina sua arte, e juntos começam a fazer os Anéis de Poder.", "fonte": "silmarillion" },
+        { "lugar": "orodruin", "era": 2, "ano": "c. S.E. 1600", "texto": "Forja em segredo o Um Anel, para dominar os outros, e põe nele grande parte da sua força. Os Elfos percebem e escondem os Três.", "fonte": "senhor-dos-aneis", "evento": "forja-do-um-anel" },
+        { "lugar": "armenelos", "era": 2, "ano": "S.E. 3319", "texto": "Entrega-se como prisioneiro e logo é conselheiro do rei. Ergue um templo a Morgoth e convence Ar-Pharazôn a atacar Valinor. A ilha afunda, e ele perde o belo corpo.", "fonte": "silmarillion", "evento": "queda-de-numenor" },
+        { "lugar": "barad-dur", "era": 2, "ano": "S.E. 3441", "texto": "Cercado por sete anos em sua torre, sai para lutar. Gil-galad e Elendil o derrubam e morrem. Isildur corta o Anel de sua mão, e Sauron perde o corpo.", "fonte": "silmarillion", "evento": "ultima-alianca" },
+        { "lugar": "dol-guldur", "era": 3, "ano": "T.E. 2941", "texto": "Recupera a forma aos poucos, escondido na fortaleza, onde o chamam de Necromante. O Conselho Branco ataca, mas ele já tem planos prontos e volta para Mordor.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "barad-dur", "era": 3, "ano": "T.E. 2951", "texto": "Deixa de se esconder, começa a reconstruir a torre e reúne exércitos. Ainda procura o Um Anel.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "orodruin", "era": 3, "ano": "T.E. 3019", "texto": "Só percebe Frodo quando o hobbit põe o Anel no dedo, já dentro da montanha. O Anel cai no fogo, e Sauron vira uma sombra que o vento desfaz.", "fonte": "senhor-dos-aneis", "evento": "destruicao-do-anel" }
+      ]
+    },
+    {
+      "id": "cirdan",
+      "paradas": [
+        { "lugar": "brithombar", "era": 0, "texto": "Quando os Teleri partem para Aman, fica com os que não querem deixar a costa. É o senhor dos portos da Falas, onde se fazem os primeiros navios da Terra-média.", "fonte": "silmarillion" },
+        { "lugar": "balar", "era": 1, "texto": "Morgoth destrói os portos, e Círdan foge por mar com os sobreviventes, entre eles o jovem Gil-galad. Mais tarde, ajuda Eärendil a construir o navio Vingilot.", "fonte": "silmarillion" },
+        { "lugar": "portos-cinzentos", "era": 2, "ano": "S.E. 1", "texto": "Com Beleriand no fundo do mar, os Elfos fundam novos portos no golfo de Lûn. Círdan vive ali, e dali saem os navios para o Oeste.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "orodruin", "era": 2, "ano": "S.E. 3441", "texto": "Está junto de Gil-galad na luta final contra Sauron. Com Elrond, aconselha Isildur a jogar o Anel no fogo, mas ele não aceita.", "fonte": "senhor-dos-aneis", "evento": "ultima-alianca" },
+        { "lugar": "portos-cinzentos", "era": 3, "ano": "c. T.E. 1000", "texto": "Recebe Gandalf, que desembarca, e entende de onde ele vem. Dá a ele o anel Narya, que guardava desde a Segunda Era.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "fornost", "era": 3, "ano": "T.E. 1975", "texto": "Reúne os Elfos de Lindon e o que resta do povo de Arnor. Ao lado do exército de Gondor, vence o Rei-bruxo de Angmar.", "fonte": "senhor-dos-aneis", "evento": "queda-de-arthedain" },
+        { "lugar": "portos-cinzentos", "era": 3, "ano": "T.E. 3021", "texto": "Tem pronto o navio que leva Frodo, Bilbo e os guardiões dos Três Anéis. Ele mesmo fica, à espera da última viagem.", "fonte": "senhor-dos-aneis" }
+      ]
+    },
+    {
+      "id": "turin",
+      "paradas": [
+        { "lugar": "dor-lomin", "era": 1, "texto": "O pai, Húrin, foi capturado na Nirnaeth, e os Lestenses dominam a região. Com medo de que o escravizem, a mãe, Morwen, manda o menino para Doriath.", "fonte": "silmarillion" },
+        { "lugar": "menegroth", "era": 1, "texto": "Thingol o cria como filho. Já adulto, responde a um insulto de Saeros e acaba causando a morte dele. Foge antes do julgamento, e o rei o perdoa.", "fonte": "silmarillion" },
+        { "lugar": "amon-rudh", "era": 1, "texto": "Chefe de um bando de proscritos, mora na casa do Anão Mîm, com o amigo Beleg. Capturado, Mîm mostra o caminho aos Orques, que levam Túrin.", "fonte": "silmarillion" },
+        { "lugar": "eithel-ivrin", "era": 1, "texto": "Beleg o liberta à noite, mas Túrin o confunde com um Orque e o mata. Anda mudo de dor até estas fontes, onde enfim consegue chorar.", "fonte": "silmarillion" },
+        { "lugar": "nargothrond", "era": 1, "texto": "Conhecido como Espada Negra, convence os Elfos a lutar abertamente e a fazer uma ponte diante dos portões. É por ela que o dragão Glaurung entra e destrói a cidade.", "fonte": "silmarillion", "evento": "queda-de-nargothrond" },
+        { "lugar": "dor-lomin", "era": 1, "texto": "Enganado por Glaurung, abandona a princesa Finduilas e corre para socorrer a mãe e a irmã, que já tinham partido. Ao perceber a mentira, mata o Lestense Brodda.", "fonte": "silmarillion" },
+        { "lugar": "brethil", "era": 1, "texto": "Descobre que Finduilas morreu e passa a viver com o povo da floresta. Casa-se com Níniel, uma jovem sem memória. Nenhum dos dois sabe que ela é Nienor, sua irmã.", "fonte": "silmarillion" },
+        { "lugar": "cabed-en-aras", "era": 1, "texto": "Mata Glaurung, que antes de morrer conta a verdade a Nienor. Ela se atira no rio, e Túrin, ao saber de tudo, tira a própria vida.", "fonte": "silmarillion", "evento": "queda-de-nargothrond" }
+      ]
+    },
+    {
+      "id": "tuor",
+      "paradas": [
+        { "lugar": "mithrim", "era": 1, "texto": "Nasce depois da morte do pai, Huor, na Nirnaeth, e é criado pelos Elfos-cinzentos. Os Lestenses o escravizam por três anos, até que foge.", "fonte": "silmarillion" },
+        { "lugar": "vinyamar", "era": 1, "texto": "Guiado por Ulmo, acha no palácio vazio as armas que Turgon deixou ali. O próprio Vala surge do mar e o manda levar uma mensagem a Gondolin.", "fonte": "silmarillion" },
+        { "lugar": "gondolin", "era": 1, "texto": "O Elfo Voronwë o leva à cidade escondida. Turgon não atende ao pedido de Ulmo para abandoná-la, mas deixa Tuor se casar com sua filha, Idril.", "fonte": "silmarillion" },
+        { "lugar": "echoriath", "era": 1, "ano": "P.E. 510", "texto": "Maeglin trai a cidade, e Tuor o vence sobre as muralhas. Foge com Idril, o filho Eärendil e os sobreviventes por um túnel secreto e depois pelas montanhas.", "fonte": "silmarillion", "evento": "queda-de-gondolin" },
+        { "lugar": "nan-tathren", "era": 1, "texto": "Os fugitivos descansam entre os salgueiros e tratam as feridas. Com uma festa, lembram Gondolin e os que morreram lá.", "fonte": "silmarillion" },
+        { "lugar": "fozes-sirion", "era": 1, "texto": "Passa a viver perto do mar. Ao sentir a velhice, constrói o navio Eärrámë e parte com Idril para o Oeste. As canções dizem que foi aceito entre os Elfos.", "fonte": "silmarillion" }
+      ]
+    },
+    {
+      "id": "elendil",
+      "paradas": [
+        { "lugar": "romenna", "era": 2, "ano": "S.E. 3319", "texto": "O pai, Amandil, parte para pedir perdão aos Valar e não volta. Elendil espera com os Fiéis em nove navios, e o vendaval os leva quando a ilha afunda.", "fonte": "silmarillion", "evento": "queda-de-numenor" },
+        { "lugar": "lindon", "era": 2, "ano": "S.E. 3319", "texto": "As ondas lançam seus navios na costa do norte, longe dos filhos, Isildur e Anárion, levados para o sul. Gil-galad se torna seu amigo.", "fonte": "silmarillion" },
+        { "lugar": "annuminas", "era": 2, "ano": "S.E. 3320", "texto": "Funda o reino de Arnor e faz desta cidade, à beira do lago, a sua capital. É o Alto Rei, e os filhos governam Gondor.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "torres-brancas", "era": 2, "texto": "Guarda aqui uma das palantíri, diferente das outras: só mostra o mar, na direção do Oeste perdido.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "dagorlad", "era": 2, "ano": "S.E. 3434", "texto": "Aliado a Gil-galad, marcha contra Mordor e vence a grande batalha diante do Portão Negro. Ninguém resiste à sua espada, Narsil.", "fonte": "senhor-dos-aneis", "evento": "ultima-alianca" },
+        { "lugar": "orodruin", "era": 2, "ano": "S.E. 3441", "texto": "Depois de sete anos de cerco, luta com Sauron ao lado de Gil-galad. Os dois o derrubam e morrem, e Narsil se parte sob o corpo de Elendil.", "fonte": "senhor-dos-aneis", "evento": "ultima-alianca" }
+      ]
+    },
+    {
+      "id": "aragorn",
+      "paradas": [
+        { "lugar": "valfenda", "era": 3, "ano": "T.E. 2951", "texto": "Perde o pai aos dois anos, e Elrond o cria com o nome de Estel, sem contar quem ele é. Aos vinte, sabe que é herdeiro de Isildur e conhece Arwen.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "caras-galadhon", "era": 3, "ano": "T.E. 2980", "texto": "Depois de anos servindo em Rohan e Gondor com outro nome, reencontra Arwen em Lórien. Os dois prometem se casar.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "bri", "era": 3, "ano": "T.E. 3018", "texto": "Conhecido ali como Passolargo, oferece ajuda a Frodo na estalagem. Protege os hobbits dos Cavaleiros Negros no caminho até Valfenda.", "fonte": "senhor-dos-aneis", "evento": "jornada-do-anel" },
+        { "lugar": "moria", "era": 3, "ano": "T.E. 3019", "texto": "Com a queda de Gandalf na ponte, assume o comando da Comitiva. Tira todos das minas e os conduz até Lórien.", "fonte": "senhor-dos-aneis", "evento": "jornada-do-anel" },
+        { "lugar": "helm", "era": 3, "ano": "T.E. 3019", "texto": "Defende a muralha com Éomer durante uma noite inteira de ataque. Ao amanhecer, sai a cavalo com o rei Théoden contra o exército de Saruman.", "fonte": "senhor-dos-aneis", "evento": "abismo-de-helm" },
+        { "lugar": "erech", "era": 3, "ano": "T.E. 3019", "texto": "Atravessa as Sendas dos Mortos e convoca junto à pedra os que quebraram o juramento feito a Isildur. Com eles, toma a frota dos Corsários.", "fonte": "senhor-dos-aneis", "evento": "caminhos-da-guerra" },
+        { "lugar": "minas-tirith", "era": 3, "ano": "T.E. 3019", "texto": "Chega pelo rio nos navios capturados e muda o rumo da batalha. À noite, cura os feridos, e o povo começa a dizer que o rei voltou.", "fonte": "senhor-dos-aneis", "evento": "campos-do-pelennor" },
+        { "lugar": "portao-negro", "era": 3, "ano": "T.E. 3019", "texto": "Leva um exército pequeno demais até Mordor, só para atrair o olhar de Sauron. A distração dá a Frodo o tempo de que precisa.", "fonte": "senhor-dos-aneis", "evento": "destruicao-do-anel" },
+        { "lugar": "minas-tirith", "era": 3, "ano": "T.E. 3019", "texto": "É coroado por Gandalf e se casa com Arwen. Une outra vez Arnor e Gondor, reina por 120 anos e morre quando decide que é hora.", "fonte": "senhor-dos-aneis" }
+      ]
+    },
+    {
+      "id": "gollum",
+      "paradas": [
+        { "lugar": "campos-lis", "era": 3, "ano": "c. T.E. 2463", "texto": "Ainda se chama Sméagol. O amigo Déagol acha um anel no fundo do rio, e Sméagol o mata para ficar com ele.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "nevoentas", "era": 3, "ano": "T.E. 2941", "texto": "Expulso pela família, vive quase cinco séculos ao lado de um lago subterrâneo. Até que perde o Anel, e Bilbo o encontra.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "barad-dur", "era": 3, "ano": "T.E. 3017", "texto": "Capturado ao rondar Mordor, conta sob tortura o que sabe: o Anel está com um Bolseiro, do Condado. Depois disso, é solto.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "thranduil", "era": 3, "ano": "T.E. 3018", "texto": "Aragorn o captura e o entrega aos Elfos da floresta. Eles o deixam subir em uma árvore para tomar ar, e ele foge durante um ataque de Orques.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "moria", "era": 3, "ano": "T.E. 3019", "texto": "Escondido nas minas, sem conseguir sair, encontra a Comitiva. Segue o Anel dali em diante, por Lórien e pelo Anduin.", "fonte": "senhor-dos-aneis", "evento": "jornada-do-anel" },
+        { "lugar": "pantanos", "era": 3, "ano": "T.E. 3019", "texto": "Dominado por Frodo, jura servir ao dono do Precioso. Guia os dois hobbits pelos pântanos até o Portão Negro.", "fonte": "senhor-dos-aneis", "evento": "caminhos-da-guerra" },
+        { "lugar": "henneth-annun", "era": 3, "ano": "T.E. 3019", "texto": "Pesca em uma lagoa proibida sob pena de morte. Para salvá-lo, Frodo o chama, e os homens de Faramir o prendem. Gollum se sente traído.", "fonte": "senhor-dos-aneis" },
+        { "lugar": "cirith-ungol", "era": 3, "ano": "T.E. 3019", "texto": "Leva os hobbits à toca da aranha Laracna, na esperança de achar o Anel entre os restos. Ela fere Frodo, mas Sam a vence.", "fonte": "senhor-dos-aneis", "evento": "caminhos-da-guerra" },
+        { "lugar": "orodruin", "era": 3, "ano": "T.E. 3019", "texto": "Arranca o Anel de Frodo com uma mordida, mas, na alegria, dá um passo em falso e cai no fogo com ele. Assim o Um Anel é destruído.", "fonte": "senhor-dos-aneis", "evento": "destruicao-do-anel" }
+      ]
+    }
+  ]
+}
