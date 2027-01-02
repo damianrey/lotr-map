@@ -1,0 +1,318 @@
+{
+  "nota": "Quem governava cada reino de reinos.json, por era. \"pessoa\" é o id dela em personagens.json. \"de\" e \"ate\" são anos da era, e no ano da troca valem os dois; \"de\" 0 é de antes dela, ou do começo do reino. \"semData\": os livros não dão o ano do começo, e ele não aparece. \"papel\": rei, rainha, regente, regente-do-rei, usurpador ou senhor, que não leva o ano do começo. \"junto\": governa ao lado de outro. Uma lista vazia diz que os livros não dão nenhum nome.",
+  "eras": {
+    "1": {
+      "angband": {
+        "fonte": "silmarillion",
+        "onde": "Do Retorno dos Noldor; Da Viagem de Eärendil e da Guerra da Ira",
+        "reinados": [
+          { "pessoa": "morgoth", "nome": "Morgoth", "papel": "senhor", "de": 0, "ate": 587 }
+        ]
+      },
+      "hithlum": {
+        "fonte": "silmarillion",
+        "onde": "Do Retorno dos Noldor; Da Ruína de Beleriand e da Queda de Fingolfin; Da Quinta Batalha: Nirnaeth Arnoediad",
+        "reinados": [
+          { "pessoa": "fingolfin", "nome": "Fingolfin", "papel": "rei", "de": 0, "ate": 455 },
+          { "pessoa": "fingon", "nome": "Fingon", "papel": "rei", "de": 455, "ate": 472 }
+        ]
+      },
+      "nevrast": {
+        "fonte": "silmarillion",
+        "onde": "De Beleriand e seus Reinos",
+        "reinados": [
+          { "pessoa": "turgon", "nome": "Turgon", "papel": "senhor", "de": 0, "ate": 116 }
+        ]
+      },
+      "gondolin": {
+        "fonte": "silmarillion",
+        "onde": "Dos Noldor em Beleriand; De Tuor e da Queda de Gondolin",
+        "reinados": [
+          { "pessoa": "turgon", "nome": "Turgon", "papel": "rei", "de": 0, "ate": 510 }
+        ]
+      },
+      "dorthonion": {
+        "fonte": "silmarillion",
+        "onde": "De Beleriand e seus Reinos; Da Ruína de Beleriand e da Queda de Fingolfin",
+        "reinados": [
+          { "pessoa": "angrod", "nome": "Angrod", "papel": "senhor", "de": 0, "ate": 455 },
+          { "pessoa": "aegnor", "nome": "Aegnor", "papel": "senhor", "de": 0, "ate": 455, "junto": true }
+        ]
+      },
+      "nargothrond": {
+        "fonte": "silmarillion",
+        "onde": "Do Retorno dos Noldor; De Beren e Lúthien; De Túrin Turambar. O livro não data a morte de Finrod, que é do tempo de Beren e Lúthien",
+        "reinados": [
+          { "pessoa": "finrod", "nome": "Finrod", "papel": "rei", "de": 0, "ate": 465 },
+          { "pessoa": "orodreth", "nome": "Orodreth", "papel": "rei", "de": 465, "ate": 495, "semData": true }
+        ]
+      },
+      "falas": {
+        "fonte": "silmarillion",
+        "onde": "De Beleriand e seus Reinos",
+        "reinados": [
+          { "pessoa": "cirdan", "nome": "Círdan", "papel": "senhor", "de": 0, "ate": 473 }
+        ]
+      },
+      "balar": {
+        "fonte": "silmarillion",
+        "onde": "Da Quinta Batalha: Nirnaeth Arnoediad; De Tuor e da Queda de Gondolin",
+        "reinados": [
+          { "pessoa": "cirdan", "nome": "Círdan", "papel": "senhor", "de": 0, "ate": 587 },
+          { "pessoa": "gil-galad", "nome": "Gil-galad", "papel": "rei", "de": 510, "ate": 587, "junto": true }
+        ]
+      },
+      "doriath": {
+        "fonte": "silmarillion",
+        "onde": "Dos Sindar; Da Ruína de Doriath. O livro não data as duas mortes: ficam entre a volta de Húrin, em 501, e a queda de Gondolin, em 510",
+        "reinados": [
+          { "pessoa": "thingol", "nome": "Thingol", "papel": "rei", "de": 0, "ate": 502 },
+          { "pessoa": "dior", "nome": "Dior", "papel": "rei", "de": 503, "ate": 506, "semData": true }
+        ]
+      },
+      "feanor": {
+        "fonte": "silmarillion",
+        "onde": "De Beleriand e seus Reinos; Da Ruína de Beleriand e da Queda de Fingolfin",
+        "reinados": [
+          { "pessoa": "maedhros", "nome": "Maedhros", "papel": "senhor", "de": 0, "ate": 472 }
+        ]
+      }
+    },
+    "2": {
+      "numenor": {
+        "fonte": "contos",
+        "onde": "A Linhagem de Elros: Reis de Númenor. Tar-Ancalimon e Tar-Palantir assumem nos anos do Apêndice B de O Senhor dos Anéis, 2251 e 3175",
+        "reinados": [
+          { "pessoa": "elros", "nome": "Elros", "papel": "rei", "de": 32, "ate": 442 },
+          { "pessoa": "vardamir", "nome": "Vardamir", "papel": "rei", "de": 442, "ate": 442 },
+          { "pessoa": "tar-amandil", "nome": "Tar-Amandil", "papel": "rei", "de": 442, "ate": 590 },
+          { "pessoa": "tar-elendil", "nome": "Tar-Elendil", "papel": "rei", "de": 590, "ate": 740 },
+          { "pessoa": "tar-meneldur", "nome": "Tar-Meneldur", "papel": "rei", "de": 740, "ate": 883 },
+          { "pessoa": "tar-aldarion", "nome": "Tar-Aldarion", "papel": "rei", "de": 883, "ate": 1075 },
+          { "pessoa": "tar-ancalime", "nome": "Tar-Ancalimë", "papel": "rainha", "de": 1075, "ate": 1280 },
+          { "pessoa": "tar-anarion", "nome": "Tar-Anárion", "papel": "rei", "de": 1280, "ate": 1394 },
+          { "pessoa": "tar-surion", "nome": "Tar-Súrion", "papel": "rei", "de": 1394, "ate": 1556 },
+          { "pessoa": "tar-telperien", "nome": "Tar-Telperien", "papel": "rainha", "de": 1556, "ate": 1731 },
+          { "pessoa": "tar-minastir", "nome": "Tar-Minastir", "papel": "rei", "de": 1731, "ate": 1869 },
+          { "pessoa": "tar-ciryatan", "nome": "Tar-Ciryatan", "papel": "rei", "de": 1869, "ate": 2029 },
+          { "pessoa": "tar-atanamir", "nome": "Tar-Atanamir", "papel": "rei", "de": 2029, "ate": 2251 },
+          { "pessoa": "tar-ancalimon", "nome": "Tar-Ancalimon", "papel": "rei", "de": 2251, "ate": 2386 },
+          { "pessoa": "tar-telemmaite", "nome": "Tar-Telemmaitë", "papel": "rei", "de": 2386, "ate": 2526 },
+          { "pessoa": "tar-vanimelde", "nome": "Tar-Vanimeldë", "papel": "rainha", "de": 2526, "ate": 2637 },
+          { "pessoa": "herucalmo", "nome": "Herucalmo", "papel": "usurpador", "de": 2637, "ate": 2657 },
+          { "pessoa": "tar-alcarin", "nome": "Tar-Alcarin", "papel": "rei", "de": 2657, "ate": 2737 },
+          { "pessoa": "tar-calmacil", "nome": "Tar-Calmacil", "papel": "rei", "de": 2737, "ate": 2825 },
+          { "pessoa": "tar-ardamin", "nome": "Tar-Ardamin", "papel": "rei", "de": 2825, "ate": 2899 },
+          { "pessoa": "ar-adunakhor", "nome": "Ar-Adûnakhôr", "papel": "rei", "de": 2899, "ate": 2962 },
+          { "pessoa": "ar-zimrathon", "nome": "Ar-Zimrathôn", "papel": "rei", "de": 2962, "ate": 3033 },
+          { "pessoa": "ar-sakalthor", "nome": "Ar-Sakalthôr", "papel": "rei", "de": 3033, "ate": 3102 },
+          { "pessoa": "ar-gimilzor", "nome": "Ar-Gimilzôr", "papel": "rei", "de": 3102, "ate": 3175 },
+          { "pessoa": "tar-palantir", "nome": "Tar-Palantir", "papel": "rei", "de": 3175, "ate": 3255 },
+          { "pessoa": "ar-pharazon", "nome": "Ar-Pharazôn", "papel": "rei", "de": 3255, "ate": 3319 }
+        ]
+      },
+      "lindon": {
+        "fonte": "senhor-dos-aneis",
+        "onde": "Apêndice B, abertura da Segunda Era e 3441; depois, Círdan nos Portos Cinzentos",
+        "reinados": [
+          { "pessoa": "gil-galad", "nome": "Gil-galad", "papel": "rei", "de": 0, "ate": 3441 },
+          { "pessoa": "cirdan", "nome": "Círdan", "papel": "senhor", "de": 3441, "ate": 3441 }
+        ]
+      },
+      "eregion": {
+        "fonte": "senhor-dos-aneis",
+        "onde": "Apêndice B, abertura da Segunda Era e 1697",
+        "reinados": [
+          { "pessoa": "celebrimbor", "nome": "Celebrimbor", "papel": "senhor", "de": 750, "ate": 1697 }
+        ]
+      },
+      "mordor": {
+        "fonte": "senhor-dos-aneis",
+        "onde": "Apêndice B, c. 1000, 3262, 3320 e 3441",
+        "reinados": [
+          { "pessoa": "sauron", "nome": "Sauron", "papel": "senhor", "de": 1000, "ate": 3262 },
+          { "pessoa": "sauron", "nome": "Sauron", "papel": "senhor", "de": 3320, "ate": 3441 }
+        ]
+      },
+      "arnor": {
+        "fonte": "senhor-dos-aneis",
+        "onde": "Apêndice A, Númenor e Herdeiros de Isildur; Apêndice B, 3320 e 3441",
+        "reinados": [
+          { "pessoa": "elendil", "nome": "Elendil", "papel": "rei", "de": 3320, "ate": 3441 },
+          { "pessoa": "isildur", "nome": "Isildur", "papel": "rei", "de": 3441, "ate": 3441 }
+        ]
+      },
+      "gondor": {
+        "fonte": "senhor-dos-aneis",
+        "onde": "Apêndice A, Númenor; Apêndice B, 3320 e 3440",
+        "reinados": [
+          { "pessoa": "isildur", "nome": "Isildur", "papel": "rei", "de": 3320, "ate": 3441 },
+          { "pessoa": "anarion", "nome": "Anárion", "papel": "rei", "de": 3320, "ate": 3440, "junto": true }
+        ]
+      }
+    },
+    "3": {
+      "gondor": {
+        "fonte": "senhor-dos-aneis",
+        "onde": "Apêndice A, A Linhagem do Sul e Gondor e os Herdeiros de Anárion; Apêndice B, 2, 1944, 1945, 2050 e 3019",
+        "reinados": [
+          { "pessoa": "isildur", "nome": "Isildur", "papel": "rei", "de": 0, "ate": 2 },
+          { "pessoa": "meneldil", "nome": "Meneldil", "papel": "rei", "de": 2, "ate": 158 },
+          { "pessoa": "cemendur", "nome": "Cemendur", "papel": "rei", "de": 158, "ate": 238 },
+          { "pessoa": "earendil-gondor", "nome": "Eärendil", "papel": "rei", "de": 238, "ate": 324 },
+          { "pessoa": "anardil", "nome": "Anardil", "papel": "rei", "de": 324, "ate": 411 },
+          { "pessoa": "ostoher", "nome": "Ostoher", "papel": "rei", "de": 411, "ate": 492 },
+          { "pessoa": "romendacil-i", "nome": "Rómendacil I", "papel": "rei", "de": 492, "ate": 541 },
+          { "pessoa": "turambar-gondor", "nome": "Turambar", "papel": "rei", "de": 541, "ate": 667 },
+          { "pessoa": "atanatar-i", "nome": "Atanatar I", "papel": "rei", "de": 667, "ate": 748 },
+          { "pessoa": "siriondil", "nome": "Siriondil", "papel": "rei", "de": 748, "ate": 830 },
+          { "pessoa": "tarannon", "nome": "Tarannon", "papel": "rei", "de": 830, "ate": 913 },
+          { "pessoa": "earnil-i", "nome": "Eärnil I", "papel": "rei", "de": 913, "ate": 936 },
+          { "pessoa": "ciryandil", "nome": "Ciryandil", "papel": "rei", "de": 936, "ate": 1015 },
+          { "pessoa": "hyarmendacil-i", "nome": "Hyarmendacil I", "papel": "rei", "de": 1015, "ate": 1149 },
+          { "pessoa": "atanatar-ii", "nome": "Atanatar II", "papel": "rei", "de": 1149, "ate": 1226 },
+          { "pessoa": "narmacil-i", "nome": "Narmacil I", "papel": "rei", "de": 1226, "ate": 1294 },
+          { "pessoa": "romendacil-ii", "nome": "Minalcar", "papel": "regente-do-rei", "de": 1240, "ate": 1304, "junto": true },
+          { "pessoa": "calmacil-gondor", "nome": "Calmacil", "papel": "rei", "de": 1294, "ate": 1304 },
+          { "pessoa": "romendacil-ii", "nome": "Rómendacil II", "papel": "rei", "de": 1304, "ate": 1366 },
+          { "pessoa": "valacar", "nome": "Valacar", "papel": "rei", "de": 1366, "ate": 1432 },
+          { "pessoa": "eldacar", "nome": "Eldacar", "papel": "rei", "de": 1432, "ate": 1437 },
+          { "pessoa": "castamir", "nome": "Castamir", "papel": "rei", "de": 1437, "ate": 1447 },
+          { "pessoa": "eldacar", "nome": "Eldacar", "papel": "rei", "de": 1447, "ate": 1490 },
+          { "pessoa": "aldamir", "nome": "Aldamir", "papel": "rei", "de": 1490, "ate": 1540 },
+          { "pessoa": "hyarmendacil-ii", "nome": "Hyarmendacil II", "papel": "rei", "de": 1540, "ate": 1621 },
+          { "pessoa": "minardil", "nome": "Minardil", "papel": "rei", "de": 1621, "ate": 1634 },
+          { "pessoa": "telemnar", "nome": "Telemnar", "papel": "rei", "de": 1634, "ate": 1636 },
+          { "pessoa": "tarondor", "nome": "Tarondor", "papel": "rei", "de": 1636, "ate": 1798 },
+          { "pessoa": "telumehtar", "nome": "Telumehtar", "papel": "rei", "de": 1798, "ate": 1850 },
+          { "pessoa": "narmacil-ii", "nome": "Narmacil II", "papel": "rei", "de": 1850, "ate": 1856 },
+          { "pessoa": "calimehtar", "nome": "Calimehtar", "papel": "rei", "de": 1856, "ate": 1936 },
+          { "pessoa": "ondoher", "nome": "Ondoher", "papel": "rei", "de": 1936, "ate": 1944 },
+          { "pessoa": "pelendur", "nome": "Pelendur", "papel": "regente", "de": 1944, "ate": 1945 },
+          { "pessoa": "earnil-ii", "nome": "Eärnil II", "papel": "rei", "de": 1945, "ate": 2043 },
+          { "pessoa": "earnur", "nome": "Eärnur", "papel": "rei", "de": 2043, "ate": 2050 },
+          { "pessoa": "mardil", "nome": "Mardil", "papel": "regente", "de": 2050, "ate": 2080 },
+          { "pessoa": "eradan", "nome": "Eradan", "papel": "regente", "de": 2080, "ate": 2116 },
+          { "pessoa": "herion", "nome": "Herion", "papel": "regente", "de": 2116, "ate": 2148 },
+          { "pessoa": "belegorn", "nome": "Belegorn", "papel": "regente", "de": 2148, "ate": 2204 },
+          { "pessoa": "hurin-i", "nome": "Húrin I", "papel": "regente", "de": 2204, "ate": 2244 },
+          { "pessoa": "turin-i", "nome": "Túrin I", "papel": "regente", "de": 2244, "ate": 2278 },
+          { "pessoa": "hador-regente", "nome": "Hador", "papel": "regente", "de": 2278, "ate": 2395 },
+          { "pessoa": "barahir-regente", "nome": "Barahir", "papel": "regente", "de": 2395, "ate": 2412 },
+          { "pessoa": "dior-regente", "nome": "Dior", "papel": "regente", "de": 2412, "ate": 2435 },
+          { "pessoa": "denethor-i", "nome": "Denethor I", "papel": "regente", "de": 2435, "ate": 2477 },
+          { "pessoa": "boromir-i", "nome": "Boromir I", "papel": "regente", "de": 2477, "ate": 2489 },
+          { "pessoa": "cirion", "nome": "Cirion", "papel": "regente", "de": 2489, "ate": 2567 },
+          { "pessoa": "hallas", "nome": "Hallas", "papel": "regente", "de": 2567, "ate": 2605 },
+          { "pessoa": "hurin-ii", "nome": "Húrin II", "papel": "regente", "de": 2605, "ate": 2628 },
+          { "pessoa": "belecthor-i", "nome": "Belecthor I", "papel": "regente", "de": 2628, "ate": 2655 },
+          { "pessoa": "orodreth-regente", "nome": "Orodreth", "papel": "regente", "de": 2655, "ate": 2685 },
+          { "pessoa": "ecthelion-i", "nome": "Ecthelion I", "papel": "regente", "de": 2685, "ate": 2698 },
+          { "pessoa": "egalmoth", "nome": "Egalmoth", "papel": "regente", "de": 2698, "ate": 2743 },
+          { "pessoa": "beren-regente", "nome": "Beren", "papel": "regente", "de": 2743, "ate": 2763 },
+          { "pessoa": "beregond-regente", "nome": "Beregond", "papel": "regente", "de": 2763, "ate": 2811 },
+          { "pessoa": "belecthor-ii", "nome": "Belecthor II", "papel": "regente", "de": 2811, "ate": 2872 },
+          { "pessoa": "thorondir", "nome": "Thorondir", "papel": "regente", "de": 2872, "ate": 2882 },
+          { "pessoa": "turin-ii", "nome": "Túrin II", "papel": "regente", "de": 2882, "ate": 2914 },
+          { "pessoa": "turgon-regente", "nome": "Turgon", "papel": "regente", "de": 2914, "ate": 2953 },
+          { "pessoa": "ecthelion-ii", "nome": "Ecthelion II", "papel": "regente", "de": 2953, "ate": 2984 },
+          { "pessoa": "denethor", "nome": "Denethor II", "papel": "regente", "de": 2984, "ate": 3019 },
+          { "pessoa": "aragorn", "nome": "Aragorn", "papel": "rei", "de": 3019, "ate": 3019 }
+        ]
+      },
+      "arnor": {
+        "fonte": "senhor-dos-aneis",
+        "onde": "Apêndice A, Herdeiros de Isildur; Apêndice B, 2 e 10",
+        "reinados": [
+          { "pessoa": "isildur", "nome": "Isildur", "papel": "rei", "de": 0, "ate": 2 },
+          { "pessoa": "valandil", "nome": "Valandil", "papel": "rei", "de": 10, "ate": 249 },
+          { "pessoa": "eldacar-arnor", "nome": "Eldacar", "papel": "rei", "de": 249, "ate": 339 },
+          { "pessoa": "arantar", "nome": "Arantar", "papel": "rei", "de": 339, "ate": 435 },
+          { "pessoa": "tarcil", "nome": "Tarcil", "papel": "rei", "de": 435, "ate": 515 },
+          { "pessoa": "tarondor-arnor", "nome": "Tarondor", "papel": "rei", "de": 515, "ate": 602 },
+          { "pessoa": "valandur", "nome": "Valandur", "papel": "rei", "de": 602, "ate": 652 },
+          { "pessoa": "elendur", "nome": "Elendur", "papel": "rei", "de": 652, "ate": 777 },
+          { "pessoa": "earendur-arnor", "nome": "Eärendur", "papel": "rei", "de": 777, "ate": 861 }
+        ]
+      },
+      "arthedain": {
+        "fonte": "senhor-dos-aneis",
+        "onde": "Apêndice A, Herdeiros de Isildur; Apêndice B, 861 e 1975",
+        "reinados": [
+          { "pessoa": "amlaith", "nome": "Amlaith", "papel": "rei", "de": 861, "ate": 946 },
+          { "pessoa": "beleg-arthedain", "nome": "Beleg", "papel": "rei", "de": 946, "ate": 1029 },
+          { "pessoa": "mallor", "nome": "Mallor", "papel": "rei", "de": 1029, "ate": 1110 },
+          { "pessoa": "celepharn", "nome": "Celepharn", "papel": "rei", "de": 1110, "ate": 1191 },
+          { "pessoa": "celebrindor", "nome": "Celebrindor", "papel": "rei", "de": 1191, "ate": 1272 },
+          { "pessoa": "malvegil", "nome": "Malvegil", "papel": "rei", "de": 1272, "ate": 1349 },
+          { "pessoa": "argeleb-i", "nome": "Argeleb I", "papel": "rei", "de": 1349, "ate": 1356 },
+          { "pessoa": "arveleg-i", "nome": "Arveleg I", "papel": "rei", "de": 1356, "ate": 1409 },
+          { "pessoa": "araphor", "nome": "Araphor", "papel": "rei", "de": 1409, "ate": 1589 },
+          { "pessoa": "argeleb-ii", "nome": "Argeleb II", "papel": "rei", "de": 1589, "ate": 1670 },
+          { "pessoa": "arvegil", "nome": "Arvegil", "papel": "rei", "de": 1670, "ate": 1743 },
+          { "pessoa": "arveleg-ii", "nome": "Arveleg II", "papel": "rei", "de": 1743, "ate": 1813 },
+          { "pessoa": "araval", "nome": "Araval", "papel": "rei", "de": 1813, "ate": 1891 },
+          { "pessoa": "araphant", "nome": "Araphant", "papel": "rei", "de": 1891, "ate": 1964 },
+          { "pessoa": "arvedui", "nome": "Arvedui", "papel": "rei", "de": 1964, "ate": 1975 }
+        ]
+      },
+      "rohan": {
+        "fonte": "senhor-dos-aneis",
+        "onde": "Apêndice A, Os Reis da Marca; Apêndice B, 2510, 2758, 2759 e 3019",
+        "reinados": [
+          { "pessoa": "eorl", "nome": "Eorl", "papel": "rei", "de": 2510, "ate": 2545 },
+          { "pessoa": "brego", "nome": "Brego", "papel": "rei", "de": 2545, "ate": 2570 },
+          { "pessoa": "aldor", "nome": "Aldor", "papel": "rei", "de": 2570, "ate": 2645 },
+          { "pessoa": "frea", "nome": "Fréa", "papel": "rei", "de": 2645, "ate": 2659 },
+          { "pessoa": "freawine", "nome": "Fréawine", "papel": "rei", "de": 2659, "ate": 2680 },
+          { "pessoa": "goldwine", "nome": "Goldwine", "papel": "rei", "de": 2680, "ate": 2699 },
+          { "pessoa": "deor", "nome": "Déor", "papel": "rei", "de": 2699, "ate": 2718 },
+          { "pessoa": "gram", "nome": "Gram", "papel": "rei", "de": 2718, "ate": 2741 },
+          { "pessoa": "helm", "nome": "Helm", "papel": "rei", "de": 2741, "ate": 2759 },
+          { "pessoa": "wulf", "nome": "Wulf", "papel": "usurpador", "de": 2758, "ate": 2759, "junto": true },
+          { "pessoa": "frealaf", "nome": "Fréaláf", "papel": "rei", "de": 2759, "ate": 2798 },
+          { "pessoa": "brytta", "nome": "Brytta", "papel": "rei", "de": 2798, "ate": 2842 },
+          { "pessoa": "walda", "nome": "Walda", "papel": "rei", "de": 2842, "ate": 2851 },
+          { "pessoa": "folca", "nome": "Folca", "papel": "rei", "de": 2851, "ate": 2864 },
+          { "pessoa": "folcwine", "nome": "Folcwine", "papel": "rei", "de": 2864, "ate": 2903 },
+          { "pessoa": "fengel", "nome": "Fengel", "papel": "rei", "de": 2903, "ate": 2953 },
+          { "pessoa": "thengel", "nome": "Thengel", "papel": "rei", "de": 2953, "ate": 2980 },
+          { "pessoa": "theoden", "nome": "Théoden", "papel": "rei", "de": 2980, "ate": 3019 },
+          { "pessoa": "eomer", "nome": "Éomer", "papel": "rei", "de": 3019, "ate": 3019 }
+        ]
+      },
+      "angmar": {
+        "fonte": "senhor-dos-aneis",
+        "onde": "Apêndice B, c. 1300 e 1975",
+        "reinados": [
+          { "pessoa": "rei-bruxo", "nome": "Rei-bruxo de Angmar", "papel": "senhor", "de": 1300, "ate": 1975 }
+        ]
+      },
+      "mordor": {
+        "fonte": "senhor-dos-aneis",
+        "onde": "Apêndice B, 1980 e 2942",
+        "reinados": [
+          { "pessoa": "rei-bruxo", "nome": "Rei-bruxo de Angmar", "papel": "senhor", "de": 1980, "ate": 2942 },
+          { "pessoa": "sauron", "nome": "Sauron", "papel": "senhor", "de": 2942, "ate": 3019 }
+        ]
+      },
+      "lindon": {
+        "fonte": "senhor-dos-aneis",
+        "onde": "Apêndice B, abertura da Terceira Era: Círdan nos Portos Cinzentos; os livros não o chamam de rei",
+        "reinados": [
+          { "pessoa": "cirdan", "nome": "Círdan", "papel": "senhor", "de": 0, "ate": 3019 }
+        ]
+      },
+      "cardolan": {
+        "fonte": "senhor-dos-aneis",
+        "onde": "Apêndice A, O Reino-do-Norte e os Dúnedain: nenhum príncipe tem nome",
+        "reinados": []
+      },
+      "rhudaur": {
+        "fonte": "senhor-dos-aneis",
+        "onde": "Apêndice A, O Reino-do-Norte e os Dúnedain: o senhor dos Homens-das-Colinas não tem nome",
+        "reinados": []
+      }
+    }
+  }
+}
