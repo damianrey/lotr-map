@@ -1,0 +1,627 @@
+{
+  "nota": "Até onde ia cada reino. Uma fronteira é uma volta de trechos: um rio, uma serra ou uma costa de relevo.json, \"de\" um ponto \"ate\" outro, ou pontos soltos. \"vago\": o livro não descreve aquele lado, e a cor some aos poucos. Em um momento, \"nomes\" troca o nome de um lugar, \"ausentes\" esconde os que ainda não existiam, \"ruinas\" mostra os que já tinham caído, \"antigas\" mostra os que ainda eram como na era anterior, \"submersas\" cobre de mar uma camada do relevo e \"semCriaturas\" tira as criaturas de outra época. Nas eras de \"extremos\", o mapa vai a qualquer ano: cada reino segue as \"fases\" dele, e os lugares e as criaturas, os \"anos\" que têm nos seus arquivos; ali, o momento é só um ano com título, e \"submersas\" diz desde que ano o mar cobre uma camada. \"conhecidaAte\" é o último ano em que os livros descrevem aquela fronteira. Coordenadas em milhas, como em lugares.json.",
+  "reinos": {
+    "doriath": { "nome": "Doriath", "cor": "#d3e2ff" },
+    "falas": { "nome": "Falas", "cor": "#63d3b4" },
+    "angband": { "nome": "Angband", "cor": "#e8492f" },
+    "hithlum": { "nome": "Hithlum", "cor": "#5fa8ff" },
+    "gondolin": { "nome": "Gondolin", "cor": "#b98bff" },
+    "nevrast": { "nome": "Nevrast", "cor": "#b98bff" },
+    "dorthonion": { "nome": "Dorthonion", "cor": "#f2cf63" },
+    "nargothrond": { "nome": "Nargothrond", "cor": "#f2cf63" },
+    "feanor": { "nome": "Filhos de Fëanor", "cor": "#e39a5b" },
+    "balar": { "nome": "Fozes do Sirion e Balar", "cor": "#63d3b4" },
+    "numenor": { "nome": "Númenor", "cor": "#d3e2ff" },
+    "eregion": { "nome": "Eregion", "cor": "#f2cf63" },
+    "arnor": { "nome": "Arnor", "cor": "#5fa8ff" },
+    "arthedain": { "nome": "Arthedain", "cor": "#5fa8ff" },
+    "cardolan": { "nome": "Cardolan", "cor": "#b98bff" },
+    "rhudaur": { "nome": "Rhudaur", "cor": "#e39a5b" },
+    "angmar": { "nome": "Angmar", "cor": "#e8492f" },
+    "lindon": { "nome": "Lindon", "cor": "#63d3b4" },
+    "gondor": { "nome": "Gondor", "cor": "#d3e2ff" },
+    "rohan": { "nome": "Rohan", "cor": "#f2cf63" },
+    "mordor": { "nome": "Mordor", "cor": "#e8492f" }
+  },
+  "areas": {
+    "angband-antiga": {
+      "reino": "angband",
+      "nomeEm": "angband-abandonada",
+      "fonte": "silmarillion",
+      "onde": "\"Da Fuga dos Noldor\" e \"Dos Sindar\"",
+      "fronteira": [
+        { "pontos": [[-840, -560], [-700, -600], [-520, -605], [-380, -575], [-390, -520], [-520, -480], [-612, -440], [-700, -480], [-820, -515]], "vago": true }
+      ]
+    },
+    "doriath": {
+      "reino": "doriath",
+      "fonte": "silmarillion",
+      "onde": "\"Dos Sindar\" e \"De Beleriand e seus Reinos\"",
+      "fronteira": [
+        { "rio": "Mindeb", "de": [-593, -213], "ate": [-602, -173] },
+        { "rio": "Sirion", "de": [-606, -174], "ate": [-600, -149] },
+        { "pontos": [[-622, -152], [-634, -132], [-640, -108], [-636, -92]], "vago": true },
+        { "pontos": [[-612, -92]] },
+        { "rio": "Aros", "de": [-561, -107], "ate": [-478, -193] },
+        { "pontos": [[-500, -212], [-550, -216]], "vago": true }
+      ]
+    },
+    "nevrast": {
+      "reino": "nevrast",
+      "fonte": "silmarillion",
+      "onde": "\"De Beleriand e seus Reinos\"",
+      "fronteira": [
+        { "costa": "Costa de Beleriand", "de": [-827, -283], "ate": [-914, -208] },
+        { "serra": "Serra de Nevrast", "de": [-910, -205], "ate": [-745, -240] },
+        { "serra": "Ered Wethrin", "de": [-734, -247], "ate": [-813, -270] }
+      ]
+    },
+    "falas": {
+      "reino": "falas",
+      "fonte": "silmarillion",
+      "onde": "\"De Beleriand e seus Reinos\"",
+      "fronteira": [
+        { "rio": "Nenning", "de": [-826, -187], "ate": [-810, -76] },
+        { "costa": "Costa de Beleriand", "de": [-810, -78], "ate": [-914, -208] },
+        { "serra": "Serra de Nevrast", "de": [-910, -205], "ate": [-817, -211] }
+      ]
+    },
+    "angband": {
+      "reino": "angband",
+      "fonte": "silmarillion",
+      "onde": "\"De Beleriand e seus Reinos\"",
+      "fronteira": [
+        { "pontos": [[-840, -560], [-700, -600], [-520, -605], [-380, -575], [-390, -520], [-520, -480], [-612, -440], [-700, -480], [-820, -515]], "vago": true }
+      ]
+    },
+    "hithlum": {
+      "reino": "hithlum",
+      "fonte": "silmarillion",
+      "onde": "\"De Beleriand e seus Reinos\"",
+      "fronteira": [
+        { "serra": "Ered Lómin", "de": [-849, -424], "ate": [-796, -293] },
+        { "serra": "Ered Wethrin", "de": [-813, -270], "ate": [-649, -296] },
+        { "pontos": [[-640, -312], [-640, -335]] },
+        { "serra": "Ered Wethrin", "de": [-663, -353], "ate": [-702, -462] },
+        { "pontos": [[-725, -475], [-780, -482], [-835, -455]], "vago": true }
+      ]
+    },
+    "gondolin": {
+      "reino": "gondolin",
+      "fonte": "silmarillion",
+      "onde": "\"Dos Noldor em Beleriand\"",
+      "fronteira": [
+        { "serra": "Echoriath" }
+      ]
+    },
+    "dorthonion": {
+      "reino": "dorthonion",
+      "fonte": "silmarillion",
+      "onde": "\"De Beleriand e seus Reinos\"",
+      "fronteira": [
+        { "serra": "Ered Gorgoroth", "de": [-455, -249], "ate": [-588, -249] },
+        { "pontos": [[-586, -264], [-594, -290], [-602, -310]] },
+        { "pontos": [[-560, -322], [-510, -326], [-460, -318]], "vago": true },
+        { "pontos": [[-434, -298], [-447, -268]] }
+      ]
+    },
+    "nargothrond": {
+      "reino": "nargothrond",
+      "fonte": "silmarillion",
+      "onde": "\"De Beleriand e seus Reinos\"",
+      "fronteira": [
+        { "rio": "Teiglin", "de": [-711, -243], "ate": [-650, -158] },
+        { "pontos": [[-626, -151], [-638, -131], [-644, -107], [-640, -91]], "vago": true },
+        { "rio": "Sirion", "de": [-638, -78], "ate": [-631, 5] },
+        { "pontos": [[-660, 10], [-700, 12], [-745, 0]], "vago": true },
+        { "costa": "Costa de Beleriand", "de": [-762, -10], "ate": [-810, -78] },
+        { "rio": "Nenning", "de": [-810, -76], "ate": [-826, -187] },
+        { "serra": "Serra de Nevrast", "de": [-817, -211], "ate": [-745, -240] }
+      ]
+    },
+    "feanor": {
+      "reino": "feanor",
+      "nomeEm": [-385, -130],
+      "fonte": "silmarillion",
+      "onde": "\"De Beleriand e seus Reinos\" e \"Da Vinda dos Homens para o Oeste\"",
+      "fronteira": [
+        { "rio": "Aros", "de": [-483, -243], "ate": [-484, -149] },
+        { "rio": "Celon", "de": [-492, -137], "ate": [-492, -137] },
+        { "pontos": [[-470, -115], [-420, -95], [-370, -82]], "vago": true },
+        { "rio": "Ascar", "de": [-338, -78], "ate": [-261, -97] },
+        { "serra": "Ered Luin", "de": [-263, -104], "ate": [-234, -225] },
+        { "serra": "Encostas de Rerir", "de": [-241, -242], "ate": [-293, -237] },
+        { "pontos": [[-310, -262], [-350, -276], [-405, -284], [-440, -272], [-454, -247]], "vago": true }
+      ]
+    },
+    "himring": {
+      "reino": "feanor",
+      "nomeEm": "himring",
+      "fonte": "silmarillion",
+      "onde": "\"Da Ruína de Beleriand e da Queda de Fingolfin\"",
+      "fronteira": [
+        { "pontos": [[-448, -257], [-438, -276], [-405, -288], [-372, -272], [-362, -245], [-385, -222], [-420, -224]], "vago": true }
+      ]
+    },
+    "angband-455": {
+      "reino": "angband",
+      "fonte": "silmarillion",
+      "onde": "\"Da Ruína de Beleriand e da Queda de Fingolfin\"",
+      "fronteira": [
+        { "pontos": [[-840, -560], [-700, -600], [-520, -605], [-300, -580], [-230, -480], [-232, -330], [-245, -285]], "vago": true },
+        { "pontos": [[-320, -262], [-355, -268], [-375, -288], [-405, -298], [-442, -284], [-455, -262]], "vago": true },
+        { "serra": "Ered Gorgoroth", "de": [-455, -249], "ate": [-588, -249], "vago": true },
+        { "pontos": [[-586, -264], [-594, -290], [-618, -294], [-637, -284], [-642, -264], [-641, -242]], "vago": true },
+        { "pontos": [[-654, -240], [-657, -262], [-651, -277]], "vago": true },
+        { "pontos": [[-640, -312], [-640, -335]] },
+        { "serra": "Ered Wethrin", "de": [-663, -353], "ate": [-702, -462] },
+        { "pontos": [[-730, -500], [-820, -520]], "vago": true }
+      ]
+    },
+    "angband-473": {
+      "reino": "angband",
+      "fonte": "silmarillion",
+      "onde": "\"Da Quinta Batalha: Nirnaeth Arnoediad\"",
+      "fronteira": [
+        { "pontos": [[-840, -560], [-700, -600], [-520, -605], [-300, -580], [-230, -480], [-232, -330], [-245, -285]], "vago": true },
+        { "pontos": [[-300, -232], [-350, -210], [-410, -216], [-448, -234]], "vago": true },
+        { "serra": "Ered Gorgoroth", "de": [-455, -249], "ate": [-588, -249], "vago": true },
+        { "pontos": [[-586, -264], [-594, -290], [-618, -294], [-637, -284], [-642, -264], [-641, -242]], "vago": true },
+        { "pontos": [[-654, -240]], "vago": true },
+        { "serra": "Ered Wethrin", "de": [-682, -264], "ate": [-813, -270] },
+        { "serra": "Ered Lómin", "de": [-796, -293], "ate": [-849, -424] },
+        { "pontos": [[-870, -480]], "vago": true }
+      ]
+    },
+    "angband-495": {
+      "reino": "angband",
+      "fonte": "silmarillion",
+      "onde": "\"Da Quinta Batalha: Nirnaeth Arnoediad\" e \"De Túrin Turambar\"",
+      "fronteira": [
+        { "pontos": [[-840, -560], [-700, -600], [-520, -605], [-300, -580], [-230, -480], [-232, -330], [-245, -285]], "vago": true },
+        { "pontos": [[-300, -232], [-350, -210], [-410, -216], [-448, -234]], "vago": true },
+        { "serra": "Ered Gorgoroth", "de": [-455, -249], "ate": [-588, -249], "vago": true },
+        { "pontos": [[-586, -264], [-594, -290], [-618, -294], [-637, -284], [-642, -264], [-641, -242]], "vago": true },
+        { "pontos": [[-654, -240], [-690, -246]], "vago": true },
+        { "rio": "Teiglin", "de": [-711, -243], "ate": [-650, -158] },
+        { "pontos": [[-626, -151], [-638, -131], [-644, -107], [-640, -91]], "vago": true },
+        { "rio": "Sirion", "de": [-638, -78], "ate": [-631, 5] },
+        { "pontos": [[-660, 10], [-700, 12], [-745, 0], [-770, -40], [-812, -95], [-835, -160], [-840, -235]], "vago": true },
+        { "serra": "Ered Lómin", "de": [-796, -293], "ate": [-849, -424] },
+        { "pontos": [[-870, -480]], "vago": true }
+      ]
+    },
+    "angband-510": {
+      "reino": "angband",
+      "fonte": "silmarillion",
+      "onde": "\"Da Quinta Batalha: Nirnaeth Arnoediad\", \"De Túrin Turambar\", \"Da Ruína de Doriath\" e \"De Tuor e da Queda de Gondolin\"",
+      "fronteira": [
+        { "pontos": [[-840, -560], [-700, -600], [-520, -605], [-300, -580], [-230, -480], [-232, -330], [-245, -285]], "vago": true },
+        { "pontos": [[-290, -200], [-335, -120], [-370, -80], [-420, -60], [-480, -45], [-560, -20], [-640, -8], [-700, -8], [-770, -40], [-812, -95], [-835, -160], [-840, -235]], "vago": true },
+        { "serra": "Ered Lómin", "de": [-796, -293], "ate": [-849, -424] },
+        { "pontos": [[-870, -480]], "vago": true }
+      ]
+    },
+    "balar": {
+      "reino": "balar",
+      "nomeEm": "balar",
+      "fonte": "silmarillion",
+      "onde": "\"Da Quinta Batalha: Nirnaeth Arnoediad\" e \"De Tuor e da Queda de Gondolin\"",
+      "ilhas": ["Ilha de Balar"],
+      "fronteira": [
+        { "costa": "Costa de Beleriand", "de": [-749, 76], "ate": [-615, 133] },
+        { "pontos": [[-598, 95], [-608, 45], [-660, 24], [-715, 20], [-742, 40]], "vago": true }
+      ]
+    },
+    "numenor": {
+      "reino": "numenor",
+      "fonte": "contos",
+      "onde": "\"Uma Descrição da Ilha de Númenor\"",
+      "fronteira": [
+        { "costa": "Ilha de Númenor" }
+      ]
+    },
+    "eregion": {
+      "reino": "eregion",
+      "fonte": "contos",
+      "onde": "\"A História de Galadriel e Celeborn\", apêndice sobre os nomes dos rios; O Senhor dos Anéis, Apêndice B, 750 e 1697",
+      "fronteira": [
+        { "rio": "Glanduin", "de": [388, 196], "ate": [258, 180] },
+        { "pontos": [[262, 140], [298, 100], [360, 70], [415, 75]], "vago": true },
+        { "pontos": [[412, 105], [392, 140], [389, 175]] }
+      ]
+    },
+    "lindon": {
+      "reino": "lindon",
+      "fonte": "senhor-dos-aneis",
+      "onde": "Apêndice A, nota sobre a extensão de Arnor; Apêndice B, Segunda Era",
+      "fronteira": [
+        { "rio": "Lhûn", "de": [-178, -279], "ate": [-146, -56] },
+        { "pontos": [[-158, -18], [-178, 22]] },
+        { "serra": "Montanhas Azuis do sul", "de": [-194, 53], "ate": [-153, 161] },
+        { "costa": "Costa ocidental", "de": [-164, 234], "ate": [-341, -279] },
+        { "pontos": [[-312, -310], [-220, -349], [-178, -310]], "vago": true }
+      ]
+    },
+    "arnor": {
+      "reino": "arnor",
+      "nomeEm": [60, 110],
+      "fonte": "senhor-dos-aneis",
+      "onde": "Apêndice A, nota sobre a extensão de Arnor",
+      "fronteira": [
+        { "rio": "Lhûn", "de": [-178, -279], "ate": [-146, -56] },
+        { "pontos": [[-158, -18], [-178, 22]] },
+        { "serra": "Montanhas Azuis do sul", "de": [-194, 53], "ate": [-153, 161] },
+        { "costa": "Costa ocidental", "de": [-164, 234], "ate": [33, 338] },
+        { "rio": "Gwathló", "de": [35, 342], "ate": [186, 180] },
+        { "rio": "Fontegris", "de": [186, 180], "ate": [274, 84] },
+        { "rio": "Ruidoságua", "de": [280, 80], "ate": [449, -49] },
+        { "pontos": [[455, -115]] },
+        { "serra": "Charnecas de Etten", "de": [420, -143], "ate": [325, -170] },
+        { "pontos": [[240, -185], [150, -205], [0, -250], [-100, -285]], "vago": true }
+      ]
+    },
+    "arthedain": {
+      "reino": "arthedain",
+      "nomeEm": [-35, -135],
+      "fonte": "senhor-dos-aneis",
+      "onde": "Apêndice A, O Reino-do-Norte e os Dúnedain",
+      "fronteira": [
+        { "rio": "Lhûn", "de": [-178, -279], "ate": [-146, -56] },
+        { "pontos": [[-158, -18], [-178, 22]] },
+        { "serra": "Montanhas Azuis do sul", "de": [-194, 53], "ate": [-153, 161] },
+        { "costa": "Costa ocidental", "de": [-164, 234], "ate": [-121, 256] },
+        { "rio": "Brandevin", "de": [-126, 253], "ate": [60, 43] },
+        { "pontos": [[62, 9], [121, 8], [196, 5]] },
+        { "serra": "Colinas do Vento", "de": [196, -11], "ate": [162, -81] },
+        { "pontos": [[175, -155], [110, -205], [0, -250], [-100, -285]], "vago": true }
+      ]
+    },
+    "arthedain-sem-colinas": {
+      "reino": "arthedain",
+      "nomeEm": [-35, -135],
+      "fonte": "senhor-dos-aneis",
+      "onde": "Apêndice A, O Reino-do-Norte e os Dúnedain",
+      "fronteira": [
+        { "rio": "Lhûn", "de": [-178, -279], "ate": [-146, -56] },
+        { "pontos": [[-158, -18], [-178, 22]] },
+        { "serra": "Montanhas Azuis do sul", "de": [-194, 53], "ate": [-153, 161] },
+        { "costa": "Costa ocidental", "de": [-164, 234], "ate": [-121, 256] },
+        { "rio": "Brandevin", "de": [-126, 253], "ate": [60, 43] },
+        { "pontos": [[75, 20], [145, 20], [170, -40], [178, -110], [170, -160], [110, -205], [0, -250], [-100, -285]], "vago": true }
+      ]
+    },
+    "cardolan": {
+      "reino": "cardolan",
+      "nomeEm": [110, 130],
+      "fonte": "senhor-dos-aneis",
+      "onde": "Apêndice A, O Reino-do-Norte e os Dúnedain",
+      "fronteira": [
+        { "costa": "Costa ocidental", "de": [-121, 256], "ate": [33, 338] },
+        { "rio": "Gwathló", "de": [35, 342], "ate": [186, 180] },
+        { "rio": "Fontegris", "de": [186, 180], "ate": [298, -11] },
+        { "pontos": [[240, 0], [196, 5], [121, 8], [62, 9]] },
+        { "rio": "Brandevin", "de": [60, 43], "ate": [-126, 253] }
+      ]
+    },
+    "rhudaur": {
+      "reino": "rhudaur",
+      "fonte": "senhor-dos-aneis",
+      "onde": "Apêndice A, O Reino-do-Norte e os Dúnedain",
+      "fronteira": [
+        { "serra": "Colinas do Vento", "de": [162, -81], "ate": [196, -11] },
+        { "pontos": [[196, 5], [240, 0]] },
+        { "rio": "Fontegris", "de": [298, -11], "ate": [274, 84] },
+        { "rio": "Ruidoságua", "de": [280, 80], "ate": [449, -49] },
+        { "pontos": [[455, -115]] },
+        { "serra": "Charnecas de Etten", "de": [420, -143], "ate": [325, -170] },
+        { "pontos": [[255, -150], [200, -115]], "vago": true }
+      ]
+    },
+    "angmar-inicial": {
+      "reino": "angmar",
+      "fonte": "senhor-dos-aneis",
+      "onde": "Apêndice A, O Reino-do-Norte e os Dúnedain; Apêndice B, c. 1300",
+      "fronteira": [
+        { "pontos": [[190, -250], [230, -320], [330, -340], [440, -310], [530, -255], [525, -190], [470, -140]], "vago": true },
+        { "serra": "Charnecas de Etten", "de": [420, -143], "ate": [325, -170], "vago": true },
+        { "pontos": [[255, -155], [200, -120], [190, -180]], "vago": true }
+      ]
+    },
+    "angmar": {
+      "reino": "angmar",
+      "fonte": "senhor-dos-aneis",
+      "onde": "Apêndice A, O Reino-do-Norte e os Dúnedain",
+      "fronteira": [
+        { "pontos": [[190, -250], [230, -320], [330, -340], [440, -310], [530, -255], [525, -190], [470, -140]], "vago": true },
+        { "rio": "Ruidoságua", "de": [449, -49], "ate": [280, 80], "vago": true },
+        { "rio": "Fontegris", "de": [274, 84], "ate": [298, -11], "vago": true },
+        { "pontos": [[240, 0], [205, -5], [200, -60], [195, -120], [190, -180]], "vago": true }
+      ]
+    },
+    "gondor-inicial": {
+      "reino": "gondor",
+      "fonte": "senhor-dos-aneis",
+      "onde": "Apêndice A, Gondor e os Herdeiros de Anárion",
+      "ilhas": ["Tolfalas"],
+      "fronteira": [
+        { "rio": "Lefnui", "de": [153, 763], "ate": [207, 551], "vago": true },
+        { "serra": "Montanhas Brancas", "de": [210, 533], "ate": [328, 516], "vago": true },
+        { "rio": "Adorn", "de": [309, 495], "ate": [197, 455], "vago": true },
+        { "rio": "Isen", "de": [178, 460], "ate": [317, 377], "vago": true },
+        { "pontos": [[340, 348], [360, 356], [395, 383], [457, 383], [480, 347], [473, 304]], "vago": true },
+        { "rio": "Limclaro", "de": [473, 304], "ate": [581, 317], "vago": true },
+        { "pontos": [[640, 330], [720, 360], [800, 400], [830, 450], [800, 490]], "vago": true },
+        { "serra": "Ephel Dúath", "de": [736, 520], "ate": [804, 828] },
+        { "rio": "Harnen", "de": [863, 896], "ate": [516, 987], "vago": true },
+        { "costa": "Costa ocidental", "de": [522, 976], "ate": [153, 758] }
+      ]
+    },
+    "gondor-auge": {
+      "reino": "gondor",
+      "fonte": "senhor-dos-aneis",
+      "onde": "Apêndice A, Gondor e os Herdeiros de Anárion",
+      "ilhas": ["Tolfalas"],
+      "fronteira": [
+        { "rio": "Gwathló", "de": [35, 342], "ate": [186, 180], "vago": true },
+        { "rio": "Glanduin", "de": [186, 180], "ate": [388, 196], "vago": true },
+        { "serra": "Montanhas Nevoentas", "de": [395, 189], "ate": [338, 323], "vago": true },
+        { "pontos": [[340, 348], [360, 356], [395, 383], [457, 383], [480, 347], [482, 292], [500, 250], [530, 243]], "vago": true },
+        { "pontos": [[560, 236], [600, 255], [665, 264], [742, 252], [780, 200]] },
+        { "pontos": [[900, 190], [1020, 190]], "vago": true },
+        { "pontos": [[1108, 205], [1122, 245], [1108, 274], [1135, 300]] },
+        { "pontos": [[1150, 380], [1130, 450]], "vago": true },
+        { "serra": "Ered Lithui", "de": [1102, 506], "ate": [786, 504] },
+        { "serra": "Ephel Dúath", "de": [736, 520], "ate": [804, 828] },
+        { "rio": "Harnen", "de": [911, 841], "ate": [624, 976] },
+        { "pontos": [[592, 1010], [585, 1080], [585, 1180], [530, 1215]], "vago": true },
+        { "costa": "Costa ocidental", "de": [465, 1199], "ate": [33, 338] }
+      ]
+    },
+    "gondor-sem-umbar": {
+      "reino": "gondor",
+      "fonte": "senhor-dos-aneis",
+      "onde": "Apêndice A, Gondor e os Herdeiros de Anárion; Apêndice B, 1448",
+      "ilhas": ["Tolfalas"],
+      "fronteira": [
+        { "rio": "Gwathló", "de": [35, 342], "ate": [186, 180], "vago": true },
+        { "rio": "Glanduin", "de": [186, 180], "ate": [388, 196], "vago": true },
+        { "serra": "Montanhas Nevoentas", "de": [395, 189], "ate": [338, 323], "vago": true },
+        { "pontos": [[340, 348], [360, 356], [395, 383], [457, 383], [480, 347], [482, 292], [500, 250], [530, 243]], "vago": true },
+        { "pontos": [[560, 236], [600, 255], [665, 264], [742, 252], [780, 200]] },
+        { "pontos": [[900, 190], [1020, 190]], "vago": true },
+        { "pontos": [[1108, 205], [1122, 245], [1108, 274], [1135, 300]] },
+        { "pontos": [[1150, 380], [1130, 450]], "vago": true },
+        { "serra": "Ered Lithui", "de": [1102, 506], "ate": [786, 504] },
+        { "serra": "Ephel Dúath", "de": [736, 520], "ate": [804, 828] },
+        { "rio": "Harnen", "de": [911, 841], "ate": [516, 987] },
+        { "costa": "Costa ocidental", "de": [522, 976], "ate": [33, 338] }
+      ]
+    },
+    "gondor-1856": {
+      "reino": "gondor",
+      "fonte": "senhor-dos-aneis",
+      "onde": "Apêndice A, Gondor e os Herdeiros de Anárion; Apêndice B, 1856; O Silmarillion, \"Dos Anéis de Poder\", para 3320",
+      "ilhas": ["Tolfalas"],
+      "fronteira": [
+        { "rio": "Lefnui", "de": [153, 763], "ate": [207, 551], "vago": true },
+        { "serra": "Montanhas Brancas", "de": [210, 533], "ate": [328, 516], "vago": true },
+        { "rio": "Adorn", "de": [309, 495], "ate": [197, 455] },
+        { "rio": "Isen", "de": [178, 460], "ate": [317, 377] },
+        { "pontos": [[340, 348], [360, 356], [395, 383], [457, 383], [480, 347], [473, 304]] },
+        { "rio": "Limclaro", "de": [473, 304], "ate": [581, 317] },
+        { "rio": "Anduin", "de": [581, 320], "ate": [605, 363] },
+        { "pontos": [[640, 395], [682, 402], [668, 450], [655, 500]] },
+        { "pontos": [[700, 525]], "vago": true },
+        { "serra": "Ephel Dúath", "de": [736, 520], "ate": [778, 737] },
+        { "rio": "Poros", "de": [780, 721], "ate": [621, 772], "vago": true },
+        { "rio": "Anduin", "de": [608, 772], "ate": [541, 807] },
+        { "costa": "Costa ocidental", "de": [548, 798], "ate": [153, 758] }
+      ]
+    },
+    "gondor-2002": {
+      "reino": "gondor",
+      "fonte": "senhor-dos-aneis",
+      "onde": "Apêndice A, Gondor e os Herdeiros de Anárion; Apêndice B, 1856 e 2002",
+      "ilhas": ["Tolfalas"],
+      "fronteira": [
+        { "rio": "Lefnui", "de": [153, 763], "ate": [207, 551], "vago": true },
+        { "serra": "Montanhas Brancas", "de": [210, 533], "ate": [328, 516], "vago": true },
+        { "rio": "Adorn", "de": [309, 495], "ate": [197, 455] },
+        { "rio": "Isen", "de": [178, 460], "ate": [317, 377] },
+        { "pontos": [[340, 348], [360, 356], [395, 383], [457, 383], [480, 347], [473, 304]] },
+        { "rio": "Limclaro", "de": [473, 304], "ate": [581, 317] },
+        { "rio": "Anduin", "de": [581, 320], "ate": [605, 363] },
+        { "pontos": [[640, 395], [682, 402], [668, 450], [655, 500]] },
+        { "pontos": [[700, 525]], "vago": true },
+        { "serra": "Ephel Dúath", "de": [736, 520], "ate": [753, 556] },
+        { "pontos": [[742, 585], [734, 608], [748, 632]], "vago": true },
+        { "serra": "Ephel Dúath", "de": [777, 673], "ate": [778, 737] },
+        { "rio": "Poros", "de": [780, 721], "ate": [621, 772], "vago": true },
+        { "rio": "Anduin", "de": [608, 772], "ate": [541, 807] },
+        { "costa": "Costa ocidental", "de": [548, 798], "ate": [153, 758] }
+      ]
+    },
+    "gondor-2510": {
+      "reino": "gondor",
+      "fonte": "contos",
+      "onde": "Cirion e Eorl, os limites da dádiva; O Senhor dos Anéis, Apêndice B, 2002 e 2510",
+      "ilhas": ["Tolfalas"],
+      "fronteira": [
+        { "rio": "Lefnui", "de": [153, 763], "ate": [207, 551], "vago": true },
+        { "serra": "Montanhas Brancas", "de": [210, 533], "ate": [529, 579] },
+        { "pontos": [[516, 562], [519, 540], [538, 524]] },
+        { "rio": "Entágua", "de": [544, 514], "ate": [608, 535] },
+        { "pontos": [[606, 512], [596, 470], [600, 430]] },
+        { "pontos": [[640, 395], [682, 402], [668, 450], [655, 500], [700, 525]], "vago": true },
+        { "serra": "Ephel Dúath", "de": [736, 520], "ate": [753, 556] },
+        { "pontos": [[742, 585], [734, 608], [748, 632]], "vago": true },
+        { "serra": "Ephel Dúath", "de": [777, 673], "ate": [778, 737] },
+        { "rio": "Poros", "de": [780, 721], "ate": [621, 772], "vago": true },
+        { "rio": "Anduin", "de": [608, 772], "ate": [541, 807] },
+        { "costa": "Costa ocidental", "de": [548, 798], "ate": [153, 758] }
+      ]
+    },
+    "gondor-3018": {
+      "reino": "gondor",
+      "fonte": "senhor-dos-aneis",
+      "onde": "Apêndice A, Os Regentes; Apêndice B, 2901 e 2954",
+      "ilhas": ["Tolfalas"],
+      "fronteira": [
+        { "rio": "Lefnui", "de": [153, 763], "ate": [207, 551], "vago": true },
+        { "serra": "Montanhas Brancas", "de": [210, 533], "ate": [529, 579] },
+        { "pontos": [[516, 562], [519, 540], [538, 524]] },
+        { "rio": "Entágua", "de": [544, 514], "ate": [681, 556] },
+        { "rio": "Anduin", "de": [696, 562], "ate": [541, 807] },
+        { "costa": "Costa ocidental", "de": [548, 798], "ate": [153, 758] }
+      ]
+    },
+    "rohan": {
+      "reino": "rohan",
+      "fonte": "contos",
+      "onde": "Cirion e Eorl, os limites da dádiva",
+      "fronteira": [
+        { "rio": "Isen", "de": [178, 460], "ate": [318, 419] },
+        { "pontos": [[326, 398], [352, 388], [362, 362], [395, 383], [457, 383], [480, 347], [473, 304]] },
+        { "rio": "Limclaro", "de": [473, 304], "ate": [581, 317] },
+        { "rio": "Anduin", "de": [581, 320], "ate": [605, 363] },
+        { "pontos": [[600, 430], [596, 470], [606, 512]] },
+        { "rio": "Entágua", "de": [608, 535], "ate": [544, 514] },
+        { "pontos": [[538, 524], [519, 540], [516, 562]] },
+        { "serra": "Montanhas Brancas", "de": [529, 579], "ate": [328, 516] },
+        { "rio": "Adorn", "de": [309, 495], "ate": [197, 455] }
+      ]
+    },
+    "mordor-antes-de-morgul": {
+      "reino": "mordor",
+      "fonte": "senhor-dos-aneis",
+      "onde": "Apêndice B, c. 1000, c. 1600, 1701 e 3320 da Segunda Era; As Duas Torres, livro IV",
+      "fronteira": [
+        { "pontos": [[738, 498], [755, 472]] },
+        { "serra": "Ered Lithui", "de": [786, 504], "ate": [1248, 484] },
+        { "pontos": [[1300, 540], [1300, 650]], "vago": true },
+        { "serra": "Montanhas da Sombra do sul", "de": [1248, 708], "ate": [804, 828] },
+        { "serra": "Ephel Dúath", "de": [804, 828], "ate": [736, 520] }
+      ]
+    },
+    "mordor": {
+      "reino": "mordor",
+      "fonte": "senhor-dos-aneis",
+      "onde": "As Duas Torres, livro IV; Apêndice B, 1980, 2002 e 2951",
+      "fronteira": [
+        { "pontos": [[738, 498], [755, 472]] },
+        { "serra": "Ered Lithui", "de": [786, 504], "ate": [1248, 484] },
+        { "pontos": [[1300, 540], [1300, 650]], "vago": true },
+        { "serra": "Montanhas da Sombra do sul", "de": [1248, 708], "ate": [804, 828] },
+        { "serra": "Ephel Dúath", "de": [783, 798], "ate": [777, 673] },
+        { "pontos": [[748, 632], [734, 608], [742, 585]], "vago": true },
+        { "serra": "Ephel Dúath", "de": [753, 556], "ate": [736, 520] }
+      ]
+    }
+  },
+  "extremos": { "1": [1, 587], "2": [1, 3441], "3": [1, 3019] },
+  "submersas": { "2": { "numenor": 3319, "aman": 3319 } },
+  "fases": {
+    "1": [
+      { "area": "hithlum", "anos": [1, 454], "limites": "Entre as Ered Lómin e as Ered Wethrin; terra de Fingolfin" },
+      { "area": "hithlum", "anos": [455, 471], "limites": "Resiste atrás das Ered Wethrin" },
+      { "area": "nevrast", "anos": [50, 115], "limites": "Entre o mar, as Ered Lómin e os montes que vão de Ivrin ao Monte Taras; terra de Turgon" },
+      { "area": "gondolin", "anos": [116, 454], "limites": "O vale oculto dentro das Echoriath; cidade de Turgon" },
+      { "area": "gondolin", "anos": [455, 509], "limites": "O vale oculto dentro das Echoriath" },
+      { "area": "dorthonion", "anos": [20, 454], "limites": "As terras altas de Angrod e Aegnor, vassalos de Finrod" },
+      { "area": "nargothrond", "anos": [52, 454], "limites": "Do Sirion e do Teiglin ao Nenning; reino de Finrod" },
+      { "area": "nargothrond", "anos": [455, 472], "limites": "Do Sirion e do Teiglin ao Nenning" },
+      { "area": "nargothrond", "anos": [473, 494], "limites": "Do Sirion e do Teiglin ao Nenning, em segredo" },
+      { "area": "falas", "anos": [1, 454], "limites": "A costa ao sul de Nevrast, até o Nenning, com os portos de Círdan" },
+      { "area": "falas", "anos": [455, 472], "limites": "A costa ao sul de Nevrast, até o Nenning" },
+      { "area": "doriath", "anos": [1, 502], "limites": "Neldoreth, Region e uma faixa a oeste do Sirion, dentro do Cinturão de Melian" },
+      { "area": "doriath", "anos": [503, 505], "limites": "Neldoreth, Region e uma faixa a oeste do Sirion, já sem o Cinturão de Melian" },
+      { "area": "feanor", "anos": [20, 454], "limites": "Himlad, Himring e Thargelion, até as Ered Luin" },
+      { "area": "himring", "anos": [455, 471], "limites": "Só Himring resiste" },
+      { "area": "angband", "anos": [1, 59], "limites": "Junto às Ered Engrin, ainda sem o Cerco" },
+      { "area": "angband", "anos": [60, 454], "limites": "Cercada junto às Ered Engrin" },
+      { "area": "angband-455", "anos": [455, 466], "limites": "Toma Ard-galen e Dorthonion e, dois anos depois, o Passo do Sirion" },
+      { "area": "angband-455", "anos": [467, 471], "conhecidaAte": 466, "limites": "Perde Dorthonion por algum tempo, quando Maedhros une os Elfos" },
+      { "area": "angband-473", "anos": [472, 494], "limites": "Domina também Hithlum e o leste; arrasa a Falas em 473" },
+      { "area": "angband-495", "anos": [495, 505], "limites": "Toma Nargothrond em 495; as terras de Hithlum ao leste já eram dela" },
+      { "area": "angband-495", "anos": [506, 509], "limites": "De Hithlum a Nargothrond; Doriath ficou em ruínas e sem dono" },
+      { "area": "angband-510", "anos": [510, 544], "limites": "Quase toda Beleriand, com Nargothrond, Doriath e Gondolin em ruínas" },
+      { "area": "angband-510", "anos": [545, 587], "conhecidaAte": 544, "limites": "Recua diante do exército dos Valar, até cair em 587" },
+      { "area": "balar", "anos": [473, 509], "limites": "Refúgio de Círdan e Gil-galad, depois da queda da Falas" },
+      { "area": "balar", "anos": [510, 587], "limites": "O último refúgio, com quem escapou de Doriath e Gondolin" }
+    ],
+    "2": [
+      { "area": "numenor", "anos": [32, 1699], "limites": "A ilha inteira" },
+      { "area": "numenor", "anos": [1700, 1799], "limites": "A ilha inteira; a frota dela ajudou a vencer Sauron em 1700" },
+      { "area": "numenor", "anos": [1800, 3318], "limites": "A ilha inteira; os livros não delimitam os domínios dela nas costas da Terra-média" },
+      { "area": "lindon", "anos": [1, 3441], "limites": "Do mar às Montanhas Azuis e ao Lûn" },
+      { "area": "eregion", "anos": [750, 1696], "limites": "Do Glanduin às Montanhas Nevoentas; terra de Celebrimbor" },
+      { "area": "mordor-antes-de-morgul", "anos": [1000, 1599], "limites": "Atrás das montanhas, onde Sauron começa a erguer Barad-dûr" },
+      { "area": "mordor-antes-de-morgul", "anos": [1600, 1692], "limites": "Atrás das montanhas, onde Sauron ergueu Barad-dûr" },
+      { "area": "mordor-antes-de-morgul", "anos": [1693, 1700], "conhecidaAte": 1692, "limites": "Os exércitos de Sauron saem de trás das montanhas e invadem Eriador em 1695" },
+      { "area": "mordor-antes-de-morgul", "anos": [1701, 3261], "limites": "Atrás das montanhas; Sauron foi expulso de Eriador em 1701" },
+      { "area": "mordor-antes-de-morgul", "anos": [3262, 3319], "limites": "Atrás das montanhas; Sauron foi levado para Númenor em 3262" },
+      { "area": "mordor-antes-de-morgul", "anos": [3320, 3428], "limites": "Atrás das montanhas; Sauron voltou em 3320" },
+      { "area": "mordor-antes-de-morgul", "anos": [3429, 3433], "conhecidaAte": 3428, "limites": "Atrás das montanhas; Sauron tomou Minas Ithil em 3429" },
+      { "area": "mordor-antes-de-morgul", "anos": [3434, 3441], "conhecidaAte": 3428, "limites": "Atrás das montanhas; a Última Aliança cerca Barad-dûr desde 3434" },
+      { "area": "arnor", "anos": [3320, 3441], "limites": "Eriador, do Lûn ao Griságua e ao Ruidoságua" },
+      { "area": "gondor-1856", "anos": [3320, 3428], "limites": "Do Isen a Ithilien; reino de Isildur e Anárion" },
+      { "area": "gondor-1856", "anos": [3429, 3441], "conhecidaAte": 3428, "limites": "Do Isen ao Anduin; Minas Ithil caiu em 3429, e Osgiliath resistiu" }
+    ],
+    "3": [
+      { "area": "gondor-inicial", "anos": [1, 861], "limites": "Do Isen a Ithilien, com terras a leste e ao longo da costa" },
+      { "area": "gondor-inicial", "anos": [862, 1049], "conhecidaAte": 861, "limites": "Avança pela costa e toma Umbar em 933" },
+      { "area": "gondor-auge", "anos": [1050, 1447], "limites": "Do Griságua ao Mar de Rhûn, e do Celebrant a Umbar" },
+      { "area": "gondor-sem-umbar", "anos": [1448, 1809], "limites": "Do Griságua ao Mar de Rhûn; Umbar está com os rebeldes desde 1448" },
+      { "area": "gondor-auge", "anos": [1810, 1855], "limites": "Do Griságua ao Mar de Rhûn; Umbar foi retomada em 1810" },
+      { "area": "gondor-1856", "anos": [1856, 2001], "limites": "Até o Anduin e as Emyn Muil, com Ithilien; o leste se perdeu em 1856" },
+      { "area": "gondor-2002", "anos": [2002, 2509], "limites": "Minas Ithil caiu em 2002 e agora é Minas Morgul" },
+      { "area": "gondor-2510", "anos": [2510, 2953], "limites": "Calenardhon foi dada a Eorl em 2510; Minas Ithil já é Minas Morgul" },
+      { "area": "gondor-3018", "anos": [2954, 3019], "limites": "Do Lefnui ao Anduin; Ithilien está deserta" },
+      { "area": "arnor", "anos": [1, 861], "limites": "Eriador, do Lûn ao Griságua e ao Ruidoságua" },
+      { "area": "arthedain", "anos": [862, 1408], "limites": "Do Lûn às Colinas do Vento, ao norte da Grande Estrada" },
+      { "area": "arthedain-sem-colinas", "anos": [1409, 1855], "limites": "Do Lûn para leste, com Fornost; o Topo-do-Vento caiu em 1409" },
+      { "area": "arthedain-sem-colinas", "anos": [1856, 1974], "limites": "O último dos três reinos do norte" },
+      { "area": "cardolan", "anos": [862, 1408], "limites": "Entre o Brandevin, o Griságua e a Grande Estrada" },
+      { "area": "rhudaur", "anos": [862, 1408], "limites": "Das Colinas do Vento às Montanhas Nevoentas" },
+      { "area": "angmar-inicial", "anos": [1300, 1408], "limites": "Dos dois lados das montanhas do norte" },
+      { "area": "angmar", "anos": [1409, 1855], "limites": "Dos dois lados das montanhas do norte; ocupou Rhudaur em 1409" },
+      { "area": "angmar", "anos": [1856, 1975], "limites": "Dos dois lados das montanhas do norte" },
+      { "area": "rohan", "anos": [2510, 3019], "limites": "Do Isen ao Anduin, e de Fangorn às Montanhas Brancas" },
+      { "area": "mordor-antes-de-morgul", "anos": [1980, 2001], "limites": "Atrás das montanhas, com os Nazgûl desde 1980" },
+      { "area": "mordor", "anos": [2002, 2941], "limites": "Atrás das montanhas, com os Nazgûl desde 1980" },
+      { "area": "mordor", "anos": [2942, 3019], "limites": "Atrás das montanhas; Sauron voltou em 2942" },
+      { "area": "lindon", "anos": [1, 3019], "limites": "Do mar às Montanhas Azuis e ao Lûn" }
+    ]
+  },
+  "momentos": [
+    {
+      "id": "cinturao-de-melian",
+      "era": 0,
+      "titulo": "O Cinturão de Melian",
+      "data": "1497",
+      "anos": [1497, 1500],
+      "nomes": { "doriath": "Doriath" },
+      "ruinas": ["ezellohar", "formenos"],
+      "semCriaturas": ["ungoliant"],
+      "reinos": [
+        { "area": "doriath", "limites": "Neldoreth, Region e uma faixa a oeste do Sirion, dentro do Cinturão de Melian" },
+        { "area": "falas", "limites": "A costa ao sul de Nevrast, até o Nenning, com os portos de Círdan" },
+        { "area": "angband-antiga", "limites": "Sob as Ered Engrin, para onde Morgoth voltou" }
+      ]
+    },
+    { "id": "cerco-de-angband", "era": 1, "titulo": "O Cerco de Angband", "ano": 116, "anos": [60, 454] },
+    { "id": "depois-da-bragollach", "era": 1, "titulo": "Depois da Bragollach", "ano": 455, "anos": [455, 471] },
+    { "id": "depois-da-nirnaeth", "era": 1, "titulo": "Depois da Nirnaeth", "ano": 473, "anos": [473, 494] },
+    { "id": "depois-de-gondolin", "era": 1, "titulo": "Depois de Gondolin", "ano": 510, "anos": [510, 537] },
+    { "id": "antes-da-guerra", "era": 2, "titulo": "Antes da guerra", "ano": 1600, "anos": [1600, 1692] },
+    { "id": "depois-da-guerra", "era": 2, "titulo": "Depois da guerra", "ano": 1701, "anos": [1701, 3261] },
+    { "id": "reinos-no-exilio", "era": 2, "titulo": "Os Reinos no Exílio", "ano": 3320, "anos": [3320, 3428] },
+    { "id": "arnor-inteiro", "era": 3, "titulo": "Arnor inteiro", "ano": 1, "anos": [1, 861] },
+    { "id": "auge-de-gondor", "era": 3, "titulo": "O auge de Gondor", "ano": 1050, "anos": [1050, 1299] },
+    { "id": "sombra-de-angmar", "era": 3, "titulo": "A sombra de Angmar", "ano": 1409, "anos": [1409, 1447] },
+    { "id": "recuo-de-gondor", "era": 3, "titulo": "Gondor recua", "ano": 1856, "anos": [1856, 1899] },
+    { "id": "nasce-rohan", "era": 3, "titulo": "Nasce Rohan", "ano": 2510, "anos": [2510, 2545] },
+    { "id": "guerra-do-anel", "era": 3, "titulo": "A Guerra do Anel", "ano": 3018, "anos": [2954, 3019] }
+  ]
+}
