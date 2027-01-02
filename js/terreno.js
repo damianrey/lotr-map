@@ -20,6 +20,7 @@ import {
 } from './aparencia.js';
 import { criarEncostas, pisoDoQuadrado } from './encostas.js';
 import { t } from './idioma.js';
+import { criarTinta } from './tinta.js';
 
 export const MILHAS_POR_UNIDADE = 10;
 export const ERAS = [0, 1, 2, 3]; // 0 = Anos das Árvores
@@ -725,7 +726,7 @@ function repartir(n) {
 }
 
 // Um bloco do mapa, com malha, mar e pintura próprios.
-async function criarBloco({ limites, celula, semente, dados, larguraCarta, ...comum }) {
+async function criarBloco({ limites, celula, semente, dados, larguraCarta, tinta, ...comum }) {
   const { base, paraCena, texturas, limitesDoMapa, anisotropia, sitios, simples } = comum;
   const grade = new Grade(limites, celula);
   const parte = grade.largura / (base.leste - base.oeste);
@@ -823,7 +824,7 @@ async function criarBloco({ limites, celula, semente, dados, larguraCarta, ...co
   texturaRios.format = THREE.RedFormat;
   texturaRios.anisotropy = anisotropia;
   const material = criarMaterialDoSolo(
-    { ...uniformes, ...texturas.terra, regioes: { value: texturaRegioes }, rios: { value: texturaRios } },
+    { ...uniformes, ...texturas.terra, ...tinta, regioes: { value: texturaRegioes }, rios: { value: texturaRios } },
     simples,
   );
 
@@ -1101,6 +1102,10 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
   };
   const [terra, mar] = await Promise.all([carregarGrao(texturas.terra), carregarGrao(texturas.mar)]);
 
+  // Todos os reinos cabem no bloco principal; os outros usam o mesmo material, sempre sem cor.
+  const tinta = criarTinta(base, { largura: larguraCarta / 2, anisotropia });
+  const semTinta = { ...tinta.uniformes, comReinos: { value: 0 } };
+
   const comum = {
     base,
     paraCena,
@@ -1118,6 +1123,7 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
     semente,
     dados: relevo.camadas,
     larguraCarta,
+    tinta: tinta.uniformes,
   });
   const blocos = [principal]; // só os já carregados
   const rosa = criarRosa(paraCena);
@@ -1127,6 +1133,7 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
   let cores = null;
   let limites = null; // do mapa mostrado agora
   let troca = null; // mudança de era em andamento
+  let cobertas = []; // camadas da era que definirEra deixou debaixo d'água
   let naEraAtual = () => true;
   let alterado = false; // o relevo mudou fora de atualizar()
 
@@ -1139,6 +1146,7 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
         celula: simples ? (ficha.celulaSimples ?? ficha.celula) : ficha.celula,
         semente,
         dados: camadas,
+        tinta: semTinta,
         larguraCarta: Math.round((larguraCarta * (ficha.limites.leste - ficha.limites.oeste)) / (base.leste - base.oeste)),
       });
       bloco.eras = ficha.eras;
@@ -1185,10 +1193,16 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
     grupo,
     centro,
     paraCena,
+    tinta,
 
     /** Limites do mapa mostrado agora, em milhas. O objeto só é outro quando eles mudam. */
     get limites() {
       return limites;
+    },
+
+    /** Ids das camadas que a era mostra já cobertas pelo mar. */
+    get submersas() {
+      return cobertas;
     },
 
     limitesDaEra: (era) => limitesDaEra(relevo.meta, era),
@@ -1230,18 +1244,21 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
     /**
      * Mostra só as camadas da era (0, 1, 2 ou 3).
      * Com duração (em segundos), as terras que saem afundam e depois as novas se erguem.
+     * `submersas`: camadas da era que o mar já tinha coberto.
      */
-    definirEra(era, duracao = 0) {
+    definirEra(era, duracao = 0, submersas = []) {
       const naEra = (item) => !item.eras || item.eras.includes(era);
+      const emersa = (camada) => naEra(camada) && !submersas.includes(camada.id) && !submersas.includes(camada.acompanha);
       naEraAtual = naEra;
+      cobertas = submersas;
       if (duracao > 0) {
-        troca = { naEra, duracao, passos: null };
+        troca = { naEra, emersa, duracao, passos: null };
         return;
       }
       troca = null;
       for (const passo of passosDeVestir(naEra)) passo();
       for (const bloco of blocos) {
-        for (const camada of bloco.camadas) bloco.submergir(camada, naEra(camada) ? 0 : 1);
+        for (const camada of bloco.camadas) bloco.submergir(camada, emersa(camada) ? 0 : 1);
         bloco.reconstruir();
       }
       alterado = true;
@@ -1252,7 +1269,7 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
       const mudou = alterado;
       alterado = false;
       if (!troca) return mudou;
-      const { naEra, duracao } = troca;
+      const { naEra, emersa, duracao } = troca;
       // Move as camadas que passam no teste; devolve false se não havia nenhuma.
       const mover = (sentido, teste) => {
         let moveu = false;
@@ -1266,14 +1283,14 @@ export async function criarTerreno(relevo, { carregar, larguraCarta = 4096, anis
         }
         return moveu;
       };
-      if (mover(1, (c) => !naEra(c) && c.submersao < 1)) return true;
+      if (mover(1, (c) => !emersa(c) && c.submersao < 1)) return true;
       // Troca a pintura quando não há nada em movimento.
       troca.passos ??= passosDeVestir(naEra);
       if (troca.passos.length) {
         troca.passos.shift()();
         return true;
       }
-      if (mover(-1, (c) => naEra(c) && c.submersao > 0)) return true;
+      if (mover(-1, (c) => emersa(c) && c.submersao > 0)) return true;
       troca = null;
       return true; // um último quadro, já sem transição
     },

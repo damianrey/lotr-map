@@ -66,6 +66,7 @@
     <link rel="modulepreload" href="vendor/MapControls.js" />
     <link rel="modulepreload" href="vendor/OrbitControls.js" />
     <link rel="modulepreload" href="js/abertura.js" />
+    <link rel="modulepreload" href="js/ano.js" />
     <link rel="modulepreload" href="js/terreno.js" />
     <link rel="modulepreload" href="js/encostas.js" />
     <link rel="modulepreload" href="js/aparencia.js" />
@@ -82,10 +83,20 @@
     <link rel="modulepreload" href="js/interface.js" />
     <link rel="modulepreload" href="js/busca.js" />
     <link rel="modulepreload" href="js/linha.js" />
+    <link rel="modulepreload" href="js/medida.js" />
+    <link rel="modulepreload" href="js/painel-reinos.js" />
+    <link rel="modulepreload" href="js/painel-vida.js" />
+    <link rel="modulepreload" href="js/passeio.js" />
     <link rel="modulepreload" href="js/personagens.js" />
+    <link rel="modulepreload" href="js/regua-do-ano.js" />
+    <link rel="modulepreload" href="js/regua.js" />
+    <link rel="modulepreload" href="js/reinos.js" />
     <link rel="modulepreload" href="js/rotas.js" />
     <link rel="modulepreload" href="js/som.js" />
+    <link rel="modulepreload" href="js/tinta.js" />
+    <link rel="modulepreload" href="js/trajeto.js" />
     <link rel="modulepreload" href="js/viagens.js" />
+    <link rel="modulepreload" href="js/vidas.js" />
     <link rel="preload" href="dados/relevo.json" as="fetch" crossorigin />
     <link rel="preload" href="dados/lugares.json" as="fetch" crossorigin />
     <link rel="preload" href="dados/eventos.json" as="fetch" crossorigin />
@@ -102,7 +113,7 @@
         <h1 class="titulo" id="titulo">Ithildin</h1>
         <div class="escolhas" id="escolhas">
           <details class="eventos busca" id="busca" hidden>
-            <summary aria-label="Buscar lugar ou evento">
+            <summary aria-label="Buscar lugar, evento ou vida">
               <svg aria-hidden="true"><use href="texturas/ornamentos.svg#icone-lupa" /></svg>
               <span>Buscar</span>
             </summary>
@@ -111,11 +122,11 @@
                 type="search"
                 id="busca-campo"
                 role="combobox"
-                aria-label="Nome do lugar ou evento"
+                aria-label="Lugar, evento ou pessoa"
                 aria-expanded="true"
                 aria-controls="busca-lista"
                 aria-autocomplete="list"
-                placeholder="Nome do lugar ou evento"
+                placeholder="Lugar, evento ou pessoa"
                 autocomplete="off"
                 autocapitalize="off"
                 spellcheck="false"
@@ -133,6 +144,13 @@
             </svg>
             <span>Criaturas</span>
           </label>
+          <button type="button" class="reinos" id="reinos" aria-label="Reinos" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <use href="texturas/ornamentos.svg#icone-reinos" />
+              <path class="risco" d="M4 20L20 4" />
+            </svg>
+            <span>Reinos</span>
+          </button>
           <button type="button" class="som" id="som" aria-label="Som ambiente" aria-pressed="false" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <use href="texturas/ornamentos.svg#icone-som" />
@@ -208,6 +226,7 @@
         <div class="ficha-corpo">
           <p id="ficha-texto"></p>
           <p class="ficha-outras" id="ficha-outras"></p>
+          <button type="button" class="ficha-medir" id="ficha-medir">Medir daqui</button>
           <div class="ficha-eventos">
             <h3>Eventos</h3>
             <ul id="ficha-eventos"></ul>
@@ -215,6 +234,104 @@
           <div class="ficha-eventos" hidden>
             <h3>Personagens</h3>
             <ul id="ficha-personagens"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- A distância entre dois lugares, com ou sem pontos no caminho (js/regua.js). -->
+      <section class="reprodutor painel ficha medida" id="medida" aria-labelledby="medida-titulo" hidden>
+        <header>
+          <h2 id="medida-titulo" tabindex="-1"></h2>
+          <span id="medida-modo"></span>
+          <button type="button" class="copiar" aria-label="Copiar link da medida">
+            <svg aria-hidden="true"><use href="texturas/ornamentos.svg#icone-elo" /></svg>
+          </button>
+          <button type="button" id="medida-fechar" aria-label="Fechar medida">
+            <svg aria-hidden="true"><use href="texturas/ornamentos.svg#icone-fechar" /></svg>
+          </button>
+        </header>
+        <div class="ficha-corpo">
+          <div aria-live="polite" aria-atomic="true">
+            <p class="medida-total" id="medida-total" hidden></p>
+            <dl id="medida-dias" hidden>
+              <dt>A pé</dt>
+              <dd data-ritmo="pe"></dd>
+              <dt>A pé, com pressa</dt>
+              <dd data-ritmo="pressa"></dd>
+              <dt>A cavalo</dt>
+              <dd data-ritmo="cavalo"></dd>
+            </dl>
+            <p class="ficha-outras" id="medida-aviso"></p>
+          </div>
+          <button type="button" class="ficha-medir" id="medida-desfazer">Desfazer</button>
+        </div>
+      </section>
+
+      <!-- A vida de uma pessoa, parada por parada (js/passeio.js). -->
+      <section class="reprodutor painel vida" id="vida" aria-labelledby="vida-nome" hidden>
+        <header>
+          <h2 id="vida-nome" tabindex="-1"></h2>
+          <span id="vida-parada"></span>
+          <button type="button" class="copiar" aria-label="Copiar link da parada">
+            <svg aria-hidden="true"><use href="texturas/ornamentos.svg#icone-elo" /></svg>
+          </button>
+          <button type="button" id="vida-fechar" aria-label="Fechar vida">
+            <svg aria-hidden="true"><use href="texturas/ornamentos.svg#icone-fechar" /></svg>
+          </button>
+        </header>
+        <div class="vida-corpo">
+          <div class="vida-relato" id="vida-relato" aria-live="polite" aria-atomic="true">
+            <h3 id="vida-lugar"></h3>
+            <span id="vida-epoca"></span>
+            <p><span id="vida-texto"></span> <span id="vida-fonte" hidden></span></p>
+          </div>
+          <ol class="vida-pontos" id="vida-pontos" aria-label="Paradas"></ol>
+          <div class="vida-botoes">
+            <button type="button" id="vida-anterior">Anterior</button>
+            <button type="button" id="vida-tocar" aria-label="Reproduzir">
+              <svg viewBox="0 0 18 18" aria-hidden="true">
+                <path class="icone-tocar" d="M5 3l10 6-10 6z" />
+                <path class="icone-pausar" d="M6 4v10M12 4v10" />
+              </svg>
+            </button>
+            <button type="button" id="vida-proxima">Próxima</button>
+          </div>
+          <div class="vida-ligacoes">
+            <button type="button" id="vida-evento">Ver evento</button>
+            <a id="vida-arvore" href="arvore.html">Ver na árvore</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Até onde ia cada reino, momento por momento ou ano por ano (js/painel-reinos.js). -->
+      <section class="reprodutor painel vida reinos" id="painel-reinos" aria-labelledby="reinos-titulo" hidden>
+        <header>
+          <h2 id="reinos-titulo" tabindex="-1">Reinos</h2>
+          <span id="reinos-conta"></span>
+          <button type="button" class="copiar" aria-label="Copiar link do momento">
+            <svg aria-hidden="true"><use href="texturas/ornamentos.svg#icone-elo" /></svg>
+          </button>
+          <button type="button" id="reinos-fechar" aria-label="Fechar reinos">
+            <svg aria-hidden="true"><use href="texturas/ornamentos.svg#icone-fechar" /></svg>
+          </button>
+        </header>
+        <div class="vida-corpo">
+          <div class="ano" id="reinos-ano" hidden>
+            <button type="button" id="reinos-recuar" aria-label="Ano anterior">‹</button>
+            <input type="text" id="reinos-campo" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Ano" />
+            <button type="button" id="reinos-avancar" aria-label="Ano seguinte">›</button>
+          </div>
+          <div id="reinos-regua" hidden></div>
+          <div class="vida-relato" id="reinos-relato" aria-live="polite" aria-atomic="true">
+            <h3 id="reinos-momento"></h3>
+            <span id="reinos-data"></span>
+            <ul id="reinos-lista"></ul>
+            <p id="reinos-eventos" hidden></p>
+          </div>
+          <ol class="vida-pontos" id="reinos-pontos" aria-label="Momentos"></ol>
+          <div class="vida-botoes">
+            <button type="button" id="reinos-anterior">Anterior</button>
+            <button type="button" id="reinos-proximo">Próximo</button>
           </div>
         </div>
       </section>
@@ -322,6 +439,14 @@
                 <dd>Vento, mar e pássaros, conforme o lugar do mapa; fogo e tremores, nos eventos</dd>
                 <dt>Sem internet</dt>
                 <dd>Depois da primeira visita, o mapa e a árvore abrem neste navegador mesmo sem conexão</dd>
+                <dt>Vidas</dt>
+                <dd>Busque uma pessoa, como Galadriel, para percorrer os lugares da vida dela. A linha mostra a ordem das paradas, não o caminho feito</dd>
+                <dt>Reinos</dt>
+                <dd>Mostra até onde ia cada reino. Arraste a régua ou digite um ano: o painel diz quem governava. Nos Anos das Árvores, há só um momento. Os livros não trazem um mapa dessas fronteiras: onde a cor some aos poucos, o limite é aproximado</dd>
+                <dt>Distâncias</dt>
+                <dd>Abra a ficha de um lugar e toque em Medir daqui. Depois, toque em outro lugar ou no chão, para seguir uma estrada</dd>
+                <dt>Dias de viagem</dt>
+                <dd>A pé, valem as 24 milhas por dia dos soldados Dúnedain em Contos Inacabados, ou 36 com pressa. A cavalo, 60: nossa conta para a cavalgada de Rohan até Minas Tirith. Hobbits levariam mais</dd>
                 <dt>Caminhos da Guerra</dt>
                 <dd>Escolha um viajante no painel para acompanhar só ele. As datas são do calendário do Condado: todo mês tem 30 dias</dd>
                 <dt>Escala</dt>

@@ -56,7 +56,7 @@ function traduzirPagina() {
 
 /* ---------- dados ---------- */
 
-const CAMPOS = new Set(['nome', 'titulo', 'descricao', 'texto', 'data', 'classe', 'com']);
+const CAMPOS = new Set(['nome', 'titulo', 'descricao', 'texto', 'data', 'classe', 'com', 'limites']);
 
 /** Traduz, no próprio objeto, os textos que aparecem no mapa. Com `tudo`, traduz qualquer texto. */
 export function traduzirDados(dados, tudo = false) {

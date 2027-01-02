@@ -1,6 +1,6 @@
 // O cartão de um personagem: quem é, o que fez, a família e as ligações com o mapa.
 
-import { elemento } from './comum.js';
+import { dataEscrita, elemento, LIVROS } from './comum.js';
 import { idiomaAtual, t } from './idioma.js';
 import { deSangue } from './parentesco.js';
 
@@ -12,10 +12,7 @@ const POVOS = {
   anao: { m: 'Anão', f: 'Anã', n: 'Do povo dos Anãos' },
   ainu: { m: 'Maia', f: 'Maia', n: 'Maia' },
 };
-const LIVROS = { silmarillion: 'O Silmarillion', 'senhor-dos-aneis': 'O Senhor dos Anéis', hobbit: 'O Hobbit', contos: 'Contos Inacabados' };
-const ERAS_EM_INGLES = { 'P.E.': 'F.A.', 'S.E.': 'S.A.', 'T.E.': 'T.A.', 'Q.E.': 'Fo.A.' };
 
-const dataEscrita = (data) => (idiomaAtual() === 'en' ? data.replace(/[PSTQ]\.E\./, (era) => ERAS_EM_INGLES[era]) : data);
 const porGenero = ({ genero }, m, f, n) => ({ m, f })[genero] ?? n;
 
 /** O que a pessoa é: "Elfa e Maia". Com `especie` nos dados, vale ela: "Águia". */
@@ -23,18 +20,19 @@ export const povoEscrito = ({ povo = [], genero, especie }) =>
   especie ? t(especie) : new Intl.ListFormat(idiomaAtual()).format(povo.filter((p) => POVOS[p]).map((p) => t(POVOS[p][genero ?? 'n'])));
 
 /**
- * `lugares` e `eventos` são promessas de listas de { id, nome, nomes, eras } e { id, nome }; se falharem, o cartão fica sem as ligações.
+ * `lugares`, `eventos` e `vidas` são promessas de listas de { id, nome, nomes, eras }, { id, nome } e { id, era }; se falharem,
+ * o cartão fica sem as ligações.
  * `aoEscolher` recebe o id do parente tocado. Devolve { abrir, fechar }.
  */
-export function ligarCartao({ casas, pessoas }, { lugares, eventos, aoEscolher, aoFechar }) {
+export function ligarCartao({ casas, pessoas }, { lugares, eventos, vidas, aoEscolher, aoFechar }) {
   const cartao = document.getElementById('cartao');
   const nome = document.getElementById('cartao-nome');
   const corpo = document.getElementById('cartao-corpo');
   const nomeDaCasa = new Map(casas.map((casa) => [casa.id, casa.nome]));
-  const mapa = { lugares: new Map(), eventos: new Map() };
+  const mapa = { lugares: new Map(), eventos: new Map(), vidas: new Map() };
   let aberta = null;
 
-  for (const [campo, promessa] of Object.entries({ lugares, eventos })) {
+  for (const [campo, promessa] of Object.entries({ lugares, eventos, vidas })) {
     promessa.then(
       (lista) => {
         mapa[campo] = new Map(lista.map((item) => [item.id, item]));
@@ -135,6 +133,8 @@ export function ligarCartao({ casas, pessoas }, { lugares, eventos, aoEscolher, 
     familia('Descendentes', distantes);
     familia('Ainur', filhos.filter((f) => pessoas.get(f).criacao));
     familia('Outros parentes', [...new Set(proximos)]);
+    const vida = mapa.vidas.get(pessoa.id);
+    if (vida) linha('Vida', ligacao({ nome: t('Ver a vida no mapa') }, { era: vida.era, vida: pessoa.id }));
     const eventosDaPessoa = (pessoa.eventos ?? []).map(ligacaoDoEvento).filter(Boolean);
     if (eventosDaPessoa.length) linha('Eventos no mapa', listaDe(eventosDaPessoa));
     const lugaresDaPessoa = (pessoa.lugares ?? []).map((lugar) => ligacaoDoLugar(lugar, pessoa)).filter(Boolean);

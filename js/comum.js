@@ -1,8 +1,13 @@
 // O que o mapa e a árvore genealógica usam: avisos, links e a caixa de busca. Não depende do Three.js.
 
-import { t } from './idioma.js';
+import { idiomaAtual, t } from './idioma.js';
 
 export const NOMES_DAS_ERAS = ['Anos das Árvores', 'Primeira Era', 'Segunda Era', 'Terceira Era'];
+export const LIVROS = { silmarillion: 'O Silmarillion', 'senhor-dos-aneis': 'O Senhor dos Anéis', hobbit: 'O Hobbit', contos: 'Contos Inacabados' };
+const ERAS_EM_INGLES = { 'P.E.': 'F.A.', 'S.E.': 'S.A.', 'T.E.': 'T.A.', 'Q.E.': 'Fo.A.' };
+
+/** "T.E. 2941" ou, em inglês, "T.A. 2941". */
+export const dataEscrita = (data) => (idiomaAtual() === 'en' ? data.replace(/[PSTQ]\.E\./, (era) => ERAS_EM_INGLES[era]) : data);
 
 export const elemento = (nome, texto) => {
   const novo = document.createElement(nome);
@@ -96,7 +101,7 @@ export function casar(nome, pedido) {
 
 /**
  * Liga o menu de busca da página. `procurar(texto)` devolve os achados, `descrever(achado)` devolve
- * { titulo, nota }, e `vazio` é o aviso de quando não há nenhum.
+ * { titulo, nota }, e `vazio()` é o aviso de quando não há nenhum. Devolve { refazer }, para quando há mais o que achar.
  */
 export function ligarCaixaDeBusca({ procurar, descrever, aoEscolher, vazio }) {
   const menu = document.getElementById('busca');
@@ -137,7 +142,7 @@ export function ligarCaixaDeBusca({ procurar, descrever, aoEscolher, vazio }) {
     atual = -1;
     campo.removeAttribute('aria-activedescendant');
     if (campo.value.trim()) marcar(0); // Enter abre o primeiro
-    contagem.textContent = achados.length ? '' : t(vazio);
+    contagem.textContent = achados.length ? '' : t(vazio());
     contagem.hidden = achados.length > 0;
   }
 
@@ -166,4 +171,15 @@ export function ligarCaixaDeBusca({ procurar, descrever, aoEscolher, vazio }) {
   // Tocar em um resultado não tira o foco do campo antes do clique.
   lista.addEventListener('mousedown', (evento) => evento.preventDefault());
   ligarMenu(menu);
+
+  return {
+    refazer() {
+      if (!menu.open) return;
+      // A opção marcada continua a mesma, ainda que tenha mudado de posição.
+      const antes = lista.children[atual]?.textContent;
+      listar();
+      const agora = [...lista.children].findIndex(({ textContent }) => textContent === antes);
+      if (agora >= 0) marcar(agora);
+    },
+  };
 }

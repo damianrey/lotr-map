@@ -8,7 +8,7 @@ Mapa 3D interativo da Terra-média e de Aman, em relevo realista, dos Anos das �
 
 **[Abrir o mapa](https://damianrey.github.io/lotr-map/)** · **[Abrir a árvore genealógica](https://damianrey.github.io/lotr-map/arvore.html)**
 
-[O que há no mapa](#o-que-há-no-mapa) · [De perto](#de-perto) · [Eventos](#eventos) · [Árvore genealógica](#árvore-genealógica) · [Controles](#controles) · [Rodar localmente](#rodar-localmente) · [Adicionar um evento](#adicionar-um-evento) · [Guia de edição](docs/GUIA.md)
+[O que há no mapa](#o-que-há-no-mapa) · [De perto](#de-perto) · [Eventos](#eventos) · [Vidas no mapa](#vidas-no-mapa) · [Distâncias](#distâncias) · [Árvore genealógica](#árvore-genealógica) · [Controles](#controles) · [Rodar localmente](#rodar-localmente) · [Adicionar um evento](#adicionar-um-evento) · [Guia de edição](docs/GUIA.md)
 
 <a href="https://damianrey.github.io/lotr-map/">
 <picture>
@@ -19,7 +19,7 @@ Mapa 3D interativo da Terra-média e de Aman, em relevo realista, dos Anos das �
 
 </div>
 
-> **In English:** Ithildin is an interactive 3D map of Middle-earth and Aman, from the Years of the Trees to the Third Age, with 23 animated events and a family tree of 890 characters. A free fan project. **[Open the map in English](https://damianrey.github.io/lotr-map/?lang=en)**.
+> **In English:** Ithildin is an interactive 3D map of Middle-earth and Aman, from the Years of the Trees to the Third Age, with 23 animated events, the lives of twelve characters told stop by stop, and a family tree of 890 characters. A free fan project. **[Open the map in English](https://damianrey.github.io/lotr-map/?lang=en)**.
 
 Funciona direto no navegador, em computador e celular, sem instalar nada. É um projeto de fã, gratuito.
 
@@ -30,6 +30,9 @@ O nome é o do metal élfico que só reflete a luz da lua e das estrelas. Com el
 - **Quatro eras.** Terras, nomes, cidades e ruínas mudam com o tempo: Beleriand afunda, Númenor aparece e some.
 - **23 acontecimentos animados**, da Grande Jornada dos Eldar ao Expurgo do Condado, um a um ou todos em sequência.
 - **Caminhos da Guerra do Anel**, que compara dia a dia onde estavam Frodo e Sam, Aragorn e Gandalf.
+- **12 vidas** contadas parada por parada, de Galadriel a Gollum, passando de uma era a outra.
+- **Distâncias** entre dois lugares, em milhas, quilômetros e dias de viagem.
+- **Reinos em cor** nas quatro eras, em catorze momentos, do Cinturão de Melian à Guerra do Anel. Da Primeira Era em diante, em qualquer ano, com quem governava.
 - **230 lugares**, com busca e uma ficha curta sobre cada um. Noventa deles têm construção em 3D.
 - **21 criaturas** em suas regiões, das Águias de Manwë a Smaug.
 - **Árvore genealógica** com 890 personagens, ligada aos lugares e aos eventos do mapa.
@@ -104,6 +107,60 @@ Aproxime a câmera para ver pedra, telhas, palha, pelo e escamas. No tema escuro
 
 <a href="https://damianrey.github.io/lotr-map/?evento=caminhos-da-guerra"><img src="docs/imagens/caminhos-da-guerra.jpg" alt="Gondor e Mordor em 12 de março de 3019: Frodo e Sam em Cirith Ungol, Aragorn a caminho de Pelargir e Gandalf em Minas Tirith, com o relato do dia de cada um"></a>
 
+## Vidas no mapa
+
+<a href="https://damianrey.github.io/lotr-map/?vida=aragorn&parada=6"><img src="docs/imagens/vida.jpg" alt="A vida de Aragorn na parada 6 de 9, em Erech: uma linha tracejada liga os lugares já visitados, e o painel conta o que ele fez ali"></a>
+
+Escolha alguém e percorra, em ordem, os lugares por onde passou. O mapa muda de era quando a vida muda, e cada parada diz quando foi e o que aconteceu.
+
+[Galadriel](https://damianrey.github.io/lotr-map/?vida=galadriel) · [Elrond](https://damianrey.github.io/lotr-map/?vida=elrond) · [Gandalf](https://damianrey.github.io/lotr-map/?vida=gandalf) · [Sauron](https://damianrey.github.io/lotr-map/?vida=sauron) · [Círdan](https://damianrey.github.io/lotr-map/?vida=cirdan) · [Beren](https://damianrey.github.io/lotr-map/?vida=beren) · [Túrin](https://damianrey.github.io/lotr-map/?vida=turin) · [Tuor](https://damianrey.github.io/lotr-map/?vida=tuor) · [Elendil](https://damianrey.github.io/lotr-map/?vida=elendil) · [Aragorn](https://damianrey.github.io/lotr-map/?vida=aragorn) · [Bilbo](https://damianrey.github.io/lotr-map/?vida=bilbo) · [Gollum](https://damianrey.github.io/lotr-map/?vida=gollum)
+
+- **Onde achar:** na busca, pelo nome da pessoa, no fim da lista de eventos ou no cartão dela na árvore.
+- **No seu ritmo:** avance e volte parada por parada ou deixe tocar. Quando há um evento animado daquele momento, **Ver evento** o abre, e fechá-lo volta à mesma parada.
+- **A linha tracejada** mostra a ordem das paradas, não o caminho percorrido, que os livros quase nunca descrevem.
+
+## Reinos
+
+<a href="https://damianrey.github.io/lotr-map/?era=3&reinos=auge-de-gondor"><img src="docs/imagens/reinos.jpg" alt="Gondor, Arthedain, Cardolan, Rhudaur e Lindon em cores sobre o relevo, por volta de 1050 da Terceira Era"></a>
+
+O botão **Reinos** pinta no mapa até onde ia cada reino, em catorze momentos das quatro eras.
+
+- **Anos das Árvores:** [O Cinturão de Melian](https://damianrey.github.io/lotr-map/?era=0&reinos=cinturao-de-melian)
+- **Primeira Era:** [O Cerco de Angband](https://damianrey.github.io/lotr-map/?era=1&reinos=cerco-de-angband) · [Depois da Bragollach](https://damianrey.github.io/lotr-map/?era=1&reinos=depois-da-bragollach) · [Depois da Nirnaeth](https://damianrey.github.io/lotr-map/?era=1&reinos=depois-da-nirnaeth) · [Depois de Gondolin](https://damianrey.github.io/lotr-map/?era=1&reinos=depois-de-gondolin)
+- **Segunda Era:** [Antes da guerra](https://damianrey.github.io/lotr-map/?era=2&reinos=antes-da-guerra) · [Depois da guerra](https://damianrey.github.io/lotr-map/?era=2&reinos=depois-da-guerra) · [Os Reinos no Exílio](https://damianrey.github.io/lotr-map/?era=2&reinos=reinos-no-exilio)
+- **Terceira Era:** [Arnor inteiro](https://damianrey.github.io/lotr-map/?era=3&reinos=arnor-inteiro) · [O auge de Gondor](https://damianrey.github.io/lotr-map/?era=3&reinos=auge-de-gondor) · [A sombra de Angmar](https://damianrey.github.io/lotr-map/?era=3&reinos=sombra-de-angmar) · [Gondor recua](https://damianrey.github.io/lotr-map/?era=3&reinos=recuo-de-gondor) · [Nasce Rohan](https://damianrey.github.io/lotr-map/?era=3&reinos=nasce-rohan) · [A Guerra do Anel](https://damianrey.github.io/lotr-map/?era=3&reinos=guerra-do-anel)
+
+Da Primeira Era em diante, dá para ir a **qualquer ano**: de 1 a 587, de 1 a 3441 e de 1 a 3019. Os Anos das Árvores ficam só com o momento deles. Arraste a régua ou digite o ano, e o painel mostra:
+
+- **Quem governava** cada reino e, se os livros dizem, desde quando. O nome leva à pessoa na Árvore das Eras.
+- **O evento mais próximo**, ou os daquele ano.
+- **De quando é a fronteira**, se os livros não dizem como ela estava naquele ano.
+
+Os lugares também seguem o ano: Gondolin surge em 116 e cai em 510, e Númenor afunda em 3319.
+
+Alguns anos para começar:
+
+- **Primeira Era:** [50](https://damianrey.github.io/lotr-map/?era=1&ano=50), Turgon ainda em Nevrast · [455](https://damianrey.github.io/lotr-map/?era=1&ano=455), o fim do Cerco · [495](https://damianrey.github.io/lotr-map/?era=1&ano=495), a queda de Nargothrond
+- **Segunda Era:** [442](https://damianrey.github.io/lotr-map/?era=2&ano=442), três reis de Númenor em um ano · [2637](https://damianrey.github.io/lotr-map/?era=2&ano=2637), Herucalmo toma a coroa · [3262](https://damianrey.github.io/lotr-map/?era=2&ano=3262), Sauron levado para Númenor
+- **Terceira Era:** [1437](https://damianrey.github.io/lotr-map/?era=3&ano=1437), a Contenda-das-Famílias em Gondor · [1974](https://damianrey.github.io/lotr-map/?era=3&ano=1974), o fim de Arthedain · [2002](https://damianrey.github.io/lotr-map/?era=3&ano=2002), a queda de Minas Ithil · [2758](https://damianrey.github.io/lotr-map/?era=3&ano=2758), Helm e Wulf em Rohan
+
+Como ler as cores:
+
+- **Borda marcada:** o livro descreve aquele limite, quase sempre um rio ou uma serra.
+- **Cor que some aos poucos:** o limite é aproximado, porque o livro não diz onde ficava.
+- **Um reino por vez:** tocar em um nome do painel leva a câmera até ele. As cores continuam no mapa enquanto você lê uma ficha ou mede uma distância.
+- **O mapa acompanha:** lugares e criaturas que ainda não existiam somem, e as cidades aparecem com o nome e o estado da época. No auge de Gondor, Minas Tirith ainda é Minas Anor, e Osgiliath está inteira. Em 3320 da Segunda Era, Númenor está no fundo do mar.
+
+## Distâncias
+
+<a href="https://damianrey.github.io/lotr-map/?era=3&medir=edoras,minas-tirith"><img src="docs/imagens/regua.jpg" alt="Uma linha liga Edoras a Minas Tirith, e o painel mostra 288 milhas e os dias de viagem a pé, com pressa e a cavalo"></a>
+
+Na ficha de um lugar, **Medir daqui** leva uma linha até o próximo que você escolher, no mapa ou na busca. Tocar no chão marca um ponto do caminho, para acompanhar uma estrada; são até 20 pontos.
+
+- **Em linha reta:** entre os pontos, a conta não segue estradas, então o caminho real é mais longo.
+- **Dias de viagem:** a pé, 24 milhas por dia ou 36 com pressa, o ritmo dos soldados Dúnedain em *Contos Inacabados*. A cavalo, 60, uma conta nossa a partir da cavalgada de Rohan até Minas Tirith. Hobbits levariam mais.
+- **Onde falta número:** com mar no caminho ou em Beleriand, menor aqui do que nos livros, o painel não dá os dias. Até Aman ou Númenor, não mede, porque o Grande Mar está encurtado.
+
 ## Árvore genealógica
 
 <a href="https://damianrey.github.io/lotr-map/arvore.html?p=elrond">
@@ -117,7 +174,7 @@ Aproxime a câmera para ver pedra, telhas, palha, pelo e escamas. No tema escuro
 
 - **Escolher alguém** acende seus antepassados, descendentes, cônjuges e irmãos e abre um cartão com quem é, seus feitos e os livros em que aparece.
 - **Destacar** acende um povo, uma era, uma casa ou só os governantes. A **lista** traz todos em ordem alfabética.
-- **Ida e volta com o mapa:** o cartão leva aos lugares e eventos, e as fichas do mapa mostram os personagens de cada um.
+- **Ida e volta com o mapa:** o cartão leva aos lugares, aos eventos e à vida no mapa de quem tem uma, e as fichas do mapa mostram os personagens de cada um.
 - **Dúvidas à vista:** gerações sem nome, parentesco incerto e versões diferentes entre os livros têm marca própria, explicada na legenda.
 
 ## No celular
@@ -139,10 +196,13 @@ Aproxime a câmera para ver pedra, telhas, palha, pelo e escamas. No tema escuro
 | Mapa todo | Botão | Botão | 0 ou Home |
 | Reproduzir e pausar | Botão | Botão | Espaço |
 | Ficha de um lugar | Clicar no nome ou na construção | Tocar nele | Pela busca |
+| Medir uma distância | **Medir daqui**, na ficha, e clicar no destino | **Medir daqui**, na ficha, e tocar no destino | **Medir daqui**, na ficha, e a busca |
+| Trocar a parada de uma vida ou o momento dos reinos | Botões e pontos do painel | Botões e pontos do painel | ← e →, com o foco no painel |
+| Escolher um ano | Arrastar a régua, ‹ e ›, ou digitar | Arrastar a régua, ‹ e ›, ou digitar | Na régua, ← e → (1 ano), Page Up e Page Down (100), Home e End |
 
-Na barra do evento, as setas avançam e voltam 2 segundos. Esc fecha os menus. Em **Ajuda**, há botões que substituem os gestos.
+Na barra do evento, as setas avançam e voltam 2 segundos. Esc fecha os menus, a medida e os reinos. Em **Ajuda**, há botões que substituem os gestos.
 
-O endereço acompanha o que está aberto e pode ser compartilhado: `?era=1&lugar=gondolin`, `?evento=queda-de-numenor`, `arvore.html?p=arwen`. Com `lang=en` ou `lang=pt`, abre em um idioma certo; sem isso, vale a última escolha ou o idioma do navegador.
+O endereço acompanha o que está aberto e pode ser compartilhado: `?era=1&lugar=gondolin`, `?evento=queda-de-numenor`, `?vida=galadriel&parada=4`, `?era=3&medir=edoras,minas-tirith`, `?era=1&reinos=cerco-de-angband`, `?era=3&ano=1437`, `arvore.html?p=arwen`. Com `lang=en` ou `lang=pt`, abre em um idioma certo; sem isso, vale a última escolha ou o idioma do navegador.
 
 <details>
 <summary><strong>Acessibilidade, som, desempenho e uso sem internet</strong></summary>
@@ -200,7 +260,7 @@ Basta um item novo em `dados/eventos.json`. Ele entra sozinho na linha do tempo:
 
 As posições são em milhas, contadas da Vila-dos-Hobbits: `x` para leste, `y` para o sul. O tempo é em segundos. Além de `rota`, há exércitos, navios, voos, fogo, sombra, erupções, ondas, terras que afundam e cidades que se erguem.
 
-O **[guia de edição](docs/GUIA.md)** explica todos os campos e como mudar lugares, fichas, construções, criaturas, [personagens](docs/GUIA.md#personagens), relevo e traduções.
+O **[guia de edição](docs/GUIA.md)** explica todos os campos e como mudar lugares, fichas, construções, criaturas, [personagens](docs/GUIA.md#personagens), [vidas](docs/GUIA.md#vidas), [reinos](docs/GUIA.md#reinos), relevo e traduções.
 
 ## Como é feito
 
@@ -213,6 +273,8 @@ HTML, CSS e JavaScript puros, em módulos, com o [Three.js](https://threejs.org/
 - Posições sem confirmação nos mapas oficiais têm `"aproximado": true` nos dados, e a ficha do lugar avisa. É o caso de Aman inteira, de que Tolkien não deixou mapa detalhado; o Grande Mar está encurtado.
 - As construções seguem as descrições dos livros e, onde o texto não detalha, ilustrações conhecidas e os filmes. Elas e as criaturas são bem maiores que a escala do mapa.
 - Os parentescos da árvore foram conferidos nos quatro livros, e cada vínculo guarda sua fonte nos dados. Quando os livros divergem, valem primeiro *O Senhor dos Anéis* e *O Hobbit*, depois *O Silmarillion* e *Contos Inacabados*. As datas de Andwise, Anson, Hamson e Rosamunda seguem enciclopédias na internet, porque a edição usada não as traz ou traz outras. Os textos são próprios.
+- Cada parada das vidas foi conferida nos livros, na mesma ordem de preferência. O que só está em *Contos Inacabados* vem com esse aviso no painel.
+- As fronteiras dos reinos são uma leitura nossa das descrições, principalmente dos apêndices de *O Senhor dos Anéis* e de *O Silmarillion*, com apoio de *Contos Inacabados*. Cada uma guarda a fonte nos dados.
 
 ## Aviso e licença
 

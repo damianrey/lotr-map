@@ -213,6 +213,18 @@ const PINTAR_SOLO = /* glsl */ `
   solo *= vOclusao * (1.0 + clamp(erosao, -0.25, 0.2) * 1.1);
   solo *= 1.0 - 0.26 * smoothstep(0.50, 0.68, ruido(lugar * 0.035 + 5.0).r); // sombra de nuvens
   solo = mix(solo, vec3(0.80, 0.86, 0.95) * (0.8 + 0.3 * medio), smoothstep(0.35, 0.65, vGelo));
+
+  // A cor dos reinos (js/tinta.js), com a luz do próprio solo para o relevo continuar à vista. Não vale no espelho além da borda.
+  vec2 naBorda = step(limites.xy, lugar) * step(lugar, limites.zw);
+  if (comReinos * naBorda.x * naBorda.y > 0.0) {
+    vec2 onde = vMapa + desvio * 0.05;
+    vec4 reino = mix(texture2D(reinosAntes, onde), texture2D(reinos, onde), passagem);
+    if (reino.a > 0.01) {
+      vec3 tinta = pow(reino.rgb / reino.a, vec3(3.0)); // de sRGB para a luz, e um pouco mais viva
+      tinta *= (0.085 + 1.55 * dot(solo, vec3(0.3, 0.59, 0.11))) * (1.0 + 1.1 * smoothstep(0.62, 0.95, reino.a));
+      solo = mix(solo, tinta, min(reino.a * 1.1, 1.0) * smoothstep(0.0, 0.05, altura));
+    }
+  }
   diffuseColor.rgb = solo;
 `;
 
@@ -226,7 +238,7 @@ const SOMBRA_LISA = THREE.ShaderChunk.shadowmap_pars_fragment.replace(
 );
 
 /**
- * Material do solo. `uniformes`: ruidos, grao, temGrao, regioes, rios, limites e bloco.
+ * Material do solo. `uniformes`: ruidos, grao, temGrao, regioes, rios, limites, bloco e os de js/tinta.js.
  * Atributo "relevo": inclinação para leste e para o sul, sombra dos vales e gelo.
  */
 export function criarMaterialDoSolo(uniformes, simples) {
@@ -266,6 +278,10 @@ export function criarMaterialDoSolo(uniformes, simples) {
         uniform float temGrao;
         uniform sampler2D regioes;
         uniform sampler2D rios;
+        uniform sampler2D reinos;
+        uniform sampler2D reinosAntes;
+        uniform float passagem;
+        uniform float comReinos;
         varying vec3 vMundo;
         varying vec2 vMapa;
         varying vec2 vInclinacao;

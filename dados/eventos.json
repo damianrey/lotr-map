@@ -2,7 +2,7 @@
   "eventos": [
     {
       "id": "grande-jornada",
-      "era": 0, "data": "1105–1161",
+      "era": 0, "data": "1105–1161", "anos": [1105, 1161],
       "titulo": "Grande Jornada dos Eldar",
       "descricao": "Os Elfos despertam no leste distante, e os Valar os convidam a viver em Aman.",
       "foco": { "x": 1690, "y": 300, "distancia": 80 },
@@ -92,7 +92,7 @@
     },
     {
       "id": "escurecimento-de-valinor",
-      "era": 0, "data": "1495",
+      "era": 0, "data": "1495", "anos": [1495, 1495],
       "titulo": "Escurecimento de Valinor",
       "descricao": "Melkor e a aranha Ungoliant atacam as Duas Árvores, e a luz de Valinor se apaga.",
       "foco": { "x": -1780, "y": 270, "distancia": 150 },
@@ -221,7 +221,7 @@
     },
     {
       "id": "fuga-dos-noldor",
-      "era": 0, "data": "1495–1497",
+      "era": 0, "data": "1495–1497", "anos": [1495, 1497],
       "titulo": "Fuga dos Noldor",
       "descricao": "Sob a noite que cobre Aman, Fëanor leva os Noldor à guerra contra Morgoth.",
       "foco": { "x": -1330, "y": -120, "distancia": 165 },
@@ -303,7 +303,7 @@
     },
     {
       "id": "travessia-do-helcaraxe",
-      "era": 0, "data": "1497–1500",
+      "era": 0, "data": "1497–1500", "anos": [1497, 1500],
       "titulo": "Travessia do Helcaraxë",
       "descricao": "Traídos por Fëanor, os outros Noldor seguem a pé pelo Gelo Moedor.",
       "foco": { "x": -1060, "y": -460, "distancia": 105 },
@@ -360,7 +360,7 @@
     },
     {
       "id": "dagor-bragollach",
-      "era": 1, "data": "455",
+      "era": 1, "data": "455", "anos": [455, 455],
       "titulo": "Dagor Bragollach",
       "descricao": "A Batalha das Chamas Repentinas rompe o cerco de quase quatrocentos anos a Angband.",
       "foco": { "x": -560, "y": -340, "distancia": 95 },
@@ -432,7 +432,7 @@
     },
     {
       "id": "beren-e-luthien",
-      "era": 1, "data": "464–466",
+      "era": 1, "data": "464–466", "anos": [464, 466],
       "titulo": "Beren e Lúthien",
       "descricao": "Um homem mortal e uma princesa élfica tomam de Morgoth uma das Silmarils.",
       "foco": { "x": -590, "y": -270, "distancia": 95 },
@@ -524,7 +524,7 @@
     },
     {
       "id": "nirnaeth-arnoediad",
-      "era": 1, "data": "472",
+      "era": 1, "data": "472", "anos": [472, 472],
       "titulo": "Nirnaeth Arnoediad",
       "descricao": "Na Batalha das Lágrimas Inumeráveis, Elfos, Homens e Anãos tentam derrubar Morgoth de uma vez.",
       "foco": { "x": -560, "y": -340, "distancia": 95 },
@@ -629,7 +629,7 @@
     },
     {
       "id": "queda-de-nargothrond",
-      "era": 1, "data": "473–499",
+      "era": 1, "data": "473–499", "anos": [473, 499],
       "titulo": "Túrin e a Queda de Nargothrond",
       "descricao": "A maldição de Morgoth persegue o filho de Húrin e quem o acolhe.",
       "foco": { "x": -650, "y": -250, "distancia": 90 },
@@ -737,7 +737,7 @@
     },
     {
       "id": "queda-de-gondolin",
-      "era": 1, "data": "510",
+      "era": 1, "data": "510", "anos": [510, 510],
       "titulo": "Queda de Gondolin",
       "descricao": "A última grande cidade dos Noldor é descoberta e destruída.",
       "foco": { "x": -620, "y": -240, "distancia": 85 },
@@ -786,7 +786,7 @@
     },
     {
       "id": "guerra-da-ira",
-      "era": 1, "data": "545–587",
+      "era": 1, "data": "545–587", "anos": [545, 587],
       "titulo": "Guerra da Ira",
       "descricao": "Os Valar enfim atendem ao pedido de socorro, e a guerra que derrota Morgoth destrói a própria terra.",
       "foco": { "x": -1000, "y": -140, "distancia": 190 },
@@ -862,7 +862,7 @@
     },
     {
       "id": "forja-do-um-anel",
-      "era": 2, "data": "c. 1600",
+      "era": 2, "data": "c. 1600", "anos": [1600, 1600],
       "titulo": "Forja do Um Anel",
       "descricao": "Sauron engana os ferreiros élficos e cria um anel para dominar todos os outros.",
       "foco": { "x": 600, "y": 370, "distancia": 125 },
@@ -918,7 +918,7 @@
     },
     {
       "id": "saque-de-eregion",
-      "era": 2, "data": "1693–1701",
+      "era": 2, "data": "1693–1701", "anos": [1693, 1701],
       "titulo": "Saque de Eregion",
       "descricao": "A guerra pelos Anéis de Poder devasta Eriador, até que Númenor intervém.",
       "foco": { "x": 200, "y": 250, "distancia": 150 },
@@ -1000,7 +1000,7 @@
     },
     {
       "id": "queda-de-numenor",
-      "era": 2, "data": "3319",
+      "era": 2, "data": "3319", "anos": [3319, 3319],
       "titulo": "Queda de Númenor",
       "descricao": "O reino mais poderoso dos Homens desafia os Valar e desaparece em um dia.",
       "foco": { "x": -1130, "y": 600, "distancia": 170 },
@@ -1084,7 +1084,7 @@
     },
     {
       "id": "ultima-alianca",
-      "era": 2, "data": "3434–3441",
+      "era": 2, "data": "3434–3441", "anos": [3434, 3441],
       "titulo": "Última Aliança",
       "descricao": "Elfos e Homens marcham juntos contra Sauron pela última vez.",
       "foco": { "x": 480, "y": 250, "distancia": 165 },
@@ -1171,13 +1171,13 @@
     },
     {
       "id": "campos-de-lis",
-      "era": 3, "data": "2",
+      "era": 3, "data": "2", "anos": [2, 2],
       "titulo": "Campos de Lis",
       "descricao": "Isildur volta para casa com o Um Anel e nunca chega.",
       "foco": { "x": 610, "y": 270, "distancia": 130 },
       "duracao": 47,
       "lugares": ["osgiliath", "campos-lis", "valfenda"],
-      "ausentes": ["argonath", "amon-hen", "henneth-annun", "amon-din", "eilenach", "nardol", "erelas", "min-rimmon", "calenhad", "halifirien", "esgaroth", "condado", "angmar", "rhudaur", "vila-hobbits", "carn-dum", "edoras", "barad-dur", "dol-guldur", "thranduil", "erebor", "valle", "rhosgobel", "framsburg"],
+      "ausentes": ["argonath", "amon-hen", "henneth-annun", "amon-din", "eilenach", "nardol", "erelas", "min-rimmon", "calenhad", "halifirien", "esgaroth", "condado", "angmar", "rhudaur", "vila-hobbits", "carn-dum", "edoras", "barad-dur", "dol-guldur", "thranduil", "erebor", "valle", "rhosgobel", "framsburg", "dol-amroth"],
       "antigas": ["minas-tirith", "minas-morgul", "osgiliath", "annuminas", "fornost", "tharbad", "topo-vento", "isengard", "moria", "lorien"],
       "nomes": { "trevamata": "Verdemata, a Grande", "rohan": "Calenardhon", "helm": "Aglarond" },
       "etapas": [
@@ -1215,13 +1215,13 @@
     },
     {
       "id": "queda-de-arthedain",
-      "era": 3, "data": "1974–1975",
+      "era": 3, "data": "1974–1975", "anos": [1974, 1975],
       "titulo": "Queda de Arthedain",
       "descricao": "O Rei-bruxo destrói o último reino do norte, e a vingança de Gondor chega tarde.",
       "foco": { "x": 60, "y": -150, "distancia": 120 },
       "duracao": 59,
       "lugares": ["fornost", "carn-dum", "portos-cinzentos", "valfenda"],
-      "ausentes": ["henneth-annun", "amon-din", "eilenach", "nardol", "erelas", "min-rimmon", "calenhad", "halifirien", "esgaroth", "edoras", "barad-dur", "erebor", "valle", "framsburg"],
+      "ausentes": ["henneth-annun", "amon-din", "eilenach", "nardol", "erelas", "min-rimmon", "calenhad", "halifirien", "esgaroth", "edoras", "barad-dur", "erebor", "valle", "framsburg", "dol-amroth"],
       "antigas": ["fornost", "minas-tirith", "minas-morgul", "tharbad", "isengard", "moria"],
       "nomes": { "rohan": "Calenardhon", "helm": "Aglarond" },
       "etapas": [
@@ -1282,7 +1282,7 @@
     },
     {
       "id": "retomada-de-erebor",
-      "era": 3, "data": "2941",
+      "era": 3, "data": "2941", "anos": [2941, 2941],
       "titulo": "Retomada de Erebor",
       "descricao": "Treze Anãos e um hobbit partem para tomar de volta uma montanha guardada por um dragão.",
       "foco": { "x": 420, "y": -40, "distancia": 150 },
@@ -1357,7 +1357,7 @@
     },
     {
       "id": "batalha-dos-cinco-exercitos",
-      "era": 3, "data": "2941",
+      "era": 3, "data": "2941", "anos": [2941, 2941],
       "titulo": "Batalha dos Cinco Exércitos",
       "descricao": "O dragão está morto, e todos querem o tesouro que ele guardava.",
       "foco": { "x": 790, "y": -125, "distancia": 62 },
@@ -1454,7 +1454,7 @@
     },
     {
       "id": "jornada-do-anel",
-      "era": 3, "data": "3018–3019",
+      "era": 3, "data": "3018–3019", "anos": [3018, 3019],
       "titulo": "Jornada do Anel",
       "descricao": "Seis meses de viagem levam o Um Anel de um jardim no Condado até o fogo em que foi forjado.",
       "foco": { "x": 430, "y": 280, "distancia": 165, "inclinacao": 0.6 },
@@ -1537,7 +1537,7 @@
     },
     {
       "id": "abismo-de-helm",
-      "era": 3, "data": "3019",
+      "era": 3, "data": "3019", "anos": [3019, 3019],
       "titulo": "Abismo de Helm",
       "descricao": "O exército de Saruman tenta destruir Rohan em uma única noite.",
       "foco": { "x": 385, "y": 440, "distancia": 55, "giro": 2.5 },
@@ -1607,7 +1607,7 @@
     },
     {
       "id": "campos-do-pelennor",
-      "era": 3, "data": "3019",
+      "era": 3, "data": "3019", "anos": [3019, 3019],
       "titulo": "Campos do Pelennor",
       "descricao": "Diante de Minas Tirith se trava a maior batalha da Guerra do Anel.",
       "foco": { "x": 660, "y": 600, "distancia": 80, "giro": 0.5 },
@@ -1659,7 +1659,7 @@
     },
     {
       "id": "destruicao-do-anel",
-      "era": 3, "data": "3019",
+      "era": 3, "data": "3019", "anos": [3019, 3019],
       "titulo": "Destruição do Anel",
       "descricao": "Enquanto um exército distrai Sauron, dois hobbits chegam ao fogo.",
       "foco": { "x": 800, "y": 530, "distancia": 66 },
@@ -1722,7 +1722,7 @@
     {
       "id": "caminhos-da-guerra",
       "era": 3,
-      "data": "3018–3019",
+      "data": "3018–3019", "anos": [3018, 3019],
       "titulo": "Caminhos da Guerra do Anel",
       "foco": { "x": 430, "y": 280, "distancia": 165, "inclinacao": 0.6 },
       "calendario": {
@@ -1895,7 +1895,7 @@
     },
     {
       "id": "expurgo-do-condado",
-      "era": 3, "data": "3019",
+      "era": 3, "data": "3019", "anos": [3019, 3019],
       "titulo": "Expurgo do Condado",
       "descricao": "Na volta para casa, os quatro hobbits descobrem que a guerra chegou antes deles.",
       "foco": { "x": 20, "y": 12, "distancia": 42 },

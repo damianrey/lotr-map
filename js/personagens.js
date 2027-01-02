@@ -22,33 +22,49 @@ export function quemAparece(personagens, { lugar, evento, era }) {
   return personagens.filter(aparece).sort((a, b) => b.nivel - a.nivel || naFrente(b) - naFrente(a) || ligacoes(a) - ligacoes(b));
 }
 
-/** Devolve uma função que escreve, em `lista`, quem aparece no lugar ou no evento pedido. Sem ninguém, a parte fica escondida. */
-export function criarPersonagens(carregarJson) {
+/** Devolve uma função que baixa as pessoas uma só vez, na língua da página. Se falhar, a próxima chamada tenta de novo. */
+export function criarPessoas(carregarJson) {
   let dados = null;
   async function baixar() {
     const [{ personagens }, ingles] = await Promise.all([
       carregarJson('dados/personagens.json'),
       idiomaAtual() === 'en' ? carregarJson('dados/personagens-ingles.json').catch(() => null) : null,
     ]);
-    return personagens.map((pessoa) => ({ ...pessoa, nome: ingles?.personagens[pessoa.id]?.nome ?? pessoa.nome }));
+    if (!ingles) return personagens;
+    // Os nomes em português continuam valendo na busca.
+    return personagens.map((pessoa) => {
+      const { nome = pessoa.nome, outros = pessoa.outros } = ingles.personagens[pessoa.id] ?? {};
+      return { ...pessoa, nome, outros, busca: [...(pessoa.busca ?? []), pessoa.nome, ...(pessoa.outros ?? [])] };
+    });
   }
 
+  return () =>
+    (dados ??= baixar().catch((erro) => {
+      dados = null;
+      throw erro;
+    }));
+}
+
+/**
+ * Devolve uma função que escreve, em `lista`, quem aparece no lugar ou no evento pedido. Sem ninguém, a parte fica
+ * escondida. `pessoas` vem de criarPessoas.
+ */
+export function criarPersonagens(pessoas) {
   const pedidos = new WeakMap(); // o último pedido de cada lista
 
   return async function mostrar(lista, pedido) {
     const parte = lista.parentElement;
     pedidos.set(lista, pedido);
     lista.replaceChildren();
-    let pessoas = [];
+    let achadas = [];
     try {
-      pessoas = quemAparece(await (dados ??= baixar()), pedido);
+      achadas = quemAparece(await pessoas(), pedido);
     } catch (erro) {
       console.error(erro);
-      dados = null; // tenta de novo na próxima vez
     }
     if (pedidos.get(lista) !== pedido) return;
-    parte.hidden = !pessoas.length;
-    const itens = pessoas.map(criarItem);
+    parte.hidden = !achadas.length;
+    const itens = achadas.map(criarItem);
     lista.replaceChildren(...itens.slice(0, PRIMEIROS));
     if (itens.length <= PRIMEIROS) return;
     const botao = elemento('button', t('Mostrar todos ({total})', { total: itens.length }));

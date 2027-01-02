@@ -132,6 +132,10 @@ select {
   touch-action: none;
 }
 
+.mapa canvas.medindo {
+  cursor: crosshair;
+}
+
 .mapa canvas.sobre-lugar {
   cursor: pointer;
 }
@@ -311,7 +315,7 @@ svg {
   padding: 0;
 }
 
-/* ---------- criaturas e som: ligar e desligar ---------- */
+/* ---------- criaturas, reinos e som: ligar e desligar ---------- */
 
 .criaturas {
   position: relative;
@@ -328,12 +332,12 @@ svg {
 }
 
 .criaturas:not(:has(:checked)) :is(svg, span),
-.som[aria-pressed='false'] :is(svg, span) {
+:is(.som, .reinos)[aria-pressed='false'] :is(svg, span) {
   opacity: 0.72;
 }
 
 .criaturas:has(:checked) .risco,
-.som[aria-pressed='true'] .risco {
+:is(.som, .reinos)[aria-pressed='true'] .risco {
   display: none;
 }
 
@@ -523,7 +527,7 @@ svg {
   color: var(--cor);
 }
 
-.era input {
+.era label input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -564,7 +568,7 @@ svg {
   pointer-events: none;
 }
 
-.era:has(:focus-visible) label {
+.era label:has(:focus-visible) {
   outline: 3px solid var(--cor);
   outline-offset: -2px;
 }
@@ -681,6 +685,159 @@ svg {
 
 .era ol[inert] {
   opacity: 0.6;
+}
+
+/* ---------- a régua do ano: no lugar dos eventos da era ou, sem espaço, no painel dos reinos ---------- */
+
+.com-anos .era:has(:checked) ol {
+  display: none;
+}
+
+.anos {
+  position: absolute;
+  inset: 0 2.8rem 0 11.4rem;
+  color: var(--tinta);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.anos[hidden] {
+  display: none;
+}
+
+/* Tudo na régua se mede a partir do fio: --x é a parte dele, de 0 a 1, e --ano, a do ano escolhido. */
+.anos-fio {
+  position: absolute;
+  top: var(--meio);
+  right: 0;
+  left: 0;
+  height: 0;
+}
+
+.anos-fio :is(span, svg) {
+  position: absolute;
+  top: 0;
+  left: calc(var(--x) * 100%);
+  pointer-events: none;
+}
+
+.anos-fio .anos-traco {
+  top: 7px;
+  height: 5px;
+  border-left: 1px solid var(--tinta-suave);
+}
+
+.anos-fio .anos-traco.cheio {
+  height: 9px;
+}
+
+.anos-fio .anos-numero {
+  top: 1.2rem;
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+.anos-fio .anos-momento {
+  width: 11px;
+  height: 11px;
+  background: var(--destaque);
+  border: 2px solid rgb(var(--noite));
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.anos-fio .anos-evento svg {
+  left: 0;
+  width: 21px;
+  height: 21px;
+  color: var(--traco);
+  transform: translate(-50%, -50%);
+  filter: var(--brilho);
+}
+
+.anos-fio .anos-balao {
+  top: -2.3rem;
+  left: calc(var(--ano) * 100%);
+  color: var(--destaque);
+  font: 1.25rem/1 var(--letra-titulo);
+  font-variant-numeric: lining-nums;
+  transform: translateX(-50%);
+}
+
+/* A faixa do navegador só mostra o anel: o dedo e o mouse mexem na régua, e o teclado, nela. */
+.anos input {
+  position: absolute;
+  top: -22px;
+  left: -12px;
+  width: calc(100% + 24px);
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  outline: none;
+  pointer-events: none;
+}
+
+.anos input::-webkit-slider-runnable-track {
+  background: none;
+}
+
+.anos input::-moz-range-track {
+  background: none;
+}
+
+.anos input::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  appearance: none;
+  background: radial-gradient(circle, var(--destaque) 0 4.5px, rgb(var(--noite)) 5.2px);
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+}
+
+.anos input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(circle, var(--destaque) 0 4.5px, rgb(var(--noite)) 5.2px);
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+}
+
+.anos input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+.anos input:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+#reinos-regua .anos {
+  --meio: 12px;
+  position: relative;
+  inset: auto;
+  height: 3.1rem;
+  margin: 0.5rem 1rem 0;
+}
+
+#reinos-regua .anos-fio::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 1.35px solid var(--traco);
+}
+
+/* O número já está logo acima, e os de 500 em 500 não cabem. */
+#reinos-regua :is(.anos-balao, .meio) {
+  display: none;
 }
 
 /* ---------- embaixo do fio: ajuda, eventos e câmera ---------- */
@@ -933,7 +1090,7 @@ svg {
 }
 
 /* Só o corpo rola: o título e os botões do alto ficam sempre à vista. */
-.painel > :is(.evento-corpo, .ficha-corpo) {
+.painel > :is(.evento-corpo, .ficha-corpo, .vida-corpo) {
   position: relative;
   flex: 0 1 auto;
   min-height: 0;
@@ -988,7 +1145,8 @@ svg {
 }
 
 #evento-fechar,
-#ficha-fechar {
+#ficha-fechar,
+#medida-fechar {
   margin-right: -0.8rem;
 }
 
@@ -1259,6 +1417,310 @@ svg {
   list-style: none;
 }
 
+.reprodutor .ficha-medir {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.reprodutor .ficha-medir[hidden] {
+  display: none;
+}
+
+.reprodutor .ficha-medir[aria-disabled='true'] {
+  color: inherit;
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ---------- régua ---------- */
+
+.medida h2 {
+  text-wrap: balance;
+}
+
+.ficha-corpo .medida-total {
+  font-family: var(--letra-titulo);
+  font-size: 1.15rem;
+  font-variant-numeric: lining-nums;
+}
+
+.medida dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 0.8rem;
+  margin: 0 0 0.7rem;
+}
+
+.medida dl[hidden] {
+  display: none;
+}
+
+.medida dd {
+  margin: 0;
+  font-variant-numeric: lining-nums;
+  text-align: right;
+}
+
+/* ---------- a vida de uma pessoa, parada por parada ---------- */
+
+.vida h2:focus {
+  outline: none;
+}
+
+#vida-fechar,
+#reinos-fechar {
+  margin-right: -0.8rem;
+}
+
+.painel > .vida-corpo {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.5rem;
+}
+
+.vida-corpo > * {
+  flex: none;
+}
+
+/* Com pouco espaço, é o texto que rola: os pontos e os botões ficam à vista. */
+.vida-corpo > .vida-relato {
+  flex: 0 1 auto;
+  min-height: 4.5rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(234 243 250 / 50%) transparent;
+}
+
+/* Altura comum: os botões quase não mudam de lugar entre uma parada e outra. */
+.vida-relato::before {
+  content: '';
+  float: left;
+  height: var(--alto, 8.3rem);
+}
+
+.vida-relato h3 {
+  display: inline;
+  margin: 0 0.5rem 0 0;
+  font-family: var(--letra-titulo);
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+#vida-epoca,
+#vida-fonte,
+#reinos-data {
+  color: var(--tinta-suave);
+}
+
+#vida-epoca,
+#reinos-data {
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+.vida-relato p {
+  margin: 0.3rem 0 0;
+}
+
+.vida-pontos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.15rem; /* nove pontos cabem em uma linha entre as colunas da porta */
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reprodutor .vida-pontos button {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.vida-pontos button::before {
+  content: '';
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--traco);
+  border-radius: 50%;
+}
+
+.vida-pontos .passada::before {
+  background: var(--destaque);
+  border-color: var(--destaque);
+}
+
+.vida-pontos [aria-current]::before {
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle, var(--destaque) 0 3.5px, transparent 4.1px);
+  border-color: var(--tinta);
+}
+
+.vida-botoes,
+.vida-ligacoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.vida-botoes [aria-disabled='true'] {
+  color: inherit;
+  opacity: 0.45;
+  cursor: default;
+}
+
+.vida-ligacoes :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.vida-ligacoes [hidden] {
+  display: none;
+}
+
+.vida-ligacoes a {
+  margin-left: auto;
+}
+
+.vida-ligacoes a:hover {
+  color: var(--destaque);
+}
+
+/* ---------- reinos ---------- */
+
+/* Espaço para a moldura do foco não cobrir a amostra, sem tirar a lista do alinhamento. */
+.vida-corpo > #reinos-relato {
+  margin-left: -0.4rem;
+  padding-left: 0.4rem;
+}
+
+#reinos-lista {
+  margin: 0.3rem 0 0 -0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.reprodutor #reinos-lista button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.25rem 0.5rem 0.25rem 0.4rem;
+  font: inherit;
+  text-align: left;
+}
+
+.reinos-cor {
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px solid var(--tinta);
+  border-radius: 2px;
+  background: var(--cor);
+  forced-color-adjust: none;
+}
+
+#reinos-lista strong {
+  display: block;
+  font-weight: 400;
+  font-size: 1.05rem;
+}
+
+#reinos-lista strong ~ span {
+  display: block;
+  color: var(--tinta-suave);
+  line-height: 1.3;
+}
+
+/* Com um ano escolhido: quem governava vem antes da extensão do reino. */
+.ano {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.ano[hidden] {
+  display: none;
+}
+
+.reprodutor .ano button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 0 0.3rem;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.ano [aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ano input {
+  box-sizing: border-box;
+  width: 5.2rem;
+  height: 2.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--traco);
+  border-radius: 0;
+  color: var(--tinta);
+  font: 1.7rem/1 var(--letra-titulo);
+  font-variant-numeric: lining-nums;
+  text-align: center;
+}
+
+.reprodutor #reinos-lista button:not(:only-child) {
+  min-height: 0;
+  padding-block: 0.35rem 0.1rem;
+}
+
+.vida-relato #reinos-lista li p {
+  margin: 0 0.5rem 0 1.8rem;
+  line-height: 1.3;
+}
+
+.vida-relato #reinos-lista li p + p {
+  margin-bottom: 0.5rem;
+  color: var(--tinta-suave);
+  font-size: 0.94em;
+}
+
+.reinos-governo a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.reinos-governo a:hover {
+  color: var(--destaque);
+}
+
+.reprodutor #reinos-eventos button {
+  display: inline;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
 /* ---------- quem aparece no evento ---------- */
 
 .hud .personagens summary {
@@ -1373,7 +1835,7 @@ svg {
     left: 7px;
   }
 
-  .hud .painel:not(.com-viajantes) > :is(.evento-corpo, .ficha-corpo) {
+  .hud .painel:not(.com-viajantes) > :is(.evento-corpo, .ficha-corpo, .vida-corpo) {
     margin: 0 -4px 0 -0.8rem;
     padding-right: 8px;
   }
@@ -1382,10 +1844,18 @@ svg {
     min-height: 7.25em;
     margin-top: 0;
   }
+
+  .vida {
+    --alto: 9.9rem;
+  }
 }
 
 /* Com mais altura, cabe o texto mais comprido: os botões não mudam de lugar entre uma etapa e outra. */
 @media (min-width: 52rem) and (min-height: 58rem) {
+  .vida {
+    --alto: 11.4rem;
+  }
+
   .hud .painel:not(.com-viajantes) #evento-texto {
     min-height: 10.2em;
   }
@@ -1667,6 +2137,125 @@ summary:focus-visible {
   #evento-texto {
     min-height: 7.3em;
   }
+
+  /* O número da parada vai para o lado do nome. */
+  .vida header {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .vida header span {
+    flex: 1;
+    margin-left: 0.6rem;
+    white-space: nowrap;
+  }
+}
+
+/* Com o painel embaixo, o mapa precisa aparecer: cada reino ocupa menos linhas, e a lista rola. */
+@media (max-width: 51.99rem), (max-height: 30rem) {
+  .hud .reinos .vida-relato {
+    max-height: 10.4rem;
+  }
+
+  .hud #reinos-lista :is(strong, strong ~ span) {
+    display: inline;
+  }
+
+  .hud #reinos-lista strong {
+    margin-right: 0.3rem;
+  }
+}
+
+/* Celular baixo, ou deitado: sem os pontos, que o número da parada já substitui, sobra mapa e texto. */
+@media (max-width: 35.99rem) and (max-height: 42.5rem), (max-height: 30rem) {
+  .vida {
+    --alto: 0;
+  }
+
+  .vida-pontos {
+    display: none;
+  }
+}
+
+@media (max-width: 35.99rem) and (min-height: 30.01rem) and (max-height: 42.5rem) {
+  .hud .painel > .vida-corpo {
+    max-height: 36dvh;
+  }
+
+  .hud .vida h2 {
+    font-size: 1.25rem;
+  }
+
+  .hud .reinos .vida-relato {
+    max-height: 6.2rem;
+  }
+}
+
+/* Com um ano escolhido, o controle toma o lugar do texto: aí tudo rola junto, e só os botões ficam à vista. */
+@media (max-width: 35.99rem) and (max-height: 42.5rem), (max-height: 30rem) {
+  .hud .ano:not([hidden]) ~ .vida-relato {
+    flex: none;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .ano:not([hidden]) ~ .vida-botoes {
+    position: sticky;
+    bottom: 0;
+    background: rgb(var(--noite));
+  }
+}
+
+/* Deitado, "Anterior" e "Próximo" cabem na linha do ano, que fica por cima da deles. */
+@media (max-height: 30rem) and (min-width: 36rem) {
+  .vida-corpo > .ano {
+    position: relative;
+    z-index: 1;
+    margin-inline: auto;
+  }
+
+  .ano:not([hidden]) ~ .vida-botoes {
+    position: static;
+    order: -1;
+    height: 44px;
+    margin-bottom: -44px;
+    background: none;
+  }
+}
+
+/* Com pouca altura, "Desfazer" sobe para o lado das milhas: assim não é preciso rolar até ele. */
+@media (max-width: 35.99rem) and (max-height: 42.5rem), (max-height: 30rem) {
+  .medida .ficha-corpo > div::before {
+    content: '';
+    float: right;
+    width: 4.6rem;
+    height: 1.7rem;
+  }
+
+  .hud .medida .ficha-medir {
+    position: absolute;
+    top: -0.55rem;
+    right: 0.7rem;
+  }
+
+  .hud .medida h2 {
+    font-size: 1.15rem;
+  }
+
+  .medida dl {
+    gap: 0 0.8rem;
+  }
+
+  .hud .medida p {
+    margin-bottom: 0.3rem;
+  }
+}
+
+/* O nome e o número da parada precisam caber em uma linha. O endereço da página é o mesmo link. */
+@media (max-width: 22rem) and (min-height: 30.01rem) and (max-height: 42.5rem) {
+  .hud .vida .copiar {
+    display: none;
+  }
 }
 
 /* ---------- sem largura para os nomes dos eventos entre as eras: eles ganham uma faixa própria, que rola de lado ---------- */
@@ -1760,6 +2349,23 @@ summary:focus-visible {
   .era li:is(:first-child, :last-child) span {
     max-width: calc(100cqw + 1rem);
   }
+
+  .era .anos {
+    inset: 0 2.4rem auto;
+    height: 8.1rem;
+  }
+
+  .era .anos-fio::before {
+    content: '';
+    position: absolute;
+    top: -3.5px;
+    right: -1.4rem;
+    left: -1.4rem;
+    box-sizing: border-box;
+    height: 7px;
+    border: solid var(--traco);
+    border-width: 1.2px 0;
+  }
 }
 
 /* Janela pequena: com o painel aberto, a altura da faixa de eventos vai para ele. */
@@ -1793,7 +2399,7 @@ summary:focus-visible {
     max-height: 30dvh;
   }
 
-  .painel > .evento-corpo {
+  .painel > :is(.evento-corpo, .vida-corpo) {
     max-height: 44dvh;
   }
 
@@ -1850,7 +2456,7 @@ summary:focus-visible {
   }
 
   /* Só a árvore e o idioma ficam com o nome. */
-  .escolhas :is(.busca summary, .criaturas, .som) span {
+  .escolhas :is(.busca summary, .criaturas, .reinos, .som) span {
     display: none;
   }
 
@@ -1984,8 +2590,16 @@ summary:focus-visible {
 
 /* Celular baixo, com um evento e a linha do tempo abertos juntos: o texto do evento cede a altura. */
 @media (max-width: 35.99rem) and (min-height: 30.01rem) and (max-height: 38rem) {
-  .hud:has(.rodape:not(.recolhido)) .painel > .evento-corpo {
+  .hud:has(.rodape:not(.recolhido)) .painel > :is(.evento-corpo, .vida-corpo) {
     max-height: calc(44dvh - 3rem);
+  }
+}
+
+/* Com o botão dos reinos, "Árvore" só cabe como ícone. */
+@media (max-width: 23.5rem) {
+  .para-arvore span {
+    position: absolute;
+    clip-path: inset(50%);
   }
 }
 
@@ -2155,7 +2769,7 @@ summary:focus-visible {
     grid-template-columns: minmax(0, 1fr) clamp(15rem, 42vw, 21rem);
   }
 
-  .escolhas :is(.busca summary, .criaturas, .som) span {
+  .escolhas :is(.busca summary, .criaturas, .reinos, .som) span {
     display: none;
   }
 }
@@ -2176,7 +2790,7 @@ summary:focus-visible {
     max-height: 100%;
   }
 
-  .painel > :is(.evento-corpo, .ficha-corpo) {
+  .painel > :is(.evento-corpo, .ficha-corpo, .vida-corpo) {
     max-height: none;
   }
 

@@ -220,10 +220,11 @@ const relogio = (segundos) => {
 };
 
 /**
- * Liga o painel de reprodução ao motor. `aoTrocar` recebe o evento aberto, ou null ao fechar.
+ * Liga o painel de reprodução ao motor. `aoTrocar` recebe o evento aberto, ou null ao fechar. `aoFecharPelaPessoa`
+ * é chamada depois do × do painel e devolve true se já cuidou do foco.
  * Devolve { abrir }.
  */
-export function ligarPainelDoEvento(reprodutor, aoTrocar) {
+export function ligarPainelDoEvento(reprodutor, aoTrocar, aoFecharPelaPessoa) {
   const id = (nome) => document.getElementById(nome);
   const painel = id('reprodutor');
   const texto = id('evento-texto');
@@ -364,7 +365,7 @@ export function ligarPainelDoEvento(reprodutor, aoTrocar) {
   seguir.addEventListener('click', () => reprodutor.acompanhar(seguir.getAttribute('aria-pressed') !== 'true'));
   id('evento-fechar').addEventListener('click', () => {
     reprodutor.fechar();
-    document.querySelector('#eventos summary').focus({ preventScroll: true });
+    if (!aoFecharPelaPessoa()) document.querySelector('#eventos summary').focus({ preventScroll: true });
   });
 
   // Espaço reproduz e pausa, exceto onde a tecla já tem outra função.
@@ -475,6 +476,10 @@ export function criarNomes(tela, lugares, terreno, construcoes, camera, moviment
   let antigos = new Set(); // lugares com o nome da era anterior
   let apelidos = {}; // nomes que os lugares têm na época do evento, por id
   let escolhido = null; // id do lugar da ficha aberta
+  let numeros = null; // Map do lugar para os números das paradas de uma vida
+  let daEpoca = {}; // nomes de lugares no momento dos reinos mostrado, por id
+  let deAntes = new Set(); // lugares que, nesse momento, ainda têm o nome da era anterior
+  let reinantes = new Set(); // ids dos reinos com cor no mapa: os nomes deles vêm logo depois dos destacados
   let naTela = []; // etiquetas escritas no último quadro
   let cabem = new Set(); // etiquetas de lugares à vista no último quadro, mesmo sem nome escrito
   const ladosMarcas = new Map(); // lado em que cada marca de evento teve o nome escrito
@@ -555,8 +560,9 @@ export function criarNomes(tela, lugares, terreno, construcoes, camera, moviment
       const { meia } = medida;
       etiqueta.maquete = { meia, topo: medida.altura * Math.sqrt(1 - alto * alto) + meia * alto * 0.4, pe: meia * alto };
     }
-    if (distancia > ALCANCE[lugar.importancia] && !destacados.has(lugar.id)) return false;
-    if (!medida) return !encoberto(ponto);
+    if (distancia > ALCANCE[lugar.importancia] && !destacados.has(lugar.id) && !reinantes.has(lugar.id)) return false;
+    // O nome de uma área não aponta um lugar exato: o da escolhida aparece mesmo por cima do relevo.
+    if (!medida) return (lugar.id === escolhido && !etiqueta.tipo.marca) || !encoberto(ponto);
     // Basta o alto da construção estar à vista.
     topo.copy(ponto).y += medida.alto * 0.7;
     return !encoberto(topo);
@@ -721,43 +727,76 @@ export function criarNomes(tela, lugares, terreno, construcoes, camera, moviment
 
   // Durante um evento, um lugar pode ter o nome da era anterior ou outro, só daquela época.
   function textoDe(lugar, tipo) {
-    const nome = apelidos[lugar.id] ?? nomeNaEra(lugar, antigos.has(lugar.id) ? eraAtual - 1 : eraAtual);
-    return tipo.caixaAlta ? nome.toLocaleUpperCase(idiomaAtual()) : nome;
+    const nome = apelidos[lugar.id] ?? daEpoca[lugar.id] ?? nomeNaEra(lugar, antigos.has(lugar.id) || deAntes.has(lugar.id) ? eraAtual - 1 : eraAtual);
+    const escrito = tipo.caixaAlta ? nome.toLocaleUpperCase(idiomaAtual()) : nome;
+    const paradas = numeros?.get(lugar.id);
+    return paradas ? `${escrito} (${new Intl.ListFormat(idiomaAtual()).format(paradas.map(String))})` : escrito;
+  }
+
+  function reescrever() {
+    for (const etiqueta of etiquetas) {
+      etiqueta.texto = textoDe(etiqueta.lugar, etiqueta.tipo);
+      medir(etiqueta);
+    }
   }
 
   // Lugares do evento primeiro, depois por importância. Dentro da mesma importância,
   // pontos exatos vêm antes das áreas, que podem deslizar.
   function ordenar() {
-    const peso = ({ lugar }) => (destacados.has(lugar.id) ? 0 : lugar.importancia);
+    const peso = ({ lugar }) => (lugar.id === escolhido ? -1 : destacados.has(lugar.id) ? 0 : reinantes.has(lugar.id) ? 0.5 : lugar.importancia);
     etiquetas.sort((a, b) => peso(a) - peso(b) || !a.tipo.marca - !b.tipo.marca);
+  }
+
+  function criarEtiqueta(lugar) {
+    const tipo = TIPOS[lugar.tipo];
+    return {
+      lugar,
+      tipo,
+      texto: textoDe(lugar, tipo),
+      ruina: lugar.ruinas?.includes(eraAtual),
+      ponto: terreno.paraCena(lugar.x, lugar.y),
+      opacidade: 0,
+      lado: null,
+    };
   }
 
   return {
     definirEra(era) {
       eraAtual = era;
-      etiquetas = lugares
-        .filter((lugar) => lugar.eras.includes(era))
-        .map((lugar) => {
-          const tipo = TIPOS[lugar.tipo];
-          return {
-            lugar,
-            tipo,
-            texto: textoDe(lugar, tipo),
-            ruina: lugar.ruinas?.includes(era),
-            ponto: terreno.paraCena(lugar.x, lugar.y),
-            opacidade: 0,
-            lado: null,
-          };
-        });
+      reinantes.clear();
+      daEpoca = {};
+      deAntes = new Set();
+      etiquetas = lugares.filter((lugar) => lugar.eras.includes(era)).map(criarEtiqueta);
       ordenar();
       etiquetas.forEach(medir);
     },
 
-    /** Lugar cujo nome, marca ou maquete está no ponto (x, y) da tela, ou undefined. */
-    lugarEm(x, y) {
+    /**
+     * Escreve o nome dos reinos com cor no mapa, e os nomes da época ("nomes" e "antigas") no lugar dos de hoje.
+     * Os que não são um lugar trazem em "nomeEm" a posição, ou o id do lugar que já os nomeia.
+     */
+    definirReinos(reinos, { nomes = {}, antigas = [] } = {}) {
+      daEpoca = nomes;
+      deAntes = new Set(antigas);
+      const novas = reinos
+        .filter(({ nomeEm }) => Array.isArray(nomeEm))
+        .map(({ id, nome, nomeEm: [x, y] }) => criarEtiqueta({ id: `reino-${id}`, nome, x, y, tipo: 'regiao', importancia: 1, semFicha: true }));
+      etiquetas = [...etiquetas.filter(({ lugar }) => !lugar.semFicha), ...novas];
+      reescrever();
+      reinantes = new Set([...reinos.filter(({ nomeEm }) => !Array.isArray(nomeEm)).map(({ id, nomeEm }) => nomeEm ?? id), ...novas.map(({ lugar }) => lugar.id)]);
+      ordenar();
+    },
+
+    /**
+     * Lugar cujo nome, marca ou maquete está no ponto (x, y) da tela, ou undefined.
+     * Com `semNome`, valem também as maquetes à vista cujo nome não coube.
+     */
+    lugarEm(x, y, semNome = false) {
       const dentro = (c, folga) => c && x > c.x0 - folga && x < c.x1 + folga && y > c.y0 - folga && y < c.y1 + folga;
       const alcanca = (folga) => (e) => dentro(e.caixa, folga) || dentro(e.corpo, folga);
-      return (naTela.find(alcanca(0)) ?? naTela.find(alcanca(9)))?.lugar;
+      const mudas = semNome ? [...cabem].filter(({ maquete }) => maquete) : [];
+      const achado = (naTela.find(alcanca(0)) ?? mudas.find(({ corpo }) => dentro(corpo, 0)) ?? naTela.find(alcanca(9)))?.lugar;
+      return achado?.semFicha ? undefined : achado;
     },
 
     /** Ponto da tela em que está um lugar: a construção, a marca ou o nome da área. null se ele não estiver à vista. */
@@ -782,10 +821,13 @@ export function criarNomes(tela, lugares, terreno, construcoes, camera, moviment
     definirEpoca({ nomes = {}, antigas = [] } = {}) {
       apelidos = nomes;
       antigos = new Set(antigas);
-      for (const etiqueta of etiquetas) {
-        etiqueta.texto = textoDe(etiqueta.lugar, etiqueta.tipo);
-        medir(etiqueta);
-      }
+      reescrever();
+    },
+
+    /** Escreve, junto do nome, os números das paradas de uma vida: "Menegroth (2 e 6)". null tira todos. */
+    numerar(novos) {
+      numeros = novos;
+      reescrever();
     },
 
     definirCores(novas) {

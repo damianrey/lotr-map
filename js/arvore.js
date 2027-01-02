@@ -55,7 +55,8 @@ function carregarDoMapa() {
       nomes: Object.fromEntries(Object.entries(porEra).map(([era, outro]) => [era, traduzido(outro)])),
     }));
   };
-  return { lugares: ler('dados/lugares.json', 'lugares'), eventos: ler('dados/eventos.json', 'eventos') };
+  const vidas = carregarJson('dados/vidas.json').then((dados) => dados.vidas.map(({ id, paradas }) => ({ id, era: paradas[0].era })));
+  return { lugares: ler('dados/lugares.json', 'lugares'), eventos: ler('dados/eventos.json', 'eventos'), vidas };
 }
 
 /** Devolve uma função: o que distingue a pessoa de outras de mesmo nome. É a casa e, dentro dela, o pai ou a mãe. */
@@ -98,7 +99,7 @@ function ligarBusca({ pessoas }, nota, aoEscolher) {
     procurar,
     descrever: ({ pessoa, outro }) => ({ titulo: outro ? `${pessoa.nome} (${outro})` : pessoa.nome, nota: nota(pessoa) }),
     aoEscolher: ({ pessoa }) => aoEscolher(pessoa.id),
-    vazio: 'Nenhum personagem com esse nome.',
+    vazio: () => 'Nenhum personagem com esse nome.',
   });
 
   // Em português, os nomes em inglês também valem: chegam na primeira vez que a busca é aberta.

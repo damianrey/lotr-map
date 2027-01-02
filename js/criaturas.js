@@ -485,6 +485,7 @@ export function criarCriaturas(lista, terreno, camera, movimentoReduzido, prepar
   let ligadas = true;
   let era = null;
   let evento = null;
+  let deFora = new Set(); // criaturas de outra época, no momento dos reinos mostrado
   let tempo = 0;
   let espera = 0;
   const campo = new THREE.Frustum();
@@ -533,6 +534,7 @@ export function criarCriaturas(lista, terreno, camera, movimentoReduzido, prepar
   const deveAparecer = ({ dados, trajeto }) =>
     ligadas &&
     dados.eras.includes(era) &&
+    !deFora.has(dados.id) &&
     !(evento && (dados.someEm === 'todos' || dados.someEm?.includes(evento))) &&
     !terreno.emTransicao() &&
     !terreno.perdido(...trajeto.meio) &&
@@ -637,6 +639,11 @@ export function criarCriaturas(lista, terreno, camera, movimentoReduzido, prepar
     /** Id do evento aberto, ou null: quem participa dele, ou não existia na época, sai de cena. */
     definirEvento(id) {
       evento = id;
+    },
+
+    /** Tira de cena as criaturas dadas, por id. Uma lista vazia traz todas de volta. */
+    esconder(ids) {
+      deFora = new Set(ids);
     },
 
     ligar(sim) {

@@ -225,6 +225,7 @@ function criarMaterialRota() {
       ate: { value: 0 },
       alfa: { value: 1 },
       desvio: { value: 0 }, // pixels para o lado, para linhas que fazem o mesmo caminho
+      tracejado: { value: 0 }, // unidades de um traço com o vão; 0 é a linha inteira
     },
     // A largura é fixa em pixels, para a linha ser legível em qualquer zoom.
     vertexShader: /* glsl */ `
@@ -253,10 +254,12 @@ function criarMaterialRota() {
       uniform vec3 halo;
       uniform float ate;
       uniform float alfa;
+      uniform float tracejado;
       varying float vPixels;
       varying float vPercurso;
       void main() {
         if (vPercurso > ate) discard;
+        if (tracejado > 0.0 && fract(vPercurso / tracejado) > 0.58) discard;
         float d = abs(vPixels);
         float traco = 1.0 - smoothstep(1.3, 2.3, d);
         float borda = 1.0 - smoothstep(2.6, 4.0, d);
@@ -311,6 +314,10 @@ export function criarLinha(pontos, percursos, desvio = 0) {
     },
     ajustarTela(largura, altura) {
       tela.value.set(largura, altura);
+    },
+    /** Corta a linha em traços: `vao` é o tamanho de um traço com o espaço, em unidades da cena. */
+    tracejar(vao) {
+      material.uniforms.tracejado.value = vao;
     },
   };
 }

@@ -11,6 +11,7 @@ const INCLINACAO_MINIMA = 0.02; // quase a pino
 const INCLINACAO_MAXIMA = 1.24;
 const MARGEM = -1;
 const INCLINACAO_VISITA = 0.95;
+const ENQUADRAR = { minima: 48, folga: 14, largura: 1.5, altura: 2.3 }; // distância da câmera para um conjunto de pontos caber na tela
 const DURACAO_TRANSICAO = 1100; // ms
 const LONGE = 1600; // fim do campo de visão, para um mapa de até 250 unidades de largura
 const FAIXA_CONFORTAVEL = 0.72; // parte da altura da tela para a qual as vistas dos eventos foram pensadas
@@ -202,12 +203,18 @@ export function criarCamera(elemento, terreno, movimentoReduzido) {
     return centrar({ alvo, distancia: longe, inclinacao, giro });
   }
 
+  // Do meio da área livre até o meio da tela, sobre o chão.
+  function recuoDaInterface({ distancia, inclinacao, giro }) {
+    const abertura = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const recuo = (livre.meio * distancia * abertura) / Math.cos(inclinacao);
+    return { x: Math.sin(giro) * recuo, z: Math.cos(giro) * recuo };
+  }
+
   // Recua o alvo para ele aparecer no meio da área livre, e não no meio da tela.
   function centrar(pose) {
-    const abertura = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const recuo = (livre.meio * pose.distancia * abertura) / Math.cos(pose.inclinacao);
-    pose.alvo.x += Math.sin(pose.giro) * recuo;
-    pose.alvo.z += Math.cos(pose.giro) * recuo;
+    const { x, z } = recuoDaInterface(pose);
+    pose.alvo.x += x;
+    pose.alvo.z += z;
     return pose;
   }
 
@@ -295,10 +302,11 @@ export function criarCamera(elemento, terreno, movimentoReduzido) {
     controles.maxDistance = alcance;
     const { target } = controles;
     const { centro, meiaLargura, meiaAltura } = mapa;
+    const recuo = recuoDaInterface(lerPose()); // com um painel embaixo, o alvo passa da borda para a borda aparecer acima dele
     vetor.set(
-      limitar(target.x, centro.x - meiaLargura, centro.x + meiaLargura),
+      limitar(target.x, centro.x - meiaLargura + Math.min(0, recuo.x), centro.x + meiaLargura + Math.max(0, recuo.x)),
       0,
-      limitar(target.z, centro.z - meiaAltura, centro.z + meiaAltura),
+      limitar(target.z, centro.z - meiaAltura + Math.min(0, recuo.z), centro.z + meiaAltura + Math.max(0, recuo.z)),
     );
     vetor.y = alturaDoAlvo(vetor);
     // A vista inteira usa um alvo próprio, que pode ficar um pouco fora do centro.
@@ -330,6 +338,11 @@ export function criarCamera(elemento, terreno, movimentoReduzido) {
 
   const api = {
     camera,
+
+    /** false enquanto desliza até outra vista. */
+    get parada() {
+      return !transicao;
+    },
 
     /** Para onde a câmera olha, em milhas, e a que distância, em unidades da cena. */
     get vista() {
@@ -413,6 +426,14 @@ export function criarCamera(elemento, terreno, movimentoReduzido) {
           ? poseDaVista({ x, y, distancia, inclinacao: INCLINACAO_VISITA, giro: THREE.MathUtils.degToRad(giro) })
           : centrar({ ...lerPose(), alvo: terreno.paraCena(x, y) }),
       );
+    },
+
+    /** Leva a câmera até onde os pontos { x, y }, em milhas, cabem na tela. */
+    enquadrar(pontos) {
+      const [xs, ys] = [pontos.map(({ x }) => x), pontos.map(({ y }) => y)];
+      const [oeste, leste, norte, sul] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+      const tamanho = Math.max((leste - oeste) * ENQUADRAR.largura, (sul - norte) * ENQUADRAR.altura) / MILHAS_POR_UNIDADE;
+      api.visitar({ x: (oeste + leste) / 2, y: (norte + sul) / 2, distancia: Math.max(ENQUADRAR.minima, tamanho + ENQUADRAR.folga) });
     },
 
     /** Aproxima (fator < 1) ou afasta (fator > 1) mantendo o centro. */

@@ -1,12 +1,14 @@
 # Guia de edição
 
-Como mudar o que aparece no mapa: lugares, eventos, criaturas, personagens, relevo e traduções. Quase tudo se faz só nos arquivos de `dados/`. A apresentação do projeto está no [README](../README.md).
+Como mudar o que aparece no mapa: lugares, eventos, criaturas, personagens, vidas, reinos, relevo e traduções. Quase tudo se faz só nos arquivos de `dados/`. A apresentação do projeto está no [README](../README.md).
 
 - [Arquivos](#arquivos)
 - [Eventos](#eventos), com [viagens dia a dia](#viagens-dia-a-dia)
 - [Lugares](#lugares), com [fichas](#fichas) e [construções](#construções)
 - [Criaturas](#criaturas)
 - [Personagens](#personagens)
+- [Vidas](#vidas)
+- [Reinos](#reinos)
 - [Inglês](#inglês)
 - [Relevo](#relevo) e [blocos do mapa](#blocos-do-mapa)
 - [Arquivos novos e uso sem internet](#arquivos-novos-e-uso-sem-internet)
@@ -38,6 +40,16 @@ Um item com erro fica fora do mapa, sem derrubar o resto, e o console do navegad
 | `js/som.js` | Som ambiente |
 | `js/idioma.js` | Escolha do idioma e tradução |
 | `js/personagens.js` | Personagens nas fichas e nos eventos |
+| `js/vidas.js` | Leitura e conferência das vidas, e o passeio pelas paradas |
+| `js/passeio.js`, `js/painel-vida.js` | Vida no mapa: câmera, eras, linha e painel |
+| `js/trajeto.js` | Linha entre as paradas de uma vida ou os pontos de uma medida |
+| `js/medida.js` | Contas da régua: milhas, dias de viagem, avisos e endereço |
+| `js/regua.js` | Régua no mapa: painel, linha e pontos |
+| `js/reinos.js` | Leitura e conferência dos reinos, e as fronteiras tiradas do relevo |
+| `js/tinta.js` | Cores dos reinos sobre o solo |
+| `js/painel-reinos.js` | Botão e painel dos reinos |
+| `js/ano.js` | Contas de um ano: fronteiras, governantes, lugares e evento mais próximo |
+| `js/regua-do-ano.js` | Régua em que se escolhe o ano |
 | `arvore.html`, `js/arvore.js` | Página da árvore genealógica |
 | `js/parentesco.js` | Leitura dos personagens e linhagens |
 | `js/disposicao.js` | Posição das caixas e linhas da árvore |
@@ -46,7 +58,7 @@ Um item com erro fica fora do mapa, sem derrubar o resto, e o console do navegad
 | `js/comum.js` | O que as duas páginas usam |
 | `testes/` | Testes automáticos |
 | `sw.js` | Cópia do site para uso sem internet |
-| `dados/` | Lugares, fichas, eventos, criaturas, personagens, relevo e textos em inglês, em JSON |
+| `dados/` | Lugares, fichas, eventos, criaturas, personagens, vidas, reinos, reinados, relevo e textos em inglês, em JSON |
 | `vendor/` | Three.js 0.188.0 e a letra Alegreya Sans |
 
 ## Eventos
@@ -58,6 +70,7 @@ Um evento novo só precisa de um item em `dados/eventos.json`:
   "id": "exemplo",
   "era": 3,
   "data": "2941",
+  "anos": [2941, 2941],
   "titulo": "Exemplo",
   "descricao": "Texto mostrado antes da primeira etapa.",
   "foco": { "x": 430, "y": 280, "distancia": 165 },
@@ -144,6 +157,8 @@ Cada lugar é um item de `dados/lugares.json`:
 
 Quando dois nomes não cabem juntos, fica o mais importante.
 
+A régua mede a partir de `x` e `y`, sem nada a acrescentar. Os ritmos de viagem, em milhas por dia, estão em `RITMOS`, no começo de `js/medida.js`. No endereço, um ponto fora dos lugares é escrito como `x:y`: `?era=3&medir=edoras,430:280`.
+
 ### Fichas
 
 O texto de cada lugar está em `dados/fichas.json`, com o `id` como chave. Se ele muda com a era, use um texto para cada grupo de eras:
@@ -208,6 +223,113 @@ Cada pessoa da árvore é um item de `personagens`, em `dados/personagens.json`.
 
 O inglês fica em `dados/personagens-ingles.json`, com o `id` como chave. Um vínculo com erro fica de fora, e o console diz qual. Com o [Node](https://nodejs.org/) 22, `node --test testes/*.test.js` confere os dados e o desenho; ao acrescentar alguém, inclua o `id` na lista de `testes/dados-personagens.test.js`.
 
+## Vidas
+
+Cada vida é um item de `vidas`, em `dados/vidas.json`, com as paradas em ordem. Ela entra sozinha na busca, na lista de eventos e no cartão da pessoa na árvore:
+
+```json
+{
+  "id": "elendil",
+  "paradas": [
+    { "lugar": "romenna", "era": 2, "ano": "S.E. 3319", "texto": "O que aconteceu ali, em uma ou duas frases.", "fonte": "silmarillion", "evento": "queda-de-numenor" }
+  ]
+}
+```
+
+- `id`: o mesmo de `dados/personagens.json`, de onde vêm o nome e os outros nomes que a busca aceita.
+- `lugar` e `era`: um lugar de `dados/lugares.json` que exista naquela era (0 a 3). São pelo menos três paradas, e as eras não podem voltar atrás. O mesmo lugar pode se repetir.
+- `texto`: até 200 letras, no presente.
+- `fonte`: `silmarillion`, `senhor-dos-aneis`, `hobbit` ou `contos`, o livro em que a parada foi conferida.
+- Opcionais: `ano` (`"T.E. 2941"`, `"c. S.E. 1600"`), só quando o livro o dá; sem ele, aparece a era. `evento`, para o botão **Ver evento**. `incerto: true` mostra de qual livro veio a parada; use quando os livros divergem e sempre que a fonte for `contos`.
+
+O inglês fica no grupo `vidas` de `dados/ingles.json`. Uma vida com erro fica de fora, e o console diz qual e por quê. `node --test testes/*.test.js` confere também o tamanho dos textos, as traduções e as fontes.
+
+## Reinos
+
+Os reinos ficam em `dados/reinos.json`, em três partes. `reinos` dá o nome e a cor de cada um; `areas`, até onde ele ia; e `momentos`, quem havia em cada época. A mesma área pode valer em vários momentos:
+
+```json
+"reinos": { "rohan": { "nome": "Rohan", "cor": "#f2cf63" } },
+"areas": {
+  "rohan": {
+    "reino": "rohan",
+    "fonte": "contos",
+    "onde": "Cirion e Eorl, os limites da dádiva",
+    "fronteira": [
+      { "rio": "Isen", "de": [178, 460], "ate": [318, 419] },
+      { "pontos": [[326, 398], [352, 388]], "vago": true },
+      { "serra": "Montanhas Brancas", "de": [529, 579], "ate": [328, 516] }
+    ]
+  }
+},
+"momentos": [
+  { "id": "cinturao-de-melian", "era": 0, "titulo": "O Cinturão de Melian", "data": "1497", "reinos": [
+    { "area": "doriath", "limites": "Neldoreth, Region e uma faixa a oeste do Sirion, dentro do Cinturão de Melian" }
+  ] }
+]
+```
+
+- `fronteira`: os trechos em ordem, dando a volta no reino. Um trecho segue um `rio`, uma `serra` ou uma `costa` de `relevo.json`, do ponto `de` ao ponto `ate`, ou une `pontos` soltos. As posições são em milhas, como em `lugares.json`.
+- `vago`: o livro não descreve aquele lado. A cor some aos poucos ali, e, se isso valer para mais da metade da volta, o painel avisa que a fronteira é aproximada.
+- `fonte`: o livro, com os mesmos nomes usados nas vidas. `onde` diz o trecho, para quem quiser conferir; não aparece no site.
+- `nomeEm`: onde escrever o nome do reino, ou o `id` do lugar que já traz esse nome. Só é preciso se o reino não for um lugar do mapa com o mesmo `id`.
+- `ilhas`: nomes de costas inteiras que também são do reino.
+- `nomes`, em um momento: o nome de um lugar naquela época, com o `id` dele como chave, como `{ "rohan": "Calenardhon" }`.
+- Um momento também pode mudar o mapa enquanto está ligado. Tudo isto é opcional:
+  - `ausentes`: lugares que ainda não existiam.
+  - `ruinas`: lugares que já estavam em ruínas.
+  - `antigas`: lugares que ainda eram como na era anterior, com o nome, a construção e o estado de então.
+  - `submersas`: terras que já estavam no fundo do mar.
+  - `semCriaturas`: criaturas de outra época, pelos ids de `criaturas.json`.
+- `data` é o que o painel mostra.
+- Um momento com erro fica de fora, e o console diz o que corrigir. Depois de mudar algo, rode `node --test testes/reinos.test.js`.
+
+### Ano por ano
+
+Uma era com `extremos` em `reinos.json` ganha a régua, e nela se vai a qualquer ano. Só os Anos das Árvores não têm:
+
+```json
+"extremos": { "1": [1, 587], "2": [1, 3441], "3": [1, 3019] },
+"submersas": { "2": { "numenor": 3319, "aman": 3319 } },
+"fases": { "3": [
+  { "area": "rohan", "anos": [2510, 3019], "limites": "Do Isen ao Anduin, e de Fangorn às Montanhas Brancas" }
+] },
+"momentos": [
+  { "id": "nasce-rohan", "era": 3, "titulo": "Nasce Rohan", "ano": 2510, "anos": [2510, 2545] }
+]
+```
+
+- `fases`: em que anos vale cada área, com o primeiro e o último incluídos. Duas fases do mesmo reino não se cruzam.
+- `submersas`: desde que ano o mar cobre uma camada do relevo, por era.
+- `conhecidaAte`, em uma fase: último ano em que os livros descrevem aquela fronteira. Depois dele, o painel avisa de quando ela é.
+- Um momento dessas eras é só um título: `ano` é aonde os botões levam, e `anos`, de quando a quando o título aparece.
+- Lugares e criaturas dizem o próprio tempo, em `"anos": { "3": … }`:
+  - Lugar: `desde` e `ate`, o primeiro e o último ano em que aparece; `ruinaDesde`, o ano em que cai; `antigaAte`, o último em que é como na era anterior; `nome`, outro nome, com `nomeAte` ou `nomeDesde`. Um lugar que os livros não datam entra com o primeiro fato datado que o cita; sem nenhum, aparece a era toda.
+  - Criatura: o primeiro e o último ano.
+- Todo evento traz `anos`, o começo e o fim da `data`, para o painel achar o mais próximo.
+
+Quem governava fica em `dados/reinados.json`, por era e por reino:
+
+```json
+"rohan": {
+  "fonte": "senhor-dos-aneis",
+  "onde": "Apêndice A, Os Reis da Marca",
+  "reinados": [
+    { "pessoa": "helm", "nome": "Helm", "papel": "rei", "de": 2741, "ate": 2759 },
+    { "pessoa": "wulf", "nome": "Wulf", "papel": "usurpador", "de": 2758, "ate": 2759, "junto": true }
+  ]
+}
+```
+
+- `pessoa`: o `id` dela em `personagens.json`. `nome` é o que o painel escreve, e precisa ser o nome ou um dos `outros` da pessoa.
+- `papel`: `rei`, `rainha`, `regente`, `regente-do-rei`, `usurpador` ou `senhor`, que aparece sem o ano do começo.
+- `de` e `ate`: no ano da troca valem os dois, e o painel escreve "Helm; depois Fréaláf". Use `0` em `de` para quem já governava antes da era ou desde o começo do reino.
+- `semData`: os livros não dão o ano do começo, e ele não aparece no painel.
+- `junto`: governa ao lado de outro.
+- Uma lista vazia diz que os livros não dão nenhum nome.
+
+Depois de mudar algo, rode `node --test testes/ano.test.js`.
+
 ## Inglês
 
 O site é escrito em português, e `dados/ingles.json` liga cada texto à tradução:
@@ -221,7 +343,7 @@ O site é escrito em português, e `dados/ingles.json` liga cada texto à tradu�
 
 - Vale para qualquer texto que aparece no mapa: nomes, classes, títulos, datas, descrições, legendas, fichas e interface. O texto em português precisa estar igual ao original, com a mesma pontuação.
 - Um texto sem tradução aparece em português. Por isso, um evento novo funciona sem mexer neste arquivo; e, ao mudar um texto em português, é preciso mudá-lo aqui também.
-- Os grupos (`interface`, `lugares`, `fichas`, `criaturas` e `eventos`) só organizam o arquivo. Um texto repetido precisa de uma tradução só.
+- Os grupos (`interface`, `lugares`, `fichas`, `criaturas`, `eventos`, `vidas` e `reinos`) só organizam o arquivo. Um texto repetido precisa de uma tradução só.
 - `{nome}` e outras palavras entre chaves são trocadas pelo valor: mantenha-as como estão.
 
 Se o arquivo tiver erro, o site abre em português, e o console diz onde está o erro.

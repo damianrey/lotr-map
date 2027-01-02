@@ -3,6 +3,7 @@
 import { casar, elemento, ligarCaixaDeBusca, NOMES_DAS_ERAS, simples } from './comum.js';
 import { idiomaAtual, t } from './idioma.js';
 import { nomeNaEra } from './interface.js';
+import { zonaDe } from './medida.js';
 
 export { NOMES_DAS_ERAS };
 
@@ -29,7 +30,7 @@ export const eraMaisProxima = (lugar, era) =>
 
 /* ---------- busca ---------- */
 
-/** `aoEscolher` recebe { lugar } ou { evento }. Devolve { mostrarEra }. */
+/** `aoEscolher` recebe { lugar }, { evento } ou { vida }. Devolve { mostrarEra, esperarVidas, acrescentarVidas }. */
 export function ligarBusca(lugares, eventos, aoEscolher) {
   let era = 0;
 
@@ -42,7 +43,9 @@ export function ligarBusca(lugares, eventos, aoEscolher) {
     ...eventos.map((evento) => ({ evento, peso: 2, nomes: [evento.titulo] })),
   ].map((item) => ({ ...item, simples: item.nomes.map(simples) }));
 
-  const eraDe = ({ lugar, evento }) => (evento ? evento.era : eraMaisProxima(lugar, era));
+  // Uma vida passa por várias eras: nunca está longe da era mostrada.
+  const eraDe = ({ lugar, evento }) => (evento ? evento.era : lugar ? eraMaisProxima(lugar, era) : era);
+  const tituloDe = ({ lugar, evento, vida }) => evento?.titulo ?? vida?.nome ?? nomeNaEra(lugar, eraDe({ lugar }));
 
   function procurar(texto) {
     const pedido = simples(texto);
@@ -57,7 +60,7 @@ export function ligarBusca(lugares, eventos, aoEscolher) {
       .map((item) => {
         const notas = item.simples.map((nome) => casar(nome, pedido));
         const nota = Math.min(...notas);
-        const titulo = item.evento ? item.evento.titulo : nomeNaEra(item.lugar, eraDe(item));
+        const titulo = tituloDe(item);
         // Achado por outro nome: mostra qual foi.
         const achado = item.nomes[notas.indexOf(nota)];
         const outro = Number.isFinite(casar(simples(titulo), pedido)) ? null : achado;
@@ -68,20 +71,36 @@ export function ligarBusca(lugares, eventos, aoEscolher) {
       .slice(0, MAXIMO);
   }
 
-  ligarCaixaDeBusca({
+  let esperando = false; // as vidas ainda estão sendo baixadas
+  const caixa = ligarCaixaDeBusca({
     procurar,
     descrever: (achado) => {
-      const { lugar, titulo, outro } = achado;
+      const { lugar, vida, titulo, outro } = achado;
       const classe = lugar ? classeDe(lugar) : t('Evento');
-      return { titulo: outro ? `${titulo} (${outro})` : titulo, nota: `${classe}, ${t(NOMES_DAS_ERAS[eraDe(achado)])}` };
+      return {
+        titulo: outro ? `${titulo} (${outro})` : titulo,
+        nota: vida ? t('Vida, {total} paradas', { total: vida.paradas.length }) : `${classe}, ${t(NOMES_DAS_ERAS[eraDe(achado)])}`,
+      };
     },
     aoEscolher,
-    vazio: 'Nenhum lugar ou evento com esse nome.',
+    vazio: () => (esperando ? 'Procurando também nas vidas…' : 'Nenhum lugar, evento ou vida com esse nome.'),
   });
 
   return {
     mostrarEra(nova) {
       era = nova;
+    },
+
+    esperarVidas(sim) {
+      esperando = sim;
+      caixa.refazer();
+    },
+
+    /** As vidas chegam depois, na primeira vez que alguém usa a busca. */
+    acrescentarVidas(vidas) {
+      esperando = false;
+      itens.push(...vidas.map((vida) => ({ vida, peso: 2.5, nomes: vida.nomes, simples: vida.nomes.map(simples) })));
+      caixa.refazer();
     },
   };
 }
@@ -99,7 +118,7 @@ function textoDaFicha(ficha, era) {
  * `mostrarPersonagens` vem de js/personagens.js.
  * Devolve { abrir, fechar, lugar }.
  */
-export function ligarFicha({ eventos, fichas, mostrarPersonagens, aoAbrirEvento, aoFechar }) {
+export function ligarFicha({ eventos, fichas, mostrarPersonagens, aoAbrirEvento, aoMedir, aoFechar }) {
   const painel = document.getElementById('ficha');
   const titulo = document.getElementById('ficha-titulo');
   const classe = document.getElementById('ficha-classe');
@@ -107,6 +126,7 @@ export function ligarFicha({ eventos, fichas, mostrarPersonagens, aoAbrirEvento,
   const outras = document.getElementById('ficha-outras');
   const ligados = document.getElementById('ficha-eventos');
   const personagens = document.getElementById('ficha-personagens');
+  const medir = document.getElementById('ficha-medir');
   let aberto = null;
   let veioDe = null; // quem recebe o foco de volta
 
@@ -151,6 +171,7 @@ export function ligarFicha({ eventos, fichas, mostrarPersonagens, aoAbrirEvento,
       );
       ligados.parentElement.hidden = !citam.length;
       personagens.parentElement.hidden = true;
+      medir.hidden = lugar.tipo === 'mar' || zonaDe(lugar, era) === 'aman'; // ali a régua não teria o que dizer
       mostrarPersonagens(personagens, { lugar: lugar.id, era });
       painel.hidden = false;
       painel.querySelector('.ficha-corpo').scrollTop = 0;
@@ -174,6 +195,7 @@ export function ligarFicha({ eventos, fichas, mostrarPersonagens, aoAbrirEvento,
     destino.focus({ preventScroll: true });
   };
   document.getElementById('ficha-fechar').addEventListener('click', fecharPelaPessoa);
+  medir.addEventListener('click', () => aoMedir(aberto));
   painel.addEventListener('keydown', (evento) => {
     if (evento.key === 'Escape') fecharPelaPessoa();
   });

@@ -1,7 +1,7 @@
 // O fio das eras: os eventos da era mostrada, a lista de todos eles e o modo de assistir em sequência.
 
 import { fecharComEsc, NOMES_DAS_ERAS, ornamento } from './comum.js';
-import { t } from './idioma.js';
+import { idiomaAtual, t } from './idioma.js';
 
 const PAUSA = 4; // segundos entre o fim de um evento e o começo do seguinte
 
@@ -26,7 +26,7 @@ const emSequencia = (evento) => !evento.calendario;
 
 /**
  * Põe os eventos no fio das eras e no menu "Eventos". `aoEscolher(evento)` abre um só; `aoAssistir(evento)` começa a
- * sequência por ele. Devolve { marcar, mostrarEra, esperar }.
+ * sequência por ele. Devolve { marcar, mostrarEra, mostrarVidas, esperar }.
  */
 export function ligarLinha(eventos, { aoEscolher, aoAssistir }) {
   const menu = document.getElementById('eventos');
@@ -133,6 +133,26 @@ export function ligarLinha(eventos, { aoEscolher, aoAssistir }) {
 
     mostrarEra(era) {
       eraAtual = era;
+    },
+
+    /** As vidas ficam no fim do menu "Eventos", em ordem alfabética. */
+    mostrarVidas(vidas, aoEscolherVida) {
+      const parte = criar('section');
+      const topo = criar('header');
+      const titulo = criar('h3', t('Vidas'));
+      titulo.id = 'eventos-vidas';
+      parte.setAttribute('aria-labelledby', titulo.id);
+      topo.append(titulo);
+      const itens = criar('ul');
+      for (const vida of [...vidas].sort((a, b) => a.nome.localeCompare(b.nome, idiomaAtual()))) {
+        const botao = criarBotao(vida.nome, escolher(aoEscolherVida, vida));
+        botao.append(criar('span', t('{total} paradas', { total: vida.paradas.length })));
+        const item = criar('li');
+        item.append(botao);
+        itens.append(item);
+      }
+      parte.append(topo, itens);
+      lista.append(parte);
     },
 
     /** Trava os eventos enquanto a era escolhida ainda está sendo baixada. */
